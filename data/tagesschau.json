@@ -1,7 +1,23 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "28.11.2026, 19:51 Uhr (UTC)",
+  "aktualisiert": "29.11.2026, 01:08 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "3f6a07a67399bb02f039",
+      "title": "New York feiert 100. Thanksgiving-Parade nach",
+      "description": "Die Thanksgiving-Parade in New York gehört zum US-Fest wie der Truthahn. Doch ausgerechnet beim 100-Jahr-Jubiläum konnten die berühmten Ballonfiguren wegen eines Sturms nicht aufsteigen - nun wurde der Umzug nachgeholt.",
+      "pubDate": "2026-11-28T21:48:28+01:00",
+      "link": "https://www.tagesschau.de/ausland/thanksgiving-parade-new-york-100.html",
+      "bild": ""
+    },
+    {
+      "id": "42a213d23325c8b574b3",
+      "title": "Analyse: Wagenknecht setzt sich durch und spaltet das BSW",
+      "description": "Pfiffe, Buhrufe und Parteiaustritte teils via Saalmikrofon: Beim BSW-Bundesparteitag prallte Wagenknechts Idee vom \"Magdeburger Weg\" auf den Wunsch nach klarer Abgrenzung zur AfD. Durchgesetzt hat sich Wagenknecht - mit Folgen. Von A. Budweg.",
+      "pubDate": "2026-11-28T21:06:42+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/analyse-bsw-bundesparteitag-100.html",
+      "bild": ""
+    },
     {
       "id": "0aeaa003c9cc816f2e7c",
       "title": "AfD und Grüne kritisieren BSW für Parteitagsbeschluss",
@@ -104,22 +120,6 @@
       "description": "Das Schweizer Recht erlaubt den Export von Rüstungsgütern nur unter engen Vorgaben. Das schwäche die Sicherheit des Landes, meint die Regierung. Sie will das ändern - und lässt die Schweizer am Sonntag darüber abstimmen. Von S. Biegger.",
       "pubDate": "2026-11-28T10:45:23+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/schweiz-abstimmung-kriegsmaterialgesetz-100.html",
-      "bild": ""
-    },
-    {
-      "id": "98e941f4ddf8f469d07f",
-      "title": "Flugverkehr am Airport Köln/Bonn nach Drohnensichtung zeitweise gestoppt",
-      "description": "Am Airport Köln/Bonn ist am späten Abend der Flugverkehr vorübergehend eingestellt worden. Anlass war eine gesichtete Drohne. Warum sie dort unterwegs war, ist unklar. Mittlerweile können die Flugzeuge wieder starten und landen.",
-      "pubDate": "2026-11-28T16:35:00+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/drohnensichtung-flugverkehr-am-airport-koelnbonn-gestoppt-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b65d9dfeeba95c722940",
-      "title": "Nach niedrigen Pegelständen im Sommer: Umweltminister will Rhein umbauen",
-      "description": "Niedrige Pegelstände an deutschen Flüssen führten im Sommer zu erheblichen Wirtschaftsschäden. Umweltminister Schneider fordert nun massive Investitionen in die Wasserinfrastruktur. Er will dem Rhein mehr Platz geben.",
-      "pubDate": "2026-11-28T08:16:29+01:00",
-      "link": "https://www.tagesschau.de/inland/umweltminister-schneider-rhein-umbau-100.html",
       "bild": ""
     }
   ],
