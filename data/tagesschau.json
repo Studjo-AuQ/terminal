@@ -1,12 +1,92 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "30.11.2026, 00:39 Uhr (UTC)",
+  "aktualisiert": "30.11.2026, 09:41 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "20be1a6fd5e1da4f4a54",
+      "title": "Alberto Núñez Feijóo: Der Anti-Sánchez",
+      "description": "Bereits zum zweiten Mal ist Alberto Núñez Feijóo mit der PP Spaniens stärkste Kraft geworden - und dieses Mal reichen die Stimmen für eine Regierungsbildung. Der Galizier will vieles anders machen als Amtsinhaber Sánchez. Von J. Macher.",
+      "pubDate": "2026-11-30T10:16:27+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/spanien-portraet-feijoo-100.html",
+      "bild": ""
+    },
+    {
+      "id": "df6e631701ef8b084354",
+      "title": "Anklage gegen mutmaßlichen Drahtzieher von \"Pedo-Hunter\"-Netzwerk",
+      "description": "Mitglieder eines bundesweiten \"Pedo-Hunter\"-Netzwerks sollen angebliche Pädokriminelle in die Falle gelockt und angegriffen haben. Einen mutmaßlichen Chat-Administrator hat die Staatsanwaltschaft Flensburg nun angeklagt.",
+      "pubDate": "2026-11-30T10:00:03+01:00",
+      "link": "https://www.tagesschau.de/investigativ/swr/pedo-hunter-germany-anklage-100.html",
+      "bild": ""
+    },
+    {
+      "id": "77db4f22d5b94cfe27e8",
+      "title": "Myanmars Militär fliegt Luftangriffe auf zivile Ziele - viele Tote",
+      "description": "Das Militär in Myanmar greift im Konflikt mit Rebellen immer wieder auch zivile Ziele an. In den vergangenen Tagen sollen unter anderem eine Hochzeit und ein Gottesdienst getroffen worden sein. Von 70 Toten ist die Rede - darunter auch Kinder.",
+      "pubDate": "2026-11-30T09:23:44+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/myanmar-luftangriffe-tote-100.html",
+      "bild": ""
+    },
+    {
+      "id": "4f5d4a90895b802de605",
+      "title": "Kanzler Merz in Rom: Nach Papstaudienz folgt Treffen mit Meloni",
+      "description": "Nach Helmut Kohl vor fast 30 Jahren wird heute mit Friedrich Merz wieder ein katholischer Bundeskanzler zu einer Privataudienz im Vatikan empfangen. Später trifft Merz dann Italiens Regierungschefin Meloni.",
+      "pubDate": "2026-11-30T08:51:29+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/merz-papstaudienz-leo-100.html",
+      "bild": ""
+    },
+    {
+      "id": "08b4de9d86ce56a2ca04",
+      "title": "ICE von Berlin nach Paris fährt ab Mitte Dezember wieder",
+      "description": "Die direkte Zugverbindung zwischen Berlin und Paris kommt zurück. Ab dem 13. Dezember fährt wieder täglich ein ICE ohne Umstieg von Berlin in die französische Hauptstadt.",
+      "pubDate": "2026-11-30T08:26:15+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/ice-berlin-paris-direktverbindung-faehrt-wieder-100.html",
+      "bild": ""
+    },
+    {
+      "id": "33d82a5e4b85ca254169",
+      "title": "Marktbericht: DAX dürfte Erholungskurs fortsetzen",
+      "description": "In der vergangenen Woche haben sich die Aktienmärkte nach dem KI-Crash wieder erholt. Trotzdem bleiben viele Marktbeobachter skeptisch. Vor den heutigen Inflationsdaten herrscht aber Optimismus.",
+      "pubDate": "2026-11-30T07:53:28+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-geldanlage-inflation-102.html",
+      "bild": ""
+    },
+    {
+      "id": "3119d482ba2b247f2f00",
+      "title": "Spaniens Konservative scheuen rechten Rand nicht",
+      "description": "Die konservative Volkspartei ist bei der Wahl in Spanien stärkste Kraft geworden. Doch die rechtsnationale VOX konnte am meisten hinzugewinnen. Scheu vor deren Positionen scheinen die Konservativen aber nicht zu haben. Von Julia Macher.",
+      "pubDate": "2026-11-30T05:43:40+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/spanien-steht-nach-wahl-vor-regierungswechsel-100.html",
+      "bild": ""
+    },
+    {
+      "id": "36053319a08727e7a355",
+      "title": "Prozess am Internationalen Strafgerichtshof gegen Duterte startet",
+      "description": "Für seinen blutigen \"Krieg gegen die Drogen\" wurde der ehemalige Präsident der Philippinen, Duterte, bekannt. Vor dem Internationalen Strafgerichtshof muss er sich nun für Tausende willkürliche Tötungen verantworten. Von Ulrich Mendgen.",
+      "pubDate": "2026-11-30T05:21:13+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/duterte-prozess-internationaler-strafgerichtshof-100.html",
+      "bild": ""
+    },
+    {
+      "id": "79d7a9b7558de58a272e",
+      "title": "Israel billigt Entsendung einer Friedenstruppe nach Gaza",
+      "description": "US-Präsident Trump und sein \"Friedensrat\" wollen mithilfe internationaler Truppen die Waffenruhe im Gazastreifen absichern. Nun hat Israel erstmals der Stationierung einer Stabilisierungstruppe zugestimmt.",
+      "pubDate": "2026-11-30T06:56:56+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/israel-billigt-friedenstruppe-gazastreifen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "e00b559c266cfb48dc75",
+      "title": "FDP-Vorstand kippt Brandmauer zur AfD bei Abstimmungen",
+      "description": "Der FDP-Vorsitzende Kubicki nennt es \"die Beschlusslage der Wirklichkeit anzupassen\". Ab sofort dürfen Mandatsträger der Partei auch mit der AfD abstimmen. Ein alter Vorstandsbeschluss dazu wurde gekippt.",
+      "pubDate": "2026-11-30T04:05:42+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/fdp-afd-brandmauer-abstimmungen-100.html",
+      "bild": ""
+    },
     {
       "id": "9bf23352046a5f2d9173",
       "title": "Rechtes Lager gewinnt bei Parlamentswahl in Spanien",
       "description": "Nach Auszählung fast aller Stimmen liegt die konservative Volkspartei bei der vorgezogenen Parlamentswahl in Spanien klar vorne. Ministerpräsident Sánchez von der Sozialistischen Arbeiterpartei hat seine Niederlage bereits eingeräumt.",
-      "pubDate": "2026-11-30T01:04:18+01:00",
+      "pubDate": "2026-11-30T10:06:09+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/eilmeldung-sanchez-wahlniederlage-parlamentswahl-spanien-100.html",
       "bild": ""
     },
@@ -22,7 +102,7 @@
       "id": "49f7307bf224f4cbe5ea",
       "title": "Unionsfraktionschef Frei kritisiert Rentenentwurf des Arbeitsministeriums",
       "description": "Arbeitsminister Schweitzer ist mit einem Rentenentwurf vorgeprescht - zum Unmut der Union. Um das Konzept gerecht für alle Generationen zu machen, fehlten im SPD-Vorschlag wesentliche Punkte, kritisiert Unionsfraktionschef Frei.",
-      "pubDate": "2026-11-29T19:44:09+01:00",
+      "pubDate": "2026-11-30T08:04:34+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/frei-rente-100.html",
       "bild": ""
     },
@@ -40,86 +120,6 @@
       "description": "Seit zwölf Jahren steht Josef Schuster an der Spitze des Zentralrats der Juden. Nun ist er für eine vierte Amtszeit wiedergewählt worden. Während der Antisemitismus zunimmt, wolle er bleiben - und nicht gehen, wenn es schwierig wird.",
       "pubDate": "2026-11-29T17:56:34+01:00",
       "link": "https://www.tagesschau.de/inland/gesellschaft/schuster-zentralrat-juden-100.html",
-      "bild": ""
-    },
-    {
-      "id": "156dce592bb3a19e2b40",
-      "title": "Keine Einigung zwischen Netanjahu und Eisenkot über Regierungsbildung",
-      "description": "In Israel stocken die Bemühungen um eine Einheitsregierung: Oppositionsführer Eisenkot und der geschäftsführende Premier Netanjahu haben ihre Gespräche ohne Einigung beendet. Ein geplantes weiteres Treffen wurde abgesagt.",
-      "pubDate": "2026-11-29T16:44:41+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/nahost-israel-regierungsbildung-102.html",
-      "bild": ""
-    },
-    {
-      "id": "4f063288a1c366291e48",
-      "title": "Schweizer beschließen per Volksabstimmung Böllerverbot",
-      "description": "Privatpersonen dürfen in der Schweiz künftig keine Böller oder laute Feuerwerke mehr zünden. In einer Volksabstimmung sprach sich eine deutliche Mehrheit für ein Verbot aus. Begründet wird es in erster Linie mit dem Tierschutz.",
-      "pubDate": "2026-11-29T17:41:03+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/schweiz-volkabstimmung-feuerwerk-boeller-100.html",
-      "bild": ""
-    },
-    {
-      "id": "5066efbb5e9398204c7e",
-      "title": "Russischer Angriffskrieg fordert Todesopfer auf beiden Seiten",
-      "description": "Russland hat erneut mehrere Regionen in der Ukraine angegriffen, mindestens drei Zivilisten wurden getötet. Die Ukraine griff laut Kreml mehrere Regionen in Russland mit Drohnen an - vor allem die um die Hauptstadt Moskau.",
-      "pubDate": "2026-11-29T15:22:26+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-russland-146.html",
-      "bild": ""
-    },
-    {
-      "id": "5ee4d1323f2db00b947f",
-      "title": "Volksabstimmung: Schweizer votieren für einfachere Waffenexporte",
-      "description": "Als Deutschland Schweizer Munition an die Ukraine weitergeben wollte, verweigerte die Schweiz dies mit Hinweis auf die Neutralität. Eine Mehrheit der Schweizer hat sich jetzt dafür ausgesprochen, die Waffenexportregelungen zu lockern.",
-      "pubDate": "2026-11-29T17:08:50+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/schweiz-waffenexporte-volksabstimmung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "3bc0a1ad14d347456904",
-      "title": "Kirchliche Hilfswerke starten mit Weihnachtsaktionen",
-      "description": "Zum ersten Advent haben \"Brot für die Welt\" und \"Adveniat\" ihre Weihnachtsaktionen gestartet. Im Mittelpunkt der Spendenaufrufe stehen in diesem Jahr die Auswirkungen von Wasser- und Klimakrise und die Stärkung von Frauen.",
-      "pubDate": "2026-11-29T13:41:44+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/kirchen-adventszeit-spenden-100.html",
-      "bild": ""
-    },
-    {
-      "id": "a7690980014122d1ef19",
-      "title": "Wie der geplante Spritpreisdeckel aussehen soll",
-      "description": "Zu Silvester endet der \"Tankrabatt\". Er soll ab dem 4. Januar durch einen Spritpreisdeckel ersetzt werden, also eine Preis-Obergrenze an den Zapfsäulen. Allerdings begrenzt und mit Ausnahmen. Was ist konkret geplant?",
-      "pubDate": "2026-11-29T13:27:10+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/faq-spritpreisdeckel-100.html",
-      "bild": ""
-    },
-    {
-      "id": "c52e124c8eeacba7a2bb",
-      "title": "Medienbericht: Nutzte Iran Starlink bei Angriffen auf US-Truppen?",
-      "description": "Der Satellitendienst Starlink von SpaceEx-Chef Musk wird auch von Kriegsparteien genutzt. Nun berichtet die Washington Post, dass ausgerechnet Iran das Netz für Angriffe auf US-Truppen genutzt haben soll.",
-      "pubDate": "2026-11-29T20:34:37+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/musk-iran-starlink-102.html",
-      "bild": ""
-    },
-    {
-      "id": "530e66c3e96b41dee879",
-      "title": "Fehler bei Heizkosten - Wenn Mieter zu viel zahlen müssen",
-      "description": "Hat es sich gelohnt, im vergangenen Winter die Heizung herunterzudrehen? Das erfahren viele Mieter mit der Heizkostenabrechnung. Falls trotzdem eine Nachzahlung ansteht, sollten Mieter die Abrechnung überprüfen. Von J. Sagmeister und M. Wenzel.",
-      "pubDate": "2026-11-29T11:17:27+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/heizkosten-abrechnung-mieter-100.html",
-      "bild": ""
-    },
-    {
-      "id": "01b799a83c7e6e9c8024",
-      "title": "Mehr als tausend Flüchtlinge vor Kreta aufgegriffen",
-      "description": "Vor der Insel Kreta haben die griechische Küstenwache und die Grenzschutzagentur Frontex innerhalb von zwei Tagen rund 1.200 Migranten aufgegriffen und gerettet. Die Regierung in Athen macht Libyen Vorwürfe. Von Moritz Pompl.",
-      "pubDate": "2026-11-29T11:00:15+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/griechenland-kreta-fluechtlinge-migration-100.html",
-      "bild": ""
-    },
-    {
-      "id": "090da6ca5e8476066600",
-      "title": "Zehntausende protestieren in Georgien gegen Annäherung an Russland",
-      "description": "In Georgien sind Zehntausende gegen die Regierung auf die Straße gegangen. Die Menschen befürchten, dass sich das Land nach der umstrittenen Wahl vor zwei Jahren wieder Russland annähert. Von Stephan Laack.",
-      "pubDate": "2026-11-29T10:14:56+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/georgien-proteste-172.html",
       "bild": ""
     }
   ],
