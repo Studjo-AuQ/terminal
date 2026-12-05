@@ -1,7 +1,79 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "04.12.2026, 17:22 Uhr (UTC)",
+  "aktualisiert": "05.12.2026, 00:05 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "c264078210db280fca48",
+      "title": "Zweifel an Russlands Informationen nach Vorfall in Atomforschungsanlage",
+      "description": "Russland versichert: Der Vorfall im Atom-Institut Sarow stelle absolut keine Gefahr dar. Überprüfen lässt sich das alles nicht. Ein russischer Forscher und Aktivist hält Misstrauen für angebracht - in mehrfacher Hinsicht. Von B. Blaschke.",
+      "pubDate": "2026-12-05T00:04:32+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/russland-sarow-zwischenfall-100.html",
+      "bild": ""
+    },
+    {
+      "id": "622d230f0586e187369e",
+      "title": "USA: Supreme Court erlaubt Militärhinrichtung von Attentäter",
+      "description": "Die Todesstrafe gegen den Ford-Hood-Attentäter Hasan darf vollstreckt werden. Der Supreme Court wies Hasans Bitte um Aufschub seiner Exekution ab. Nun soll er am Samstag von US-Soldaten erschossen werden.",
+      "pubDate": "2026-12-04T21:51:52+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/usa-hinrichtung-fort-hood-supreme-court-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f26cd7986a24b13549f1",
+      "title": "Schlagerkomponist und Produzent Ralph Siegel mit 81 Jahren gestorben",
+      "description": "\"Ein bisschen Frieden\", \"Griechischer Wein\" oder \"Dschingis Kahn\" - kaum jemand hat den deutschen Schlager so geprägt wie Ralph Siegel. Nun ist der Komponist und Musikproduzent mit 81 Jahren gestorben.",
+      "pubDate": "2026-12-04T21:31:11+01:00",
+      "link": "https://www.tagesschau.de/inland/ralph-siegel-tot-106.html",
+      "bild": ""
+    },
+    {
+      "id": "94f2101682832978c833",
+      "title": "USA: Trumps Ex-Sicherheitsberater Bolton muss 6 Monate in Haft",
+      "description": "John Bolton war bis 2019 Sicherheitsberater von US-Präsident Trump, dann zerstritt er sich mit dem US-Präsidenten. Nun wurde der 78-Jährige zu sechs Monaten Haft verurteilt, weil er geheime Dokumente weitergegeben hatte.",
+      "pubDate": "2026-12-04T20:52:44+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/usa-trump-sicherheitsberater-bolton-haft-100.html",
+      "bild": ""
+    },
+    {
+      "id": "c6469c8a8f1d105cb9cb",
+      "title": "Nuklearexperte zur Explosion in russischer Atomanlage Sarow",
+      "description": "Die russische Atomanlage Sarow gilt als Hochsicherheitsanlage. Nach einem Brand versichern die Behörden, es sei keine Strahlung ausgetreten. Doch ob das glaubwürdig ist, müsse sich erst noch zeigen, sagt Nuklearexperte Kühn.",
+      "pubDate": "2026-12-04T19:58:56+01:00",
+      "link": "https://www.tagesschau.de/vorfall-in-russischem-atomforschungszentrum-100.html",
+      "bild": ""
+    },
+    {
+      "id": "46cb4267c0d8b084c804",
+      "title": "Nordmazedonien: Eine Stadt wird von den Kühen befreit",
+      "description": "Kriva Planka hatte über Jahre ein tierisches Problem: Hunderte herrenlose Kühe streiften durch die nordmazedonische Stadt - zum Leidwesen der Einwohner. Jetzt werden sie in einer großen Aktion eingefangen. Von Oliver Soos.",
+      "pubDate": "2026-12-04T19:51:08+01:00",
+      "link": "https://www.tagesschau.de/ausland/nordmazedonien-kuehe-100.html",
+      "bild": ""
+    },
+    {
+      "id": "74e128d54fd13121f391",
+      "title": "EZB-Chefin Christine Lagarde wechselt zu Weltwirtschaftsforum",
+      "description": "Ende Oktober hat Christine Lagarde ihren vorzeitigen Rückzug von der Europäischen Zentralbank verkündet. Nun steht fest, dass die Französin zum Weltwirtschaftsforum in die Schweiz wechselt.",
+      "pubDate": "2026-12-04T19:15:13+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/weltwirtschaftsforum-davos-lagarde-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2f87ce024b38ecf3ff78",
+      "title": "In Norwegen sorgt die Besetzung des Nobelpreiskommitees für Streit",
+      "description": "Kommende Woche wird in Oslo der Friedensnobelpreis verliehen. Diesmal kam im Vorfeld Streit auf. Der Vorwurf: Das Nobelpreiskomitee sei politisch beeinflusst. Sogar US-Präsident Trump hat sich in die Debatte eingeschaltet. Von Annette Leiterer.",
+      "pubDate": "2026-12-04T18:30:13+01:00",
+      "link": "https://www.tagesschau.de/ausland/nobelpreis-norwegen-streit-100.html",
+      "bild": ""
+    },
+    {
+      "id": "fff513d55244ddac52dc",
+      "title": "25 Jahre PiSA-Studie: Das Auf und Ab bei Deutschlands Bildung",
+      "description": "Nach dem \"PiSA-Schock\" vor 25 Jahren verbesserte sich das deutsche Bildungssystem deutlich. Doch seit einigen Jahren werden die Leistungen wieder schlechter. Wie gelingt eine nachhaltige Trendumkehr? Von Anja Braun.",
+      "pubDate": "2026-12-04T18:27:28+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/pisa-studie-schule-100.html",
+      "bild": ""
+    },
     {
       "id": "0a1460823f6e1db387fb",
       "title": "Marktbericht: Anleger wagen sich wieder vor",
@@ -48,78 +120,6 @@
       "description": "Bis 2029 Krieg in der Ukraine - darauf sollen sich einem angeblichen Geprächsprotokoll zufolge London und Paris verständigt haben. Beide Länder weisen es als Fälschung zurück, die EU warnt vor russischer Propaganda.",
       "pubDate": "2026-12-04T16:18:40+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/eu-telefonat-propaganda-100.html",
-      "bild": ""
-    },
-    {
-      "id": "42302733aa24eaba2a33",
-      "title": "Droht dem Bitcoin jetzt der Crash?",
-      "description": "Der Bitcoin bleibt auch nach dem jüngsten heftigen Kursrutsch unter Druck. Risiken bei der Datenverschlüsselung sorgen für viel Verunsicherung. Sind Kryptowährungen insgesamt bedroht? Die wichtigsten Fragen und Antworten.",
-      "pubDate": "2026-12-04T15:57:25+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/bitcoin-absturz-verschluesselung-kryptografie-100.html",
-      "bild": ""
-    },
-    {
-      "id": "526b884d0c3976684161",
-      "title": "Innenminister fassen Beschlüsse zu Drohnenabwehr und Schutzräumen",
-      "description": "Bund und Länder sollen künftig bei der Drohnenabwehr zusammenarbeiten. Das beschlossen die Innenminister auf ihrer Herbsttagung. Uneinig blieben sie hingegen beim Thema Böllerverbot.",
-      "pubDate": "2026-12-04T15:41:17+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/beschluesse-innenministerkonferenz-hamburg-100.html",
-      "bild": ""
-    },
-    {
-      "id": "954a44eb85907ef11c2f",
-      "title": "Sanktionen gegen Russische Schattenflotte sollen ausgeweitet werden",
-      "description": "Russland macht mit maroden Tankern unter fremder Flagge Milliarden - und finanziert so den Ukraine-Krieg. Die EU und Großbritannien wollen nun mit neuen Sanktionen das \"Ökosystem der Schattenflotte\" treffen - darunter auch die Kapitäne.",
-      "pubDate": "2026-12-04T17:07:03+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/europaeische-sanktionen-gegen-russlands-schattenflotte-ausgeweitet-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2c697e5a6d55704b7803",
-      "title": "EU zahlt Ukraine weitere Hilfsgelder",
-      "description": "Die Ukraine kann bei der Verteidigung gegen Russland weiter auf Unterstützung aus Europa setzen. Neben Geld aus der EU kommen aus Deutschland neue Abwehrraketen. Präsident Selenskyj kritisiert jedoch ausbleibende Waffenlieferungen.",
-      "pubDate": "2026-12-04T15:07:24+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-krieg-eu-hilfen-iris-t-raketen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b5f981a6c300693db42b",
-      "title": "Grimm-Benne in Sachsen-Anhalt: \"AfD-Ministerpräsident ist verhinderbar\"",
-      "description": "Ihr Ziel: eine AfD-Regierung stoppen. Petra Grimm-Benne will Ministerpräsidentin in Sachsen-Anhalt werden. Die gemeinsame Kandidatin von SPD und Grünen wirbt eindringlich um die demokratische Mitte - doch BSW und Teile der CDU bleiben skeptisch.",
-      "pubDate": "2026-12-04T14:55:14+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-grimm-benne-100.html",
-      "bild": ""
-    },
-    {
-      "id": "59c19f86eb44591dedbb",
-      "title": "OECD warnt vor KI-Risiken für Weltwirtschaft",
-      "description": "Künstlichen Intelligenz berge erhebliche Risiken und könne \"realen Schaden\" anrichten, warnt die Industrieländer-Organisation OECD - auch wenn sie gleichzeitig zu Wirtschaftswachstum führe.",
-      "pubDate": "2026-12-04T14:46:29+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/konjunktur/oecd-konjunkturprognose-ki-gefahr-weltwirtschaft-100.html",
-      "bild": ""
-    },
-    {
-      "id": "56de3b9bdf493e850625",
-      "title": "Marktbericht: Anthropic steigt in den Nasdaq 100 auf",
-      "description": "Mit Anthropic steigt nach SpaceX ein weiterer Tech-Riese in den US-Auswahlindex Nasdaq 100 auf. OpenAI ist auf dem Sprung, musste aber zuletzt Rückschläge hinnehmen.",
-      "pubDate": "2026-12-04T14:26:01+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/mb-mittag-anthropic-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0aeb90f4e3ac2547847f",
-      "title": "Koalition einigt sich auf Änderungen an Pflegereform",
-      "description": "Die Pflegeversicherung ist in der Krise - und die Regierung sucht nach Lösungen. Nach Protesten gegen erste Sparpläne haben die Fraktionen nachgebessert: Die Verhinderungspflege bleibt, wird aber begrenzt. Für den Pflegegrad 1 gibt es Aufschub.",
-      "pubDate": "2026-12-04T13:45:29+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/koalition-aenderungen-pflegereform-100.html",
-      "bild": ""
-    },
-    {
-      "id": "34f96e39d43aea064826",
-      "title": "Beginn des Parteitags: Die Grünen wollen raus aus der Nische",
-      "description": "Nach schwierigen Jahren läuft es wieder besser für die Grünen. Die Partei zeigt sich offen für Koalitionen - auch mit der Union. Nur muss die Spitze um Brantner und Banaszak erstmal einen Satzungsstreit in den Griff bekommen. Von Ruth Kirchner.",
-      "pubDate": "2026-12-04T11:55:15+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/gruene-parteitag-banaszak-brantner-100.html",
       "bild": ""
     }
   ],
