@@ -1,7 +1,55 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "05.12.2026, 00:05 Uhr (UTC)",
+  "aktualisiert": "05.12.2026, 08:18 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "7f0c49edd29c174519f4",
+      "title": "Huthi-Miliz verschärft Krise im Jemen durch Belagerungen",
+      "description": "Seit Jahren versucht die Huthi-Miliz im Jemen, die Stadt Taiz zu erobern. Seit Oktober hat sich die Lage verschärft - es kommen kaum noch Hilfsgüter hinein. Und eine weitere Stadt stellt sich auf verschärfte Angriffe ein. Von M. Behrendt",
+      "pubDate": "2026-12-05T08:40:00+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/jemen-taiz-102.html",
+      "bild": ""
+    },
+    {
+      "id": "75af1b9b2fc226ef5b8e",
+      "title": "UN-Botschafter Waltz wird Trumps neuer Pressesprecher",
+      "description": "Nach dem Abgang von Katie Zacharia war der Sprecherposten im Weißen Haus wochenlang unbesetzt, jetzt gibt es einen Nachfolger: Mike Waltz diente Präsident Trump schon in verschiedenen Funktionen - nicht immer pannenfrei.",
+      "pubDate": "2026-12-05T08:12:53+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/trump-neuer-pressesprecher-100.html",
+      "bild": ""
+    },
+    {
+      "id": "7ff08032c620d214ce44",
+      "title": "Bundesparteitag: Grüne wählen Parteivorsitz neu",
+      "description": "Die Grünen setzen ihren Bundesparteitag fort, heute steht die Wahl des Vorstands auf dem Programm. Die Vorsitzenden Brantner und Banaszak kandidieren erneut. Eine Bestätigung gilt als sicher.",
+      "pubDate": "2026-12-05T06:31:23+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/gruene-parteivorsitz-wahl-100.html",
+      "bild": ""
+    },
+    {
+      "id": "62225ffd0e717a2cb6b0",
+      "title": "138-mal \"Kann mich nicht erinnern\" von Nvidia-Chef",
+      "description": "Der US-Chipkonzern Nvidia und sein Chef Jensen Huang kommen nicht zur Ruhe: Einen Tag nach der Anhörung im Senat sorgt ein Protokoll zu einem Auftritt von Huang vor dem Repräsentantenhaus für Aufsehen.",
+      "pubDate": "2026-12-05T08:28:20+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/huang-protokoll-100.html",
+      "bild": ""
+    },
+    {
+      "id": "cb11916099be0e6cec0c",
+      "title": "US-Kampfflugzeug bei Straße von Hormus abgestürzt",
+      "description": "Laut US-Präsident Trump ist vor der Küste der Straße von Hormus ein amerikanischer F-16-Kampfjet abgestürzt. Die Ursache ist noch nicht bestätigt. Doch Medienberichte deuten auf einen Abschuss durch Irans Streitkräfte hin.",
+      "pubDate": "2026-12-05T08:44:20+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/us-kampfflugzeug-hormus-100.html",
+      "bild": ""
+    },
+    {
+      "id": "1fce3660e57dc46a10fe",
+      "title": "Kuba: Flugzeug wirft kritische Flugblätter über Havanna ab",
+      "description": "Ein Kleinflugzeug hat über Kubas Hauptstadt Havanna Flugblätter abgeworfen. Die regierungskritischen Botschaften umfassten die Forderung nach freien Wahlen und Meinungsfreiheit. Medienberichten zufolge steckt ein Kanadier hinter der Aktion.",
+      "pubDate": "2026-12-05T03:03:03+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/kuba-flugblaetter-100.html",
+      "bild": ""
+    },
     {
       "id": "c264078210db280fca48",
       "title": "Zweifel an Russlands Informationen nach Vorfall in Atomforschungsanlage",
@@ -13,7 +61,7 @@
     {
       "id": "622d230f0586e187369e",
       "title": "USA: Supreme Court erlaubt Militärhinrichtung von Attentäter",
-      "description": "Die Todesstrafe gegen den Ford-Hood-Attentäter Hasan darf vollstreckt werden. Der Supreme Court wies Hasans Bitte um Aufschub seiner Exekution ab. Nun soll er am Samstag von US-Soldaten erschossen werden.",
+      "description": "Die Todesstrafe gegen den Fort-Hood-Attentäter Hasan darf vollstreckt werden. Der Supreme Court wies Hasans Bitte um Aufschub seiner Exekution ab. Er soll heute von US-Soldaten erschossen werden.",
       "pubDate": "2026-12-04T21:51:52+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/usa-hinrichtung-fort-hood-supreme-court-100.html",
       "bild": ""
@@ -45,7 +93,7 @@
     {
       "id": "46cb4267c0d8b084c804",
       "title": "Nordmazedonien: Eine Stadt wird von den Kühen befreit",
-      "description": "Kriva Planka hatte über Jahre ein tierisches Problem: Hunderte herrenlose Kühe streiften durch die nordmazedonische Stadt - zum Leidwesen der Einwohner. Jetzt werden sie in einer großen Aktion eingefangen. Von Oliver Soos.",
+      "description": "Kriva Palanka hatte über Jahre ein tierisches Problem: Hunderte herrenlose Kühe streiften durch die nordmazedonische Stadt - zum Leidwesen der Einwohner. Jetzt werden sie in einer großen Aktion eingefangen. Von Oliver Soos.",
       "pubDate": "2026-12-04T19:51:08+01:00",
       "link": "https://www.tagesschau.de/ausland/nordmazedonien-kuehe-100.html",
       "bild": ""
@@ -60,7 +108,7 @@
     },
     {
       "id": "2f87ce024b38ecf3ff78",
-      "title": "In Norwegen sorgt die Besetzung des Nobelpreiskommitees für Streit",
+      "title": "In Norwegen sorgt die Besetzung des Nobelpreiskomitees für Streit",
       "description": "Kommende Woche wird in Oslo der Friedensnobelpreis verliehen. Diesmal kam im Vorfeld Streit auf. Der Vorwurf: Das Nobelpreiskomitee sei politisch beeinflusst. Sogar US-Präsident Trump hat sich in die Debatte eingeschaltet. Von Annette Leiterer.",
       "pubDate": "2026-12-04T18:30:13+01:00",
       "link": "https://www.tagesschau.de/ausland/nobelpreis-norwegen-streit-100.html",
@@ -72,54 +120,6 @@
       "description": "Nach dem \"PiSA-Schock\" vor 25 Jahren verbesserte sich das deutsche Bildungssystem deutlich. Doch seit einigen Jahren werden die Leistungen wieder schlechter. Wie gelingt eine nachhaltige Trendumkehr? Von Anja Braun.",
       "pubDate": "2026-12-04T18:27:28+01:00",
       "link": "https://www.tagesschau.de/inland/gesellschaft/pisa-studie-schule-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0a1460823f6e1db387fb",
-      "title": "Marktbericht: Anleger wagen sich wieder vor",
-      "description": "Der DAX hat zum Wochenschluss der KI-Unsicherheit an der Wall Street getrotzt. Der Leitindex beendete eine erfolgreiche Börsenwoche und nähert sich wieder der Marke von 26.000 Punkten an.",
-      "pubDate": "2026-12-04T18:18:11+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-anthropic-cybersicherheit-100.html",
-      "bild": ""
-    },
-    {
-      "id": "7a3f4852105ca7d36eb3",
-      "title": "General Breuer: \"Gefährlichste Phase in meinen 42 Jahren als Soldat\"",
-      "description": "Die aktuellen massiven Angriffe Russlands auf die Ukraine seien hochgefährlich, sagt der künftige oberste europäische NATO-Militär, General Breuer. Die NATO müsse schneller werden - damit sie von den aktuellen Ereignissen nicht überholt wird. Von S. Stuchlik.",
-      "pubDate": "2026-12-04T17:07:03+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/russland-eskalation-general-breuer-100.html",
-      "bild": ""
-    },
-    {
-      "id": "ca815cc5ebcb51b3c5bc",
-      "title": "Hells-Angels-Rocker wegen Mordes an V-Mann schuldig gesprochen",
-      "description": "In Spanien ist ein deutscher Hells-Angels-Rocker wegen des Mordes an einem Mann aus Hessen schuldig gesprochen worden. Das Opfer war ein V-Mann der Frankfurter Polizei, der im Kokain-Geschäft eingesetzt wurde. Von F. Flade, R. Pinkert und J. Schreijäg.",
-      "pubDate": "2026-12-04T17:04:03+01:00",
-      "link": "https://www.tagesschau.de/inland/schuldspruch-mord-v-mann-100.html",
-      "bild": ""
-    },
-    {
-      "id": "1b3917ab1230b2594e6a",
-      "title": "China schließt Golfplätze: Maßnahme zur Korruptionsbekämpfung?",
-      "description": "Behörden in China haben angeordnet, mehrere Golfplätzen zu schließen. Sie gelten als konspirative Treffpunkte. Beobachter vermuten, dass ihre Schließung Teil einer Säuberungswelle in der kommunistischen Partei ist. Von C. Kober.",
-      "pubDate": "2026-12-04T16:44:18+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/china-golfplaetze-geschlossen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d8557ddac69dc9e29bac",
-      "title": "Jericho im Westjordanland: Wenn die Siedler kommen",
-      "description": "Anfang November übernahmen israelische Siedler Häuser und Land am Rand von Jericho. Seitdem herrscht in der Stadt im Westjordanland die Unsicherheit - die dort lebenden Palästinenser berichten von massiven Schikanen. Von J.-C. Kitzler.",
-      "pubDate": "2026-12-04T16:42:33+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/siedler-westjordanland-jericho-100.html",
-      "bild": ""
-    },
-    {
-      "id": "40a9f9fc72dbbe886ee8",
-      "title": "EU bezeichnet angebliches Gesprächsprotokoll als russische Propaganda",
-      "description": "Bis 2029 Krieg in der Ukraine - darauf sollen sich einem angeblichen Geprächsprotokoll zufolge London und Paris verständigt haben. Beide Länder weisen es als Fälschung zurück, die EU warnt vor russischer Propaganda.",
-      "pubDate": "2026-12-04T16:18:40+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/eu-telefonat-propaganda-100.html",
       "bild": ""
     }
   ],
