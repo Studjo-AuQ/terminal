@@ -1,7 +1,39 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "06.12.2026, 21:43 Uhr (UTC)",
+  "aktualisiert": "07.12.2026, 03:13 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "9cfaae61d3497627d867",
+      "title": "Augenzeuge zu Pearl Harbor: \"Der Himmel war voller Flugzeuge\"",
+      "description": "Der Angriff auf Pearl Harbor war ein Wendepunkt im Zweiten Weltkrieg. Heute - 85 Jahre danach - erinnern Schiffswracks in Hawaii an den japanischen Angriff. Gudrun Engel hat mit einem Augenzeugen gesprochen.",
+      "pubDate": "2026-12-07T03:05:29+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/pearl-harbor-gedenken-100.html",
+      "bild": ""
+    },
+    {
+      "id": "7fbddbb2db392a1cc2db",
+      "title": "Nahost: USA offenbar für Absturz von US-Kampfjet verantwortlich",
+      "description": "Am Freitag war ein US-Kampfjet über der Straße von Hormus abgestürzt. Nun hat das US-Militär mitgeteilt, selbst für den Absturz verantwortlich zu sein. Das hatte zuvor schon Iran vermutet.",
+      "pubDate": "2026-12-07T01:03:43+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/f-16-absturz-strasse-von-hormus-100.html",
+      "bild": ""
+    },
+    {
+      "id": "4f232e993b5c19035380",
+      "title": "SIPRI-Bericht zur Rüstungsindustrie: Die Welt rüstet weiter auf",
+      "description": "Das Stockholmer Friedensforschungsinstitut SIPRI hat die Umsätze der größten Rüstungskonzerne im Jahr 2025 ausgewertet - und meldet einen neuen Rekordwert. Dabei steigt auch ein russisches Unternehmen im Ranking auf. Von Jana Sinram.",
+      "pubDate": "2026-12-07T00:03:13+01:00",
+      "link": "https://www.tagesschau.de/ausland/sipri-bericht-ruestungsausgaben-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b78a37de226c0bc60eeb",
+      "title": "CDU einigt sich auf Tamara Zieschang als Kandidatin in Sachsen-Anhalt",
+      "description": "Kurz vor der Ministerpräsidentenwahl in Sachsen-Anhalt hat sich die CDU offenbar auf eine Kandidatin geeinigt: Die bisherige Innenministerin Zieschang soll nach ARD-Informationen am Dienstag gegen den AfD-Politiker Siegmund antreten.",
+      "pubDate": "2026-12-06T22:43:43+01:00",
+      "link": "https://www.tagesschau.de/inland/cdu-kandidatin-100.html",
+      "bild": ""
+    },
     {
       "id": "17b59bb7db32af6921f3",
       "title": "Eisenkot meldet Regierungsbildung in Israel",
@@ -88,38 +120,6 @@
       "description": "Wie hält es das BSW mit der AfD? Diese Frage spaltet die Partei. Nun sind weitere hochrangige Mitglieder ausgetreten. Sie sehen unter der Parteigründerin Wagenknecht eine politische Verschiebung nach rechts.",
       "pubDate": "2026-12-06T15:50:07+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/bsw-austritte-104.html",
-      "bild": ""
-    },
-    {
-      "id": "91da65f9cfb97c54ff53",
-      "title": "Libanon: Warum sich der Machtkampf mit der Hisbollah zuspitzt",
-      "description": "Die Regierung in Beirut verschärft ihren Kurs gegenüber der proiranischen Hisbollah-Miliz. Die reagiert zunehmend mit Gewalt auf den Straßen - jetzt gehe es um die bloße Existenz, sagt Hisbollah-Chef Qassem. Von Moritz Behrendt.",
-      "pubDate": "2026-12-06T14:56:06+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/libanon-hisbollah-ausschreitungen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "cb4990626edce727abc7",
-      "title": "Seeleute im Persischen Golf: Keine Aussicht auf Heimkehr",
-      "description": "Tausende Seeleute sitzen nach wie vor auf Schiffen im Persischen Golf fest. Ihre Versorgung ist schwierig, eine Heimreise kaum möglich - und bei vielen sind die Arbeitsverträge ausgelaufen. Wie gehen sie damit um? Von A. Osius.",
-      "pubDate": "2026-12-06T13:00:40+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/hormus-lage-seeleute-100.html",
-      "bild": ""
-    },
-    {
-      "id": "4535938cd9a097550dca",
-      "title": "Gemälde von TV-Maler Bob Ross versteigert",
-      "description": "Der US-Amerikaner Bob Ross begeisterte mit seinem Malkurs im Fernsehen Millionen Menschen. Nun wurde ein Bild aus der Sendung für einen guten Zweck versteigert. \"Mountain Splendor\" brachte mehr als 400.000 Euro.",
-      "pubDate": "2026-12-06T11:43:14+01:00",
-      "link": "https://www.tagesschau.de/ausland/usa-bob-ross-bild-versteigert-tv-100.html",
-      "bild": ""
-    },
-    {
-      "id": "9164f4979b9c21d282ce",
-      "title": "Israelische Armee tötet Militärchef der Hamas im Gazastreifen",
-      "description": "Er war der fünfte Militärchef seit dem Hamas-Überfall auf Israel vor gut drei Jahren. In der Nacht auf Sonntag hat das israelische Militär nun auch Nafez Sabih getötet.",
-      "pubDate": "2026-12-06T12:57:09+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/hamas-militaerchef-tot-100.html",
       "bild": ""
     }
   ],
