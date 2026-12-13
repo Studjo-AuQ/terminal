@@ -1,7 +1,63 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "12.12.2026, 19:59 Uhr (UTC)",
+  "aktualisiert": "13.12.2026, 08:29 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "c5c071e5527930b28d7a",
+      "title": "Venezuela: Warten auf die Öl-Dividende",
+      "description": "Im Zentrum von Venezuelas Ölindustrie hoffen die Menschen auf internationale Investitionen. Doch was von den Geschäften, die nun gemacht werden, bei ihnen ankommt, ist ungewiss - ebenso wie politische Veränderungen. Von M.-K. Boese.",
+      "pubDate": "2026-12-13T08:55:54+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/venezuela-lage-oelindustrie-wiederaufbau-demokratie-100.html",
+      "bild": ""
+    },
+    {
+      "id": "6b04bf839f9435aed16a",
+      "title": "Was sich mit dem Fahrplanwechsel für Bahnreisende ändert",
+      "description": "Weniger umsteigen und mehr Verbindungen ins Ausland: Mit dem heutigen Fahrplanwechsel verspricht die Bahn einige Verbesserungen. Doch es stehen auch zahlreiche Bauarbeiten an - mit Sperrungen und Umleitungen.",
+      "pubDate": "2026-12-13T06:06:43+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/bahn-db-fahrplanwechsel-reisen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "3296734a49401da3baa3",
+      "title": "Die Linke beschließt Anti-AfD-Plan nach Siegmund-Wahl",
+      "description": "Die AfD gewinnt an Einfluss, die Linke sucht nach einer Antwort. Mit einem Antifaschismus-Plan will die Parteispitze verlorenes Terrain zurückgewinnen - vor allem im ländlichen Raum. Dort will sie wieder zur Kümmererpartei werden. Von A. Budweg.",
+      "pubDate": "2026-12-13T06:03:32+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/linke-schwerdtner-pantisano-afd-siegmund-100.html",
+      "bild": ""
+    },
+    {
+      "id": "0c087cf89335433d94a1",
+      "title": "Live-Krise der Popmusik: Wenn Konzerte zum Minusgeschäft werden",
+      "description": "Stars wie Max Giesinger und Wincent Weiss sagen Konzerte ab, Rapper RIN verschiebt seine Tour. Denn live zu spielen wird immer weniger lukrativ. Wer verdient da noch? Und was können die Fans tun? Von Julia Fritzsche.",
+      "pubDate": "2026-12-13T05:33:29+01:00",
+      "link": "https://www.tagesschau.de/kultur/konzerte-als-minusgeschaeft-100.html",
+      "bild": ""
+    },
+    {
+      "id": "8b5c4caf55aa1a9b58ee",
+      "title": "Explosionen in serbischer Sprengstofffabrik: Staatstrauer und Spurensuche",
+      "description": "Elf Tote, fast 1.800 Verletzte, zerstörte Häuser und Autos: Die Explosionen in einer Sprengstofffabrik nahe Belgrad waren verheerend. Nun beginnen die Ermittlungen - und im Land gilt ab heute eine dreitägige Staatstrauer.",
+      "pubDate": "2026-12-13T04:12:04+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/staatstrauer-nach-explosionen-serbien-100.html",
+      "bild": ""
+    },
+    {
+      "id": "c015f3424b407b129170",
+      "title": "Nach Amtsantritt von Eisenkot: Zusammenstöße bei Protesten in Tel Aviv",
+      "description": "Der Machtwechsel in Israel polarisiert: Am Abend gingen in Tel Aviv Unterstützer und Gegner des neuen Premierministers Eisenkot auf die Straße. Die Kundgebungen schlugen in Gewalt um. Die Polizei nahm mehrere Menschen fest.",
+      "pubDate": "2026-12-13T01:47:44+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/proteste-israel-nach-machtwechsel-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b919fa505b1e95041942",
+      "title": "Neue Parteispitze: SPD-Politiker werben für Jung als Co-Parteichef",
+      "description": "Manuela Schwesig ist bereits nominiert, nun sucht die SPD weitere Kandidaten für den Parteivorsitz. Mehrere Sozialdemokraten setzen sich für Städtetagspräsident Jung ein. Doch auch andere Namen werden genannt.",
+      "pubDate": "2026-12-12T23:44:44+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/spd-parteifuehrung-debatte-100.html",
+      "bild": ""
+    },
     {
       "id": "eb02e87feb419121b70c",
       "title": "Puigdemont will weiter für Unabhängigkeit Kataloniens kämpfen",
@@ -13,8 +69,8 @@
     {
       "id": "cf2d1ca4131b0910f7e6",
       "title": "Bundesweite Proteste: Zehntausende fordern AfD-Prüfverfahren",
-      "description": "Trotz Regen und Kälte haben bundesweit Zehntausende gegen die AfD und für ein mögliches Verbotsverfahren demonstriert. In vielen der 40 Städte kamen deutlich mehr Menschen als erwartet. Die Proteste blieben bislang friedlich.",
-      "pubDate": "2026-12-12T20:17:42+01:00",
+      "description": "Trotz Regen und Kälte haben bundesweit Zehntausende gegen die AfD und für ein mögliches Verbotsverfahren demonstriert. In vielen der 40 Städte kamen deutlich mehr Menschen als erwartet. Die Proteste blieben meist friedlich.",
+      "pubDate": "2026-12-12T21:35:34+01:00",
       "link": "https://www.tagesschau.de/inland/gesellschaft/anti-afd-demonstrationen-100.html",
       "bild": ""
     },
@@ -64,62 +120,6 @@
       "description": "In Spanien könnte der Gründer der rechtsnationalen Partei Vox, Abascal, dem konservativen Wahlsieger Feijóo die Mehrheit sichern. Doch wer ist der Mann, der sich als Teil der internationalen Rechten begreift? Von Julia Macher.",
       "pubDate": "2026-12-12T12:16:37+01:00",
       "link": "https://www.tagesschau.de/ausland/spanien-vox-abascal-100.html",
-      "bild": ""
-    },
-    {
-      "id": "46e27f573ec645fb336c",
-      "title": "Viele Zugfahrten zwischen Hamburg und Berlin weiter unpünktlich",
-      "description": "Trotz Generalsanierung der Bahnstrecke zwischen Hamburg und Berlin kommt es weiter zu vielen Verspätungen. Noch immer ist fast jeder zweite Zug zwischen Hanse- und Hauptstadt unpünktlich. Allerdings ist das schon eine Verbesserung.",
-      "pubDate": "2026-12-12T12:01:59+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/bahn-puenktlichkeit-hamburg-berlin-100.html",
-      "bild": ""
-    },
-    {
-      "id": "4f6d768345595ac0daa4",
-      "title": "Britin Ethel Caterham: Ältester Mensch der Welt mit 117 Jahren gestorben",
-      "description": "Die Britin Ethel Caterham ist im Alter von 117 Jahren gestorben. Sie ist damit der älteste Mensch auf der Welt gewesen. Nach Angaben von LongeviQuest wurde Caterham genau 117 Jahre und 111 Tage alt.",
-      "pubDate": "2026-12-12T11:47:04+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/aeltester-mensch-tot-100.html",
-      "bild": ""
-    },
-    {
-      "id": "a200572673a8a4e88f8a",
-      "title": "Cyberangriffe in Australien: Millionen Datensätze erbeutet",
-      "description": "Hacker haben in Australien Ministerien, eine Bank, die staatliche Post und diverse Firmen attackiert und wohl Millionen Datensätze erbeutet. Viele Menschen sind verunsichert. Wer steckt dahinter? Von Christoph Kober.",
-      "pubDate": "2026-12-12T11:32:55+01:00",
-      "link": "https://www.tagesschau.de/ausland/ozeanien/australien-cyberattacken-staatliche-einrichtungen-unternehmen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "de172d5317854802bcf4",
-      "title": "Katalanischer Separatistenführer Puigdemont zurück in Spanien",
-      "description": "Der katalanische Separatistenführer Puigdemont ist zurück in Spanien. Nach Jahren im Exil in Belgien kehrte er nach Barcelona zurück. Dort wurde er von seinen Anhängern empfangen.",
-      "pubDate": "2026-12-12T11:31:56+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/puigdemont-rueckkehr-barcelona-100.html",
-      "bild": ""
-    },
-    {
-      "id": "beffdc719aaa58b0a3df",
-      "title": "Angeblich geleaktes Telefonat: Der Kreml und die inszenierte Bedrohung",
-      "description": "Anfang des Monats tauchte ein angeblich geleaktes Telefonat zwischen Frankreichs Präsident Macron und dem britischen Premier Burnham auf. Seitdem dient die Geschichte dem Kreml dazu, die Europäer zu diskreditieren. Von S. Laack.",
-      "pubDate": "2026-12-12T11:21:24+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/russland-inszenierte-bedrohung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "5b5de82be23de5c022d2",
-      "title": "Prag - Sehnsuchtsort deutschsprachiger Rechtsextremisten",
-      "description": "Am Wochenende kommen in Prag erneut zahlreiche deutsche und österreichische Querdenker und Rechtsextremisten zusammen. Hauptredner in diesem Jahr: Björn Höcke. Von André Berthold und Edgar Lopez.",
-      "pubDate": "2026-12-12T10:16:23+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/treffen-rechtes-netzwerk-prag-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b775b8782b6738f635fd",
-      "title": "Serbien: Tote und mehr als 1.700 Verletzte bei Explosionen in Sprengstofffabrik",
-      "description": "Apokalyptische Bilder in Serbien: Bei Explosionen in einer Sprengstofffabrik nahe Belgrad hat es mehrere Todesopfer gegeben. Mehr als 1.700 Menschen wurden verletzt. Der Verteidigungsminister schließt Sabotage nicht aus.",
-      "pubDate": "2026-12-12T20:18:57+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-ruestungsfabrik-tote-verletzte-100.html",
       "bild": ""
     }
   ],
