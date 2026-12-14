@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "stand": "08.12.2026, 15:53 Uhr",
+  "stand": "14.12.2026, 12:29 Uhr",
   "hinweis": "Automatisch aus den Speiseplan-PDFs erzeugt. Eine erkannte Tages-/Datumsspalte wird übersprungen. A1 und A2 werden auf jeweils drei Wörter gekürzt.",
   "tage": {
     "2026-12-07": {
@@ -77,6 +77,56 @@
       "a1": "Zarte Entenbrust mit",
       "a2": "Kräuterseitling-Schnitzel an Kräutersoße",
       "quelle": "speiseplaene/speiseplan_2026-KW52.pdf"
+    },
+    "2027-01-04": {
+      "a1": "Hähnchen Kebab Fleisch",
+      "a2": "Asia-Reispfanne vegetarisch Currysoße",
+      "quelle": "speiseplaene/speiseplan_2027-KW01.pdf"
+    },
+    "2027-01-05": {
+      "a1": "Pichelsteiner Eintopf mit",
+      "a2": "Reibekuchen mit Apfelmus",
+      "quelle": "speiseplaene/speiseplan_2027-KW01.pdf"
+    },
+    "2027-01-06": {
+      "a1": "Puten-Hackbraten an Geflügelsoße",
+      "a2": "Schnippelbohneneintopf vegetarisch Erdbeerpudding",
+      "quelle": "speiseplaene/speiseplan_2027-KW01.pdf"
+    },
+    "2027-01-07": {
+      "a1": "Spiralnudeln Reibekäse Bolognese",
+      "a2": "herzhafte Kartoffel-Gemüsepfanne mit",
+      "quelle": "speiseplaene/speiseplan_2027-KW01.pdf"
+    },
+    "2027-01-08": {
+      "a1": "Matjes mit Zwiebeln",
+      "a2": "Palatschinken mit Lauch-Gemüseragout",
+      "quelle": "speiseplaene/speiseplan_2027-KW01.pdf"
+    },
+    "2027-01-11": {
+      "a1": "Bratwurst mit Sauerkraut",
+      "a2": "Gemüselasagne an Tomatensoße",
+      "quelle": "speiseplaene/speiseplan_2027-KW02.pdf"
+    },
+    "2027-01-12": {
+      "a1": "Erbseneintopf mit Fleischwurst",
+      "a2": "Kartoffeltaschen mit Kräuter-Frischkäse",
+      "quelle": "speiseplaene/speiseplan_2027-KW02.pdf"
+    },
+    "2027-01-13": {
+      "a1": "Pizza mit Geflügelsalami",
+      "a2": "Karotten-Puffer mit Rahmwirsing",
+      "quelle": "speiseplaene/speiseplan_2027-KW02.pdf"
+    },
+    "2027-01-14": {
+      "a1": "Bami Goreng Götterspeise",
+      "a2": "Käsespätzle mit Blattsalat",
+      "quelle": "speiseplaene/speiseplan_2027-KW02.pdf"
+    },
+    "2027-01-15": {
+      "a1": "Seelachs Knusperfilet mit",
+      "a2": "Omelette mit Gemüsefüllung",
+      "quelle": "speiseplaene/speiseplan_2027-KW02.pdf"
     }
   },
   "fehler": []
