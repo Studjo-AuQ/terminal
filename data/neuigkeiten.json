@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "stand": "2026-10-30",
+  "stand": "2026-12-14",
   "nachrichten": [
     {
       "datum": "2026-10-06",
@@ -13,19 +13,6 @@
       "tickerAktiv": true,
       "tickerText": "",
       "tickerVon": "2026-10-06",
-      "tickerBis": ""
-    },
-    {
-      "datum": "2026-09-07",
-      "titel": "Übersicht in Fußzeile",
-      "teaser": "Ganz unten ist die neue Fußzeile. Dort findest du auch eine Übersicht.",
-      "inhalt": "Das erklärt alle Inhalte hier.\nUnd gibt dir Tipps zur Bedienung.",
-      "symbol": "ℹ️",
-      "symbolModus": "auto",
-      "id": "news-2026-09-07-uebersicht-in-fusszeile",
-      "tickerAktiv": true,
-      "tickerText": "",
-      "tickerVon": "2026-09-07",
       "tickerBis": ""
     },
     {
@@ -42,5 +29,15 @@
       "id": "news-2026-10-30-3-lernspiele-zur-gewalt"
     }
   ],
-  "tickerNur": []
+  "tickerNur": [
+    {
+      "id": "ticker-bistro-95-menus-im-neuen-design-mxn9l0p0",
+      "symbol": "🍽️",
+      "symbolModus": "manuell",
+      "text": "Bistro|95 Menüs im neuen Design",
+      "link": "https://studjo-auq.github.io/terminal/bistropdf.html",
+      "von": "2026-12-14",
+      "bis": "2026-12-27"
+    }
+  ]
 }

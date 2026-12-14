@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "stand": "2026-10-30",
+  "stand": "2026-12-14",
   "maxEintraege": 5,
   "eintraege": [
     {
@@ -22,13 +22,13 @@
       "bis": ""
     },
     {
-      "id": "news-2026-09-07-uebersicht-in-fusszeile",
-      "typ": "nachricht",
-      "symbol": "ℹ️",
-      "text": "Übersicht in Fußzeile",
-      "link": "neuigkeiten.html#news-2026-09-07-uebersicht-in-fusszeile",
-      "von": "2026-09-07",
-      "bis": ""
+      "id": "ticker-bistro-95-menus-im-neuen-design-mxn9l0p0",
+      "typ": "ticker",
+      "symbol": "🍽️",
+      "text": "Bistro|95 Menüs im neuen Design",
+      "link": "https://studjo-auq.github.io/terminal/bistropdf.html",
+      "von": "2026-12-14",
+      "bis": "2026-12-27"
     }
   ]
 }
