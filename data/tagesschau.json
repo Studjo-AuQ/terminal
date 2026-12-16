@@ -1,7 +1,55 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "16.12.2026, 16:58 Uhr (UTC)",
+  "aktualisiert": "16.12.2026, 23:24 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "ba8ffd23c936af1cb844",
+      "title": "Neue SPD-Führung: Schwesig tritt mit Heil für Doppelspitze an",
+      "description": "Der Vorschlag für die neue SPD-Führung steht: Nach Manuela Schwesig nominierten SPD-Präsidium und Vorstand auch Ex-Arbeitsminister Hubertus Heil einstimmig für die künftige Doppelspitze. Über die Neuaufstellung entscheidet ein Bundesparteitag Mitte Januar.",
+      "pubDate": "2026-12-16T22:37:14+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/schwesig-heil-spd-spitze-102.html",
+      "bild": ""
+    },
+    {
+      "id": "c5b88156628b7b65514e",
+      "title": "UN-Soldaten bei israelischem Beschuss getötet",
+      "description": "In Syrien sind vier UN-Soldaten bei israelischem Beschuss getötet worden. Die israelische Armee sprach von einem \"unbeabsichtigten Treffer\" der UN-Einrichtung, der nun untersucht werde. Syrien wirft Israel einen \"Bruch des Völkerrechts\" vor.",
+      "pubDate": "2026-12-17T00:08:28+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/syrien-israel-tote-un-blauhelme-100.html",
+      "bild": ""
+    },
+    {
+      "id": "17a7792cde670428ddf8",
+      "title": "Neuwahlen in der Ukraine? Putins Dauerthema - und Selenskyjs Konter",
+      "description": "Die Forderung nach Neuwahlen in der Ukraine gehört zu den Dauerbrennern bei Russlands Präsident Putin. Ebenso oft hat Ukraines Präsident Selenskyj diese angeboten - aber unter Bedingungen, die nicht nur Putin übergeht. Von Eckart Aretz.",
+      "pubDate": "2026-12-16T19:37:22+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-selenskyj-angebot-ruecktritt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ddb8e169c2a805c6dcf2",
+      "title": "Streit über Gedenkfeier für Holocaust-Überlebende Kolinka",
+      "description": "Frankreich ehrt die verstorbene Holocaust-Zeitzeugin Ginette Kolinka am Donnerstag mit einer Gedenkfeier. Doch dass auch Vertreter des rechtsnationalen Rassemblement National eingeladen sind, empört ihre Familie. Von Julia Borutta.",
+      "pubDate": "2026-12-16T18:43:45+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/holocaust-ueberlebende-feier-frankreich-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b98c0bc9f0ffd9d3a7de",
+      "title": "Afghanistan-Aufnahmeprogramm: Weitere Familien durften einreisen",
+      "description": "Nach wie vor sind die Aufnahmeprogramme für gefährdete Menschen aus Afghanistan nicht abgeschlossen. Nun durften weitere vier Familien und eine Frau nach Deutschland einreisen. Mehrere Hundert warten weiterhin. Von Claudia Kornmeier.",
+      "pubDate": "2026-12-16T18:25:32+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/afghanistan-aufnahmeprogramm-106.html",
+      "bild": ""
+    },
+    {
+      "id": "d87999a2eab14f61a29e",
+      "title": "Marktbericht: Wo bleibt die Weihnachtsrally?",
+      "description": "Zins- und KI-Sorgen drücken weiter auf die Stimmung am Aktienmarkt. Eine Weihnachtsrally ist damit weiter nicht in Sicht. Der DAX fiel vor dem morgigen Zinsentscheid der EZB weiter zurück.",
+      "pubDate": "2026-12-16T18:15:11+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-ezb-100.html",
+      "bild": ""
+    },
     {
       "id": "6fec0e5462b6d98edd76",
       "title": "SPD-Vorsitz: Mit Heil gegen die Langeweile?",
@@ -72,54 +120,6 @@
       "description": "Die britische Regierung hat Änderungen bei der Finanzierung der öffentlich-rechtlichen Rundfunkanstalt BBC angekündigt. Künftig soll jeder Haushalt im Vereinigten Königreich einen Beitrag zahlen.",
       "pubDate": "2026-12-16T12:59:54+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/grossbritannien-bbc-finanzierung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "5f751fe919ca1ce54d1e",
-      "title": "Gender Pay Gap 2026 leicht verringert",
-      "description": "Die sogenannte Gender Pay Gap ist 2026 etwas kleiner geworden. Im unteren Lohnsegment ist der Abstand gering, während bei den Spitzenposten Frauen im Schnitt deutlich weniger verdienen als Männer.",
-      "pubDate": "2026-12-16T12:05:05+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/gender-pay-gap-gesunken-100.html",
-      "bild": ""
-    },
-    {
-      "id": "cf34b7c8963b09548be5",
-      "title": "Zahl der Todesopfer nach Explosion in indischer Kohlemine steigt",
-      "description": "Durch eine schwere Explosion in einer Kohlemine wurden in Indien etwa 50 Bergleute verschüttet. Die Zahl der Todesopfer ist mittlerweile auf mindestens 18 gestiegen. Erste Kritik an möglichen Sicherheitsmängeln wird laut.",
-      "pubDate": "2026-12-16T12:00:01+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/indien-explosion-kohlemine-todesopfer-100.html",
-      "bild": ""
-    },
-    {
-      "id": "ca56d828487316109a07",
-      "title": "Ab heute gilt der digitale Führerschein",
-      "description": "Ab jetzt können Autofahrer bei der Verkehrskontrolle ihr Handy zücken: Der digitale Führerschein ist an den Start gegangen. Bisher gilt er nur innerhalb Deutschlands, an einer EU-weiten Lösung wird aber schon gearbeitet.",
-      "pubDate": "2026-12-16T11:48:37+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/digitaler-fuehrerschein-116.html",
-      "bild": ""
-    },
-    {
-      "id": "a5b436e4a452e124febe",
-      "title": "Die SPD-Vorsitzenden: \"Das schönste Amt neben dem Papst\"",
-      "description": "Nicht weniger als 18 Vorsitzende seit 1945 - verglichen mit der CDU ist der Verschleiß an der SPD-Spitze enorm. Und doch hielt Ex-Parteichef Müntefering das Amt für extrem reizvoll. Die bisherigen SPD-Chefs im Überblick.",
-      "pubDate": "2026-12-16T11:28:04+01:00",
-      "link": "https://www.tagesschau.de/inland/spd-vorsitzende-103.html",
-      "bild": ""
-    },
-    {
-      "id": "b51b093eb4570e98643f",
-      "title": "Neue SPD-Führung: Schwesig für Doppelspitze mit Heil",
-      "description": "Bei der SPD zeichnet sich die neue Doppelspitze ab: Manuela Schwesig will gemeinsam mit Hubertus Heil die Partei führen, wie das ARD-Hauptstadtstudio aus Parteikreisen erfuhr. Beide wollen im Januar für den Parteivorsitz kandidieren.",
-      "pubDate": "2026-12-16T13:20:39+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/schwesig-heil-spd-spitze-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d87999a2eab14f61a29e",
-      "title": "Marktbericht: DAX ringt um 25.000er Marke",
-      "description": "Der DAX hat im frühen Handel die Marke von 25.000 Punkten unterschritten. Der Kursrutsch in den USA belastet auch den deutschen Markt.",
-      "pubDate": "2026-12-16T11:04:04+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-dow-ezb-100.html",
       "bild": ""
     }
   ],
