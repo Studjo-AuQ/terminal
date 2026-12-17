@@ -1,7 +1,63 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "17.12.2026, 16:52 Uhr (UTC)",
+  "aktualisiert": "17.12.2026, 21:02 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "11609056221be0ebed99",
+      "title": "Auch US-Senat überstimmt Trumps Epstein-Veto",
+      "description": "Nach dem US-Repräsentantenhaus hat auch der Senat das Veto von Präsident Trump überstimmt: Damit kann ein Gesetz zur weiteren Aufarbeitung des Skandals rund um den verstorbenen Sexualstraftäter Epstein in Kraft treten.",
+      "pubDate": "2026-12-17T20:22:08+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/epstein-gesetz-trump-veto-kongress-100.html",
+      "bild": ""
+    },
+    {
+      "id": "e6c77f43845f49a9e856",
+      "title": "Bundestag beschließt Investitionspflicht für Streamingdienste",
+      "description": "Streaminganbieter wie Netflix oder Amazon Prime machen mit Kunden aus Deutschland gute Geschäfte. Davon sollen nun auch deutsche Produktionen profitieren. Der Bundestag beschloss eine Investitionspflicht - es geht um Milliardeninvestitionen.",
+      "pubDate": "2026-12-17T19:31:39+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-beschliesst-investitionspflicht-fuer-streaminganbieter-100.html",
+      "bild": ""
+    },
+    {
+      "id": "96b4837e688a53c5cd90",
+      "title": "Was das Duo Schwesig-Heil für die Koalition bedeuten könnte",
+      "description": "Manuela Schwesig und Hubertus Heil stehen in den Startlöchern, um die neue SPD-Spitze zu bilden. Was könnte ihre Wahl für die Koalition in Berlin bedeuten? Und wie steht es um das Verhältnis von Schwesig zum Kanzler? Von Georg Schwarte.",
+      "pubDate": "2026-12-17T19:30:17+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/spd-vorsitz-schwesig-102.html",
+      "bild": ""
+    },
+    {
+      "id": "c54e346e1c7796a8bdd4",
+      "title": "BGH-Urteil: Auch Cookie-Drittanbieter können haften",
+      "description": "Cookies sind nur erlaubt, wenn Nutzer zustimmen. Oft werden sie aber nicht vom Webseitenbetreiber gesetzt, sondern von einem Drittanbieter - und ohne Einwilligung gespeichert. Diese können dafür haftbar gemacht werden, so der BGH. Von N. Vack.",
+      "pubDate": "2026-12-17T18:52:20+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/technologie/cookie-drittanbieter-bgh-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b2237d4dbc0cd4d32f55",
+      "title": "Waffenlager in Garage: Haft für mutmaßlichen Reichsbürger",
+      "description": "Sturmgewehr, Maschinenpistolen und Munition für bis zu 14.000 Schüsse: Ein Mann aus Mittelhessen muss drei Jahre und vier Monate in Haft. Ermittler rechnen ihn der Reichsbürgerszene zu.",
+      "pubDate": "2026-12-17T15:37:08+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/hessen/hr-marburg-haftstrafe-fuer-reichsbuerger-wegen-illegaler-waffen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "789684fc3c2ea6c5f21e",
+      "title": "Marktbericht: DAX auf Erholungskurs",
+      "description": "Nach der erwartungsgemäßen Zinsanhebung der Europäischen Zentralbank (EZB) hat der DAX seine Gewinne gehalten. Starke Vorgaben der US-Börsen sorgten für die solide Erholung.",
+      "pubDate": "2026-12-17T18:11:04+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-ezb-zinsentscheid-konjunkturdaten-100.html",
+      "bild": ""
+    },
+    {
+      "id": "de5d14c34470606bdb80",
+      "title": "Milliarden-Rüstungsdeal für Bundeswehr mit Israel geschlossen",
+      "description": "Für Israel ist es eines der größten Rüstungsexportgeschäfte bislang: Die Bundeswehr soll Raketen geliefert bekommen, später sollen diese auch in Deutschland produziert werden. Es geht um rund 4,3 Milliarden Euro Gesamtwert.",
+      "pubDate": "2026-12-17T17:56:20+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/milliarden-ruestungsdeal-deutschland-israel-raketen-bundeswehr-100.html",
+      "bild": ""
+    },
     {
       "id": "b387c3e7e525fc21b740",
       "title": "US-Repräsentantenhaus überstimmt Trumps Veto bei Epstein-Gesetz",
@@ -64,62 +120,6 @@
       "description": "Heute startet \"Dune 3\" in den deutschen Kinos. Künstliche Intelligenz wird dabei sparsam eingesetzt. Werden \"von Menschen gemachte\" Filme zum neuen Qualitätsversprechen des Kinos? Von Lilofee Fettich.",
       "pubDate": "2026-12-17T14:10:21+01:00",
       "link": "https://www.tagesschau.de/kultur/dune-drei-kinostart-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b902d6c0eaa1131c3c59",
-      "title": "2026 sind laut IW weniger Wohnungen neu gebaut worden.",
-      "description": "Die Zahl der neu gebauten Wohnungen dürfte dieses Jahr unter 200.000 sinken, trotz mehr Baugenehmigungen. Dass weniger gebaut wurde, hat verschiedene Gründe. Die gestiegenen Bauzinsen sind nur einer davon.",
-      "pubDate": "2026-12-17T14:01:17+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-wohnungen-bauen-zinsen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "7858fb93908a6b4f91a0",
-      "title": "Bundestag beschließt Beschleunigung des Glasfaserausbaus",
-      "description": "Schnelleres Internet für Deutschland: Der Bundestag hat eine Reform beschlossen, die den Ausbau von Glasfaser und Mobilfunk beschleunigen soll. Dafür sollen unter anderem Genehmigungsverfahren verkürzt und Bürokratie abgebaut werden.",
-      "pubDate": "2026-12-17T13:48:15+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/glasfaserausbau-internet-mobilfunk-reform-100.html",
-      "bild": ""
-    },
-    {
-      "id": "48cefb262a01982b17ed",
-      "title": "Immer mehr Infektionen: Robert Koch-Institut sieht Beginn von Grippewelle",
-      "description": "Die Zahl der Grippefälle hat sich binnen einer Woche fast verdoppelt, auch Corona-Infektionen nehmen deutlich zu. Das RKI sieht Anzeichen für den Beginn einer Grippewelle.",
-      "pubDate": "2026-12-17T13:39:37+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/grippewelle-112.html",
-      "bild": ""
-    },
-    {
-      "id": "fcb47d5abe3d79ef4d1c",
-      "title": "Anhörung zum Nvidia-Skandal: US-Handelsminister Lutnick vor US-Kongress",
-      "description": "Die Affäre rund um den Chip-Hersteller Nvidia ist heute Thema im US-Kongress. Mit US-Handelsminister Lutnick wird erstmals auch ein Mitglied der Trump-Administration öffentlich verhört. Unter Eid und via Livestream. Von Anne Schneider.",
-      "pubDate": "2026-12-17T13:21:23+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/nvidia-lutnick-kongress-100.html",
-      "bild": ""
-    },
-    {
-      "id": "a7d00f96a0dfa946fe09",
-      "title": "Auswärtiges Amt: Lage in Syrien stabilisiert sich",
-      "description": "Der Lagebericht des Auswärtigen Amtes geht von einer verbesserten Sicherheitslage in Syrien aus. Doch das vertrauliche Papier, das dem NDR vorliegt, zeigt auch, wie fragil die Situation im Land ist. Von R. Pinkert.",
-      "pubDate": "2026-12-17T12:38:47+01:00",
-      "link": "https://www.tagesschau.de/investigativ/ndr/syrien-lagebericht-auswaertiges-amt-102.html",
-      "bild": ""
-    },
-    {
-      "id": "a623952e083ff95c5109",
-      "title": "Prominente fordern Vorbereitung von AfD-Verbotsantrag",
-      "description": "Der Bundesrat befasst sich morgen mit einer Initiative zur Prüfung der Voraussetzungen eines AfD-Verbotsantrags. Unterzeichnern eines offenen Briefs geht das nicht weit genug. Sie fordern einen sofortigen Antrag.",
-      "pubDate": "2026-12-17T12:23:16+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbot-antrag-102.html",
-      "bild": ""
-    },
-    {
-      "id": "3e48d450508ecefb9004",
-      "title": "TikTok soll laut EU-Kommission 1,9 Milliarden Euro Strafe zahlen",
-      "description": "Die EU-Kommission hat gegen TikTok eine Geldstrafe von 1,9 Milliarden Euro verhängt. Die Social-Media-Plattform verstoße gegen das Gesetz über digitale Dienste, ihr süchtig machendes Design schade den Nutzern. Von Kathrin Schmid.",
-      "pubDate": "2026-12-17T13:22:52+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/eu-strafe-tiktok-100.html",
       "bild": ""
     }
   ],
