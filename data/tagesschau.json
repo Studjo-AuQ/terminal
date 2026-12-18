@@ -1,7 +1,23 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "17.12.2026, 21:02 Uhr (UTC)",
+  "aktualisiert": "18.12.2026, 00:56 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "dff57d80691086bad116",
+      "title": "Bundeswehr: Wehrübung für Reservisten zukünftig verpflichtend",
+      "description": "Reservisten können künftig zu Wehrübungen verpflichtet werden: Der Bundestag beschloss dazu ein Gesetz zur Stärkung der Reserve. Zusätzlich soll die Reserve bis 2033 mindestens 200.000 Menschen aufgestockt werden.",
+      "pubDate": "2026-12-18T01:07:46+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/reservisten-wehruebungen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2bb58b6d25893d5fb683",
+      "title": "US-Handelsminister Lutnick streitet Vorwürfe im Nvidia-Skandal ab",
+      "description": "Der regierungsinterne Streit rund um den Nvidia-Skandal in den USA spitzt sich weiter zu: Handelsminister Lutnick wehrt sich gegen Vorwürfe von Finanzminister Bessent. Und auch mit Justizminister Blanche geriet er öffentlich aneinander.",
+      "pubDate": "2026-12-17T22:27:17+01:00",
+      "link": "https://www.tagesschau.de/ausland/nvidia-lutnick-kongress-102.html",
+      "bild": ""
+    },
     {
       "id": "11609056221be0ebed99",
       "title": "Auch US-Senat überstimmt Trumps Epstein-Veto",
@@ -104,22 +120,6 @@
       "description": "Banken geben die höheren Leitzinsen zunehmend an Verbraucher weiter. Tages- und Festgeldzinsen sind so hoch wie lange nicht. Es gilt aber einiges zu beachten. Von Christian Sachsinger.",
       "pubDate": "2026-12-17T14:36:49+01:00",
       "link": "https://www.tagesschau.de/wirtschaft/finanzen/tagesgeld-zinsen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "68f1ea92f3538b997c28",
-      "title": "EZB hebt Leitzins zum dritten Mal an und erwartet mehr Inflation",
-      "description": "Die Europäische Zentralbank erwartet eine höhere Inflation im Euroraum. Um den Preisdruck zu dämpfen, hat sie zum dritten Mal in diesem Jahr den Leitzins angehoben.",
-      "pubDate": "2026-12-17T15:40:59+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/ezb-sitzung-leitzins-102.html",
-      "bild": ""
-    },
-    {
-      "id": "a36c9fdf8f0cc064b45a",
-      "title": "Kinostart von \"Dune 3\": Wenn das Echte die KI ersetzt",
-      "description": "Heute startet \"Dune 3\" in den deutschen Kinos. Künstliche Intelligenz wird dabei sparsam eingesetzt. Werden \"von Menschen gemachte\" Filme zum neuen Qualitätsversprechen des Kinos? Von Lilofee Fettich.",
-      "pubDate": "2026-12-17T14:10:21+01:00",
-      "link": "https://www.tagesschau.de/kultur/dune-drei-kinostart-100.html",
       "bild": ""
     }
   ],
