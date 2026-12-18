@@ -40,7 +40,12 @@
     function ladeListe(schluessel) {
       try {
         const roh = localStorage.getItem(schluessel);
-        return roh ? JSON.parse(roh) : null;
+        const liste = roh ? JSON.parse(roh) : null;
+        // Die frühere AbA-Kachel wurde zu "Lernen & Angebote".
+        // Bestehende individuelle Reihenfolge/Sichtbarkeit weiterverwenden.
+        return Array.isArray(liste) && grid.querySelector('a[href="bildungsangebote.html"]')
+          ? [...new Set(liste.map(href => href === 'aba.html' ? 'bildungsangebote.html' : href))]
+          : liste;
       } catch (e) { return null; }
     }
     function speichereListe(schluessel, liste) {
@@ -830,7 +835,7 @@
       rubrik: 'AbA-Tipp',
       emoji: '🧩',
       text: [angebot.name, ort, zeit].filter(Boolean).join(' · '),
-      href: standort?.seite || 'aba.html'
+      href: standort?.id ? 'bildungsangebote.html?aba=' + encodeURIComponent(standort.id) + '&tag=heute' : 'bildungsangebote.html?bereich=aba'
     };
   }
 
