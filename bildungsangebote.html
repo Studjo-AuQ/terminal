@@ -197,6 +197,25 @@ footer{background:var(--rot);color:#fff;text-align:center;padding:15px 70px;font
 .terminal-footer-links{display:flex;justify-content:center;gap:6px 13px;flex-wrap:wrap;margin-top:3px}
 .terminal-footer-links a{color:white;text-decoration:underline;text-underline-offset:2px}
 .terminal-footer-links a:focus-visible{outline:3px solid white;outline-offset:3px}
+/* Phase 5.1: Gesamtbestand der drei Lernbereiche, nicht die Summe der Berufsfeld-Kacheln. */
+.learning-total{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 16px;border:1px solid #c9d6db;border-left:5px solid var(--rot);background:#f5f7f8;border-radius:10px}
+.learning-total-number{font-size:2rem;font-weight:850;line-height:1.15;color:var(--rot-dark);font-variant-numeric:tabular-nums;flex:none}
+.learning-total-text{min-width:0;line-height:1.35}
+.learning-total-title{display:block;color:var(--text);font-size:1.03rem;font-weight:800}
+.learning-total-description{display:block;color:#455963;font-size:.88rem;margin-top:3px}
+/* AbA: „Heute“ ist ein Datum, „Ausgewählt“ der vom Nutzer gewählte Tag.
+   Unterschied bleibt in Schwarz-Weiß, Kontrastmodus und ohne Farbwahrnehmung verständlich. */
+.aba-day{border:2px solid #c5d0d5;background:#f8fafb}
+.aba-day.today{border:2px solid var(--rot);background:#fffafa}
+.aba-day.today .aba-day-title{color:var(--rot-dark);background:transparent;padding:6px 4px}
+.aba-day-link[aria-current=date]{background:#fff5f5;color:var(--rot-dark);border-color:var(--rot)}
+.aba-day.selected{border:3px solid #244c70;padding:9px;box-shadow:0 0 0 2px #244c7026;background:#eef5fb}
+.aba-day.selected .aba-day-title{background:#244c70;color:#fff;border-radius:7px;padding:9px 11px;display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+.aba-selected-label{font-size:.82rem;font-weight:800;border:1px solid currentColor;border-radius:6px;padding:3px 8px;white-space:nowrap;line-height:1.3}
+.aba-day-link[aria-pressed=true]{background:#244c70;color:#fff;border-color:#244c70;outline:2px solid #244c70;outline-offset:1px}
+.aba-day-link[aria-pressed=true]::before{content:'✓ ';font-weight:900}
+@media (max-width:415px){.learning-total{padding:10px;gap:10px}.learning-total-number{font-size:1.65rem}.learning-total-description{font-size:.84rem}}
+@media (forced-colors:active){.aba-day.selected{border:4px solid Highlight}.aba-day-link[aria-pressed=true]{outline:3px solid Highlight}.aba-selected-label{border:2px solid currentColor}}
 </style></head><body>
 <div id="a11y-content-wrap">
 <!-- Preserved original Studjo/Johanneswerk banner from the first approved design -->
@@ -241,7 +260,7 @@ footer{background:var(--rot);color:#fff;text-align:center;padding:15px 70px;font
     </div>
     <section class="section" id="result" aria-label="Ausgewählter Lernbereich" hidden>
       <div class="section-head"><span class="symbol" id="section-icon" aria-hidden="true">🛠️</span><div><h2 id="section-title" tabindex="-1">Lernbereich</h2><p id="section-desc"></p></div></div>
-      <div id="field-choice" hidden><p class="instructions">Wähle ein Berufsfeld aus. Die Angebote erscheinen darunter. Unter „Alle Berufsfelder“ findest du Angebote für alle Arbeitsbereiche.</p><div class="fields" id="field-buttons" role="group" aria-label="Berufsfelder"></div></div>
+      <div id="field-choice" hidden><div class="learning-total" id="learning-total"><strong class="learning-total-number" id="learning-total-number"></strong> <div class="learning-total-text"><span class="learning-total-title" id="learning-total-title">Lernangebote insgesamt</span> <span class="learning-total-description">Aus den 3 Lernbereichen. Ohne arbeitsbegleitende Angebote.</span></div></div><p class="instructions">Wähle ein Berufsfeld aus. Die Angebote erscheinen darunter. Unter „Alle Berufsfelder“ findest du Angebote für alle Arbeitsbereiche.</p><div class="fields" id="field-buttons" role="group" aria-label="Berufsfelder"></div></div>
       <div id="course-area" hidden><div class="course-head"><h3 id="course-heading">Bildungsangebote</h3><span class="tag" id="course-count"></span></div><p class="course-hint">Tippe auf ein Thema. Dann siehst du die Lerninhalte.</p><div class="courses" id="course-list"></div></div>
       <div id="aba-preview" hidden><p class="instructions">Wähle deine Betriebsstätte. Dann siehst du die Angebote für diese Woche.</p><div class="places" id="place-buttons" role="group" aria-label="Betriebsstätten"></div><div class="aba-placeholder" id="aba-placeholder" role="status">Bitte wähle oben eine Betriebsstätte.</div><div class="aba-program" id="aba-program" hidden></div></div>
       <p class="inline-info" id="course-inline-info">Hier kannst du noch keine eLearnings starten. Besprich mit deiner Gruppenleitung, was du lernen möchtest.</p>
@@ -274,7 +293,7 @@ const $=id=>document.getElementById(id);
 const CATALOG=JSON.parse($('catalog-data').textContent);
 const DATA=CATALOG.angebote;
 const standText=/^\d{4}-\d{2}-\d{2}$/.test(CATALOG.stand)?CATALOG.stand.split('-').reverse().join('.'):'';
-$('catalog-footer').textContent=(CATALOG.mode==='test'?'Phase 5 · lokale Testdatei':CATALOG.mode==='preview'?'Vorschau für die Studjo-Administration':DATA.length+' Bildungsangebote')+(standText?' · Stand '+standText:'');
+$('catalog-footer').textContent=(CATALOG.mode==='test'?'Phase 5.1 · lokale Testdatei':CATALOG.mode==='preview'?'Vorschau für die Studjo-Administration':DATA.length+' Bildungsangebote')+(standText?' · Stand '+standText:'');
 const terminalHosted=CATALOG.mode==='publication'&&/^https?:$/.test(location.protocol);
 $('terminal-footer-links').hidden=!terminalHosted;
 const PHOTO_DATA=JSON.parse($('photo-data').textContent);
@@ -354,6 +373,12 @@ const ALL_COURSES=DATA.map(c=>{
 });
 const forField=name=>ALL_COURSES.filter(c=>c.group==='jobs'&&(name==='Unassigned'?!c.fields.length:c.fields.includes(name))).sort(sortByTitle);
 const forGroup=name=>ALL_COURSES.filter(c=>c.group===name).sort(sortByTitle);
+function learningTotal(courses){
+ return new Set(courses.filter(c=>['jobs','general','safe'].includes(c.group)).map(c=>c.id)).size;
+}
+const totalLearning=learningTotal(ALL_COURSES);
+$('learning-total-number').textContent=String(totalLearning);
+$('learning-total-title').textContent=totalLearning===1?'Lernangebot insgesamt':'Lernangebote insgesamt';
 function distance(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;const d=Array.from({length:a.length+1},(_,i)=>[i]);d[0]=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){let v=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,d[i-2][j-2]+1);d[i][j]=v}return d[a.length][b.length]}
 const STOP=new Set(['fuer','ueber','unter','dies','eine','einen','einem','einer','oder','auch','beim','nach','dann','sowie','durch','wie','was','der','die','das','und','mit','zur','zum','von','ein','in','im']);
 function fuzzyMatch(query,word){if(query.length<4||word.length<3||word.includes(' ')||STOP.has(word))return false;const max=query.length>=12&&word.length>=10?2:1;return distance(query,word,max)<=max}
@@ -442,7 +467,7 @@ const ABA_SNAPSHOT=JSON.parse($('aba-data').textContent);
 const ABA_IMAGES=JSON.parse($('aba-images').textContent);
 const ABA_DAYS=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const ABA_ICONS={sport:'🏃',kreativ:'🎨',entspan:'🌿',bildung:'📚',musik:'🎵',sozial:'🤝',sicherheit:'🦺',special:'📌'};
-let abaData=ABA_SNAPSHOT,abaSelected='',abaSource='snapshot',abaRequestedAt=0,abaRequest=null,abaPendingRender=false;
+let abaData=ABA_SNAPSHOT,abaSelected='',abaSource='snapshot',abaRequestedAt=0,abaRequest=null,abaPendingRender=false,abaSelectedDate='';
 function abaDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)return null;const t=new Date(+m[1],+m[2]-1,+m[3]);return t.getFullYear()===+m[1]&&t.getMonth()===+m[2]-1&&t.getDate()===+m[3]?t:null}
 function abaIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function abaFmt(d){return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}
@@ -509,10 +534,27 @@ function abaOffer(a,status=''){
  top.append(details);card.append(top);
  const button=el('button','course-read aba-read-btn','🔊 Angebot vorlesen');button.type='button';button.setAttribute('aria-label','Angebot vorlesen: '+a.name);button.addEventListener('click',()=>abaRead(card));card.append(button);return card;
 }
+function abaSelectDay(date){
+ const host=$('aba-program'),days=[...host.querySelectorAll('.aba-day')];
+ const selected=days.find(n=>n.dataset.day===date);
+ abaSelectedDate=selected?date:'';
+ for(const day of days){
+  const on=day===selected;
+  day.className='aba-day'+(day.dataset.today==='true'?' today':'')+(on?' selected':'');
+  const label=day.querySelector('.aba-selected-label');if(label)label.hidden=!on;
+ }
+ for(const button of host.querySelectorAll('.aba-day-link'))button.setAttribute('aria-pressed',String(!!selected&&button.dataset.day===date));
+ return selected;
+}
 function abaJumpDay(section){
  if(!section)return;
- section.querySelector('.aba-day-title')?.focus({preventScroll:true});
- scrollToEl(section);
+ // If stopping speech has replaced the week, resolve the date in the new DOM.
+ const selected=abaSelectDay(section.dataset.day);
+ if(!selected)return;
+ selected.querySelector('.aba-day-title')?.focus({preventScroll:true});
+ announce('Ausgewählt: '+selected.dataset.dayLabel);
+ scrollToEl(selected);
+ return selected;
 }
 function abaRead(root){
  const items=[...root.querySelectorAll('.aba-read-line')].map(node=>({node,text:readText(node)})).filter(x=>x.text);
@@ -521,6 +563,7 @@ function abaRead(root){
 function abaRender(id){
  abaPendingRender=false;const host=$('aba-program'),data=abaData,place=data.standorte.find(s=>s.id===id)||PHOTO_DATA.find(p=>p.id===id);
  if(!place)return;
+ const priorFocus=document.activeElement,focusedDay=priorFocus?.closest?.('.aba-day-title, .aba-day-link')?.closest?.('.aba-day, .aba-day-link')?.dataset.day;
  const today=abaToday(),wm=abaMonday(today),friday=abaAdd(wm,4),active=abaProgramActive(data,today);
  host.hidden=false;host.replaceChildren();
  const heading=el('h3','aba-heading aba-read-line',place.name+' – Wochenprogramm');heading.tabIndex=-1;heading.id='aba-week-heading';host.append(heading);
@@ -530,29 +573,32 @@ function abaRender(id){
  host.append(el('p','aba-source aba-read-line',sourceText));
  if(!active){host.append(el('p','aba-warning aba-read-line','Dieses Programm ist nicht mehr oder noch nicht gültig.'+(from&&to?' Gültig: '+abaFmt(from)+' bis '+abaFmt(to)+'.':'')+' Bitte frage deine Gruppenleitung nach dem aktuellen Programm.'));return;}
  const tools=el('div','aba-week-tools');const back=el('button','return-btn aba-back','↑ Andere Betriebsstätte wählen');back.type='button';back.addEventListener('click',()=>{stopSpeech();$('place-buttons').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});scrollToEl($('place-buttons'));});tools.append(back);
- const read=el('button','course-read','🔊 Heute vorlesen');read.type='button';read.addEventListener('click',()=>{const t=host.querySelector('.aba-day.today');if(t){abaJumpDay(t);abaRead(t);}else vorlesenUndMarkieren([{node:heading,text:'Heute ist Wochenende. Im Wochenprogramm stehen keine regelmäßigen Angebote für heute.'}]);});tools.append(read);host.append(tools);
+ const read=el('button','course-read','🔊 Heute vorlesen');read.type='button';read.addEventListener('click',()=>{stopSpeech();const t=abaJumpDay(host.querySelector('.aba-day.today'));if(t){abaRead(t);}else vorlesenUndMarkieren([{node:heading,text:'Heute ist Wochenende. Im Wochenprogramm stehen keine regelmäßigen Angebote für heute.'}]);});tools.append(read);host.append(tools);
  const nav=el('div','aba-day-nav');nav.setAttribute('aria-label','Zu einem Wochentag springen');host.append(nav);
  for(let wt=1;wt<=5;wt++){
-  const day=abaAdd(wm,wt-1),isToday=abaIso(day)===abaIso(today),section=el('section','aba-day'+(isToday?' today':''));section.id='aba-day-'+wt;
-  const title=el('h3','aba-day-title aba-read-line',ABA_DAYS[wt]+' · '+abaFmt(day)+(isToday?' · Heute':''));title.tabIndex=-1;section.append(title);
-  const jump=el('button','aba-day-link',ABA_DAYS[wt].slice(0,2)+'. '+day.getDate()+'.'+(day.getMonth()+1)+'.'+(isToday?' Heute':''));jump.type='button';if(isToday)jump.setAttribute('aria-current','date');jump.addEventListener('click',()=>{stopSpeech();abaJumpDay(section);});nav.append(jump);
+  const day=abaAdd(wm,wt-1),isToday=abaIso(day)===abaIso(today),section=el('section','aba-day'+(isToday?' today':''));section.id='aba-day-'+wt;section.dataset.day=abaIso(day);section.dataset.today=String(isToday);section.dataset.dayLabel=ABA_DAYS[wt]+' · '+abaFmt(day)+(isToday?' · Heute':'');
+  const title=el('h3','aba-day-title aba-read-line',section.dataset.dayLabel);title.tabIndex=-1;
+  const selection=el('span','aba-selected-label','✓ Ausgewählt');selection.hidden=true;selection.setAttribute('aria-hidden','true');title.append(selection);section.append(title);
+  const jump=el('button','aba-day-link',ABA_DAYS[wt].slice(0,2)+'. '+day.getDate()+'.'+(day.getMonth()+1)+'.'+(isToday?' Heute':''));jump.type='button';jump.dataset.day=section.dataset.day;jump.setAttribute('aria-controls',section.id);jump.setAttribute('aria-pressed','false');if(isToday)jump.setAttribute('aria-current','date');jump.addEventListener('click',()=>{stopSpeech();abaJumpDay(section);});nav.append(jump);
   const arr=abaRegular(data,id,day,wm);
   if(arr.length){const grid=el('div','aba-offer-grid');for(const a of arr)grid.append(abaOffer(a));section.append(grid);}else section.append(el('p','aba-empty aba-read-line','Keine regelmäßigen Angebote im Programm.'));
   host.append(section);
  }
+ const preserved=abaSelectDay(abaSelectedDate)||abaSelectDay(abaIso(today));
+ if(focusedDay&&preserved?.dataset.day===focusedDay)preserved.querySelector('.aba-day-title')?.focus({preventScroll:true});
  const other=el('section','aba-special'),otherHeading=el('h3','aba-day-title aba-read-line','📌 Weitere Angebote');other.append(otherHeading);
  const specials=abaSpecials(data,id,wm,today);if(specials.length){const grid=el('div','aba-offer-grid');for(const x of specials)grid.append(abaOffer(x.a,x.status));other.append(grid);}else other.append(el('p','aba-empty aba-read-line','Keine weiteren Angebote im aktuellen Programm.'));
  host.append(other);host.append(el('p','aba-source aba-read-line','Verschiebungen und kurzfristige Ausfälle sind eventuell nicht enthalten. Frage bei Interesse deine Gruppenleitung.'));
  const backEnd=el('button','return-btn aba-back','↑ Andere Betriebsstätte wählen');backEnd.type='button';backEnd.addEventListener('click',()=>{stopSpeech();$('place-buttons').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});scrollToEl($('place-buttons'));});host.append(backEnd);
 }
 function selectAbaSite(p,b,jumpToday=false){
- const host=$('place-buttons');stopSpeech();abaSelected=p.id;host.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));$('aba-placeholder').hidden=true;abaRender(p.id);
+ const host=$('place-buttons');stopSpeech();abaSelected=p.id;abaSelectedDate='';host.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));$('aba-placeholder').hidden=true;abaRender(p.id);
  const today=jumpToday?$('aba-program').querySelector('.aba-day.today'):null;
  if(today)abaJumpDay(today);else{$('aba-week-heading')?.focus({preventScroll:true});scrollToEl($('aba-program'));}
  announce('Betriebsstätte '+p.name+' ausgewählt');abaRefresh();
 }
 function renderPlaces(){
- const host=$('place-buttons');host.replaceChildren();abaSelected='';$('aba-program').hidden=true;$('aba-program').replaceChildren();
+ const host=$('place-buttons');host.replaceChildren();abaSelected='';abaSelectedDate='';$('aba-program').hidden=true;$('aba-program').replaceChildren();
  $('aba-placeholder').hidden=false;
  for(const p of PHOTO_DATA){
   const b=el('button','place');b.type='button';b.dataset.place=p.id;b.setAttribute('aria-pressed','false');
@@ -594,7 +640,7 @@ function stopSpeech(){speechSession++;speaking=false;clearTimeout(pauseTimer);tr
 function visible(n){return !!(n&&n.getClientRects().length&&!n.closest('[hidden]'))}
 function readItems(){const out=[];const add=(node,txt=null)=>{if(!visible(node))return;const text=txt===null?readText(node):cleanText(txt);if(text.length>1)out.push({node,text})};
  if(!$('search-results').hidden){add($('search-results-title'));$('search-list').querySelectorAll('.course').forEach(c=>{add(c.querySelector('summary .course-title'));if(c.open)c.querySelectorAll('.course-content p,.course-content li').forEach(node=>add(node))});return out}
- if(!$('result').hidden){add($('section-title'));if(activeGroup==='jobs'){if(activeJob){const selected=$('field-buttons').querySelector('[aria-pressed=true] .field-name');add(selected)}else{$('field-buttons').querySelectorAll('.field-name').forEach(node=>add(node))}}
+ if(!$('result').hidden){add($('section-title'));if(activeGroup==='jobs'){add($('learning-total'));if(activeJob){const selected=$('field-buttons').querySelector('[aria-pressed=true] .field-name');add(selected)}else{$('field-buttons').querySelectorAll('.field-name').forEach(node=>add(node))}}
  if(activeGroup==='aba'){const selected=$('place-buttons').querySelector('[aria-pressed=true] .place-name');if(selected){add(selected);$('aba-program').querySelectorAll('.aba-read-line').forEach(node=>add(node));}else{$('place-buttons').querySelectorAll('.place-name').forEach(node=>add(node));add($('aba-placeholder'));}return out}
  $('course-list').querySelectorAll('.course').forEach(c=>{add(c.querySelector('summary .course-title'));if(c.open)c.querySelectorAll('.course-content p,.course-content li').forEach(node=>add(node))});return out}
  add(document.querySelector('main h1'));add(document.querySelector('.lead'));document.querySelectorAll('.category').forEach(c=>{add(c.querySelector('.category-name'));add(c.querySelector('.category-help'))});return out;
