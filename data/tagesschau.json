@@ -1,11 +1,115 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "18.12.2026, 06:25 Uhr (UTC)",
+  "aktualisiert": "18.12.2026, 13:14 Uhr (UTC)",
   "meldungen": [
     {
+      "id": "0b1aa9f9db81510388ca",
+      "title": "Bundestag beschließt dreimonatige Speicherpflicht von IP-Adressen",
+      "description": "Seit Jahren streitet die Politik über die sogenannte Vorratsdatenspeicherung, also die Möglichkeit der Datensicherung zur Verfolgung von Straftaten im Netz. Nun hat der Bundestag eine neue Regelung beschlossen.",
+      "pubDate": "2026-12-18T13:21:59+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-ip-adressdatenspeicherung-100.html",
+      "bild": ""
+    },
+    {
+      "id": "7bd014fdc34c85072f2d",
+      "title": "Mindestens 14 Tote bei Bootsunglück vor Lampedusa",
+      "description": "Kurz vor Erreichen der Küste Lampedusas ist ein Flüchtlingsboot untergegangen. Mindestens 14 Menschen starben, überwiegend Frauen und Kinder. Die Fluchtroute über das Mittelmeer gilt immer noch als die gefährlichste auf dem Weg nach Europa.",
+      "pubDate": "2026-12-18T13:20:17+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/bootsunglueck-lampdeusa-mehrere-tote-100.html",
+      "bild": ""
+    },
+    {
+      "id": "1aabb5de790c73109b34",
+      "title": "Bundesbank erwartet anhaltendes Wirtschaftswachstum bis 2029",
+      "description": "Die deutsche Wirtschaft dürfte in den kommenden Jahren moderat wachsen. Die Bundesbank erwartet durch staatliche Investitionen und steigende Exporte einen anhaltenden Aufschwung. Gleichzeitig bleiben strukturelle Probleme.",
+      "pubDate": "2026-12-18T12:30:51+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/konjunktur/bundesbank-wachstum-bip-deutschland-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2eaa64c1061bb5d23a2c",
+      "title": "Bundesrat für Plan zur Prüfung eines AfD-Verbotsverfahrens",
+      "description": "Der Bundesrat hat für die Einrichtung einer Bund-Länder-Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt. Zwölf der 16 Bundesländer stimmten für einen entsprechenden Entschließungsantrag.",
+      "pubDate": "2026-12-18T13:25:41+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pruefung-afd-verbotsverfahren-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ef88f38faf15b6b2b5b3",
+      "title": "Nach Zugeständnissen der Regierung: Bundesrat beschließt Spritpreisdeckel",
+      "description": "Der Bundesrat hat dem Spritpreisdeckel zum neuen Jahr zugestimmt. Zuvor hatte die Bundesregierung den Ländern noch Zugeständnisse gemacht und damit einen Vermittlungsausschuss verhindert. Auch das Aus der 12-Uhr-Regel ist beschlossen.",
+      "pubDate": "2026-12-18T11:23:08+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-spritpreisdeckel-zustimmung-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ef90e79078e5344e85b3",
+      "title": "Marktbericht: DAX startet gemächlich in den Tag",
+      "description": "Der große Verfallstag hat zum Handelsstart für keine Verwerfungen im DAX gesorgt. Der Trend zeigt leicht aufwärts. Aus der deutschen Konjunktur kommen dagegen trübe Nachrichten.",
+      "pubDate": "2026-12-18T11:10:01+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-erholung-wall-street-100.html",
+      "bild": ""
+    },
+    {
+      "id": "5c602c22c10231a5332b",
+      "title": "Länder-Antrag im Bundesrat zur AfD: Dobrindt legt Gegenvorschlag vor",
+      "description": "Zehn Bundesländer wollen eine Arbeitsgruppe zum Umgang mit der AfD einsetzen. Innenminister Dobrindt schlägt stattdessen ein unabhängiges Richtergremium vor - ein Ansatz, der für deutliche Kritik sorgt.",
+      "pubDate": "2026-12-18T10:49:53+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-afd-gegenvorschlag-dobrindt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ea8b38b1fd64c3b9c0a2",
+      "title": "Kongress überstimmt Trumps Veto bei Epstein-Gesetz - worum geht es?",
+      "description": "Der Versuch, den Epstein-Skandal in den USA aufzuklären, geht in die nächste Runde - trotz der Versuche des US-Präsidenten, das zu verhindern. Was Trumps Niederlage bedeutet - und was nun mit den Akten geschieht.",
+      "pubDate": "2026-12-18T10:39:20+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/trump-und-die-epsteinfiles-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f05a2b67137a40783aa4",
+      "title": "Krim-Brücke: Ukraine greift offenbar erneut an",
+      "description": "Die Ukraine hat nach russischen Angaben erneut die Brücke zur annektierten Halbinsel Krim angegriffen. Der Verkehr wurde eingestellt. Die russische Armee transportiert über die Brücke unter anderem militärische Ausrüstung.",
+      "pubDate": "2026-12-18T10:14:17+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-krimbruecke-104.html",
+      "bild": ""
+    },
+    {
+      "id": "e8e3ea9a63d9b7bf6456",
+      "title": "Außenministertreffen in Berlin: Was das Format E4-R4 erreichen will",
+      "description": "Kann dieses Treffen Bewegung in festgefahrene diplomatische Bemühungen bringen? Außenminister Wadephul empfängt heute seine Amtskollegen im Format E4-R4. Was sich hinter dem Kürzel verbirgt und was das Treffen bringen soll. Von Christina Nagel.",
+      "pubDate": "2026-12-18T09:14:40+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/diplomatie-treffen-berlin-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2c3b06d6b51efcce042e",
+      "title": "Sabotage-Urteile: Reichen die Gesetze gegen \"Wegwerfagenten\"?",
+      "description": "Deutschland will sich für die Abwehr im hybriden Krieg besser aufstellen. Nach dem Militär werden nun die Nachrichtendienste gestärkt. Doch es gibt Stimmen, die noch an anderer Stelle Nachholbedarf sehen: bei der Justiz. Von M. Bewarder und F. Flade.",
+      "pubDate": "2026-12-18T14:08:42+01:00",
+      "link": "https://www.tagesschau.de/investigativ/ndr-wdr/urteile-wegwerfagenten-100.html",
+      "bild": ""
+    },
+    {
+      "id": "1c8d81e948d639080de3",
+      "title": "Peru: Tote und Verletzte durch Erdrutsch",
+      "description": "Nach schweren Regenfällen haben sich in Peru Teile eines Hangs gelöst und mehrere Häuser unter sich begraben. Mindestens 19 Menschen starben, unter ihnen viele Kinder. Rettungskräfte suchen weiter nach Verschütteten.",
+      "pubDate": "2026-12-18T08:53:06+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/peru-erdrutsch-tote-100.html",
+      "bild": ""
+    },
+    {
+      "id": "7b61bcc4068c4972ee72",
+      "title": "11KM: Warum die Sanierung bei der Bahn kaum vorankommt",
+      "description": "Die Deutsche Bahn steckt Milliarden ins marode Schienennetz. Die Generalsanierung kommt nur schleppend voran. 11KM über das Grundsatzproblem hinter Zugausfällen und Verspätungen.",
+      "pubDate": "2026-12-18T07:32:50+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/podcast-11km-bahn-generalsanierung-100.html",
+      "bild": ""
+    },
+    {
       "id": "3e655dae8f256bd7df37",
-      "title": "NSU-Opfer-Anwältin Basay-Yildiz kandidiert für Steinmeier-Nachfolge",
-      "description": "Seda Başay-Yildiz wurde als Anwältin der NSU-Opfer bekannt. Nun nominiert Die Linke die Hessin als Kandidatin für das Amt der Bundespräsidentin. In der ARD spricht sie über ihre Kandidatur. Von Alexander Budweg.",
+      "title": "NSU-Opfer-Anwältin Basay-Yıldız kandidiert für Steinmeier-Nachfolge",
+      "description": "Seda Başay-Yıldız wurde als Anwältin der NSU-Opfer bekannt. Nun nominiert Die Linke die Hessin als Kandidatin für das Amt der Bundespräsidentin. In der ARD spricht sie über ihre Kandidatur. Von Alexander Budweg.",
       "pubDate": "2026-12-18T07:19:15+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/steinmeier-nachfolge-nsu-anwaeltin-linkspartei-100.html",
       "bild": ""
@@ -13,113 +117,9 @@
     {
       "id": "c38244a112b6a1e10d20",
       "title": "Bund-Länder-Arbeitsgruppe prüft: Hätte ein AfD-Verbotsantrag eine Chance?",
-      "description": "Eine Bund-Länder-Arbeitsgruppe soll über den rechtlichen Umgang mit der AfD beraten. Eine Option: ein AfD-Verbotsverfahren. Wie würde es ablaufen und was wären die rechtlichen Voraussetzungen? Von F. Bräutigam, K. Schwartz und C. Kehlbach.",
-      "pubDate": "2026-12-18T07:06:45+01:00",
+      "description": "Eine Bund-Länder-Arbeitsgruppe soll über den rechtlichen Umgang mit der AfD beraten. Eine Option: ein Verbotsverfahren. Wie würde es ablaufen und was wären die rechtlichen Voraussetzungen? Von F. Bräutigam, K. Schwartz und C. Kehlbach.",
+      "pubDate": "2026-12-18T13:25:31+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/faq-afd-verbot-bundesrat-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b2f62e8f1c560cf4b81d",
-      "title": "Börsenskandale: Was können die Anleger daraus lernen?",
-      "description": "Falsche Zahlen, falsche Versprechen: Nicht immer geht in den börsennotierten Unternehmen alles mit rechten Dingen zu. Für die geschädigten Anleger geht es darum, den Verlust möglichst gering zu halten. Von Sebastian Schreiber.",
-      "pubDate": "2026-12-18T06:08:12+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/schwarzbuch-kapitalmarkt-skandale-100.html",
-      "bild": ""
-    },
-    {
-      "id": "99745d9dea68a4f9b337",
-      "title": "US-Präsident unter Druck: Trump mit Epstein-Veto krachend gescheitert",
-      "description": "Das US-Präsidenten-Veto wurde überwältigend überstimmt, bei zusammen nur sechs Gegenstimmen. Das zweite Epstein-Transparenz-Gesetz ist damit in Kraft. Seine Republikaner marschieren offenbar nicht mehr im Gleichschritt hinter ihm her. Von C. Kühntopp.",
-      "pubDate": "2026-12-18T05:00:39+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/trump-epstein-veto-102.html",
-      "bild": ""
-    },
-    {
-      "id": "22ba7bf0ea302aaeb299",
-      "title": "Bundestag schließt Lücke bei Rentenausgleich nach Scheidung",
-      "description": "Eine Lücke beim Rentenausgleich zwischen geschiedenen Eheleuten wurde vom Bundestag geschlossen. Zukünftig werden auch nachträgliche Korrekturen berücksichtigt. Altersarmut, insbesondere bei Frauen, soll damit bekämpft werden.",
-      "pubDate": "2026-12-18T04:51:55+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/rentenausgleich-scheidung-bundestag-100.html",
-      "bild": ""
-    },
-    {
-      "id": "c920bb025530a05d3600",
-      "title": "Initiative von zehn Bundesländern: Bundesrat berät über AfD-Prüfverfahren",
-      "description": "Der Bundesrat diskutiert heute über eine Initiative zur Prüfung der Chancen für ein AfD-Verbot. Zehn Bundesländer sprechen sich dafür aus, eine Arbeitsgruppe mit dem Bund einzurichten. Bundesinnenminister Dobrindt hat einen Gegenvorschlag.",
-      "pubDate": "2026-12-18T03:03:27+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-afd-100.html",
-      "bild": ""
-    },
-    {
-      "id": "dff57d80691086bad116",
-      "title": "Bundeswehr: Wehrübung für Reservisten zukünftig verpflichtend",
-      "description": "Reservisten können künftig zu Wehrübungen verpflichtet werden: Der Bundestag beschloss dazu ein Gesetz zur Stärkung der Reserve. Zusätzlich soll die Reserve bis 2033 mindestens 200.000 Menschen aufgestockt werden.",
-      "pubDate": "2026-12-18T01:07:46+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/reservisten-wehruebungen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2bb58b6d25893d5fb683",
-      "title": "US-Handelsminister Lutnick streitet Vorwürfe im Nvidia-Skandal ab",
-      "description": "Der regierungsinterne Streit rund um den Nvidia-Skandal in den USA spitzt sich weiter zu: Handelsminister Lutnick wehrt sich gegen Vorwürfe von Finanzminister Bessent. Und auch mit Justizminister Blanche geriet er öffentlich aneinander.",
-      "pubDate": "2026-12-17T22:27:17+01:00",
-      "link": "https://www.tagesschau.de/ausland/nvidia-lutnick-kongress-102.html",
-      "bild": ""
-    },
-    {
-      "id": "11609056221be0ebed99",
-      "title": "Auch US-Senat überstimmt Trumps Epstein-Veto",
-      "description": "Nach dem US-Repräsentantenhaus hat auch der Senat das Veto von Präsident Trump überstimmt: Damit kann ein Gesetz zur weiteren Aufarbeitung des Skandals rund um den verstorbenen Sexualstraftäter Epstein in Kraft treten.",
-      "pubDate": "2026-12-17T20:22:08+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/epstein-gesetz-trump-veto-kongress-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e6c77f43845f49a9e856",
-      "title": "Bundestag beschließt Investitionspflicht für Streamingdienste",
-      "description": "Streaminganbieter wie Netflix oder Amazon Prime machen mit Kunden aus Deutschland gute Geschäfte. Davon sollen nun auch deutsche Produktionen profitieren. Der Bundestag beschloss eine Investitionspflicht - es geht um Milliardeninvestitionen.",
-      "pubDate": "2026-12-17T19:31:39+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-beschliesst-investitionspflicht-fuer-streaminganbieter-100.html",
-      "bild": ""
-    },
-    {
-      "id": "96b4837e688a53c5cd90",
-      "title": "Was das Duo Schwesig-Heil für die Koalition bedeuten könnte",
-      "description": "Manuela Schwesig und Hubertus Heil stehen in den Startlöchern, um die neue SPD-Spitze zu bilden. Was könnte ihre Wahl für die Koalition in Berlin bedeuten? Und wie steht es um das Verhältnis von Schwesig zum Kanzler? Von Georg Schwarte.",
-      "pubDate": "2026-12-17T19:30:17+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/spd-vorsitz-schwesig-102.html",
-      "bild": ""
-    },
-    {
-      "id": "c54e346e1c7796a8bdd4",
-      "title": "BGH-Urteil: Auch Cookie-Drittanbieter können haften",
-      "description": "Cookies sind nur erlaubt, wenn Nutzer zustimmen. Oft werden sie aber nicht vom Webseitenbetreiber gesetzt, sondern von einem Drittanbieter - und ohne Einwilligung gespeichert. Diese können dafür haftbar gemacht werden, so der BGH. Von N. Vack.",
-      "pubDate": "2026-12-17T18:52:20+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/technologie/cookie-drittanbieter-bgh-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b2237d4dbc0cd4d32f55",
-      "title": "Waffenlager in Garage: Haft für mutmaßlichen Reichsbürger",
-      "description": "Sturmgewehr, Maschinenpistolen und Munition für bis zu 14.000 Schüsse: Ein Mann aus Mittelhessen muss drei Jahre und vier Monate in Haft. Ermittler rechnen ihn der Reichsbürgerszene zu.",
-      "pubDate": "2026-12-17T15:37:08+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/hessen/hr-marburg-haftstrafe-fuer-reichsbuerger-wegen-illegaler-waffen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "789684fc3c2ea6c5f21e",
-      "title": "Marktbericht: DAX auf Erholungskurs",
-      "description": "Nach der erwartungsgemäßen Zinsanhebung der Europäischen Zentralbank (EZB) hat der DAX seine Gewinne gehalten. Starke Vorgaben der US-Börsen sorgten für die solide Erholung.",
-      "pubDate": "2026-12-17T18:11:04+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-ezb-zinsentscheid-konjunkturdaten-100.html",
-      "bild": ""
-    },
-    {
-      "id": "de5d14c34470606bdb80",
-      "title": "Milliarden-Rüstungsdeal für Bundeswehr mit Israel geschlossen",
-      "description": "Für Israel ist es eines der größten Rüstungsexportgeschäfte bislang: Die Bundeswehr soll Raketen geliefert bekommen, später sollen diese auch in Deutschland produziert werden. Es geht um rund 4,3 Milliarden Euro Gesamtwert.",
-      "pubDate": "2026-12-17T17:56:20+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/milliarden-ruestungsdeal-deutschland-israel-raketen-bundeswehr-100.html",
       "bild": ""
     }
   ],
