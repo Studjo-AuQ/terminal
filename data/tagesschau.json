@@ -1,13 +1,37 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "18.12.2026, 18:19 Uhr (UTC)",
+  "aktualisiert": "18.12.2026, 22:20 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "652c37cec10d4a704f71",
+      "title": "Dobrindt will Arbeitsgruppe zu AfD-Verbotsverfahren offenbar nicht einberufen",
+      "description": "Der Bundesrat fordert die Bundesregierung auf, eine Arbeitsgruppe zum rechtlichen Umgang mit der AfD einzurichten. Innenminister Dobrindt hält diese aber für \"wenig sinnvoll\" - und will der Forderung offenbar nicht nachkommen.",
+      "pubDate": "2026-12-18T20:25:47+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/dobrindt-afd-verbotsverfahren-104.html",
+      "bild": ""
+    },
+    {
+      "id": "a360a11d62c2a82bcf89",
+      "title": "Aigner offiziell für Amt der Bundespräsidentin vorgeschlagen",
+      "description": "Ilse Aigner soll Frank-Walter Steinmeier nachfolgen: Die Spitzen von Union, SPD und Grünen haben Bayerns Landtagspräsidentin offiziell für das Bundespräsidentenamt vorgeschlagen. Ihre Wahl am 30. Januar gilt als sicher.",
+      "pubDate": "2026-12-18T19:53:05+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/aigner-kandidatur-bundespraesidentin-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b8b49fa3e057361a801b",
+      "title": "Deutsche Handballerinnen erreichen EM-Finale",
+      "description": "Deutschlands Handballerinnen stehen erstmals seit 32 Jahren im EM-Finale und haben damit die Silbermedaille sicher. Sie gewannen im Halbfinale gegen Ungarn mit 29:25. Nächster Gegner am Sonntag ist Norwegen oder Frankreich.",
+      "pubDate": "2026-12-18T19:34:45+01:00",
+      "link": "https://www.tagesschau.de/sport/handball-em-frauen-finale-102.html",
+      "bild": ""
+    },
     {
       "id": "07c288b9ec42c98b88de",
       "title": "Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis",
       "description": "Am Ende war die Mehrheit überdeutlich: Zwölf der 16 Bundesländer stimmten im Bundesrat für eine Arbeitsgruppe, die ein AfD-Verbot prüfen soll. Vorausgegangen war eine lange und lebhafte Debatte. Von Dagmar Pepping.",
       "pubDate": "2026-12-18T18:54:31+01:00",
-      "link": "https://www.tagesschau.de/inland/afd-pruefverfahren-100.html",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-pruefverfahren-100.html",
       "bild": ""
     },
     {
@@ -96,30 +120,6 @@
       "description": "Israels rechte Opposition will am Samstag erneut gegen die neue Regierung von Premier Eisenkot auf die Straße gehen. Am Donnerstag kam es bei Protesten zu gewaltsamen Ausschreitungen. Dutzende Menschen wurden festgenommen.",
       "pubDate": "2026-12-18T14:45:53+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-eisenkot-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e05cbee32b7e47c03f3f",
-      "title": "Marktbericht: EZB bleibt beim Zinsausblick vorsichtig",
-      "description": "Die EZB erwartet weiter eine hartnäckige Inflation und fährt dabei auf Sicht. Entsprechend dürfte im kommenden Jahr mit einem weiteren Zinsschritt zu rechnen sein.",
-      "pubDate": "2026-12-18T14:15:30+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/mb-mittag-ezb-zinsausblick-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0b1aa9f9db81510388ca",
-      "title": "Bundestag beschließt dreimonatige Speicherpflicht von IP-Adressen",
-      "description": "Seit Jahren streitet die Politik über die sogenannte Vorratsdatenspeicherung, also die Möglichkeit der Datensicherung zur Verfolgung von Straftaten im Netz. Nun hat der Bundestag eine neue Regelung beschlossen.",
-      "pubDate": "2026-12-18T13:21:59+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/bundestag-ip-adressdatenspeicherung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "7bd014fdc34c85072f2d",
-      "title": "Mindestens 16 Tote bei Bootsunglück vor Lampedusa",
-      "description": "Kurz vor Erreichen der Küste Lampedusas ist ein Flüchtlingsboot untergegangen. Mindestens 16 Menschen starben, ausschließlich Frauen und Kinder. Die Fluchtroute über das Mittelmeer gilt immer noch als die gefährlichste auf dem Weg nach Europa.",
-      "pubDate": "2026-12-18T17:36:19+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/bootsunglueck-lampdeusa-mehrere-tote-100.html",
       "bild": ""
     }
   ],
