@@ -1,11 +1,51 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "19.12.2026, 07:40 Uhr (UTC)",
+  "aktualisiert": "19.12.2026, 13:59 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "e7b8133edcdc9bdd0e00",
+      "title": "Berliner Polizei nimmt islamistischen Gefährder vorsorglich fest",
+      "description": "Die Berliner Polizei hat einen 23-jährigen islamistischen Gefährder vorsorglich festgenommen. Der Mann soll gegen polizeiliche Auflagen verstoßen haben. Die Festnahme erfolgte in der Nacht zum zehnten Jahrestag des Terroranschlags am Breitscheidplatz.",
+      "pubDate": "2026-12-19T14:46:28+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/berlin/berlin-polizei-festnahme-islamistischer-gefaehrder-100.html",
+      "bild": ""
+    },
+    {
+      "id": "1d5db1efb1d79a365be8",
+      "title": "Forschung aus Ghana: KI-Waffen auf Bestellung?",
+      "description": "Jedermann kann mithilfe von KI entwickelte Biowaffen bestellen - davor warnt ein KI-Unternehmen aus Ghana. In einem Experiment konnte sein eigenes Modell in kurzer Zeit eigenständig Tausende neuer Substanzen entwickeln. Von Georg Restle.",
+      "pubDate": "2026-12-19T13:09:38+01:00",
+      "link": "https://www.tagesschau.de/ausland/ghana-ki-biowaffen-labore-100.html",
+      "bild": ""
+    },
+    {
+      "id": "28afade5414a98d5a652",
+      "title": "Angst vor neuer Gewalt bei Protesten des rechten Lagers",
+      "description": "Die israelische Polizei bereitet sich mit einem Großaufgebot auf erneute Proteste des rechten Lagers vor. Zuletzt wurden dort Parolen wie \"Tod den Arabern\" gerufen. Arabische Israelis leben in ständiger Angst vor Gewalt. Von F. Boeselager.",
+      "pubDate": "2026-12-19T12:12:25+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-ausschreitungen-eisenkot-netanjahu-100.html",
+      "bild": ""
+    },
+    {
+      "id": "0051ed024448a65dff0d",
+      "title": "Rumänien wirft Russland Angriffe auf Handelsschiffe vor",
+      "description": "Immer wieder werden Schiffe im Schwarzen Meer mit Drohnen attackiert. Beim jüngsten Vorfall vor der Küste Rumäniens sollen gleich drei Schiffe ins Visier geraten sein. Rumänien macht Russland dafür verantwortlich.",
+      "pubDate": "2026-12-19T13:25:03+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/rumaenien-wirft-russland-drohenangriffe-vor-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2956f7c5fc28b136135c",
+      "title": "\"Einfach und wirkungsvoll\" - was die US-Demokraten planen",
+      "description": "Wenn sie im US-Kongress Anfang Januar die Macht übernehmen, wollen die Demokraten schnell viele populäre Gesetze auf den Weg bringen. Und selbst wenn Trump dann sein Veto nutzen sollte, könnten sie nur gewinnen - so das Kalkül. Von C. Kühntopp.",
+      "pubDate": "2026-12-19T09:21:55+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/usa-senat-demokraten-100.html",
+      "bild": ""
+    },
     {
       "id": "fdb5cee3f71e07b42a67",
       "title": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
-      "description": "Heute jährt sich der islamistische Terroranschlag auf den Berliner Weihnachtsmarkt zum zehnten Mal. 13 Menschen starben damals, es gab Dutzende Verletzte. Wie blicken Hinterbliebene und Ersthelfer heute zurück? Von E. Neumeier, K. Moeck.",
+      "description": "Heute jährt sich der islamistische Terroranschlag auf den Berliner Weihnachtsmarkt zum zehnten Mal. 13 Menschen starben damals, es gab Dutzende Verletzte. Wie blicken Hinterbliebene und Ersthelfer heute zurück? Von E. Neumeier und K. Moeck.",
       "pubDate": "2026-12-19T05:00:25+01:00",
       "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
       "bild": ""
@@ -14,13 +54,13 @@
       "id": "6f5e35820ffbda84ba68",
       "title": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
       "description": "Bei einem Zusammenstoß eines ICE-Zuges mit einem Auto an einem Bahnübergang in Brandenburg sind zwei Menschen ums Leben gekommen. Im Zug sei niemand verletzt worden, so die Polizei. Die wichtige Strecke ist bis auf Weiteres gesperrt.",
-      "pubDate": "2026-12-19T07:14:04+01:00",
+      "pubDate": "2026-12-19T13:24:12+01:00",
       "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
       "bild": ""
     },
     {
       "id": "401ac8823428b3cfb3ee",
-      "title": "35 Jahre Haft für Luigi Mangione nach Mord an US-Krankenversicherungschef",
+      "title": "Erschossener US-Krankenversicherungschef: Mehr als 35 Jahre Haft für Luigi Mangione",
       "description": "Rund zwei Jahre nach den tödlichen Schüssen auf einen US-Krankenversicherungschef in Manhattan hat das Bundesgericht in New York sein Urteil gesprochen. Der 28-jährige Mangione muss für mehr als 35 Jahre ins Gefängnis. Von M. Ganslmeier.",
       "pubDate": "2026-12-19T02:06:33+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/luigi-mangione-haft-100.html",
@@ -80,46 +120,6 @@
       "description": "Dutzende Kilometer Zaun, Patrouillenwege und jede Menge Überwachungstechnik: Estland hat seine Schutzanlagen an der Grenze zu Russland fertiggestellt. Zuvor hatte das EU- und NATO-Land schon die Grenzübergänge nach Russland geschlossen.",
       "pubDate": "2026-12-18T18:14:48+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/estland-russland-grenze-104.html",
-      "bild": ""
-    },
-    {
-      "id": "0d469438069577f4c01e",
-      "title": "Von Pflegereform bis Zuckersteuer: Was der Bundesrat noch gebilligt hat",
-      "description": "Von Pflegereform über Zuckersteuer bis Spritpreisdeckel: Der Bundesrat hat über zahlreiche Gesetze abgestimmt - einige greifen bereits ab Januar. Ein Überblick über alle beschlossenen Regelungen.",
-      "pubDate": "2026-12-18T17:33:43+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/bundesrat-pflege-organspende-zuckersteuer-100.html",
-      "bild": ""
-    },
-    {
-      "id": "884253805efea17c50e5",
-      "title": "Außenministertreffen: \"Wir brauchen eine diplomatische Lösung\"",
-      "description": "Die Angriffe auf Handelsschiffe in der Golf-Region halten an, Vermittlungsbemühungen der USA treten auf der Stelle. Europäer und Regionalmächte beraten nun in Berlin - und rufen zu Deeskalation und Dialog auf.",
-      "pubDate": "2026-12-18T17:10:53+01:00",
-      "link": "https://www.tagesschau.de/inland/aussenministertreffen-berlin-100.html",
-      "bild": ""
-    },
-    {
-      "id": "12d2210c5ce351d6fda0",
-      "title": "SPD-Kandidatenduo bekennt sich zur Koalition mit der Union",
-      "description": "Nach Schwesig hat sich auch ihr Wunschpartner an der SPD-Spitze, Hubertus Heil, klar zur Koalition mit der Union bekannt. Spekulationen über einen Koalitionsbruch nannte Schwesig \"absurd\".",
-      "pubDate": "2026-12-18T16:58:41+01:00",
-      "link": "https://www.tagesschau.de/inland/heil-schwesig-koalition-100.html",
-      "bild": ""
-    },
-    {
-      "id": "13b68585683eb2db75ae",
-      "title": "AfD-Antrag abgelehnt: Brandenburg gegen Medienstaatsvertrag-Kündigung",
-      "description": "Auch in Brandenburg haben AfD und BSW gemeinsam versucht, eine Kündigung der Medienstaatsverträge in die Wege zu leiten. Anders als in Sachsen-Anhalt haben sie jedoch keine gemeinsame Mehrheit - und scheiterten im Landtag.",
-      "pubDate": "2026-12-18T15:34:50+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/brandenburg/rbb-afd-antrag-brandenburg-stimmt-gegen-kuendigung-rundfunkstaatsvertrags-100.html",
-      "bild": ""
-    },
-    {
-      "id": "1656f173bd831c6fbfbb",
-      "title": "Ex-Kanzler Schröder lässt Position bei russischer Supermarktkette Hyperglobus ruhen",
-      "description": "Erst vor zwei Monaten hatte er die Position im Aufsichtsrat der russischen Supermarktkette Hyperglobus angetreten - jetzt zieht Altkanzler Schröder sich wieder zurück. Grund sind neue EU-Sanktionen gegen Russland.",
-      "pubDate": "2026-12-18T15:30:40+01:00",
-      "link": "https://www.tagesschau.de/inland/gerhard-schroeder-hyperglobus-100.html",
       "bild": ""
     }
   ],
