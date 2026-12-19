@@ -1,7 +1,23 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "19.12.2026, 18:16 Uhr (UTC)",
+  "aktualisiert": "19.12.2026, 21:37 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "0ebed97940b200855f96",
+      "title": "Hunderte Festnahmen bei landesweiten Protesten in Frankreich",
+      "description": "Begleitet von einem massiven Polizeiaufgebot haben in Frankreich erneut Tausende Menschen gegen soziale Ungleichheit und hohe Preise demonstriert. Laut Innenminister Nuñez wurden fast 700 Menschen festgenommen.",
+      "pubDate": "2026-12-19T21:11:20+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-262.html",
+      "bild": ""
+    },
+    {
+      "id": "8677ed8cf907609d3d64",
+      "title": "Berlin: Gedenken und Mahnung zehn Jahre nach Attentat am Breitscheidplatz",
+      "description": "Beim Gedenken an die Opfer des Anschlags am Berliner Breitscheidplatz haben die Redner berührende Worte gefunden. Der Bundespräsident kritisierte den damaligen Mangel an Hilfsangeboten.",
+      "pubDate": "2026-12-19T21:06:45+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/gedenken-10-jahre-attentat-breitscheidplatz-100.html",
+      "bild": ""
+    },
     {
       "id": "efd10e566b10c43ebc29",
       "title": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
@@ -36,7 +52,7 @@
     },
     {
       "id": "12962bc078af7bd64d09",
-      "title": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten vorsorglich fest",
+      "title": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten fest",
       "description": "Zehn Jahre nach dem Anschlag auf den Weihnachtsmarkt an der Gedächtniskirche herrscht in Berlin erhöhte Alarmbereitschaft. Ein Gefährder soll trotz Auflagen Weihnachtsmärkte besucht haben und wurde nun festgenommen.",
       "pubDate": "2026-12-19T16:33:42+01:00",
       "link": "https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html",
@@ -101,25 +117,9 @@
     {
       "id": "fdb5cee3f71e07b42a67",
       "title": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
-      "description": "Heute jährt sich der islamistische Terroranschlag auf den Berliner Weihnachtsmarkt zum zehnten Mal. 13 Menschen starben damals, es gab Dutzende Verletzte. Wie blicken Hinterbliebene und Ersthelfer heute zurück? Von E. Neumeier und K. Moeck.",
+      "description": "Der islamistische Terroranschlag auf den Berliner Weihnachtsmarkt jährt sich zum zehnten Mal. 13 Menschen starben damals, es gab Dutzende Verletzte. Wie blicken Hinterbliebene und Ersthelfer heute zurück? Von E. Neumeier und K. Moeck.",
       "pubDate": "2026-12-19T05:00:25+01:00",
       "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
-      "bild": ""
-    },
-    {
-      "id": "6f5e35820ffbda84ba68",
-      "title": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
-      "description": "Bei einem Zusammenstoß eines ICE-Zuges mit einem Auto an einem Bahnübergang in Brandenburg sind zwei Menschen ums Leben gekommen. Im Zug wurde laut Polizei niemand verletzt. Die wichtige Strecke ist bis auf Weiteres gesperrt.",
-      "pubDate": "2026-12-19T19:02:19+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
-      "bild": ""
-    },
-    {
-      "id": "401ac8823428b3cfb3ee",
-      "title": "Erschossener US-Krankenversicherungschef: Mehr als 35 Jahre Haft für Luigi Mangione",
-      "description": "Rund zwei Jahre nach den tödlichen Schüssen auf einen US-Krankenversicherungschef in Manhattan hat das Bundesgericht in New York sein Urteil gesprochen. Der 28-jährige Mangione muss für mehr als 35 Jahre ins Gefängnis. Von M. Ganslmeier.",
-      "pubDate": "2026-12-19T02:06:33+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/luigi-mangione-haft-100.html",
       "bild": ""
     }
   ],
