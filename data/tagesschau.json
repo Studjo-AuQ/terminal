@@ -1,12 +1,68 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "19.12.2026, 13:59 Uhr (UTC)",
+  "aktualisiert": "19.12.2026, 18:16 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "efd10e566b10c43ebc29",
+      "title": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
+      "description": "Wegen eines Brandes an Bord hat ein ICE kurz vor Bielefeld auf offener Strecke gehalten. Es kam zu zahlreichen Verspätungen und Ausfällen im Bahnverkehr.",
+      "pubDate": "2026-12-19T19:11:38+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ba9d1c02a0c1e4417762",
+      "title": "Bayern: Neue Doppelspitze der Freien Wähler",
+      "description": "Gut sechs Wochen nach dem plötzlichen Tod ihres langjährigen Vorsitzenden Hubert Aiwanger haben die Freien Wähler in Bayern eine neue Landesspitze gewählt: Digitalminister Mehring und Landrätin Rahm bilden das neue Führungsduo.",
+      "pubDate": "2026-12-19T18:23:07+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/bayern-freie-waehler-neue-spitze-100.html",
+      "bild": ""
+    },
+    {
+      "id": "e6f9064f5d7c7858bdab",
+      "title": "SPD-Präsidium einig bei weiterem Spitzenpersonal",
+      "description": "Die SPD soll mit Schwesig und Heil eine neue Führung bekommen. Aber wer wird künftig hinter dieser Doppelspitze stehen? Die Plätze im Präsidium sind umkämpft, es gab Unstimmigkeiten. Jetzt wurde ein Personalpaket zusammengestellt. Von Moritz Rödle.",
+      "pubDate": "2026-12-19T17:08:54+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/spd-spitze-personal-100.html",
+      "bild": ""
+    },
+    {
+      "id": "5c708f64dd4add2ebbd8",
+      "title": "Proteste gegen hohe Lebenshaltungskosten in Frankreich",
+      "description": "Die Sicherheitsvorkehrungen sind immens: In Frankreich sind wegen neuer Proteste gegen soziale Ungleichheit und hohe Preise 70.000 Polizisten im Einsatz. An den Demonstrationen beteiligen sich bislang aber nur wenige Menschen.",
+      "pubDate": "2026-12-19T16:53:12+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-256.html",
+      "bild": ""
+    },
+    {
+      "id": "12962bc078af7bd64d09",
+      "title": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten vorsorglich fest",
+      "description": "Zehn Jahre nach dem Anschlag auf den Weihnachtsmarkt an der Gedächtniskirche herrscht in Berlin erhöhte Alarmbereitschaft. Ein Gefährder soll trotz Auflagen Weihnachtsmärkte besucht haben und wurde nun festgenommen.",
+      "pubDate": "2026-12-19T16:33:42+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html",
+      "bild": ""
+    },
+    {
+      "id": "9345586a0da629d5292a",
+      "title": "Nach überstimmtem Trump-Veto - Oklahoma klagt wegen Epstein-Akten",
+      "description": "Im Streit um die Veröffentlichung weiterer Epstein-Akten wächst auch der juristische Druck auf die Trump-Regierung. Der republikanische Bundesstaat Oklahoma verklagt nun das Justizministerium auf Herausgabe von Dokumenten.",
+      "pubDate": "2026-12-19T15:36:27+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/oklahoma-reicht-klage-wegen-epstein-akten-an-100.html",
+      "bild": ""
+    },
+    {
+      "id": "798e62407f43e4b42b1f",
+      "title": "Kappt Israel die \"Lebensader\" palästinensischer Banken?",
+      "description": "Die palästinensischen Gebiete haben keine eigene Währung. Viele Geschäfte werden mit dem israelischen Schekel gemacht - ein spezielles Abkommen ermöglicht das. Dem droht aber das Aus - mit dramatischen Folgen. Von J.-C. Kitzler.",
+      "pubDate": "2026-12-19T15:31:49+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/westjordanland-israel-banken-100.html",
+      "bild": ""
+    },
     {
       "id": "e7b8133edcdc9bdd0e00",
       "title": "Berliner Polizei nimmt islamistischen Gefährder vorsorglich fest",
       "description": "Die Berliner Polizei hat einen 23-jährigen islamistischen Gefährder vorsorglich festgenommen. Der Mann soll gegen polizeiliche Auflagen verstoßen haben. Die Festnahme erfolgte in der Nacht zum zehnten Jahrestag des Terroranschlags am Breitscheidplatz.",
-      "pubDate": "2026-12-19T14:46:28+01:00",
+      "pubDate": "2026-12-19T16:58:52+01:00",
       "link": "https://www.tagesschau.de/inland/regional/berlin/berlin-polizei-festnahme-islamistischer-gefaehrder-100.html",
       "bild": ""
     },
@@ -53,8 +109,8 @@
     {
       "id": "6f5e35820ffbda84ba68",
       "title": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
-      "description": "Bei einem Zusammenstoß eines ICE-Zuges mit einem Auto an einem Bahnübergang in Brandenburg sind zwei Menschen ums Leben gekommen. Im Zug sei niemand verletzt worden, so die Polizei. Die wichtige Strecke ist bis auf Weiteres gesperrt.",
-      "pubDate": "2026-12-19T13:24:12+01:00",
+      "description": "Bei einem Zusammenstoß eines ICE-Zuges mit einem Auto an einem Bahnübergang in Brandenburg sind zwei Menschen ums Leben gekommen. Im Zug wurde laut Polizei niemand verletzt. Die wichtige Strecke ist bis auf Weiteres gesperrt.",
+      "pubDate": "2026-12-19T19:02:19+01:00",
       "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
       "bild": ""
     },
@@ -64,62 +120,6 @@
       "description": "Rund zwei Jahre nach den tödlichen Schüssen auf einen US-Krankenversicherungschef in Manhattan hat das Bundesgericht in New York sein Urteil gesprochen. Der 28-jährige Mangione muss für mehr als 35 Jahre ins Gefängnis. Von M. Ganslmeier.",
       "pubDate": "2026-12-19T02:06:33+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/luigi-mangione-haft-100.html",
-      "bild": ""
-    },
-    {
-      "id": "4c4b5699bfe56a56b684",
-      "title": "Tschentscher: \"Ein starkes Signal an Dobrindt und die Regierung\"",
-      "description": "Hamburgs Erster Bürgermeister sieht in dem Bundesrats-Votum zur AfD einen Auftrag an die Bundesregierung. Falls es zu einem Verbotsverfahren kommen sollte, müsse dies gut vorbereitet sein, sagte der SPD-Politiker in den tagesthemen.",
-      "pubDate": "2026-12-19T00:02:23+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/tschentscher-afd-tagesthemen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "652c37cec10d4a704f71",
-      "title": "Dobrindt will Arbeitsgruppe zu AfD-Verbotsverfahren offenbar nicht einberufen",
-      "description": "Der Bundesrat fordert die Bundesregierung auf, eine Arbeitsgruppe zum rechtlichen Umgang mit der AfD einzurichten. Innenminister Dobrindt hält diese aber für \"wenig sinnvoll\" - und will der Forderung offenbar nicht nachkommen.",
-      "pubDate": "2026-12-18T20:25:47+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/dobrindt-afd-verbotsverfahren-104.html",
-      "bild": ""
-    },
-    {
-      "id": "a360a11d62c2a82bcf89",
-      "title": "Aigner offiziell für Amt der Bundespräsidentin vorgeschlagen",
-      "description": "Ilse Aigner soll Frank-Walter Steinmeier nachfolgen: Die Spitzen von Union, SPD und Grünen haben Bayerns Landtagspräsidentin offiziell für das Bundespräsidentenamt vorgeschlagen. Ihre Wahl am 30. Januar gilt als sicher.",
-      "pubDate": "2026-12-18T19:53:05+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/aigner-kandidatur-bundespraesidentin-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b8b49fa3e057361a801b",
-      "title": "Deutsche Handballerinnen erreichen EM-Finale",
-      "description": "Deutschlands Handballerinnen stehen erstmals seit 32 Jahren im EM-Finale und haben damit die Silbermedaille sicher. Sie gewannen im Halbfinale gegen Ungarn mit 29:25. Nächster Gegner am Sonntag ist Norwegen oder Frankreich.",
-      "pubDate": "2026-12-18T19:34:45+01:00",
-      "link": "https://www.tagesschau.de/sport/handball-em-frauen-finale-102.html",
-      "bild": ""
-    },
-    {
-      "id": "07c288b9ec42c98b88de",
-      "title": "Bundesrat zu AfD-Prüfverfahren: Lebhafte Debatte - klares Ergebnis",
-      "description": "Am Ende war die Mehrheit überdeutlich: Zwölf der 16 Bundesländer stimmten im Bundesrat für eine Arbeitsgruppe, die ein AfD-Verbot prüfen soll. Vorausgegangen war eine lange und lebhafte Debatte. Von Dagmar Pepping.",
-      "pubDate": "2026-12-18T18:54:31+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-pruefverfahren-100.html",
-      "bild": ""
-    },
-    {
-      "id": "c1e1881cda9053812f88",
-      "title": "Bund steigt mit 50 Prozent bei Panzerbauer KNDS ein",
-      "description": "Der milliardenschwere Einstieg des Bundes beim Panzerbauer KNDS ist unter Dach und Fach. Deutschland und Frankreich halten künftig gleich viele Anteile. KNDS produziert unter anderem den Kampfpanzer \"Leopard 2\".",
-      "pubDate": "2026-12-18T18:22:37+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/verteidigung-bund-einstieg-knds-100.html",
-      "bild": ""
-    },
-    {
-      "id": "fe4714bdbd7e584c76cc",
-      "title": "Estland stellt Schutzanlagen an der Grenze zu Russland fertig",
-      "description": "Dutzende Kilometer Zaun, Patrouillenwege und jede Menge Überwachungstechnik: Estland hat seine Schutzanlagen an der Grenze zu Russland fertiggestellt. Zuvor hatte das EU- und NATO-Land schon die Grenzübergänge nach Russland geschlossen.",
-      "pubDate": "2026-12-18T18:14:48+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/estland-russland-grenze-104.html",
       "bild": ""
     }
   ],
