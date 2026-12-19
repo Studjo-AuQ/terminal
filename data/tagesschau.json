@@ -1,7 +1,23 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "19.12.2026, 01:33 Uhr (UTC)",
+  "aktualisiert": "19.12.2026, 07:40 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "fdb5cee3f71e07b42a67",
+      "title": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
+      "description": "Heute jährt sich der islamistische Terroranschlag auf den Berliner Weihnachtsmarkt zum zehnten Mal. 13 Menschen starben damals, es gab Dutzende Verletzte. Wie blicken Hinterbliebene und Ersthelfer heute zurück? Von E. Neumeier, K. Moeck.",
+      "pubDate": "2026-12-19T05:00:25+01:00",
+      "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
+      "bild": ""
+    },
+    {
+      "id": "6f5e35820ffbda84ba68",
+      "title": "Brandenburg: ICE rammt Auto an Bahnübergang - zwei Tote",
+      "description": "Bei einem Zusammenstoß eines ICE-Zuges mit einem Auto an einem Bahnübergang in Brandenburg sind zwei Menschen ums Leben gekommen. Im Zug sei niemand verletzt worden, so die Polizei. Die wichtige Strecke ist bis auf Weiteres gesperrt.",
+      "pubDate": "2026-12-19T07:14:04+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/bahn-ice-unfall-100.html",
+      "bild": ""
+    },
     {
       "id": "401ac8823428b3cfb3ee",
       "title": "35 Jahre Haft für Luigi Mangione nach Mord an US-Krankenversicherungschef",
@@ -13,7 +29,7 @@
     {
       "id": "4c4b5699bfe56a56b684",
       "title": "Tschentscher: \"Ein starkes Signal an Dobrindt und die Regierung\"",
-      "description": "Hamburgs Erster Bürgermeister sieht in dem Bundesrats-Votum zur AfD einen Auftrag an die Bundesregierung. Falls es zu einem Verbotsverfahren kommen sollte, müsse dies gut vorbereitet sein, sagte Tschentscher in den tagesthemen.",
+      "description": "Hamburgs Erster Bürgermeister sieht in dem Bundesrats-Votum zur AfD einen Auftrag an die Bundesregierung. Falls es zu einem Verbotsverfahren kommen sollte, müsse dies gut vorbereitet sein, sagte der SPD-Politiker in den tagesthemen.",
       "pubDate": "2026-12-19T00:02:23+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/tschentscher-afd-tagesthemen-100.html",
       "bild": ""
@@ -104,22 +120,6 @@
       "description": "Erst vor zwei Monaten hatte er die Position im Aufsichtsrat der russischen Supermarktkette Hyperglobus angetreten - jetzt zieht Altkanzler Schröder sich wieder zurück. Grund sind neue EU-Sanktionen gegen Russland.",
       "pubDate": "2026-12-18T15:30:40+01:00",
       "link": "https://www.tagesschau.de/inland/gerhard-schroeder-hyperglobus-100.html",
-      "bild": ""
-    },
-    {
-      "id": "a119089401020d80f69e",
-      "title": "Chinas Autohersteller profitieren besonders von E-Auto-Prämie",
-      "description": "Die staatliche Kaufprämie für Elektroautos kommt offenbar zahlreichen Herstellern außerhalb Europas zugute. Gut ein Drittel der geförderten E-Autos wird laut Studie außerhalb der EU produziert - vor allem in China.",
-      "pubDate": "2026-12-18T15:09:48+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/china-profitiert-stark-von-e-auto-praemie-100.html",
-      "bild": ""
-    },
-    {
-      "id": "de8b89efd04e2db19edf",
-      "title": "Kommentar zur AfD: Eine Gefahr für den Rechtsstaat",
-      "description": "Der AfD-Regierungsantritt in Sachsen-Anhalt ist ein Stresstest für den Rechtsstaat. Wo demokratische Institutionen unter Druck geraten, rückt das schärfste Mittel des Grundgesetzes näher: ein Parteiverbot, meint Max Bauer.",
-      "pubDate": "2026-12-18T15:08:44+01:00",
-      "link": "https://www.tagesschau.de/kommentar/afd-sachsen-anhalt-rechtstaat-100.html",
       "bild": ""
     }
   ],
