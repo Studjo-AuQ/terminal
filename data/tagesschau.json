@@ -1,7 +1,23 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "20.12.2026, 12:46 Uhr (UTC)",
+  "aktualisiert": "20.12.2026, 17:39 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "0ab250eff7d70b46c08f",
+      "title": "Explosionen in Baric: Serbische Ermittler schweigen zur Rolle Russlands",
+      "description": "War die Explosion der Sprengstofffabrik in Baric ein Anschlag des russischen Geheimdienstes? Ein Bericht der New York Times legt das unter Berufung auf US-Geheimdienste nahe. In Serbien sind die Reaktionen verhalten. Von O. Soos.",
+      "pubDate": "2026-12-20T18:01:32+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/serbien-sprengstofffabrik-102.html",
+      "bild": ""
+    },
+    {
+      "id": "d085129b14e02c23df1f",
+      "title": "AfD und jüdisches Leben: Zwischen Schutzversprechen und \"Schuldkult\"",
+      "description": "Die AfD wirbt damit, jüdisches Leben in Deutschland zu schützen. Kann eine Partei, der Rechtsextremismus und antisemitische Rhetorik vorgeworfen werden, \"Schutzmacht\" für Juden in Deutschland sein? Von Gabor Halasz.",
+      "pubDate": "2026-12-20T15:15:49+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-juden-antisemitismus-knobloch-weidel-100.html",
+      "bild": ""
+    },
     {
       "id": "f213acd9b4fd8ec6a336",
       "title": "USA: Schule der Weihnachtsmänner",
@@ -45,8 +61,8 @@
     {
       "id": "acb3ddf60f70cd3acd92",
       "title": "Neuer ukrainischer Angriff auf Krim-Brücke",
-      "description": "Das Prestige-Projekt von Kremlchef Putin ist offenbar erneut Ziel ukrainischer Angriffe geworden. 200 Drohnen und Raketen sollen nach russischen Angaben auf die Krim-Brücke abgeschossen worden sein.",
-      "pubDate": "2026-12-20T10:43:35+01:00",
+      "description": "Das Prestige-Projekt von Kremlchef Putin ist erneut Ziel ukrainischer Angriffe geworden. 200 Drohnen und Raketen sollen nach russischen Angaben auf die Krim-Brücke abgeschossen worden sein.",
+      "pubDate": "2026-12-20T15:06:43+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/angriff-ukraine-krim-100.html",
       "bild": ""
     },
@@ -77,7 +93,7 @@
     {
       "id": "6c226f69f2d2a652e0a2",
       "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
-      "description": "Nachdem der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremste Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar. Und Ministerpräsident Wüst ruft zum Kompromiss auf.",
+      "description": "Seit der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremst Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar. Und Ministerpräsident Wüst ruft zum Kompromiss auf.",
       "pubDate": "2026-12-20T12:36:08+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
       "bild": ""
@@ -104,22 +120,6 @@
       "description": "Begleitet von einem massiven Polizeiaufgebot haben in Frankreich erneut Tausende Menschen gegen soziale Ungleichheit und hohe Preise demonstriert. Laut Innenminister Nuñez wurden fast 700 Menschen festgenommen.",
       "pubDate": "2026-12-19T21:11:20+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-262.html",
-      "bild": ""
-    },
-    {
-      "id": "8677ed8cf907609d3d64",
-      "title": "Berlin: Gedenken und Mahnung zehn Jahre nach Attentat am Breitscheidplatz",
-      "description": "Beim Gedenken an die Opfer des Anschlags am Berliner Breitscheidplatz haben die Redner berührende Worte gefunden. Der Bundespräsident kritisierte den damaligen Mangel an Hilfsangeboten.",
-      "pubDate": "2026-12-19T21:06:45+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/gedenken-10-jahre-attentat-breitscheidplatz-100.html",
-      "bild": ""
-    },
-    {
-      "id": "efd10e566b10c43ebc29",
-      "title": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
-      "description": "Wegen eines Brandes an Bord hat ein ICE kurz vor Bielefeld auf offener Strecke gehalten. Es kam zu zahlreichen Verspätungen und Ausfällen im Bahnverkehr.",
-      "pubDate": "2026-12-19T18:27:00+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
       "bild": ""
     }
   ],
