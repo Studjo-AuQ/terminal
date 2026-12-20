@@ -1,7 +1,31 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "20.12.2026, 00:39 Uhr (UTC)",
+  "aktualisiert": "20.12.2026, 06:00 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "6c226f69f2d2a652e0a2",
+      "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
+      "description": "Nachdem der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremste Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar. Auch die SPD meldet sich zu Wort.",
+      "pubDate": "2026-12-20T05:40:12+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
+      "bild": ""
+    },
+    {
+      "id": "e3797776a8ddf8f7956f",
+      "title": "Israel: Proteste gegen Regierung von Eisenkot in Tel Aviv",
+      "description": "Das zweite Wochenende in Folge haben Anhänger von Ex-Regierungschef Netanjahu gegen die neue israelische Regierung demonstriert. Die Demonstranten blockierten auch eine Straße. Es kam erneut zu Zusammenstößen mit der Polizei.",
+      "pubDate": "2026-12-20T03:36:21+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-208.html",
+      "bild": ""
+    },
+    {
+      "id": "77aa63010913ba2080d2",
+      "title": "Medienbericht: US-Geheimdienste verdächtigen wohl Russland nach Explosionen in Serbien",
+      "description": "Nach den Explosionen in einer Sprengstofffabrik in Serbien starben 16 Menschen, mehr als 1.700 wurden verletzt. Laut New York Times machen die US-Geheimdienste offenbar Russland für die Katastrophe verantwortlich.",
+      "pubDate": "2026-12-20T02:08:18+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-hintergrund-100.html",
+      "bild": ""
+    },
     {
       "id": "0ebed97940b200855f96",
       "title": "Hunderte Festnahmen bei landesweiten Protesten in Frankreich",
@@ -54,7 +78,7 @@
       "id": "12962bc078af7bd64d09",
       "title": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten fest",
       "description": "Zehn Jahre nach dem Anschlag auf den Weihnachtsmarkt an der Gedächtniskirche herrscht in Berlin erhöhte Alarmbereitschaft. Ein Gefährder soll trotz Auflagen Weihnachtsmärkte besucht haben und wurde nun festgenommen.",
-      "pubDate": "2026-12-19T16:33:42+01:00",
+      "pubDate": "2026-12-20T05:53:55+01:00",
       "link": "https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html",
       "bild": ""
     },
@@ -96,30 +120,6 @@
       "description": "Die israelische Polizei bereitet sich mit einem Großaufgebot auf erneute Proteste des rechten Lagers vor. Zuletzt wurden dort Parolen wie \"Tod den Arabern\" gerufen. Arabische Israelis leben in ständiger Angst vor Gewalt. Von F. Boeselager.",
       "pubDate": "2026-12-19T12:12:25+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-ausschreitungen-eisenkot-netanjahu-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0051ed024448a65dff0d",
-      "title": "Rumänien wirft Russland Angriffe auf Handelsschiffe vor",
-      "description": "Immer wieder werden Schiffe im Schwarzen Meer mit Drohnen attackiert. Beim jüngsten Vorfall vor der Küste Rumäniens sollen gleich drei Schiffe ins Visier geraten sein. Rumänien macht Russland dafür verantwortlich.",
-      "pubDate": "2026-12-19T13:25:03+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/rumaenien-wirft-russland-drohenangriffe-vor-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2956f7c5fc28b136135c",
-      "title": "\"Einfach und wirkungsvoll\" - was die US-Demokraten planen",
-      "description": "Wenn sie im US-Kongress Anfang Januar die Macht übernehmen, wollen die Demokraten schnell viele populäre Gesetze auf den Weg bringen. Und selbst wenn Trump dann sein Veto nutzen sollte, könnten sie nur gewinnen - so das Kalkül. Von C. Kühntopp.",
-      "pubDate": "2026-12-19T09:21:55+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/usa-senat-demokraten-100.html",
-      "bild": ""
-    },
-    {
-      "id": "fdb5cee3f71e07b42a67",
-      "title": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
-      "description": "Der islamistische Terroranschlag auf den Berliner Weihnachtsmarkt jährt sich zum zehnten Mal. 13 Menschen starben damals, es gab Dutzende Verletzte. Wie blicken Hinterbliebene und Ersthelfer heute zurück? Von E. Neumeier und K. Moeck.",
-      "pubDate": "2026-12-19T05:00:25+01:00",
-      "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
       "bild": ""
     }
   ],
