@@ -1,7 +1,15 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "20.12.2026, 17:39 Uhr (UTC)",
+  "aktualisiert": "20.12.2026, 21:22 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "a1c21899dd8337a51940",
+      "title": "Hisbollah mobilisiert in Beirut zu Großkundgebung gegen Regierung",
+      "description": "Seit Anfang Dezember ruft die Hisbollah-Miliz immer wieder zu Protesten gegen die libanesische Regierung auf - so auch heute. Dabei wurde mindestens ein Mensch getötet. Worum es der pro-iranischen Hisbollah geht.",
+      "pubDate": "2026-12-20T21:43:17+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/proteste-im-libanon-worum-geht-es-der-hisbollah-100.html",
+      "bild": ""
+    },
     {
       "id": "0ab250eff7d70b46c08f",
       "title": "Explosionen in Baric: Serbische Ermittler schweigen zur Rolle Russlands",
@@ -62,7 +70,7 @@
       "id": "acb3ddf60f70cd3acd92",
       "title": "Neuer ukrainischer Angriff auf Krim-Brücke",
       "description": "Das Prestige-Projekt von Kremlchef Putin ist erneut Ziel ukrainischer Angriffe geworden. 200 Drohnen und Raketen sollen nach russischen Angaben auf die Krim-Brücke abgeschossen worden sein.",
-      "pubDate": "2026-12-20T15:06:43+01:00",
+      "pubDate": "2026-12-20T18:56:12+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/angriff-ukraine-krim-100.html",
       "bild": ""
     },
@@ -112,14 +120,6 @@
       "description": "Nach den Explosionen in einer Sprengstofffabrik in Serbien starben 16 Menschen, mehr als 1.700 wurden verletzt. Laut New York Times machen die US-Geheimdienste offenbar Russland für die Katastrophe verantwortlich.",
       "pubDate": "2026-12-20T02:08:18+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-hintergrund-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0ebed97940b200855f96",
-      "title": "Hunderte Festnahmen bei landesweiten Protesten in Frankreich",
-      "description": "Begleitet von einem massiven Polizeiaufgebot haben in Frankreich erneut Tausende Menschen gegen soziale Ungleichheit und hohe Preise demonstriert. Laut Innenminister Nuñez wurden fast 700 Menschen festgenommen.",
-      "pubDate": "2026-12-19T21:11:20+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-262.html",
       "bild": ""
     }
   ],
