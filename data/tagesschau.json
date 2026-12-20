@@ -1,12 +1,84 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "20.12.2026, 06:00 Uhr (UTC)",
+  "aktualisiert": "20.12.2026, 12:46 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "f213acd9b4fd8ec6a336",
+      "title": "USA: Schule der Weihnachtsmänner",
+      "description": "Einen richtigen Weihnachtsmann zu spielen, verlangt mehr, als nur ein Kostüm überzuziehen. In den USA wird das seit 90 Jahren an einer Schule gelehrt - und auf dem Lehrplan steht nicht nur die richtige Art, \"Ho, Ho, Ho\" zu sagen. Von T. Börgers.",
+      "pubDate": "2026-12-20T13:38:56+01:00",
+      "link": "https://www.tagesschau.de/ausland/usa-weihnachtsmaenner-ausbildung-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b243d6b20da6c1b3ec05",
+      "title": "Bilanz des Einzelhandels: Weihnachtsgeschäft enttäuscht erneut",
+      "description": "Für den Einzelhandel ist es die wichtigste Zeit im Jahr - aber auch diesmal sind viele Händler vom Weihnachtsgeschäft enttäuscht. Einige von ihnen hoffen allerdings noch auf Käufe in letzter Minute.",
+      "pubDate": "2026-12-20T13:21:16+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/einzelhandel-weihnachten-geschaeft-100.html",
+      "bild": ""
+    },
+    {
+      "id": "4478b081c98a8f8e8c2f",
+      "title": "Scharfe Kritik an Netanjahu nach Ausschreitungen in Israel",
+      "description": "Bei Protesten der rechten Opposition ist es in Israel erneut zu schweren Ausschreitungen gekommen. Der frühere Premier Netanjahu heizt diese an. Experten warnen vor einer Gefahr für die Stabilität des Landes.",
+      "pubDate": "2026-12-20T12:20:24+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/israel-eisenkot-ausschreitungen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "90fdf99a95e2951ea960",
+      "title": "Wie wirtschaftlich sind Weihnachtsmärkte noch?",
+      "description": "Glühwein, Lebkuchen und Bratwurst lassen auf Weihnachtsmärkten die Kassen klingeln. Doch die Gewinnmargen schrumpfen. Wie rentabel ist das Geschäft noch? Von Oliver Bemelmann und Christoph Mautes.",
+      "pubDate": "2026-12-20T11:42:44+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/weihnachtsmarkt-wirtschaftlichkeit-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ef2c5f0bde8c740a06ab",
+      "title": "Pläne des Verkehrsministers zur Ticketschranke für die Bahn",
+      "description": "In Ländern wie Frankreich und Großbritannien ist der Zugang zum Bahnsteig nur mit Fahrkarte möglich. In Deutschland wird meist erst im Zug kontrolliert. Der Verkehrsminister ist offen für Änderungen - und will Schranken testen.",
+      "pubDate": "2026-12-20T10:57:16+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/bahn-bilger-ticketschranke-100.html",
+      "bild": ""
+    },
+    {
+      "id": "acb3ddf60f70cd3acd92",
+      "title": "Neuer ukrainischer Angriff auf Krim-Brücke",
+      "description": "Das Prestige-Projekt von Kremlchef Putin ist offenbar erneut Ziel ukrainischer Angriffe geworden. 200 Drohnen und Raketen sollen nach russischen Angaben auf die Krim-Brücke abgeschossen worden sein.",
+      "pubDate": "2026-12-20T10:43:35+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/angriff-ukraine-krim-100.html",
+      "bild": ""
+    },
+    {
+      "id": "23308e6f799a8ae5ff81",
+      "title": "US-Militär tötet erneut mutmaßliche Drogenschmuggler",
+      "description": "Die US-Armee hat erneut ein mutmaßliches Boot von Drogenschmugglern vor der Küste Südamerikas angegriffen und vier Menschen getötet. Kritiker bezweifeln die Rechtmäßigkeit der Aktionen in internationalen Gewässern.",
+      "pubDate": "2026-12-20T10:35:21+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/us-angriff-drogenboot-100.html",
+      "bild": ""
+    },
+    {
+      "id": "fe4074a910fefc43eed8",
+      "title": "Neue Welle von Cyberangriffen in Australien",
+      "description": "In Australien häufen sich die Cyberattacken. Nach Angriffen auf die Supermarktkette Woolworth und den Discounter Aldi traf es jetzt das Innenministerium. Das sei noch nicht das Ende, warnen Experten.",
+      "pubDate": "2026-12-20T09:17:01+01:00",
+      "link": "https://www.tagesschau.de/ausland/ozeanien/hackerangriff-australiern-100.html",
+      "bild": ""
+    },
+    {
+      "id": "db3119515ff19d8abaee",
+      "title": "Angriffe auf Ecuadors Fischer: \"Das Meer ist zum Schlachtfeld geworden\"",
+      "description": "Als Jimmy Toala Garcia und seine Crew vor der Küste Ecuadors fischten, wurden sie angegriffen und von Uniformierten ins Ausland verschleppt - mutmaßlich durch eine US-Einheit. Es ist kein Einzelfall. Von Anne Herrberg.",
+      "pubDate": "2026-12-20T08:46:03+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/ecuador-fischer-us-kampf-gegen-drogen-100.html",
+      "bild": ""
+    },
     {
       "id": "6c226f69f2d2a652e0a2",
       "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
-      "description": "Nachdem der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremste Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar. Auch die SPD meldet sich zu Wort.",
-      "pubDate": "2026-12-20T05:40:12+01:00",
+      "description": "Nachdem der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremste Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar. Und Ministerpräsident Wüst ruft zum Kompromiss auf.",
+      "pubDate": "2026-12-20T12:36:08+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
       "bild": ""
     },
@@ -46,80 +118,8 @@
       "id": "efd10e566b10c43ebc29",
       "title": "Großeinsatz in Bielefeld: Feuerwehr evakuiert ICE",
       "description": "Wegen eines Brandes an Bord hat ein ICE kurz vor Bielefeld auf offener Strecke gehalten. Es kam zu zahlreichen Verspätungen und Ausfällen im Bahnverkehr.",
-      "pubDate": "2026-12-19T19:11:38+01:00",
+      "pubDate": "2026-12-19T18:27:00+01:00",
       "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-brand-in-ice-bahnstrecke-von-brackwede-bis-bielefeld-gesperrt-100.html",
-      "bild": ""
-    },
-    {
-      "id": "ba9d1c02a0c1e4417762",
-      "title": "Bayern: Neue Doppelspitze der Freien Wähler",
-      "description": "Gut sechs Wochen nach dem plötzlichen Tod ihres langjährigen Vorsitzenden Hubert Aiwanger haben die Freien Wähler in Bayern eine neue Landesspitze gewählt: Digitalminister Mehring und Landrätin Rahm bilden das neue Führungsduo.",
-      "pubDate": "2026-12-19T18:23:07+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/bayern-freie-waehler-neue-spitze-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e6f9064f5d7c7858bdab",
-      "title": "SPD-Präsidium einig bei weiterem Spitzenpersonal",
-      "description": "Die SPD soll mit Schwesig und Heil eine neue Führung bekommen. Aber wer wird künftig hinter dieser Doppelspitze stehen? Die Plätze im Präsidium sind umkämpft, es gab Unstimmigkeiten. Jetzt wurde ein Personalpaket zusammengestellt. Von Moritz Rödle.",
-      "pubDate": "2026-12-19T17:08:54+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/spd-spitze-personal-100.html",
-      "bild": ""
-    },
-    {
-      "id": "5c708f64dd4add2ebbd8",
-      "title": "Proteste gegen hohe Lebenshaltungskosten in Frankreich",
-      "description": "Die Sicherheitsvorkehrungen sind immens: In Frankreich sind wegen neuer Proteste gegen soziale Ungleichheit und hohe Preise 70.000 Polizisten im Einsatz. An den Demonstrationen beteiligen sich bislang aber nur wenige Menschen.",
-      "pubDate": "2026-12-19T16:53:12+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/frankreich-proteste-256.html",
-      "bild": ""
-    },
-    {
-      "id": "12962bc078af7bd64d09",
-      "title": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten fest",
-      "description": "Zehn Jahre nach dem Anschlag auf den Weihnachtsmarkt an der Gedächtniskirche herrscht in Berlin erhöhte Alarmbereitschaft. Ein Gefährder soll trotz Auflagen Weihnachtsmärkte besucht haben und wurde nun festgenommen.",
-      "pubDate": "2026-12-20T05:53:55+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html",
-      "bild": ""
-    },
-    {
-      "id": "9345586a0da629d5292a",
-      "title": "Nach überstimmtem Trump-Veto - Oklahoma klagt wegen Epstein-Akten",
-      "description": "Im Streit um die Veröffentlichung weiterer Epstein-Akten wächst auch der juristische Druck auf die Trump-Regierung. Der republikanische Bundesstaat Oklahoma verklagt nun das Justizministerium auf Herausgabe von Dokumenten.",
-      "pubDate": "2026-12-19T15:36:27+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/oklahoma-reicht-klage-wegen-epstein-akten-an-100.html",
-      "bild": ""
-    },
-    {
-      "id": "798e62407f43e4b42b1f",
-      "title": "Kappt Israel die \"Lebensader\" palästinensischer Banken?",
-      "description": "Die palästinensischen Gebiete haben keine eigene Währung. Viele Geschäfte werden mit dem israelischen Schekel gemacht - ein spezielles Abkommen ermöglicht das. Dem droht aber das Aus - mit dramatischen Folgen. Von J.-C. Kitzler.",
-      "pubDate": "2026-12-19T15:31:49+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/westjordanland-israel-banken-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e7b8133edcdc9bdd0e00",
-      "title": "Berliner Polizei nimmt islamistischen Gefährder vorsorglich fest",
-      "description": "Die Berliner Polizei hat einen 23-jährigen islamistischen Gefährder vorsorglich festgenommen. Der Mann soll gegen polizeiliche Auflagen verstoßen haben. Die Festnahme erfolgte in der Nacht zum zehnten Jahrestag des Terroranschlags am Breitscheidplatz.",
-      "pubDate": "2026-12-19T16:58:52+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/berlin/berlin-polizei-festnahme-islamistischer-gefaehrder-100.html",
-      "bild": ""
-    },
-    {
-      "id": "1d5db1efb1d79a365be8",
-      "title": "Forschung aus Ghana: KI-Waffen auf Bestellung?",
-      "description": "Jedermann kann mithilfe von KI entwickelte Biowaffen bestellen - davor warnt ein KI-Unternehmen aus Ghana. In einem Experiment konnte sein eigenes Modell in kurzer Zeit eigenständig Tausende neuer Substanzen entwickeln. Von Georg Restle.",
-      "pubDate": "2026-12-19T13:09:38+01:00",
-      "link": "https://www.tagesschau.de/ausland/ghana-ki-biowaffen-labore-100.html",
-      "bild": ""
-    },
-    {
-      "id": "28afade5414a98d5a652",
-      "title": "Angst vor neuer Gewalt bei Protesten des rechten Lagers",
-      "description": "Die israelische Polizei bereitet sich mit einem Großaufgebot auf erneute Proteste des rechten Lagers vor. Zuletzt wurden dort Parolen wie \"Tod den Arabern\" gerufen. Arabische Israelis leben in ständiger Angst vor Gewalt. Von F. Boeselager.",
-      "pubDate": "2026-12-19T12:12:25+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-ausschreitungen-eisenkot-netanjahu-100.html",
       "bild": ""
     }
   ],
