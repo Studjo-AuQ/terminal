@@ -1,46 +1,37 @@
 {
-  "aktualisiert": "19.12.2026, 23:41 Uhr",
+  "aktualisiert": "20.12.2026, 02:36 Uhr",
   "staedte": [
     {
       "stadt": "Lüdenscheid",
-      "datenstand": "19.12.2026, 23:41 Uhr",
+      "datenstand": "20.12.2026, 02:36 Uhr",
       "veraltet": false,
       "aktuell": {
         "temp": 6,
         "gefuehlt": 3,
         "zustand": "Bedeckt",
         "emoji": "☁️",
-        "wind": 17,
-        "luftfeuchte": 94,
+        "wind": 13,
+        "luftfeuchte": 92,
         "niederschlag": 0.0
       },
       "tage": [
         {
-          "wochentag": "Samstag",
-          "datum": "19.12.",
-          "emoji": "🌧️",
-          "zustand": "Leichter Regen",
-          "max": 7,
-          "min": 5,
-          "niederschlag": 6.0
-        },
-        {
           "wochentag": "Sonntag",
           "datum": "20.12.",
-          "emoji": "☁️",
-          "zustand": "Bedeckt",
-          "max": 8,
-          "min": 3,
-          "niederschlag": 0.0
+          "emoji": "🌦️",
+          "zustand": "Leichter Nieselregen",
+          "max": 7,
+          "min": 4,
+          "niederschlag": 0.1
         },
         {
           "wochentag": "Montag",
           "datum": "21.12.",
           "emoji": "🌦️",
           "zustand": "Leichter Nieselregen",
-          "max": 6,
+          "max": 5,
           "min": 2,
-          "niederschlag": 0.2
+          "niederschlag": 0.9
         },
         {
           "wochentag": "Dienstag",
@@ -49,7 +40,7 @@
           "zustand": "Leichter Nieselregen",
           "max": 5,
           "min": 2,
-          "niederschlag": 0.7
+          "niederschlag": 0.5
         },
         {
           "wochentag": "Mittwoch",
@@ -59,49 +50,49 @@
           "max": 7,
           "min": 2,
           "niederschlag": 3.0
+        },
+        {
+          "wochentag": "Donnerstag",
+          "datum": "24.12.",
+          "emoji": "🌦️",
+          "zustand": "Nieselregen",
+          "max": 8,
+          "min": 6,
+          "niederschlag": 9.2
         }
       ]
     },
     {
       "stadt": "Werdohl",
-      "datenstand": "19.12.2026, 23:41 Uhr",
+      "datenstand": "20.12.2026, 02:36 Uhr",
       "veraltet": false,
       "aktuell": {
-        "temp": 9,
+        "temp": 8,
         "gefuehlt": 6,
-        "zustand": "Leichte Schauer",
-        "emoji": "🌦️",
-        "wind": 11,
-        "luftfeuchte": 88,
-        "niederschlag": 0.1
+        "zustand": "Bedeckt",
+        "emoji": "☁️",
+        "wind": 5,
+        "luftfeuchte": 90,
+        "niederschlag": 0.0
       },
       "tage": [
-        {
-          "wochentag": "Samstag",
-          "datum": "19.12.",
-          "emoji": "🌧️",
-          "zustand": "Leichter Regen",
-          "max": 9,
-          "min": 7,
-          "niederschlag": 3.9
-        },
         {
           "wochentag": "Sonntag",
           "datum": "20.12.",
           "emoji": "🌦️",
           "zustand": "Leichte Schauer",
-          "max": 10,
+          "max": 9,
           "min": 5,
-          "niederschlag": 0.6
+          "niederschlag": 0.0
         },
         {
           "wochentag": "Montag",
           "datum": "21.12.",
-          "emoji": "🌫️",
-          "zustand": "Nebel",
+          "emoji": "🌦️",
+          "zustand": "Leichte Schauer",
           "max": 8,
           "min": 2,
-          "niederschlag": 0.0
+          "niederschlag": 0.2
         },
         {
           "wochentag": "Dienstag",
@@ -120,49 +111,49 @@
           "max": 8,
           "min": 5,
           "niederschlag": 0.4
+        },
+        {
+          "wochentag": "Donnerstag",
+          "datum": "24.12.",
+          "emoji": "☁️",
+          "zustand": "Bedeckt",
+          "max": 9,
+          "min": 8,
+          "niederschlag": 0.2
         }
       ]
     },
     {
       "stadt": "Kierspe",
-      "datenstand": "19.12.2026, 23:41 Uhr",
+      "datenstand": "20.12.2026, 02:36 Uhr",
       "veraltet": false,
       "aktuell": {
         "temp": 6,
         "gefuehlt": 3,
         "zustand": "Bedeckt",
         "emoji": "☁️",
-        "wind": 14,
-        "luftfeuchte": 96,
+        "wind": 16,
+        "luftfeuchte": 95,
         "niederschlag": 0.0
       },
       "tage": [
         {
-          "wochentag": "Samstag",
-          "datum": "19.12.",
-          "emoji": "🌧️",
-          "zustand": "Regen",
-          "max": 7,
-          "min": 5,
-          "niederschlag": 8.0
-        },
-        {
           "wochentag": "Sonntag",
           "datum": "20.12.",
-          "emoji": "☁️",
-          "zustand": "Bedeckt",
-          "max": 8,
-          "min": 2,
-          "niederschlag": 0.0
+          "emoji": "🌦️",
+          "zustand": "Leichter Nieselregen",
+          "max": 7,
+          "min": 4,
+          "niederschlag": 0.2
         },
         {
           "wochentag": "Montag",
           "datum": "21.12.",
           "emoji": "🌦️",
-          "zustand": "Leichter Nieselregen",
-          "max": 6,
-          "min": 2,
-          "niederschlag": 0.2
+          "zustand": "Starker Nieselregen",
+          "max": 5,
+          "min": 1,
+          "niederschlag": 3.1
         },
         {
           "wochentag": "Dienstag",
@@ -171,7 +162,7 @@
           "zustand": "Leichter Nieselregen",
           "max": 5,
           "min": 2,
-          "niederschlag": 0.8
+          "niederschlag": 0.6
         },
         {
           "wochentag": "Mittwoch",
@@ -181,58 +172,58 @@
           "max": 7,
           "min": 3,
           "niederschlag": 3.7
+        },
+        {
+          "wochentag": "Donnerstag",
+          "datum": "24.12.",
+          "emoji": "🌦️",
+          "zustand": "Nieselregen",
+          "max": 8,
+          "min": 6,
+          "niederschlag": 8.5
         }
       ]
     },
     {
       "stadt": "Bochum",
-      "datenstand": "19.12.2026, 23:41 Uhr",
+      "datenstand": "20.12.2026, 02:36 Uhr",
       "veraltet": false,
       "aktuell": {
-        "temp": 9,
-        "gefuehlt": 6,
-        "zustand": "Teils bewölkt",
-        "emoji": "⛅",
+        "temp": 8,
+        "gefuehlt": 5,
+        "zustand": "Bedeckt",
+        "emoji": "☁️",
         "wind": 13,
-        "luftfeuchte": 84,
+        "luftfeuchte": 82,
         "niederschlag": 0.0
       },
       "tage": [
-        {
-          "wochentag": "Samstag",
-          "datum": "19.12.",
-          "emoji": "🌦️",
-          "zustand": "Nieselregen",
-          "max": 10,
-          "min": 8,
-          "niederschlag": 1.1
-        },
         {
           "wochentag": "Sonntag",
           "datum": "20.12.",
           "emoji": "☁️",
           "zustand": "Bedeckt",
-          "max": 11,
-          "min": 6,
+          "max": 10,
+          "min": 8,
           "niederschlag": 0.0
         },
         {
           "wochentag": "Montag",
           "datum": "21.12.",
-          "emoji": "☁️",
-          "zustand": "Bedeckt",
+          "emoji": "🌦️",
+          "zustand": "Leichter Nieselregen",
           "max": 8,
           "min": 5,
-          "niederschlag": 0.0
+          "niederschlag": 0.5
         },
         {
           "wochentag": "Dienstag",
           "datum": "22.12.",
           "emoji": "🌦️",
-          "zustand": "Nieselregen",
+          "zustand": "Leichter Nieselregen",
           "max": 8,
           "min": 5,
-          "niederschlag": 0.8
+          "niederschlag": 0.5
         },
         {
           "wochentag": "Mittwoch",
@@ -242,6 +233,15 @@
           "max": 10,
           "min": 5,
           "niederschlag": 1.2
+        },
+        {
+          "wochentag": "Donnerstag",
+          "datum": "24.12.",
+          "emoji": "🌦️",
+          "zustand": "Nieselregen",
+          "max": 10,
+          "min": 8,
+          "niederschlag": 5.2
         }
       ]
     }
