@@ -26,10 +26,12 @@ Produktiv: https://studjo-auq.github.io/terminal/
 - Bei PWA-Änderungen Manifest, Service Worker, Offline-Verhalten und Browser-Cache prüfen.
 - Stabilen lokalen App-Kern vorladen; neue lokale Abhängigkeiten in die Offline-Liste aufnehmen.
 - Rollierende Speiseplan-PDFs niemals manuell nach Kalenderwochen in `OFFLINE_DATEIEN` eintragen.
-- Speiseplan-PDFs dynamisch aus `data/speiseplan-kurz.json` synchronisieren.
+- Speiseplan-PDFs dynamisch aus `data/speiseplan-kurz.json` synchronisieren. Altbestände bei Cache-Wechsel erst nach vollständiger PDF-Synchronisierung verwerfen; fehlende Cache-Einträge auch bei gleichem JSON-Stand nachladen.
 - Änderungen an `sw.js` erfordern eine neue `CACHE_VERSION`.
 - Network-first für häufig aktualisierte Inhalte; Cache bleibt Offline-Fallback. Veraltete Wetter- und Nachrichtendaten nicht als frisch ausgeben.
-- Externe Dienste wie ConSense und LearningApps benötigen Internet. Offline- und Update-Verhalten auf Android berücksichtigen.
+- Externe Dienste wie ConSense und LearningApps benötigen Internet. Große Lernspiele bewusst nicht vorladen. Offline- und Update-Verhalten auf Android berücksichtigen.
+
+- PDF-Ansichten scharf auf HiDPI-Geräten rendern (getrennte Anzeige-/Rendergröße, begrenzte Canvas-Größe); Zoom, Seitenwechsel, Tagesrahmen und Offline-Betrieb erhalten.
 
 ## Tageskarte „Heute bei Studjo …“
 - Maximal drei Inhalte; automatische Auswahl ohne tägliche Admin-Pflege. Zeitsteuerungen der Pflegezentrale beachten.

@@ -484,9 +484,7 @@ async function start() {
         stufe = 'PDF laden';
 
         const pdfDokument =
-            await pdfjsLib.getDocument(
-                pfad
-            ).promise;
+            await pdfjsLib.getDocument({ url: pfad, disableRange: true }).promise;
 
         stufe = 'Seite 1 rendern (Analyse)';
 

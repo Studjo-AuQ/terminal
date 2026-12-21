@@ -122,9 +122,11 @@ html, body {
     cursor: default;
 }
 
+.pdf-zoom-bar { position: fixed; top: 68px; left: 0; right: 0; z-index: 490; height: 52px; }
+
 .sp-frame-wrap {
     position: fixed;
-    top: 68px; left: 0; right: 0; bottom: 0;
+    top: 120px; left: 0; right: 0; bottom: 0;
     background-color: #3a3a3a;
     overflow: auto;
 }
@@ -166,7 +168,7 @@ html, body {
 .sp-canvas-wrap {
     position: relative;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 20px;
 }
 
@@ -174,8 +176,9 @@ html, body {
     display: block;
     background: white;
     box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-    max-width: 100%;
-    height: auto;
+    max-width: none;
+    flex: 0 0 auto;
+    margin-inline: auto;
 }
 
 .sp-sr-only {
@@ -200,9 +203,8 @@ html, body {
         top: 82px;
     }
 
-    .sp-frame-wrap {
-        top: 116px;
-    }
+    .pdf-zoom-bar { top: 116px; }
+    .sp-frame-wrap { top: 168px; }
 }
 
 @media (max-width: 680px) {
@@ -243,11 +245,18 @@ html, body {
         font-size: .92rem;
     }
 
-    .sp-frame-wrap {
-        top: 128px;
-    }
+    .pdf-zoom-bar { top: 128px; }
+    .sp-frame-wrap { top: 180px; }
 
     .sp-canvas-wrap {
         padding: 10px;
     }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .sp-header { height: 58px; align-items: center; padding: 5px 10px; }
+    .sp-bild-link { position: static; transform: none; min-height: 40px; font-size: .85rem; padding: 6px 10px; }
+    .sp-titel { font-size: .9rem; white-space: normal; padding-top: 0; }
+    .pdf-zoom-bar { top: 58px; }
+    .sp-frame-wrap { top: 110px; }
 }

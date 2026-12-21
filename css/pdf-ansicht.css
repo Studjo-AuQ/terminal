@@ -1,0 +1,45 @@
+/* Einheitliche, große Bedienelemente für die beiden PDF-Ansichten. */
+.pdf-zoom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 4px 10px;
+    background: #fff;
+    color: #0f2f37;
+    flex-shrink: 0;
+}
+.pdf-zoom-bar button {
+    min-width: 46px;
+    min-height: 44px;
+    padding: 5px 12px;
+    border: 2px solid #b61f29;
+    border-radius: 999px;
+    background: white;
+    color: #b61f29;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+.pdf-zoom-bar button:first-of-type,
+.pdf-zoom-bar button:last-of-type { font-size: 1.45rem; line-height: 1; }
+.pdf-zoom-bar button:disabled { opacity: .48; cursor: default; }
+.pdf-zoom-bar button:focus-visible { outline: 3px solid #0f2f37; outline-offset: 2px; }
+.pdf-zoom-bar button:hover:not(:disabled) { background: #b61f29; color: white; }
+
+.pdf-render-status:not(:empty) {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 12px;
+    z-index: 600;
+    max-width: calc(100% - 24px);
+    width: max-content;
+    padding: 8px 14px;
+    border-radius: 12px;
+    color: #622000;
+    background: #fff3cd;
+    border: 2px solid #d79000;
+    font-weight: 700;
+}
