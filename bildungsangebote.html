@@ -482,7 +482,7 @@ function abaActive(a,d){return a.sichtbar!==false&&abaWithin(d,abaDate(a.aktivAb
 function abaOccurs(a,day,wm,data){
  if(!a.rhythmus||a.rhythmus==='woechentlich')return true;
  if(a.rhythmus==='14taegig'){const ref=abaDate(data.programm?.referenzDatum)||abaDate(data.programm?.gueltigVon);if(!ref)return false;const same=((Math.round((abaOrdinal(wm)-abaOrdinal(abaMonday(ref)))/7)%2)+2)%2===0;return a.referenzFindet===false?!same:same;}
- if(a.rhythmus==='monatlich'){const nth=a.monatlichTag==='erster_wochentag'?1:Number(a.monatlichWoche||1);return Number.isInteger(nth)&&nth>=1&&nth<=5&&Math.ceil(day.getDate()/7)===nth;}
+ if(a.rhythmus==='monatlich'){const nth=Number(a.monatlichWoche||1);return Number.isInteger(nth)&&nth>=1&&nth<=5&&Math.ceil(day.getDate()/7)===nth;}
  return false;
 }
 function abaTime(s){const m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):9999}
@@ -527,8 +527,9 @@ function abaOffer(a,status=''){
  if(image)top.append(image);else{let icon=el('span','aba-offer-icon',ABA_ICONS[a.kategorie]||'📌');icon.setAttribute('aria-hidden','true');top.append(icon);}
  const details=el('div','aba-offer-details'),title=el('h4','aba-read-line aba-offer-name',a.name);details.append(title);
  if(a.zielgruppe)details.append(el('p','aba-read-line aba-target',a.zielgruppe==='alle'?'Für alle':'Für '+a.zielgruppe));
- if(status)details.append(el('p','aba-read-line aba-status',status));
- if(/ausfall/i.test(a.anbieter||''))details.append(el('p','aba-read-line aba-cancel','Ausfall laut Programm'));
+ const ausfall=a.ausfall===true||/ausfall/i.test(a.anbieter||'');
+ if(ausfall)details.append(el('p','aba-read-line aba-cancel','Fällt aus laut Programm'));
+ else if(status)details.append(el('p','aba-read-line aba-status',status));
  const lines=[['Zeit',a.zeit],['Termin',a.info],['Treffpunkt',a.treffpunkt],['Anbieter',a.anbieter],['Hinweis',a.notiz]];
  for(const [label,value] of lines)if(value)details.append(el('p','aba-read-line',label+': '+value));
  top.append(details);card.append(top);

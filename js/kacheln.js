@@ -746,7 +746,7 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text || '').trim());
     if (!m) return null;
     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    return Number.isNaN(d.getTime()) ? null : d;
+    return isoDatum(d) === m[0] ? d : null;
   }
 
   function montag(datum) {
@@ -773,12 +773,15 @@
 
   function abaFindetStatt(daten, angebot, heute) {
     if (angebot.sichtbar === false || angebot.typ !== 'regelmaessig') return false;
+    // Strukturierter Ausfall; alte Programme mit Anbieter-Kennzeichnung bleiben kompatibel.
+    if (angebot.ausfall === true || /ausfall/i.test(angebot.anbieter || '')) return false;
     if (Number(angebot.wochentag) !== heute.getDay()) return false;
 
     const tag = new Date(heute);
     tag.setHours(0, 0, 0, 0);
     const ab = parseIso(angebot.aktivAb);
     const bis = parseIso(angebot.aktivBis);
+    if ((angebot.aktivAb && !ab) || (angebot.aktivBis && !bis)) return false;
     if (ab && tag < ab) return false;
     if (bis && tag > bis) return false;
 
@@ -794,11 +797,13 @@
     }
 
     if (rhythmus === 'monatlich') {
+      const woche = Number(angebot.monatlichWoche || 1);
+      if (!Number.isInteger(woche) || woche < 1 || woche > 5) return false;
       const soll = nterWochentag(
         heute.getFullYear(),
         heute.getMonth(),
         Number(angebot.wochentag) || 1,
-        angebot.monatlichWoche || 1
+        woche
       );
       return heute.getFullYear() === soll.getFullYear() &&
              heute.getMonth() === soll.getMonth() &&
@@ -808,8 +813,8 @@
     return false;
   }
 
-  async function kandidatAba(heute) {
-    if (heute.getDay() === 0 || heute.getDay() === 6) return null;
+  async function kandidatAba(heute, betriebOffen) {
+    if (!betriebOffen || heute.getDay() === 0 || heute.getDay() === 6) return null;
 
     const daten = await ladeJson('data/aba.json');
     if (!daten || !Array.isArray(daten.angebote)) return null;
@@ -818,8 +823,7 @@
     const gueltigBis = parseIso(daten?.programm?.gueltigBis);
     const tag = new Date(heute);
     tag.setHours(0, 0, 0, 0);
-    if (gueltigVon && tag < gueltigVon) return null;
-    if (gueltigBis && tag > gueltigBis) return null;
+    if (!gueltigVon || !gueltigBis || tag < gueltigVon || tag > gueltigBis) return null;
 
     const passend = daten.angebote.filter(a => abaFindetStatt(daten, a, heute));
     if (!passend.length) return null;
@@ -907,9 +911,10 @@
     return { ziel, istFolgetag: nachUmschaltzeit };
   }
 
-  async function kandidatEssen(jetzt) {
+  async function kandidatEssen(jetzt, termindaten) {
     const zielInfo = essensZieldatum(jetzt);
-    if (!zielInfo) return null;
+    // Weder an einem geschlossenen Tag noch für einen geschlossenen Folgetag werben.
+    if (!zielInfo || !termindaten?.betriebOffen || !termindaten?.essenZielOffen) return null;
 
     const daten = await ladeJson('data/speiseplan-kurz.json', true);
     const eintrag = daten?.tage?.[isoDatum(zielInfo.ziel)];
@@ -1022,15 +1027,20 @@
     };
   }
 
-  async function kandidatTerminUndBesonderes(heute) {
-    if (!window.StudjoKalender) return { termin: null, besonderes: null };
+  async function kandidatTerminUndBesonderes(heute, jetzt) {
+    const leer = { termin: null, besonderes: null, betriebOffen: false, essenZielOffen: false };
+    if (!window.StudjoKalender) return leer;
 
     try {
-      await window.StudjoKalender.datenBereit();
+      // Bei Rückkehr und Zeitgrenzen auch geänderte Schließungen neu laden.
+      // Der Service Worker liefert offline den zuletzt gespeicherten Stand.
+      await window.StudjoKalender.datenBereit(true);
     } catch (e) {}
 
     const info = window.StudjoKalender.tagesInfo(heute);
-    if (!info) return { termin: null, besonderes: null };
+    if (!info) return leer;
+    const ziel = essensZieldatum(jetzt);
+    const zielInfo = ziel ? window.StudjoKalender.tagesInfo(ziel.ziel) : null;
 
     // WICHTIG: info.ferien wird absichtlich vollständig ignoriert.
     let besonderes = null;
@@ -1064,7 +1074,11 @@
       };
     }
 
-    return { termin, besonderes };
+    return {
+      termin, besonderes,
+      betriebOffen: info.betriebOffen === true,
+      essenZielOffen: zielInfo?.betriebOffen === true
+    };
   }
 
   function istAusgeblendet(typ, vorgabe) {
@@ -1124,19 +1138,19 @@
     try {
       if (vorlesenAktiv) stoppVorlesen();
 
-      const heute = new Date();
+      const jetzt = new Date();
+      const heute = new Date(jetzt);
       heute.setHours(12, 0, 0, 0);
 
-      const jetzt = new Date();
-
+      const kalenderDaten = kandidatTerminUndBesonderes(heute, jetzt);
       const [admin, termindaten, aba, motto, losung, wetter, essen] = await Promise.all([
         ladeJson(ADMIN_DATEI, true),
-        kandidatTerminUndBesonderes(heute),
-        kandidatAba(heute),
+        kalenderDaten,
+        kalenderDaten.then(t => kandidatAba(heute, t.betriebOffen)),
         kandidatMotto(heute),
         kandidatLosung(heute),
         kandidatWetter(heute),
-        kandidatEssen(jetzt)
+        kalenderDaten.then(t => kandidatEssen(jetzt, t))
       ]);
 
       planeTageskartenAktualisierung(admin, jetzt);
