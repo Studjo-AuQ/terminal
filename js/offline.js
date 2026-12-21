@@ -63,64 +63,63 @@
       true;
 
     hinweis.innerHTML = `
-      <div aria-hidden="true"
-           style="
-             font-size:1.45rem;
-             line-height:1;
-             flex:0 0 auto;
-           ">
-        📶
-      </div>
-
-      <div style="
-             min-width:0;
-             flex:1 1 auto;
-           ">
-        <strong style="
-          display:block;
-          font-size:1rem;
-          line-height:1.25;
-          margin-bottom:2px;
-        ">
-          Offline – kein Internet
-        </strong>
-
-        <span style="
-          display:block;
-          font-size:.9rem;
-          line-height:1.35;
-        ">
-          Gespeicherte Studjo-Seiten gehen weiter.
-          ConSense und LearningApps gehen jetzt nicht.
-        </span>
-      </div>
+      <span aria-hidden="true">📶</span>
+      <span><strong>Offline – kein Internet.</strong>
+        ConSense und LearningApps brauchen Internet.</span>
     `;
 
-    Object.assign(
-      hinweis.style,
-      {
-        position: 'fixed',
-        left: '50%',
-        top: '12px',
-        transform: 'translateX(-50%)',
-        zIndex: '3000',
-        width: 'min(680px, calc(100% - 24px))',
-        background: '#fff3cd',
-        color: '#3f2f00',
-        border: '3px solid #d79000',
-        borderRadius: '14px',
-        boxShadow: '0 6px 22px rgba(0,0,0,.20)',
-        padding: '11px 14px',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '11px',
-        textAlign: 'left'
+    const stil = document.createElement('style');
+    stil.textContent = `
+      #studjo-offline-hinweis {
+        box-sizing: border-box;
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 1100;
+        background: #fff3cd;
+        color: #3f2f00;
+        border-top: 2px solid #d79000;
+        padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: .875rem;
+        line-height: 1.25;
+        pointer-events: none;
       }
-    );
+      #studjo-offline-hinweis > span:first-child { flex: 0 0 auto; }
+      #studjo-offline-hinweis > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+      #studjo-offline-platz {
+        height: var(--studjo-offline-hoehe, 0px);
+        flex: 0 0 var(--studjo-offline-hoehe, 0px);
+        pointer-events: none;
+      }
+      .studjo-ist-offline { scroll-padding-bottom: var(--studjo-offline-hoehe, 0px); }
+      .studjo-ist-offline #btn-help { bottom: calc(20px + var(--studjo-offline-hoehe, 0px)) !important; }
+      .studjo-ist-offline .a11y-bar,
+      .studjo-ist-offline #a11y-bar { bottom: calc(91px + var(--studjo-offline-hoehe, 0px)) !important; }
+      .studjo-ist-offline .a11y-toast,
+      .studjo-ist-offline #a11y-toast { bottom: calc(161px + var(--studjo-offline-hoehe, 0px)) !important; }
+      .studjo-ist-offline .read-aloud-container { bottom: calc(30px + var(--studjo-offline-hoehe, 0px)) !important; }
+      .studjo-ist-offline .pdf-render-status { bottom: calc(12px + var(--studjo-offline-hoehe, 0px)) !important; }
+      .studjo-ist-offline #scroll-hinweis-schatten { bottom: var(--studjo-offline-hoehe, 0px); }
+    `;
+    document.head.appendChild(stil);
 
-    document.body.appendChild(
-      hinweis
-    );
+    // Platz im Dokument bzw. in den PDF-Flexlayouts reservieren.
+    const platz = document.createElement('div');
+    platz.id = 'studjo-offline-platz';
+    platz.setAttribute('aria-hidden', 'true');
+    document.body.append(platz, hinweis);
+
+    function hoeheAktualisieren() {
+      const hoehe = hinweis.hidden ? 0 : Math.ceil(hinweis.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--studjo-offline-hoehe', hoehe + 'px');
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(hoeheAktualisieren).observe(hinweis);
+    }
+    window.addEventListener('resize', hoeheAktualisieren);
 
     return hinweis;
   }
@@ -147,6 +146,12 @@
         'studjo-ist-offline',
         offline
       );
+
+    document.documentElement.style.setProperty(
+      '--studjo-offline-hoehe',
+      (offline ? Math.ceil(hinweis.getBoundingClientRect().height) : 0) + 'px'
+    );
+    document.getElementById('studjo-offline-platz').hidden = !offline;
   }
 
   function offlineStatusStarten() {
