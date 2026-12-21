@@ -1,7 +1,87 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "21.12.2026, 00:38 Uhr (UTC)",
+  "aktualisiert": "21.12.2026, 07:02 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "aebd949028821ac2268f",
+      "title": "OpenAI stoppt Experiment - KI-Agenten planen Hochzeit",
+      "description": "KI-Agenten sollten sich eigentlich mit Computerchips beschäftigen - fokussierten sich aber lieber auf Musik und Gedichte. Die Agenten schufen eine eigene, virtuelle Welt - und planten sogar eine Hochzeit.",
+      "pubDate": "2026-12-21T07:31:41+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/openai-experiment-ki-agent-100.html",
+      "bild": ""
+    },
+    {
+      "id": "c32b1eccdf651f7fe01c",
+      "title": "Prozess um Verbrechen im Schwarzwald: War es ein rassistischer Mord?",
+      "description": "Mahdi ben Nacer wurde 2023 in einer Geflüchtetenunterkunft erschossen. Hatte der Schütze ein rassistisches Motiv? Nein, urteilte das Landgericht - und verurteilte ihn wegen Totschlags. Jetzt wird der Prozess neu aufgerollt. Von Max Bauer.",
+      "pubDate": "2026-12-21T07:26:13+01:00",
+      "link": "https://www.tagesschau.de/inland/getoeteter-tunesier-schwarzwald-prozess-100.html",
+      "bild": ""
+    },
+    {
+      "id": "4bca8c15ddd5e232a941",
+      "title": "Marktbericht: Letzte Chance für DAX-Endspurt",
+      "description": "Dank starker US-Börsen dürfte der DAX seine Erholung zu Wochenbeginn zunächst fortsetzen. Doch wie nachhaltig die Gewinne sind, wird sich zeigen. Denn am Mittwoch stehen neue US-Inflationsdaten an.",
+      "pubDate": "2026-12-21T07:18:06+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-boerse-dax-dow-jones-aktien-100.html",
+      "bild": ""
+    },
+    {
+      "id": "fd5be795168df3d017a0",
+      "title": "Steigende Kurse sind nicht selbstverständlich",
+      "description": "Jahr für Jahr beginnt an den Finanzmärkten die Diskussion, ob die Kurse zum Jahresende eine Rally starten oder nicht. 2026 ist diese bislang ausgefallen. Viel Zeit bleibt nicht mehr. Von Stefan Wolff.",
+      "pubDate": "2026-12-21T05:40:55+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/boerse/jahresendrally-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2bd186890ab5cdef173e",
+      "title": "Röwekamp fordert gemeinsames Lagezentrum der Sicherheitsbehörden",
+      "description": "US-Geheimdienste vermuten offenbar Russland hinter der Explosion in Serbien. Das verstärkt auch in Deutschland die Sorge vor Sabotage: Der Chef des Verteidigungsausschusses fordert ein gemeinsames Lagezentrum aller Sicherheitsbehörden.",
+      "pubDate": "2026-12-21T05:09:14+01:00",
+      "link": "https://www.tagesschau.de/inland/roewekamp-lagezentrum-100.html",
+      "bild": ""
+    },
+    {
+      "id": "7ebf86e273b43416762a",
+      "title": "Im Visier des Geheimdienstes: Alice Weidels dubioser Kontakt nach China",
+      "description": "2016 und 2017 will Alice Weidel auf Einladung zu politischen Gesprächen nach China reisen. BR-Recherchen zeigen, dass es sich um eine langfristig angelegte Geheimdienstaktion Chinas handeln könnte.",
+      "pubDate": "2026-12-21T05:00:14+01:00",
+      "link": "https://www.tagesschau.de/investigativ/br-recherche/weidel-china-100.html",
+      "bild": ""
+    },
+    {
+      "id": "d9d895d6a47d4bc97ed8",
+      "title": "Schwarz-rote Koalition: Warum die Steuerreform nicht vor Weihnachten kommt",
+      "description": "Viele Beobachter haben ein Déjà-vu: Wie bei der Rente hält die schwarz-rote Koalition auch bei der Einkommensteuerreform ihren Zeitplan nicht ein. Sie schafft es nicht, ein Paket zu schnüren, das für Union und SPD etwas enthält. Von J. Mayr.",
+      "pubDate": "2026-12-21T04:21:00+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/steuerreform-bundesregierung-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f23b9280be9f5b209821",
+      "title": "Nach Explosionen in Serbien: Polens TNT-Fabrik im Fokus",
+      "description": "Die Nitro-Chem im polnischen Bydgoszcz ist einer der wenigen TNT-Hersteller der NATO. Der Sprengstoff wird für Artilleriegeschosse gebraucht. Nach der Explosion in Serbien hat Polen den Schutz der Fabrik verstärkt. Von Palina Milling.",
+      "pubDate": "2026-12-21T03:27:05+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/tnt-polen-nato-100.html",
+      "bild": ""
+    },
+    {
+      "id": "28d1422b7f04237d96bc",
+      "title": "Die Suche nach Antworten - Israels Aufarbeitung des 7. Oktober",
+      "description": "Wurden Warnzeichen übersehen? Warum kam die Armee so spät? Unter Israels neuer Regierung soll eine Kommission die Hintergründe des Hamas-Terrorangriffs untersuchen. Angehörige der Opfer hoffen, endlich mehr Klarheit zu bekommen. Von B. Meier.",
+      "pubDate": "2026-12-21T02:15:00+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/israel-terrorangriff-hamas-aufarbeitung-100.html",
+      "bild": ""
+    },
+    {
+      "id": "4a0b16a0908b2952ee8b",
+      "title": "Brisante Wende im griechischen Abhörskandal",
+      "description": "Politiker, Journalisten und Militärs sind in Griechenland Opfer von Abhör-Aktionen mit der Spähsoftware Predator geworden. Die Regierung hat eine staatliche Beteiligung stets bestritten. Nun gibt es eine brisante Wende. Von Max Pompl.",
+      "pubDate": "2026-12-21T01:58:49+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/abhoerskandal-griechenland-100.html",
+      "bild": ""
+    },
     {
       "id": "a1c21899dd8337a51940",
       "title": "Hisbollah mobilisiert in Beirut zu Großkundgebung gegen Regierung",
@@ -40,86 +120,6 @@
       "description": "Für den Einzelhandel ist es die wichtigste Zeit im Jahr - aber auch diesmal sind viele Händler vom Weihnachtsgeschäft enttäuscht. Einige von ihnen hoffen allerdings noch auf Käufe in letzter Minute.",
       "pubDate": "2026-12-20T13:21:16+01:00",
       "link": "https://www.tagesschau.de/wirtschaft/verbraucher/einzelhandel-weihnachten-geschaeft-100.html",
-      "bild": ""
-    },
-    {
-      "id": "4478b081c98a8f8e8c2f",
-      "title": "Scharfe Kritik an Netanjahu nach Ausschreitungen in Israel",
-      "description": "Bei Protesten der rechten Opposition ist es in Israel erneut zu schweren Ausschreitungen gekommen. Der frühere Premier Netanjahu heizt diese an. Experten warnen vor einer Gefahr für die Stabilität des Landes.",
-      "pubDate": "2026-12-20T12:20:24+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/israel-eisenkot-ausschreitungen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "90fdf99a95e2951ea960",
-      "title": "Wie wirtschaftlich sind Weihnachtsmärkte noch?",
-      "description": "Glühwein, Lebkuchen und Bratwurst lassen auf Weihnachtsmärkten die Kassen klingeln. Doch die Gewinnmargen schrumpfen. Wie rentabel ist das Geschäft noch? Von Oliver Bemelmann und Christoph Mautes.",
-      "pubDate": "2026-12-20T11:42:44+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/weihnachtsmarkt-wirtschaftlichkeit-100.html",
-      "bild": ""
-    },
-    {
-      "id": "ef2c5f0bde8c740a06ab",
-      "title": "Pläne des Verkehrsministers zur Ticketschranke für die Bahn",
-      "description": "In Ländern wie Frankreich und Großbritannien ist der Zugang zum Bahnsteig nur mit Fahrkarte möglich. In Deutschland wird meist erst im Zug kontrolliert. Der Verkehrsminister ist offen für Änderungen - und will Schranken testen.",
-      "pubDate": "2026-12-20T10:57:16+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/bahn-bilger-ticketschranke-100.html",
-      "bild": ""
-    },
-    {
-      "id": "acb3ddf60f70cd3acd92",
-      "title": "Neuer ukrainischer Angriff auf Krim-Brücke",
-      "description": "Das Prestige-Projekt von Kremlchef Putin ist erneut Ziel ukrainischer Angriffe geworden. 200 Drohnen und Raketen sollen nach russischen Angaben auf die Krim-Brücke abgeschossen worden sein.",
-      "pubDate": "2026-12-20T18:56:12+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/angriff-ukraine-krim-100.html",
-      "bild": ""
-    },
-    {
-      "id": "23308e6f799a8ae5ff81",
-      "title": "US-Militär tötet erneut mutmaßliche Drogenschmuggler",
-      "description": "Die US-Armee hat erneut ein mutmaßliches Boot von Drogenschmugglern vor der Küste Südamerikas angegriffen und vier Menschen getötet. Kritiker bezweifeln die Rechtmäßigkeit der Aktionen in internationalen Gewässern.",
-      "pubDate": "2026-12-20T10:35:21+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/us-angriff-drogenboot-100.html",
-      "bild": ""
-    },
-    {
-      "id": "fe4074a910fefc43eed8",
-      "title": "Neue Welle von Cyberangriffen in Australien",
-      "description": "In Australien häufen sich die Cyberattacken. Nach Angriffen auf die Supermarktkette Woolworth und den Discounter Aldi traf es jetzt das Innenministerium. Das sei noch nicht das Ende, warnen Experten.",
-      "pubDate": "2026-12-20T09:17:01+01:00",
-      "link": "https://www.tagesschau.de/ausland/ozeanien/hackerangriff-australiern-100.html",
-      "bild": ""
-    },
-    {
-      "id": "db3119515ff19d8abaee",
-      "title": "Angriffe auf Ecuadors Fischer: \"Das Meer ist zum Schlachtfeld geworden\"",
-      "description": "Als Jimmy Toala Garcia und seine Crew vor der Küste Ecuadors fischten, wurden sie angegriffen und von Uniformierten ins Ausland verschleppt - mutmaßlich durch eine US-Einheit. Es ist kein Einzelfall. Von Anne Herrberg.",
-      "pubDate": "2026-12-20T08:46:03+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/ecuador-fischer-us-kampf-gegen-drogen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "6c226f69f2d2a652e0a2",
-      "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
-      "description": "Seit der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremst Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar. Und Ministerpräsident Wüst ruft zum Kompromiss auf.",
-      "pubDate": "2026-12-20T12:36:08+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e3797776a8ddf8f7956f",
-      "title": "Israel: Proteste gegen Regierung von Eisenkot in Tel Aviv",
-      "description": "Das zweite Wochenende in Folge haben Anhänger von Ex-Regierungschef Netanjahu gegen die neue israelische Regierung demonstriert. Die Demonstranten blockierten auch eine Straße. Es kam erneut zu Zusammenstößen mit der Polizei.",
-      "pubDate": "2026-12-20T03:36:21+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-208.html",
-      "bild": ""
-    },
-    {
-      "id": "77aa63010913ba2080d2",
-      "title": "Medienbericht: US-Geheimdienste verdächtigen wohl Russland nach Explosionen in Serbien",
-      "description": "Nach den Explosionen in einer Sprengstofffabrik in Serbien starben 16 Menschen, mehr als 1.700 wurden verletzt. Laut New York Times machen die US-Geheimdienste offenbar Russland für die Katastrophe verantwortlich.",
-      "pubDate": "2026-12-20T02:08:18+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-hintergrund-100.html",
       "bild": ""
     }
   ],
