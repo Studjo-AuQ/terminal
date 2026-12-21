@@ -182,6 +182,13 @@
         .tab-panel.kobinet .news-card.offen .card-pfeil { color: var(--kobinet-gruen); }
         .card-header {
             display: flex;
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
             align-items: flex-start;
             gap: 14px;
             padding: 14px 16px;
@@ -193,6 +200,15 @@
             border-radius: 8px;
             padding: 7px 5px;
             flex-shrink: 0;
+        }
+        .card-datum .tag, .card-datum .monat, .card-titel, .card-teaser { display: block; }
+        .card-titel, .card-teaser, .card-inhalt-text { overflow-wrap: anywhere; }
+        .card-header:focus-visible { outline: 3px solid #0f2f37; outline-offset: -4px; border-radius: 9px; }
+        .tab-btn:focus-visible { outline: 3px solid #0f2f37; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            .tab-btn, .news-card, .card-pfeil { transition: none; }
+            .news-card:hover { transform: none; }
+            .spinner { animation: none; }
         }
         .card-datum .tag   { font-size: 1.4rem; font-weight: 800; color: var(--primary-red); line-height: 1; }
         .card-datum .monat { font-size: 0.72rem; font-weight: 700; color: var(--grey); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -253,20 +269,20 @@
   </div>
 
     <!-- ── Tab-Umschalter ── -->
-    <div class="tab-bar">
-        <button class="tab-btn aktiv" onclick="zeigeTab('leicht', this)">
-            <span class="tab-emoji">🟢</span>
+    <div class="tab-bar" role="tablist" aria-label="Nachrichtenrubriken">
+        <button type="button" class="tab-btn aktiv" id="tab-leicht" role="tab" aria-controls="panel-leicht" aria-selected="true" tabindex="0" onclick="zeigeTab('leicht', this)">
+            <span class="tab-emoji" aria-hidden="true">🟢</span>
             Leichte Sprache
             <span class="tab-sub">Deutschlandfunk Nachrichten leicht</span>
         </button>
-        <button class="tab-btn tagesschau-btn" onclick="zeigeTab('tagesschau', this)">
-            <span class="tab-emoji">📺</span>
+        <button type="button" class="tab-btn tagesschau-btn" id="tab-tagesschau" role="tab" aria-controls="panel-tagesschau" aria-selected="false" tabindex="-1" onclick="zeigeTab('tagesschau', this)">
+            <span class="tab-emoji" aria-hidden="true">📺</span>
             Tagesschau aktuell
             <span class="tab-sub">Alle aktuellen Nachrichten</span>
         </button>
         <!-- ── NEU: kobinet-Tab ── -->
-        <button class="tab-btn kobinet-btn" onclick="zeigeTab('kobinet', this)">
-            <span class="tab-emoji">♿</span>
+        <button type="button" class="tab-btn kobinet-btn" id="tab-kobinet" role="tab" aria-controls="panel-kobinet" aria-selected="false" tabindex="-1" onclick="zeigeTab('kobinet', this)">
+            <span class="tab-emoji" aria-hidden="true">♿</span>
             kobinet – Teilhabe
             <span class="tab-sub">Behinderung &amp; Inklusion</span>
         </button>
@@ -275,7 +291,7 @@
     <!-- ══════════════════════════════════════════════════
          TAB 1: Leichte Sprache
          ══════════════════════════════════════════════════ -->
-    <div class="tab-panel aktiv" id="panel-leicht">
+    <div class="tab-panel aktiv" id="panel-leicht" role="tabpanel" aria-labelledby="tab-leicht">
         <div class="source-bar">
             <div class="source-label">Quelle: <strong id="quelle-leicht">Nachrichten in Leichter Sprache</strong></div>
             <div class="refresh-info">Stand: <span id="stand-leicht">wird geladen…</span></div>
@@ -289,7 +305,7 @@
     <!-- ══════════════════════════════════════════════════
          TAB 2: Tagesschau
          ══════════════════════════════════════════════════ -->
-    <div class="tab-panel tagesschau" id="panel-tagesschau">
+    <div class="tab-panel tagesschau" id="panel-tagesschau" role="tabpanel" aria-labelledby="tab-tagesschau" hidden>
         <div class="source-bar" style="border-left-color:#1a237e;">
             <div class="source-label">Quelle: <strong id="quelle-tagesschau">Tagesschau</strong></div>
             <div class="refresh-info">Stand: <span id="stand-tagesschau">wird geladen…</span></div>
@@ -304,7 +320,7 @@
          TAB 3: kobinet  ← KORRIGIERT
          Nutzt dieselbe Struktur und dieselbe ladeFeed()-Funktion
          ══════════════════════════════════════════════════ -->
-    <div class="tab-panel kobinet" id="panel-kobinet">
+    <div class="tab-panel kobinet" id="panel-kobinet" role="tabpanel" aria-labelledby="tab-kobinet" hidden>
         <div class="source-bar" style="border-left-color:var(--kobinet-gruen);">
             <div class="source-label">Quelle: <strong id="quelle-kobinet">kobinet-nachrichten.org</strong></div>
             <div class="refresh-info">Stand: <span id="stand-kobinet">wird geladen…</span></div>
@@ -405,11 +421,32 @@ const MONATE = ['Jan','Feb','Mär','Apr','Mai','Jun',
 
 // ── Tab umschalten ────────────────────────────────────────────────────────
 function zeigeTab(name, btn) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('aktiv'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('aktiv'));
-    document.getElementById('panel-' + name).classList.add('aktiv');
-    btn.classList.add('aktiv');
+    document.querySelectorAll('.tab-panel').forEach(p => {
+        const aktiv = p.id === 'panel-' + name;
+        p.classList.toggle('aktiv', aktiv);
+        p.hidden = !aktiv;
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        const aktiv = b === btn;
+        b.classList.toggle('aktiv', aktiv);
+        b.setAttribute('aria-selected', String(aktiv));
+        b.tabIndex = aktiv ? 0 : -1;
+    });
 }
+document.querySelector('.tab-bar').addEventListener('keydown', event => {
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+    let ziel;
+    if (event.key === 'ArrowRight') ziel = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') ziel = (index + tabs.length - 1) % tabs.length;
+    else if (event.key === 'Home') ziel = 0;
+    else if (event.key === 'End') ziel = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    tabs[ziel].click();
+    tabs[ziel].focus();
+});
 
 // ── Datum formatieren ─────────────────────────────────────────────────────
 function formatDatum(s) {
@@ -448,14 +485,28 @@ function sichereBildUrl(wert) {
     }
 }
 
+let newsKartenNummer = 0;
+function setzeKarteOffen(karte, offen) {
+    karte.classList.toggle('offen', offen);
+    karte.querySelector('.card-header')?.setAttribute('aria-expanded', String(offen));
+    const inhalt = karte.querySelector('.card-inhalt');
+    if (inhalt) inhalt.hidden = !offen;
+}
 function erstelleKarte(m, quelleText) {
     const { tag, monat } = formatDatum(m.pubDate);
     const text = String(m.description || '');
     const teaser = text.substring(0, 140) + (text.length > 140 ? ' …' : '');
     const karte = newsElement('div', 'news-card');
-    const header = newsElement('div', 'card-header');
-    const datum = newsElement('div', 'card-datum');
-    datum.append(newsElement('div', 'tag', tag), newsElement('div', 'monat', monat));
+    const id = 'news-karte-' + (++newsKartenNummer);
+    const header = newsElement('button', 'card-header');
+    header.type = 'button';
+    header.setAttribute('aria-expanded', 'false');
+    header.setAttribute('aria-controls', id + '-inhalt');
+    header.setAttribute('aria-labelledby', id + '-titel ' + id + '-datum');
+    header.setAttribute('aria-describedby', id + '-teaser');
+    const datum = newsElement('span', 'card-datum');
+    datum.id = id + '-datum';
+    datum.append(newsElement('span', 'tag', tag), newsElement('span', 'monat', monat));
     header.append(datum);
 
     const bildUrl = sichereBildUrl(m.bild);
@@ -467,15 +518,21 @@ function erstelleKarte(m, quelleText) {
         header.append(bild);
     }
 
-    const titelBlock = newsElement('div', 'card-titel-block');
-    const titel = newsElement('div', 'card-titel', m.title ?? '');
-    const teaserElement = newsElement('div', 'card-teaser', teaser);
+    const titelBlock = newsElement('span', 'card-titel-block');
+    const titel = newsElement('span', 'card-titel', m.title ?? '');
+    const teaserElement = newsElement('span', 'card-teaser', teaser);
+    titel.id = id + '-titel';
+    teaserElement.id = id + '-teaser';
     titel.setAttribute('data-vorlesen', '');
     teaserElement.setAttribute('data-vorlesen', '');
     titelBlock.append(titel, teaserElement);
-    header.append(titelBlock, newsElement('div', 'card-pfeil', '›'));
+    const pfeil = newsElement('span', 'card-pfeil', '›');
+    pfeil.setAttribute('aria-hidden', 'true');
+    header.append(titelBlock, pfeil);
 
     const inhalt = newsElement('div', 'card-inhalt');
+    inhalt.id = id + '-inhalt';
+    inhalt.hidden = true;
     inhalt.append(
         newsElement('div', 'card-inhalt-text', text || '(Kein weiterer Text verfügbar)'),
         newsElement('div', 'card-inhalt-quelle', 'Quelle: ' + quelleText)
@@ -484,11 +541,16 @@ function erstelleKarte(m, quelleText) {
     karte.addEventListener('click', function () {
         const warOffen = this.classList.contains('offen');
         this.closest('.news-grid').querySelectorAll('.news-card.offen')
-            .forEach(k => k.classList.remove('offen'));
+            .forEach(k => setzeKarteOffen(k, false));
         if (!warOffen) {
-            this.classList.add('offen');
-            setTimeout(() =>
-                this.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+            setzeKarteOffen(this, true);
+            setTimeout(() => {
+                if (!this.classList.contains('offen')) return;
+                this.scrollIntoView({
+                    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                    block: 'start'
+                });
+            }, 50);
         }
     });
     return karte;
