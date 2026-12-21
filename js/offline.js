@@ -182,7 +182,7 @@
     return;
   }
 
-  const VORLADEN_SCHLUESSEL = 'studjo-offline-v3-vorladen-erfolgreich';
+  const VORLADEN_SCHLUESSEL = 'studjo-offline-v4-vorladen-erfolgreich';
   const ALTER_SCHLUESSEL     = 'studjo-vorladen-zeitpunkt';
   const VORLADEN_ABSTAND_MS  = 24 * 60 * 60 * 1000;
 
@@ -194,6 +194,7 @@
 
   try {
     localStorage.removeItem(ALTER_SCHLUESSEL);
+    localStorage.removeItem('studjo-offline-v3-vorladen-erfolgreich');
   } catch (e) {}
 
 
@@ -245,6 +246,10 @@
     return url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
   }
 
+  function istLernspiel(url, scope) {
+    return url.pathname.startsWith(scope.pathname + 'spiele/') && /\.html$/i.test(url.pathname);
+  }
+
   function urlOhneHash(url) {
     const kopie = new URL(url.href);
     kopie.hash = '';
@@ -267,7 +272,7 @@
 
     try {
       const url = urlOhneHash(new URL(roh, basis));
-      return istImAppScope(url, scope) ? url : null;
+      return istImAppScope(url, scope) && !istLernspiel(url, scope) ? url : null;
     } catch (e) {
       return null;
     }
@@ -349,6 +354,8 @@
 
   async function aktuelleSeiteSichern() {
     if (!navigator.serviceWorker.controller || !navigator.onLine) return;
+    // Lernspiele werden bereits bei der bewussten Navigation gespeichert.
+    if (location.pathname.includes('/spiele/')) return;
     try {
       await fetchFuerCache(location.href);
     } catch (e) {}
@@ -456,7 +463,10 @@
       const seitenGesamt = seitenErfolgreich + seitenFehler;
       const seitenQuote = seitenGesamt === 0 ? 1 : seitenErfolgreich / seitenGesamt;
 
-      if (seitenQuote >= 0.80) {
+      const ressourcenQuote = res.gesamt === 0 ? 1 : res.erfolgreich / res.gesamt;
+      // Hintergrund-Vorladen ist kein Offline-Garant; Seiten UND Ressourcen
+      // müssen überwiegend erreichbar sein, sonst später erneut versuchen.
+      if (seitenQuote >= 0.80 && ressourcenQuote >= 0.80) {
         erfolgMerken();
       }
 

@@ -1,4 +1,5 @@
 import * as pdfjsLib from '../pdfjs/pdf.min.mjs';
+import { erstellePdfRenderer, pdfInnenBreite, pdfZoomSteuerung } from './pdf-ansicht.js';
 pdfjsLib.GlobalWorkerOptions.workerSrc = './pdfjs/pdf.worker.min.mjs';
 
 const ORDNER = 'speiseplaene/';
@@ -128,7 +129,20 @@ const bildLink     = document.getElementById('sp-bild-link');
 
 let pdfDokument   = null;
 let aktuelleSeite = 1;
-let seite1Original = null;
+let gewuenschteSeite = 1;
+let ladeGeneration = 0;
+const renderer = erstellePdfRenderer(canvas);
+const analyseCache = new WeakMap();
+const zoom = pdfZoomSteuerung(() => { if (pdfDokument) renderSeite(gewuenschteSeite).catch(zeigeRenderFehler); });
+function zeigeRenderFehler(fehler) {
+    console.error('PDF-Darstellungsfehler:', fehler);
+    const status = document.getElementById('pdf-render-status');
+    if (status) status.textContent = 'Ansicht nicht aktualisiert. Bitte erneut versuchen.';
+    if (!canvas.width || canvasWrap.hidden) {
+        fehlerEl.querySelector('p').textContent = 'Der Speiseplan konnte nicht angezeigt werden.';
+        fehlerEl.hidden = false;
+    }
+}
 
 function aktualisiereBildLink() {
     if (!bildLink || !pdfDokument || pdfDokument.numPages < 2) {
@@ -149,29 +163,23 @@ function aktualisiereBildLink() {
 }
 
 async function renderSeite(nummer) {
-    const seite = await pdfDokument.getPage(nummer);
-    const basisViewport = seite.getViewport({ scale: 1 });
-
-    const verfuegbar = Math.min(window.innerWidth - 40, 1400);
-    const skalierung = verfuegbar / basisViewport.width;
-    const viewport   = seite.getViewport({ scale: skalierung });
-
-    canvas.width  = viewport.width;
-    canvas.height = viewport.height;
-
-    await seite.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-
-    srHinweisEl.textContent = '';
-
-    if (nummer === 1 && offset === 0) {
-        seite1Original = seite;
-        try {
-            await zeichneTagesRahmen(seite);
-        } catch (fehler) {
-            console.warn('Tages-Rahmen konnte nicht gezeichnet werden (PDF wird trotzdem angezeigt):', fehler);
-        }
-    }
-
+    if (!pdfDokument) return;
+    gewuenschteSeite = nummer;
+    const ergebnis = await renderer.render(pdfDokument, nummer, {
+        breite: Math.min(pdfInnenBreite(canvasWrap), 1400),
+        zoom: zoom.faktor(),
+        zusatz: nummer === 1 && offset === 0 ? async (seite, ziel, groesse) => {
+            try { return await zeichneTagesRahmen(seite, ziel, groesse); }
+            catch (fehler) {
+                console.warn('Tages-Rahmen konnte nicht gezeichnet werden:', fehler);
+                return '';
+            }
+        } : null
+    });
+    if (!ergebnis) return;
+    const status = document.getElementById('pdf-render-status');
+    if (status) status.textContent = '';
+    srHinweisEl.textContent = ergebnis.hinweis || '';
     aktuelleSeite = nummer;
     seitenInfo.textContent = 'Seite ' + nummer + ' von ' + pdfDokument.numPages;
     btnPrev.disabled = nummer <= 1;
@@ -179,49 +187,46 @@ async function renderSeite(nummer) {
     aktualisiereBildLink();
 }
 
-async function zeichneTagesRahmen(seite) {
+async function analysiereTagesLinien(seite) {
+    if (!analyseCache.has(seite)) {
+        const job = (async () => {
+            const basis = seite.getViewport({ scale: 1 });
+            const view = seite.getViewport({ scale: 1754 / basis.width });
+            const analyse = document.createElement('canvas');
+            analyse.width = view.width;
+            analyse.height = view.height;
+            try {
+                await seite.render({ canvasContext: analyse.getContext('2d'), viewport: view }).promise;
+                return { linien: findeHorizontaleLinien(analyse), hoehe: analyse.height };
+            } finally { analyse.width = 0; analyse.height = 0; }
+        })();
+        analyseCache.set(seite, job);
+        job.catch(() => analyseCache.delete(seite));
+    }
+    return analyseCache.get(seite);
+}
+
+async function zeichneTagesRahmen(seite, ziel, groesse) {
     const tag = effektiverTag();
-    if (tag === null) return;
+    if (tag === null) return '';
     const { wochentagIndex } = tag;
-
-    const ANALYSE_BREITE = 1754;
-    const basisViewport = seite.getViewport({ scale: 1 });
-    const analyseSkala = ANALYSE_BREITE / basisViewport.width;
-    const analyseViewport = seite.getViewport({ scale: analyseSkala });
-
-    const analyseCanvas = document.createElement('canvas');
-    analyseCanvas.width = analyseViewport.width;
-    analyseCanvas.height = analyseViewport.height;
-    await seite.render({ canvasContext: analyseCanvas.getContext('2d'), viewport: analyseViewport }).promise;
-
-    const linienY = findeHorizontaleLinien(analyseCanvas);
-    if (linienY.length < 7) return;
-
-    const startY = linienY[1 + wochentagIndex];
-    const endeY  = linienY[2 + wochentagIndex];
-    if (startY === undefined || endeY === undefined) return;
-
-    const skalaFaktor = canvas.height / analyseCanvas.height;
-    const startYSkaliert = startY * skalaFaktor;
-    const endeYSkaliert  = endeY * skalaFaktor;
-
-    const ctx = canvas.getContext('2d');
-    const rand = 6;
-    ctx.save();
-    ctx.strokeStyle = '#2e7d32';
-    ctx.lineWidth = 6;
-    ctx.strokeRect(rand, startYSkaliert + rand / 2, canvas.width - rand * 2, (endeYSkaliert - startYSkaliert) - rand);
+    const { linien, hoehe } = await analysiereTagesLinien(seite);
+    if (linien.length < 7) return '';
+    const startY = linien[1 + wochentagIndex], endeY = linien[2 + wochentagIndex];
+    if (startY === undefined || endeY === undefined) return '';
+    const skala = ziel.height / hoehe;
+    const rand = Math.max(2, 6 * ziel.width / groesse.cssBreite);
+    const ctx = ziel.getContext('2d');
+    ctx.save(); ctx.strokeStyle = '#2e7d32'; ctx.lineWidth = rand;
+    const h = (endeY - startY) * skala - rand;
+    if (h > 0) ctx.strokeRect(rand, startY * skala + rand / 2, ziel.width - rand * 2, h);
     ctx.restore();
-
-    const bezeichnung = tag.label;
-    srHinweisEl.textContent =
-        bezeichnung + ': ' + WOCHENTAGE[wochentagIndex] + '. ' +
-        'Die entsprechende Zeile ist auf dem Speiseplan grün umrandet.';
+    return tag.label + ': ' + WOCHENTAGE[wochentagIndex] + '. Die entsprechende Zeile ist auf dem Speiseplan grün umrandet.';
 }
 
 function wechselSeite(richtung) {
-    const ziel = aktuelleSeite + richtung;
-    if (ziel >= 1 && ziel <= pdfDokument.numPages) renderSeite(ziel);
+    const ziel = gewuenschteSeite + richtung;
+    if (pdfDokument && ziel >= 1 && ziel <= pdfDokument.numPages) renderSeite(ziel).catch(zeigeRenderFehler);
 }
 
 btnPrev.addEventListener('click', () => wechselSeite(-1));
@@ -229,20 +234,27 @@ btnNext.addEventListener('click', () => wechselSeite(1));
 
 bildLink.addEventListener('click', () => {
     if (!pdfDokument || pdfDokument.numPages < 2) return;
-    if (aktuelleSeite !== 2) renderSeite(2);
+    if (gewuenschteSeite !== 2) renderSeite(2).catch(zeigeRenderFehler);
 });
 
 let resizeTimer;
 window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (pdfDokument) renderSeite(aktuelleSeite); }, 300);
+    resizeTimer = setTimeout(() => { if (pdfDokument) renderSeite(gewuenschteSeite).catch(zeigeRenderFehler); }, 300);
 });
 
 async function start() {
+    const generation = ++ladeGeneration;
+    renderer.abbrechen();
+    zoom.bereit(false);
+    const vorherigesDokument = pdfDokument;
+    pdfDokument = null;
+    if (vorherigesDokument) vorherigesDokument.destroy().catch(() => {});
     let stufe = 'Datei suchen';
     try {
         const pfad = await findeDatei(kandidatenFuerDatum(basisDatumFuerOffset(offset)));
 
+        if (generation !== ladeGeneration) return;
         if (!pfad) {
             ladeEl.hidden = true;
             canvasWrap.hidden = true;
@@ -256,7 +268,9 @@ async function start() {
         }
 
         stufe = 'PDF laden';
-        pdfDokument = await pdfjsLib.getDocument(pfad).promise;
+        const dokument = await pdfjsLib.getDocument({ url: pfad, disableRange: true }).promise;
+        if (generation !== ladeGeneration) { await dokument.destroy(); return; }
+        pdfDokument = dokument;
 
         ladeEl.hidden = true;
         fehlerEl.hidden = true;
@@ -266,8 +280,10 @@ async function start() {
 
         stufe = 'Seite anzeigen';
         await renderSeite(1);
+        if (generation === ladeGeneration) zoom.bereit(true);
 
     } catch (fehler) {
+        if (generation !== ladeGeneration) return;
         console.error('Fehler beim Anzeigen des Speiseplans (Schritt: ' + stufe + '):', fehler);
         ladeEl.hidden = true;
         canvasWrap.hidden = true;

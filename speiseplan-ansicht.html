@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Studjo">
 <title>Speiseplan | Studjo Terminal</title>
 <link rel="stylesheet" href="css/speiseplan-ansicht.css">
+<link rel="stylesheet" href="css/pdf-ansicht.css">
 </head>
 <body>
 
@@ -35,6 +36,13 @@
     <button type="button" id="sp-btn-next" aria-label="Nächste Seite">›</button>
   </div>
 </div>
+
+<div class="pdf-zoom-bar" role="group" aria-label="PDF vergrößern oder verkleinern">
+  <button type="button" id="pdf-zoom-minus" aria-label="Verkleinern" disabled>−</button>
+  <button type="button" id="pdf-zoom-reset" aria-label="Auf 100 Prozent zurücksetzen" disabled>100 %</button>
+  <button type="button" id="pdf-zoom-plus" aria-label="Vergrößern" disabled>+</button>
+</div>
+<div id="pdf-render-status" class="pdf-render-status" role="status" aria-live="polite"></div>
 
 <div class="sp-frame-wrap" id="sp-frame-wrap">
   <div class="sp-lade" id="sp-lade">

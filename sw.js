@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CACHE_PREFIX  = 'studjo-terminal-';
-const CACHE_VERSION = 'v47';
+const CACHE_VERSION = 'v48';
 const PRECACHE = CACHE_PREFIX + CACHE_VERSION + '-precache';
 const RUNTIME  = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 const SPEISEPLAN_CACHE = CACHE_PREFIX + CACHE_VERSION + '-speiseplaene';
@@ -67,6 +67,7 @@ const OFFLINE_DATEIEN = [
   /* CSS */
   "css/a11y.css",
   "css/speiseplan-ansicht.css",
+  "css/pdf-ansicht.css",
   "css/style-index.css",
   "css/style-news.css",
   "css/style.css",
@@ -83,6 +84,7 @@ const OFFLINE_DATEIEN = [
   "js/pflegezentrale-link.js",
   "js/script.js",
   "js/speiseplan-ansicht.js",
+  "js/pdf-ansicht.js",
   "js/speiseplan-heute.js",
   "js/ticker.js",
   "js/termine-komfort.js",
@@ -263,129 +265,129 @@ function speiseplanSignatur(daten, quellen) {
   });
 }
 
+function istRollierendesPdf(url) {
+  const basis = new URL(self.registration.scope);
+  return url.origin === basis.origin && url.pathname.startsWith(basis.pathname) &&
+    /^speiseplaene\/[^/]+\.pdf$/i.test(url.pathname.slice(basis.pathname.length));
+}
+
+function vollstaendigePdfAntwort(antwort) {
+  return Boolean(antwort && antwort.status === 200 &&
+    !antwort.headers.get('Content-Range') &&
+    !/text\/html/i.test(antwort.headers.get('Content-Type') || ''));
+}
+
+function alteSpeiseplanCaches(namen) {
+  return namen.filter(name => /^studjo-terminal-v\d+-speiseplaene$/.test(name) && name !== SPEISEPLAN_CACHE)
+    .sort((a,b) => Number(b.match(/-v(\d+)-/)[1]) - Number(a.match(/-v(\d+)-/)[1]));
+}
+
+async function fehlendeSpeiseplanUrls(cache, urls) {
+  const fehlt = await Promise.all(urls.map(async url =>
+    vollstaendigePdfAntwort(await cache.match(url)) ? null : url));
+  return fehlt.filter(Boolean);
+}
+
+// Meta und tatsächliche Cache-Einträge müssen übereinstimmen, z.B. auch nach
+// einer Speicherverdrängung durch den Browser.
+async function speiseplanCacheVollstaendig() {
+  const cache = await caches.open(SPEISEPLAN_CACHE);
+  const meta = await cache.match(absolut(SPEISEPLAN_META_PFAD));
+  if (!meta) return false;
+  try {
+    const daten = JSON.parse(await meta.text());
+    if (!Array.isArray(daten.quellen) || !daten.quellen.length ||
+        !daten.quellen.every(pfad => istRollierendesPdf(new URL(pfad, self.registration.scope)))) return false;
+    return (await fehlendeSpeiseplanUrls(cache, daten.quellen.map(absolut))).length === 0;
+  } catch (e) { return false; }
+}
+
+async function alteSpeiseplanCachesBereinigen() {
+  // Niemals einen brauchbaren Altbestand löschen, solange der neue Satz
+  // nicht vollständig ist. Nur aktive Worker rufen diese Funktion auf.
+  if (!(await speiseplanCacheVollstaendig())) return;
+  await Promise.all(alteSpeiseplanCaches(await caches.keys()).map(name => caches.delete(name)));
+}
+
 async function speiseplanPdfsAusDatenSynchronisieren(daten) {
   const quellen = speiseplanQuellenAusDaten(daten);
-
   if (!quellen.length) {
-    console.warn(
-      '[Studjo SW] Keine Speiseplan-PDFs in',
-      SPEISEPLAN_KURZ_PFAD,
-      'referenziert.'
-    );
-    return;
+    console.warn('[Studjo SW] Keine Speiseplan-PDFs in', SPEISEPLAN_KURZ_PFAD, 'referenziert.');
+    return false;
   }
 
   const cache = await caches.open(SPEISEPLAN_CACHE);
   const metaUrl = absolut(SPEISEPLAN_META_PFAD);
   const signatur = speiseplanSignatur(daten, quellen);
   const metaTreffer = await cache.match(metaUrl);
-
+  let gleich = false;
   if (metaTreffer) {
-    try {
-      const alt = await metaTreffer.text();
-      if (alt === signatur) {
-        /* JSON unverändert: kein erneutes Herunterladen großer PDFs nötig. */
-        return;
-      }
-    } catch (e) {}
+    try { gleich = await metaTreffer.text() === signatur; } catch (e) {}
   }
+  const sollUrls = quellen.map(absolut);
+  // Bei identischem Stand nur evtl. fehlende Einzeldateien nachladen.
+  const nachladen = gleich ? await fehlendeSpeiseplanUrls(cache, sollUrls) : sollUrls;
+  // Ein alter Metadatensatz darf nicht als vollständig gelten, wenn ein neuer
+  // Satz gerade versucht wird. Alte PDF-Inhalte bleiben als Fallback erhalten.
+  if (!gleich) await cache.delete(metaUrl);
 
-  const sollUrls = new Set(quellen.map(absolut));
   const fehler = [];
   let naechsterIndex = 0;
-  const parallel = Math.min(3, quellen.length);
-
   async function arbeiter() {
     while (true) {
       const index = naechsterIndex++;
-      if (index >= quellen.length) return;
-
-      const pfad = quellen[index];
-      const url = absolut(pfad);
-
+      if (index >= nachladen.length) return;
+      const url = nachladen[index];
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
       try {
-        const antwort = await fetch(url, { cache: 'reload' });
-
-        if (!antwort.ok) {
-          throw new Error('HTTP ' + antwort.status);
-        }
-
+        const antwort = await fetch(url, { cache: 'reload', signal: controller.signal });
+        if (!vollstaendigePdfAntwort(antwort)) throw new Error('Unvollständige PDF-Antwort: ' + antwort.status);
         await cache.put(url, antwort.clone());
-
       } catch (fehlerObjekt) {
-        fehler.push({ pfad, fehler: fehlerObjekt });
-        console.warn(
-          '[Studjo SW] Speiseplan-PDF nicht aktualisiert:',
-          pfad,
-          fehlerObjekt
-        );
-      }
+        fehler.push(url);
+        console.warn('[Studjo SW] Speiseplan-PDF nicht aktualisiert:', url, fehlerObjekt);
+      } finally { clearTimeout(timer); }
     }
   }
+  await Promise.all(Array.from({ length: Math.min(3, nachladen.length) }, () => arbeiter()));
 
-  await Promise.all(
-    Array.from({ length: parallel }, () => arbeiter())
-  );
-
-  if (fehler.length) {
-    /* Wichtig: Alte, bereits funktionierende PDF-Caches bleiben erhalten.
-       Ein temporärer PDF-Fehler darf den Service Worker nicht unbrauchbar machen. */
-    throw new Error(
-      'Speiseplan-PDF-Synchronisierung unvollständig: ' +
-      fehler.length + ' Datei(en).'
-    );
+  if (fehler.length || (await fehlendeSpeiseplanUrls(cache, sollUrls)).length) {
+    throw new Error('Speiseplan-PDF-Synchronisierung unvollständig.');
   }
 
-  /* Erst nach vollständig erfolgreicher Synchronisierung alte Wochen entfernen. */
-  const vorhandene = await cache.keys();
-
-  await Promise.all(
-    vorhandene
-      .filter(request => {
-        if (request.url === metaUrl) return false;
-        return !sollUrls.has(request.url);
-      })
-      .map(request => cache.delete(request))
-  );
-
-  await cache.put(
-    metaUrl,
-    new Response(signatur, {
-      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-    })
-  );
-
-  console.info(
-    '[Studjo SW] Speiseplan-PDFs synchronisiert:',
-    quellen.length
-  );
+  // Erst nach vollständigem Erfolg alte Wochen aus dem neuen Satz entfernen.
+  const soll = new Set(sollUrls);
+  await Promise.all((await cache.keys()).filter(request =>
+    request.url !== metaUrl && !soll.has(request.url)).map(request => cache.delete(request)));
+  await cache.put(metaUrl, new Response(signatur, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  }));
+  console.info('[Studjo SW] Speiseplan-PDFs vollständig:', sollUrls.length, 'nachgeladen:', nachladen.length);
+  return true;
 }
 
-async function speiseplanPdfsSynchronisieren() {
-  let antwort = null;
-
-  try {
-    const online = await fetch(
-      absolut(SPEISEPLAN_KURZ_PFAD),
-      { cache: 'reload' }
-    );
-
-    if (online.ok) antwort = online;
-  } catch (e) {}
-
-  if (!antwort) {
-    antwort = await ausCache(
-      new Request(absolut(SPEISEPLAN_KURZ_PFAD)),
-      true
-    );
-  }
-
-  if (!antwort) return;
-
-  const daten = await antwort.clone().json();
-  await speiseplanPdfsAusDatenSynchronisieren(daten);
+let speiseplanSyncLaeuft = null;
+function speiseplanPdfsSynchronisieren(aktiv = false) {
+  if (speiseplanSyncLaeuft) return speiseplanSyncLaeuft;
+  speiseplanSyncLaeuft = (async () => {
+    let antwort = null;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const online = await fetch(absolut(SPEISEPLAN_KURZ_PFAD), { cache: 'reload', signal: controller.signal });
+      if (online.ok) antwort = online;
+    } catch (e) {} finally { clearTimeout(timer); }
+    if (!antwort) antwort = await ausCache(new Request(absolut(SPEISEPLAN_KURZ_PFAD)), true);
+    if (!antwort) return false;
+    const ok = await speiseplanPdfsAusDatenSynchronisieren(await antwort.clone().json());
+    // Installieren kann parallel zum noch aktiven Vorgänger laufen. Erst
+    // nach Aktivierung bzw. bei aktiven Abrufen alte Versions-PDFs räumen.
+    if (ok && aktiv) await alteSpeiseplanCachesBereinigen();
+    return ok;
+  })().finally(() => { speiseplanSyncLaeuft = null; });
+  return speiseplanSyncLaeuft;
 }
-
 
 async function offlineDateienLaden() {
   const cache = await caches.open(PRECACHE);
@@ -461,20 +463,17 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(namen => Promise.all(
-        namen
-          .filter(name =>
-            name.startsWith(CACHE_PREFIX) &&
-            name !== PRECACHE &&
-            name !== RUNTIME &&
-            name !== SPEISEPLAN_CACHE
-          )
-          .map(name => caches.delete(name))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const namen = await caches.keys();
+    const pdfAlt = new Set(alteSpeiseplanCaches(namen));
+    // Erst alten Kern-/Runtime-Cache räumen, den alten PDF-Satz ggf. behalten.
+    await Promise.all(namen.filter(name =>
+      name.startsWith(CACHE_PREFIX) && name !== PRECACHE && name !== RUNTIME &&
+      name !== SPEISEPLAN_CACHE && !pdfAlt.has(name)).map(name => caches.delete(name)));
+    try { await alteSpeiseplanCachesBereinigen(); }
+    catch (e) { console.warn('[Studjo SW] Alter PDF-Satz bleibt erhalten:', e); }
+    await self.clients.claim();
+  })());
 });
 
 function minimaleOfflineAntwort() {
@@ -488,7 +487,7 @@ function minimaleOfflineAntwort() {
     '<h1 style="color:#b61f29;font-size:1.6rem">Kein Internet gerade</h1>' +
     '<p style="font-size:1.1rem">Diese Seite ist gerade nicht gespeichert.<br>' +
     'Bitte versuche es später noch einmal.<br><br>' +
-    'ConSense und LearningApps brauchen Internet.</p>' +
+    'ConSense und LearningApps brauchen Internet. Lernspiele müssen zuerst online geöffnet werden.</p>' +
     '<button onclick="location.reload()" style="font-size:1.1rem;font-weight:800;' +
     'color:#fff;background:#b61f29;border:0;border-radius:999px;' +
     'padding:14px 32px">Noch einmal versuchen</button>' +
@@ -501,18 +500,25 @@ function minimaleOfflineAntwort() {
 }
 
 async function ausCache(request, ignoreSearch = false) {
-  /* Runtime zuerst: Dort liegen frisch im Hintergrund aktualisierte Dateien.
-     Der Precache bleibt die verlässliche Offline-Grundlage. */
+  const url = new URL(request.url);
+  // Rollierende PDFs ausschließlich aus vollständigen PDF-Antworten bedienen.
+  // Bei einem unvollständigen Versionswechsel stehen ältere Sätze bereit.
+  if (istRollierendesPdf(url)) {
+    const namen = [SPEISEPLAN_CACHE, ...alteSpeiseplanCaches(await caches.keys())];
+    for (const name of namen) {
+      const cache = await caches.open(name);
+      const antwort = await cache.match(request, { ignoreSearch: true });
+      if (vollstaendigePdfAntwort(antwort)) return antwort;
+    }
+  }
   const runtime = await caches.open(RUNTIME);
   const runtimeTreffer = await runtime.match(request, { ignoreSearch });
-  if (runtimeTreffer) return runtimeTreffer;
+  if (runtimeTreffer && (!/\.pdf$/i.test(url.pathname) || vollstaendigePdfAntwort(runtimeTreffer))) return runtimeTreffer;
 
   const precache = await caches.open(PRECACHE);
   const precacheTreffer = await precache.match(request, { ignoreSearch });
-  if (precacheTreffer) return precacheTreffer;
-
-  const speiseplaene = await caches.open(SPEISEPLAN_CACHE);
-  return speiseplaene.match(request, { ignoreSearch });
+  if (precacheTreffer && (!/\.pdf$/i.test(url.pathname) || vollstaendigePdfAntwort(precacheTreffer))) return precacheTreffer;
+  return undefined;
 }
 
 function cacheSchluessel(request, ignoreSearch = false) {
@@ -534,14 +540,25 @@ async function offlineFallback() {
   return offline || minimaleOfflineAntwort();
 }
 
+async function antwortSpeichern(name, request, antwort, ignoreSearch = false) {
+  // Speicherprobleme dürfen eine erfolgreich geladene Online-Antwort nicht
+  // in einen Offline-Fehler verwandeln. Teil-PDFs (HTTP 206) nie cachen.
+  if (!antwort?.ok || antwort.status === 206 ||
+      (/\.pdf$/i.test(new URL(request.url).pathname) && !vollstaendigePdfAntwort(antwort))) return;
+  try {
+    const cache = await caches.open(name);
+    await cache.put(cacheSchluessel(request, ignoreSearch), antwort.clone());
+  } catch (fehler) {
+    console.warn('[Studjo SW] Antwort konnte nicht gespeichert werden:', request.url, fehler);
+  }
+}
+
 async function fetchUndSpeichern(request) {
   const antwort = await fetch(request);
-
-  if (antwort && antwort.ok) {
-    const cache = await caches.open(RUNTIME);
-    await cache.put(request, antwort.clone());
-  }
-
+  const url = new URL(request.url);
+  // HTML ist auf GitHub Pages statisch; Query-Parameter sind App-Navigation,
+  // kein unterschiedlicher HTML-Inhalt. Nicht bei beliebigen Assets kürzen.
+  await antwortSpeichern(RUNTIME, request, antwort, /\.html$/i.test(url.pathname));
   return antwort;
 }
 
@@ -549,35 +566,25 @@ async function netzwerkZuerst(
   request,
   timeoutMs,
   ignoreSearch = false,
-  htmlFallback = false
+  htmlFallback = false,
+  cacheName = RUNTIME
 ) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-
   try {
     const antwort = await fetch(request, { signal: controller.signal });
     clearTimeout(timer);
-
     if (antwort && antwort.ok) {
-      const cache = await caches.open(RUNTIME);
-      await cache.put(
-        cacheSchluessel(request, ignoreSearch),
-        antwort.clone()
-      );
+      await antwortSpeichern(cacheName, request, antwort, ignoreSearch);
       return antwort;
     }
-
     const cacheTreffer = await ausCache(request, ignoreSearch);
     if (cacheTreffer) return cacheTreffer;
-
     return antwort;
-
   } catch (fehler) {
     clearTimeout(timer);
-
     const cacheTreffer = await ausCache(request, ignoreSearch);
     if (cacheTreffer) return cacheTreffer;
-
     if (htmlFallback) return offlineFallback();
     return Response.error();
   }
@@ -625,6 +632,8 @@ function istDynamischeNavigation(url) {
   return [
     basis + 'verhaltenbeikonflikten.html',
     basis + 'bildungsangebote.html',
+    basis + 'speiseplan-ansicht.html',
+    basis + 'bistropdf.html',
     basis + 'spiele/grenzen-kompass.html',
     basis + 'spiele/gewaltspirale.html',
     basis + 'spiele/ausmass-haeufigkeit.html',
@@ -653,6 +662,8 @@ function istStartseitenKernDatei(url) {
     basis + 'js/offline.js',
     basis + 'js/pflegezentrale-link.js',
     basis + 'js/speiseplan-ansicht.js',
+    basis + 'js/pdf-ansicht.js',
+    basis + 'css/pdf-ansicht.css',
     basis + 'css/speiseplan-ansicht.css',
     basis + 'css/style-index.css',
     basis + 'css/a11y.css'
@@ -661,24 +672,21 @@ function istStartseitenKernDatei(url) {
 
 
 async function headNetzwerkOderCache(request) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  let online = null;
   try {
-    const online = await fetch(request);
+    online = await fetch(request, { signal: controller.signal });
 
-    /* Ein echter HTTP-Fehler (z. B. 404) soll online nicht durch eine
-       eventuell ältere Cache-Datei verdeckt werden. */
-    if (online) return online;
-
+    /* 404/410 und sonstige dauerhafte Client-Fehler nicht verdecken.
+       Bei vorübergehenden Serverfehlern oder Offline darf ein vorhandenes
+       vollständiges PDF weiterhin verwendet werden. */
+    if (online && online.status < 500 && online.status !== 429) return online;
   } catch (fehler) {
     /* Offline: im Cache nach der zugehörigen GET-Datei suchen. */
-  }
+  } finally { clearTimeout(timer); }
 
-  const cacheTreffer = await caches.match(
-    request,
-    {
-      ignoreSearch: true,
-      ignoreMethod: true
-    }
-  );
+  const cacheTreffer = await ausCache(new Request(request.url, { method: 'GET' }), true);
 
   if (cacheTreffer) {
     return new Response(
@@ -691,7 +699,7 @@ async function headNetzwerkOderCache(request) {
     );
   }
 
-  return new Response(null, { status: 404, statusText: 'Offline – nicht gespeichert' });
+  return online || new Response(null, { status: 404, statusText: 'Offline – nicht gespeichert' });
 }
 
 self.addEventListener('fetch', event => {
@@ -721,8 +729,13 @@ self.addEventListener('fetch', event => {
         status: 403, headers: {'Content-Type':'text/plain; charset=utf-8'}
       }));
     } else {
-      event.respondWith(netzwerkZuerst(request, 9000, true, false));
+      event.respondWith(netzwerkZuerst(request, 9000, true, true));
     }
+    return;
+  }
+
+  if (istRollierendesPdf(url)) {
+    event.respondWith(netzwerkZuerst(request, 5000, true, false, SPEISEPLAN_CACHE));
     return;
   }
 
@@ -774,7 +787,7 @@ self.addEventListener('fetch', event => {
     /* Die kleine JSON-Datei ist die Quelle der Wahrheit für die rollierenden
        Speiseplan-PDFs. Nur wenn ihre Signatur wechselt, werden PDFs neu geladen. */
     event.waitUntil(
-      speiseplanPdfsSynchronisieren()
+      speiseplanPdfsSynchronisieren(true)
         .catch(fehler => {
           console.warn(
             '[Studjo SW] Speiseplan-PDFs konnten nicht vollständig synchronisiert werden:',
