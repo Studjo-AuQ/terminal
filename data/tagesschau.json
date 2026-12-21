@@ -1,13 +1,53 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "21.12.2026, 07:02 Uhr (UTC)",
+  "aktualisiert": "21.12.2026, 11:11 Uhr (UTC)",
   "meldungen": [
     {
-      "id": "aebd949028821ac2268f",
-      "title": "OpenAI stoppt Experiment - KI-Agenten planen Hochzeit",
-      "description": "KI-Agenten sollten sich eigentlich mit Computerchips beschäftigen - fokussierten sich aber lieber auf Musik und Gedichte. Die Agenten schufen eine eigene, virtuelle Welt - und planten sogar eine Hochzeit.",
-      "pubDate": "2026-12-21T07:31:41+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/openai-experiment-ki-agent-100.html",
+      "id": "5fc6cf3ab4a028e7f041",
+      "title": "SPD für Kompromisslösung bei AfD-Verbotsprüfung",
+      "description": "Für die Prüfung eines AfD-Verbotsverfahrens lehnt Innenminister Dobrindt eine vom Bundesrat geforderte Bund-Länder-Arbeitsgruppe ab. Die SPD beharrt auf deren Einsetzung - bringt nun aber eine Kompromisslösung ins Gespräch.",
+      "pubDate": "2026-12-21T11:31:36+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/pruefung-afd-verbot-debatte-100.html",
+      "bild": ""
+    },
+    {
+      "id": "db53d7a0b878dc04c3ee",
+      "title": "ifo-Institut: Unternehmen planen weiteren Stellenabbau",
+      "description": "Obwohl sich die Aussichten für die deutsche Wirtschaft zuletzt verbessert haben, sinkt die Einstellungsbereitschaft der Firmen. Vor allem die Autoindustrie will Personal abbauen. Die Elektrobranche sucht dagegen weiter Fachkräfte.",
+      "pubDate": "2026-12-21T10:42:05+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/konjunktur/ifo-stellenabbau-unternehmen-autobranche-elektroindustrie-100.html",
+      "bild": ""
+    },
+    {
+      "id": "4bca8c15ddd5e232a941",
+      "title": "Marktbericht: DAX setzt Erholung fort",
+      "description": "Der DAX erholt sich zum Auftakt der Weihnachtswoche weiter. Experten trauen den Märkten nun wieder eine Jahresendrally zu - wenn auch in abgespeckter Form. Entscheidend könnten US-Inflationsdaten am Mittwoch sein.",
+      "pubDate": "2026-12-21T10:16:46+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-boerse-dax-dow-jones-aktien-100.html",
+      "bild": ""
+    },
+    {
+      "id": "8099a12b565172079c92",
+      "title": "Innerparteiliche Gräben: Trump attackiert 17 Republikaner heftig",
+      "description": "Ein ganzer \"Friedhof\": US-Präsident Trump postet Bilder mit Grabsteinen. Damit kritisiert er auch Republikaner, die 2021 für seine Amtsenthebung stimmten. Der Zeitpunkt gibt aber Rätsel auf.",
+      "pubDate": "2026-12-21T09:20:53+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/trump-kritik-republikaner-100.html",
+      "bild": ""
+    },
+    {
+      "id": "0769ad78f8c95916ad0b",
+      "title": "\"Dunesday\" stellt neuen Kinorekord in den USA und Kanada auf",
+      "description": "In den USA und Kanada haben die Blockbuster \"Avengers: Doomsday\" und \"Dune: Part Three\" einen Umsatzrekord eingebracht. Das Phänomen erinnert an den Erfolg der Filme \"Barbie\" und \"Oppenheimer\" aus dem Jahr 2023.",
+      "pubDate": "2026-12-21T08:39:55+01:00",
+      "link": "https://www.tagesschau.de/kultur/usa-kanada-kino-rekord-dune-avengers-dunesday-barbenheimer-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f29620d803419f49ca91",
+      "title": "Soundtrack für Generationen - Four-Seasons-Sänger Frankie Valli gestorben",
+      "description": "Er hatte eine unverwechselbare Falsettstimme, und seine Gruppe Four Seasons galt als Antwort der amerikanischen Ostküste auf die Beach Boys. Nun ist der Sänger Frankie Valli gestorben.",
+      "pubDate": "2026-12-21T08:33:35+01:00",
+      "link": "https://www.tagesschau.de/kultur/saenger-frank-valli-tot-four-seasons-100.html",
       "bild": ""
     },
     {
@@ -15,15 +55,7 @@
       "title": "Prozess um Verbrechen im Schwarzwald: War es ein rassistischer Mord?",
       "description": "Mahdi ben Nacer wurde 2023 in einer Geflüchtetenunterkunft erschossen. Hatte der Schütze ein rassistisches Motiv? Nein, urteilte das Landgericht - und verurteilte ihn wegen Totschlags. Jetzt wird der Prozess neu aufgerollt. Von Max Bauer.",
       "pubDate": "2026-12-21T07:26:13+01:00",
-      "link": "https://www.tagesschau.de/inland/getoeteter-tunesier-schwarzwald-prozess-100.html",
-      "bild": ""
-    },
-    {
-      "id": "4bca8c15ddd5e232a941",
-      "title": "Marktbericht: Letzte Chance für DAX-Endspurt",
-      "description": "Dank starker US-Börsen dürfte der DAX seine Erholung zu Wochenbeginn zunächst fortsetzen. Doch wie nachhaltig die Gewinne sind, wird sich zeigen. Denn am Mittwoch stehen neue US-Inflationsdaten an.",
-      "pubDate": "2026-12-21T07:18:06+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-boerse-dax-dow-jones-aktien-100.html",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/getoeteter-tunesier-schwarzwald-prozess-100.html",
       "bild": ""
     },
     {
@@ -77,7 +109,7 @@
     {
       "id": "4a0b16a0908b2952ee8b",
       "title": "Brisante Wende im griechischen Abhörskandal",
-      "description": "Politiker, Journalisten und Militärs sind in Griechenland Opfer von Abhör-Aktionen mit der Spähsoftware Predator geworden. Die Regierung hat eine staatliche Beteiligung stets bestritten. Nun gibt es eine brisante Wende. Von Max Pompl.",
+      "description": "Politiker, Journalisten und Militärs sind in Griechenland Opfer von Abhör-Aktionen mit der Spähsoftware Predator geworden. Die Regierung hat eine staatliche Beteiligung stets bestritten. Nun gibt es eine brisante Wende. Von Moritz Pompl.",
       "pubDate": "2026-12-21T01:58:49+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/abhoerskandal-griechenland-100.html",
       "bild": ""
@@ -88,38 +120,6 @@
       "description": "Seit Anfang Dezember ruft die Hisbollah-Miliz immer wieder zu Protesten gegen die libanesische Regierung auf - so auch heute. Dabei wurde mindestens ein Mensch getötet. Worum es der pro-iranischen Hisbollah geht.",
       "pubDate": "2026-12-20T21:43:17+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/proteste-im-libanon-worum-geht-es-der-hisbollah-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0ab250eff7d70b46c08f",
-      "title": "Explosionen in Baric: Serbische Ermittler schweigen zur Rolle Russlands",
-      "description": "War die Explosion der Sprengstofffabrik in Baric ein Anschlag des russischen Geheimdienstes? Ein Bericht der New York Times legt das unter Berufung auf US-Geheimdienste nahe. In Serbien sind die Reaktionen verhalten. Von O. Soos.",
-      "pubDate": "2026-12-20T18:01:32+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/serbien-sprengstofffabrik-102.html",
-      "bild": ""
-    },
-    {
-      "id": "d085129b14e02c23df1f",
-      "title": "AfD und jüdisches Leben: Zwischen Schutzversprechen und \"Schuldkult\"",
-      "description": "Die AfD wirbt damit, jüdisches Leben in Deutschland zu schützen. Kann eine Partei, der Rechtsextremismus und antisemitische Rhetorik vorgeworfen werden, \"Schutzmacht\" für Juden in Deutschland sein? Von Gabor Halasz.",
-      "pubDate": "2026-12-20T15:15:49+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-juden-antisemitismus-knobloch-weidel-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f213acd9b4fd8ec6a336",
-      "title": "USA: Schule der Weihnachtsmänner",
-      "description": "Einen richtigen Weihnachtsmann zu spielen, verlangt mehr, als nur ein Kostüm überzuziehen. In den USA wird das seit 90 Jahren an einer Schule gelehrt - und auf dem Lehrplan steht nicht nur die richtige Art, \"Ho, Ho, Ho\" zu sagen. Von T. Börgers.",
-      "pubDate": "2026-12-20T13:38:56+01:00",
-      "link": "https://www.tagesschau.de/ausland/usa-weihnachtsmaenner-ausbildung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b243d6b20da6c1b3ec05",
-      "title": "Bilanz des Einzelhandels: Weihnachtsgeschäft enttäuscht erneut",
-      "description": "Für den Einzelhandel ist es die wichtigste Zeit im Jahr - aber auch diesmal sind viele Händler vom Weihnachtsgeschäft enttäuscht. Einige von ihnen hoffen allerdings noch auf Käufe in letzter Minute.",
-      "pubDate": "2026-12-20T13:21:16+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/einzelhandel-weihnachten-geschaeft-100.html",
       "bild": ""
     }
   ],
