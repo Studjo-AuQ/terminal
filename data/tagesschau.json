@@ -1,7 +1,47 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "21.12.2026, 17:06 Uhr (UTC)",
+  "aktualisiert": "21.12.2026, 23:45 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "3466081d2bc6502b95d1",
+      "title": "UN-Sicherheitsrat nominiert Pollard als vorläufige Generalsekretärin",
+      "description": "Monatelang haben die Staaten im UN-Sicherheitsrat versucht, sich auf einen neuen Generalsekretär zu einigen. Nun gibt es eine Übergangslösung. Die langjährige UN-Diplomatin Pollard soll das Amt ab Januar für zwei Monate übernehmen.",
+      "pubDate": "2026-12-21T22:55:27+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/vorlaeufige-un-generalsekretaerin-nominiert-100.html",
+      "bild": ""
+    },
+    {
+      "id": "614e1d936187b68b3d54",
+      "title": "Nach der Explosion in einer Sprengstofffabrik ist Serbien in der Zwickmühle",
+      "description": "Nach der verheerenden Explosion in einer serbischen Sprengstofffabrik und Hinweisen auf eine mögliche russische Beteiligung, verhält sich die serbische Regierung auffallend ruhig. Das hat nicht nur wirtschaftliche Gründe. Von Oliver Soos.",
+      "pubDate": "2026-12-21T21:51:23+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-sprengstofffabrik-100.html",
+      "bild": ""
+    },
+    {
+      "id": "01d85ad3292510abb217",
+      "title": "Weihnachten in Gaza zwischen Krieg, Trauer und Zerstörung",
+      "description": "Trotz Verlust, Zerstörung und Vertreibung feiern Christen in Gaza Weihnachten. Der Besuch des höchsten Vertreters der katholischen Kirche im Heiligen Land macht vielen Hoffnung - auch wenn der Krieg allgegenwärtig ist. Von Julio Segador.",
+      "pubDate": "2026-12-21T20:20:02+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/gaza-weihnachten-102.html",
+      "bild": ""
+    },
+    {
+      "id": "4bca8c15ddd5e232a941",
+      "title": "Marktbericht: Klares Plus zum Wochenstart",
+      "description": "Pünktlich zur Weihnachtswoche hat der Wind an der Börse wieder gedreht. Der DAX verbuchte seinen dritten Gewinntag in Folge. Auch Nachrichten deutscher Unternehmen weckten neue KI-Fantasie.",
+      "pubDate": "2026-12-21T18:33:03+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-boerse-dax-dow-jones-aktien-100.html",
+      "bild": ""
+    },
+    {
+      "id": "206d2d518f9fc25e62fc",
+      "title": "Kosten für Pflegeheime deutlich gestiegen",
+      "description": "Etwa 800.000 Menschen in Deutschland leben in Pflegeheimen. Nur einen Teil der Kosten für ihre Versorgung übernimmt die Pflegeversicherung, den Rest zahlen sie selbst. Dieser Eigenanteil ist zuletzt deutlich gestiegen.",
+      "pubDate": "2026-12-21T18:26:02+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/pflegeheim-kosten-anstieg-100.html",
+      "bild": ""
+    },
     {
       "id": "7dbb9801d28cfe29f506",
       "title": "Prüfung von AfD-Verbot: Dobrindt bremst Länderinitiative aus - und jetzt?",
@@ -80,46 +120,6 @@
       "description": "Für die Prüfung eines AfD-Verbotsverfahrens lehnt Innenminister Dobrindt eine vom Bundesrat geforderte Bund-Länder-Arbeitsgruppe ab. Die SPD beharrt auf deren Einsetzung - bringt nun aber eine Kompromisslösung ins Gespräch.",
       "pubDate": "2026-12-21T12:40:50+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/pruefung-afd-verbot-debatte-100.html",
-      "bild": ""
-    },
-    {
-      "id": "db53d7a0b878dc04c3ee",
-      "title": "ifo-Institut: Unternehmen planen weiteren Stellenabbau",
-      "description": "Obwohl sich die Aussichten für die deutsche Wirtschaft zuletzt verbessert haben, sinkt die Einstellungsbereitschaft der Firmen. Vor allem die Autoindustrie will Personal abbauen. Die Elektrobranche sucht dagegen weiter Fachkräfte.",
-      "pubDate": "2026-12-21T10:42:05+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/konjunktur/ifo-stellenabbau-unternehmen-autobranche-elektroindustrie-100.html",
-      "bild": ""
-    },
-    {
-      "id": "4bca8c15ddd5e232a941",
-      "title": "Marktbericht: DAX setzt Erholung fort",
-      "description": "Der DAX erholt sich zum Auftakt der Weihnachtswoche weiter. Experten trauen den Märkten nun wieder eine Jahresendrally zu - wenn auch in abgespeckter Form. Entscheidend könnten US-Inflationsdaten am Mittwoch sein.",
-      "pubDate": "2026-12-21T10:16:46+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-boerse-dax-dow-jones-aktien-100.html",
-      "bild": ""
-    },
-    {
-      "id": "8099a12b565172079c92",
-      "title": "Innerparteiliche Gräben: Trump attackiert 17 Republikaner heftig",
-      "description": "Ein ganzer \"Friedhof\": US-Präsident Trump postet Bilder mit Grabsteinen. Damit kritisiert er auch Republikaner, die 2021 für seine Amtsenthebung stimmten. Der Zeitpunkt gibt aber Rätsel auf.",
-      "pubDate": "2026-12-21T09:20:53+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/trump-kritik-republikaner-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0769ad78f8c95916ad0b",
-      "title": "\"Dunesday\" stellt neuen Kinorekord in den USA und Kanada auf",
-      "description": "In den USA und Kanada haben die Blockbuster \"Avengers: Doomsday\" und \"Dune: Part Three\" einen Umsatzrekord eingebracht. Das Phänomen erinnert an den Erfolg der Filme \"Barbie\" und \"Oppenheimer\" aus dem Jahr 2023.",
-      "pubDate": "2026-12-21T08:39:55+01:00",
-      "link": "https://www.tagesschau.de/kultur/usa-kanada-kino-rekord-dune-avengers-dunesday-barbenheimer-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f29620d803419f49ca91",
-      "title": "Soundtrack für Generationen - Four-Seasons-Sänger Frankie Valli gestorben",
-      "description": "Er hatte eine unverwechselbare Falsettstimme, und seine Gruppe Four Seasons galt als Antwort der amerikanischen Ostküste auf die Beach Boys. Nun ist der Sänger Frankie Valli gestorben.",
-      "pubDate": "2026-12-21T08:33:35+01:00",
-      "link": "https://www.tagesschau.de/kultur/saenger-frank-valli-tot-four-seasons-100.html",
       "bild": ""
     }
   ],
