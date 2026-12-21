@@ -1,46 +1,76 @@
 # AGENTS.md – Studjo Terminal
 
-## Projekt
-GitHub-Pages-PWA „Terminal“ für Studjo | Arbeit und Qualifizierung.
+Stand: 21.12.2026
 
-## Arbeitsregeln
-- Vor jeder Änderung immer die aktuelle Datei aus dem Repository lesen.
+## Projekt
+Öffentliche, installierbare GitHub-Pages-PWA „Terminal“ für Studjo | Arbeit und Qualifizierung. Zielgruppe: Werkstattbeschäftigte (MAmWV).
+Repository: https://github.com/Studjo-AuQ/terminal
+Produktiv: https://studjo-auq.github.io/terminal/
+
+## Arbeitsregeln und Freigabe
+- Vor jeder Änderung AGENTS.md und die aktuellen betroffenen Repository-Dateien lesen. Historische Anhänge nicht ungeprüft verwenden.
 - Bestehende Dateinamen, Funktionen und Layouts erhalten, sofern die Aufgabe nichts anderes verlangt.
-- Keine unnötigen Ordner, Umstrukturierungen oder Refactorings.
+- Keine unnötigen Ordner, Umstrukturierungen, Frameworks, Refactorings oder sachfremden Design- und Funktionsänderungen.
 - Bilder/Icons nach `/img`, JSON nach `/data`, JavaScript nach `/js`, CSS nach `/css`.
-- Mobile Nutzung hat hohe Priorität, besonders Android/Chrome.
-- Bei PWA-Änderungen immer Manifest, Service Worker, Offline-Verhalten und Browser-Cache mitprüfen.
-- Bei mehreren zusammengehörigen Änderungen alle betroffenen Dateien und Abhängigkeiten prüfen.
-- JavaScript-Syntax, JSON und relevante GitHub-Actions-Logik vor Abschluss testen.
-- Keine unrelated Design- oder Funktionsänderungen.
+- Umfang, Risiken und Abhängigkeiten klären; nach Freigabe auf separatem Branch arbeiten, testen und Pull Request vorlegen.
+- Keine Änderungen an main, kein Merge und keine Veröffentlichung ohne ausdrückliche Freigabe.
+- GitHub-Verbindung bevorzugen; bei komplexen Aufgaben ggf. Codex. Keine Desktop-Installation voraussetzen. Bei fehlendem Schreibzugriff vollständige Austauschdateien als ZIP mit Upload-Anleitung liefern.
+
+## Gestaltung und Bedienung
+- Studjo-Design mit roten Elementen, einheitlichen Kopfzeilen, Zurück-Pillenbutton, Info-Popups und Emoji-Stil erhalten.
+- Du-Ansprache, kurze verständliche Texte, klare Symbole, große Touchflächen; Zustände nicht ausschließlich durch Farbe vermitteln.
+- Vorlesen und gelbe abschnittsweise Hervorhebung erhalten, soweit vorhanden.
+- Android/Chrome (Pixel), Windows Edge/Firefox, Tastaturbedienung und Screenreader berücksichtigen.
 
 ## Service Worker / Offline
-- Der stabile App-Kern darf strikt precached werden.
-- Rollierende Speiseplan-PDFs niemals wieder manuell nach Kalenderwochen in `OFFLINE_DATEIEN` eintragen.
-- Speiseplan-PDFs werden dynamisch aus `data/speiseplan-kurz.json` synchronisiert.
+- Bei PWA-Änderungen Manifest, Service Worker, Offline-Verhalten und Browser-Cache prüfen.
+- Stabilen lokalen App-Kern vorladen; neue lokale Abhängigkeiten in die Offline-Liste aufnehmen.
+- Rollierende Speiseplan-PDFs niemals manuell nach Kalenderwochen in `OFFLINE_DATEIEN` eintragen.
+- Speiseplan-PDFs dynamisch aus `data/speiseplan-kurz.json` synchronisieren.
 - Änderungen an `sw.js` erfordern eine neue `CACHE_VERSION`.
-- Network-first wird für häufig aktualisierte Startseiten-/Nachrichtenlogik verwendet; Cache bleibt Offline-Fallback.
+- Network-first für häufig aktualisierte Inhalte; Cache bleibt Offline-Fallback. Veraltete Wetter- und Nachrichtendaten nicht als frisch ausgeben.
+- Externe Dienste wie ConSense und LearningApps benötigen Internet. Offline- und Update-Verhalten auf Android berücksichtigen.
 
 ## Tageskarte „Heute bei Studjo …“
-- Maximal drei Inhalte.
-- Schulferien dort grundsätzlich ignorieren.
-- Schließungen, Feiertage und Brückentage sind geschützt und nicht verdrängbar.
-- Mittagessen: bis 13:14 aktueller Tag; ab 13:15 Montag–Donnerstag Folgetag; Freitag nach 13:15 kein Essen-Tipp.
-- AbA nur anzeigen, wenn das Angebot an diesem Tag tatsächlich stattfindet; direkt auf die Standort-Unterseite verlinken.
-- Manuell hervorgehobene Nachrichten bleiben auf der Studjo-Plattform und öffnen `nachrichten-allgemein.html`.
+- Maximal drei Inhalte; automatische Auswahl ohne tägliche Admin-Pflege. Zeitsteuerungen der Pflegezentrale beachten.
+- Schulferien ignorieren. Schließungen, Feiertage und Brückentage sind geschützt und nicht verdrängbar.
+- Termine, AbA, Wochenmotto (insbesondere Montag), Losung, Wetter (Lüdenscheid/Bochum), Mittagessen und manuell hervorgehobene Nachrichten berücksichtigen.
+- Mittagessen: bis 13:14 aktueller Tag; ab 13:15 Montag–Donnerstag Folgetag; Freitag ab 13:15 kein Essen-Tipp. Bestehende Wochenendregeln erhalten.
+- AbA nur bei tatsächlichem Stattfinden anzeigen; direkt auf die Standort-Unterseite verlinken.
+- Manuell hervorgehobene Nachrichten intern auf `nachrichten-allgemein.html` öffnen.
 - Nachrichten-Deep-Links primär über stabile RSS-ID; Titel nur als Fallback.
-- Tageskarte bei relevanten Zeitgrenzen und bei Rückkehr in die App neu berechnen.
+- Tageskarte bei relevanten Zeitgrenzen und bei Rückkehr in die App neu berechnen. Funktionierende Logik nicht ohne konkreten Anlass umbauen.
 
-## Daten / Actions
-- `data/speiseplan-kurz.json` wird durch `.github/workflows/speiseplan-kurz-update.yml` erzeugt.
-- RSS-Fehler dürfen einen vorhandenen funktionierenden Nachrichtenbestand nicht durch eine leere Liste ersetzen.
-- Ein grüner Workflow soll nur bedeuten, dass entweder frische Daten oder ein nachweislich brauchbarer letzter Stand vorhanden sind.
+## Pflegezentrale
+- Maßgeblich ist die aktuelle `pflegezentrale.html` im Repository. Keine ältere lokale Version ungeprüft verwenden.
+- Admin-Symbol im Footer mit Hinweis-Popup erhalten. Die öffentlich erreichbare Seite ist keine Zugriffskontrolle.
+- Bearbeitung lokal im Browser; Veröffentlichung ausschließlich über berechtigten GitHub-Zugang.
+- Neuigkeiten/Laufband, Tageskarte, Termine, Wochenmottos, Jahreslosungen, AbA, Webseiteneditor und Sicherungen erhalten.
+- Importvalidierung, lokale Entwürfe, Speicherfehlerschutz, Konfliktprüfung gegen Repo-Stand, Bildverkleinerung/Dateinamen, Datenschutz-Hinweis und ZIP-Export bewahren.
+- Eintagestermine als Standard.
 
-## Lokale Pflegezentrale
-`Studjo-Pflegezentrale.html` ist normalerweise ein lokales Pflegewerkzeug und nicht Teil des Repositories. Wenn daran gearbeitet werden soll, muss die aktuelle Datei separat bereitgestellt werden.
+## Lernen und begleitende Angebote
+- Startkachel führt zu `bildungsangebote.html`.
+- Bereiche: Übergreifendes Lernen (BE), Lernen im Berufsfeld (QE), Sicher arbeiten (AS), Arbeitsbegleitende Angebote (AbA).
+- Nur freigegebene veröffentlichte Einheiten aus dem separaten Bildungs-/Zertifikatsworkflow (ConSense-Export) übernehmen. Eingebetteten Veröffentlichungskatalog nicht durch unbestätigte oder alte Daten ersetzen.
+- AbA separat aus `data/aba.json` beziehen.
+- Suche mit Synonymen und relevanten Treffern, Berufsfeldfilter, Summen, aufklappbare Lernziele, Berufsfeld- und Sicherheitszeichen, Vorlesen sowie AbA-Tagesnavigation und Markierungen erhalten.
+- Gesamtzahl der drei Lernbereiche ohne AbA nicht durch Mehrfachzuordnungen erhöhen.
+- Lernziele nur kontrolliert sprachlich vereinfachen, ohne fachliche Verfälschung.
+- Autorentools, Zertifikatsgenerator und Kompressor bleiben eigenständige Projekte; nur freigegebene Ausgaben integrieren.
 
-## Ausgabe für den Nutzer
-Wenn Dateien geändert werden, am Ende kurz und konkret nennen:
-1. welche Dateien in GitHub ersetzt/neu hochgeladen werden,
-2. in welcher Reihenfolge,
-3. ob ein Service-Worker-/Cache-Wechsel zu beachten ist.
+## Daten, Datenschutz und Actions
+- Keine Tokens, Zugangsdaten, personenbezogenen Daten, vertraulichen Inhalte oder personenbezogenen Lernstände im öffentlichen Repository.
+- Unvertrauenswürdige Inhalte sicher als Text ausgeben.
+- `data/speiseplan-kurz.json` wird durch `.github/workflows/speiseplan-kurz-update.yml` erzeugt. OCR-Ergebnisse anhand des Original-PDF plausibilisieren.
+- RSS-Fehler dürfen brauchbare Nachrichtenbestände nicht durch leere Listen ersetzen. Ein grüner Abruf-Workflow soll frische Daten oder einen nachweislich brauchbaren letzten Stand bedeuten.
+- `.github/workflows/validate-terminal-data.yml` erhalten und bei Schemaänderungen anpassen.
+- JSON-Schemata, Pfade, IDs, Datumslogik, JavaScript-Syntax und betroffene Actions prüfen. Bei zusammengehörigen Änderungen alle relevanten Dateien und Abhängigkeiten berücksichtigen.
+- Grüne Actions sind kein Beweis inhaltlicher Korrektheit. Keine vollständige Barrierefreiheit oder erfolgreiche Gerätetests behaupten, wenn nicht geprüft.
+
+## Abschlussbericht
+Kurz und konkret nennen:
+1. Geänderte Dateien und Funktionen, ggf. Branch und Pull Request.
+2. Durchgeführte Tests, nicht geprüfte Bereiche und verbleibende Risiken.
+3. Ggf. Upload-Reihenfolge und Service-Worker-/Cache-Version.
+4. Freigabe- bzw. Veröffentlichungsstatus.
