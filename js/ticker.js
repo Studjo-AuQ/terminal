@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════
    ticker.js – robuste automatische Laufleiste auf der Studjo-Startseite
-   Version 18
+   Version 19
 
    Quelle: data/ticker.json
    - zeigt nur aktuell gültige Einträge
@@ -235,14 +235,34 @@
     statusAnwenden();
   }
 
+  function sichererTickerLink(wert) {
+    if (typeof wert !== 'string' || /[\\\u0000-\u001f\u007f]/.test(wert)) return null;
+    const raw = wert.trim();
+    if (!raw || raw.startsWith('//')) return null;
+    try {
+      const url = new URL(raw, window.location.href);
+      if (url.username || url.password) return null;
+      if (url.origin === window.location.origin) {
+        const basis = new URL('./', window.location.href).pathname;
+        if (!['https:', 'http:'].includes(url.protocol) || !url.pathname.startsWith(basis)) return null;
+      } else if (url.protocol !== 'https:') {
+        return null;
+      }
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
   function linkOeffnen(url) {
-    if (!url) return;
+    const sicher = sichererTickerLink(url);
+    if (!sicher) return;
     navigationVorbereiten();
-    window.location.assign(url);
+    window.location.assign(sicher);
   }
 
   function eintragElement(eintrag, istKopie) {
-    const link = String(eintrag.link || '').trim();
+    const link = sichererTickerLink(eintrag.link);
     const hatLink = Boolean(link);
 
     let el;
@@ -496,7 +516,7 @@
 
     track.append(originalGruppe, kopieGruppe);
 
-    container.innerHTML = '';
+    container.replaceChildren();
     container.hidden = false;
     container.setAttribute('role', 'region');
     container.setAttribute('aria-label', 'Aktuelle Hinweise');
