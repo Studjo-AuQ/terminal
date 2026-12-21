@@ -129,27 +129,6 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 </head>
 <body>
 <header><div class="innen"><h1>🛠️ Studjo – Pflegezentrale</h1><p>Neuigkeiten, Tageskarte, Termine, Wochenmottos, Jahres-Losungen, AbA und Terminal-Dateien an einer Stelle sicher pflegen. <span class="badge">Version 2026.10.25</span></p></div></header>
-<div style="max-width:1180px;margin:14px auto 0;padding:0 18px;">
-  <div style="background:#eef7ff;border:2px solid #a7d3ef;border-radius:14px;
-              padding:13px 16px;color:#0f2f37;line-height:1.5;">
-    <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;">
-      <div style="flex:1 1 560px;">
-        <strong style="color:#b61f29;">🌐 Zentrale Online-Pflegezentrale</strong><br>
-        Diese Seite kommt direkt aus dem Studjo-Repository.
-        Deine Bearbeitung und der Autospeicher bleiben trotzdem
-        <strong>nur in diesem Browser auf diesem Gerät</strong>.
-        Am Terminal ändert sich erst etwas, wenn eine berechtigte Person
-        die exportierten Dateien in GitHub hochlädt.
-      </div>
-      <a href="index.html"
-         style="display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;
-                border:2px solid #b61f29;border-radius:999px;color:#b61f29;
-                background:#fff;text-decoration:none;font-weight:800;white-space:nowrap;">
-        ← Zurück zum Terminal
-      </a>
-    </div>
-  </div>
-</div>
 <div class="topbar"><nav class="tabs" role="tablist" aria-label="Bereiche der Pflegezentrale">
 <button class="tab" role="tab" aria-selected="true" data-tab="home">🏠 Übersicht</button>
 <button class="tab" role="tab" aria-selected="false" data-tab="news">📰 Neuigkeiten</button>
@@ -164,7 +143,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 <main>
 <section id="panel-home" class="panel aktiv" role="tabpanel">
 <div class="card"><h2>Pflege-Status</h2><p class="hint">Die Zentrale speichert Änderungen automatisch lokal in diesem Browser. Persönliche Eingaben werden nicht an GitHub übertragen.</p><div id="health" class="health"></div><div id="global-status" class="status">Bereit.</div></div>
-<div class="card"><h2>Aktuellen Stand aus dem GitHub-Repo laden</h2><p class="hint">Empfohlen beim ersten Start oder bevor du neue Änderungen beginnst. Es werden nur die öffentlichen Dateien gelesen; deine Eingaben werden dabei nicht hochgeladen.</p><div class="toolbar"><button class="btn btn-primary" id="repo-load">🌐 Neuigkeiten, Tageskarte, Termine, 100 Mottos, Losungen und AbA laden</button><button class="btn btn-secondary" id="repo-load-force">↻ Lokale Daten durch Repo-Stand ersetzen</button></div><div id="repo-status" class="status">Die Bearbeitung bleibt lokal in diesem Browser. Den aktuellen Repo-Stand lädst du bei Bedarf bewusst über die Schaltfläche.</div></div>
+<div class="card"><h2>Aktuellen Stand aus dem GitHub-Repo laden</h2><p class="hint">Empfohlen beim ersten Start oder bevor du neue Änderungen beginnst. Es werden nur die öffentlichen Dateien gelesen; deine Eingaben werden dabei nicht hochgeladen.</p><div class="toolbar"><button class="btn btn-primary" id="repo-load">🌐 Neuigkeiten, Tageskarte, Termine, 100 Mottos, Losungen und AbA laden</button><button class="btn btn-secondary" id="repo-load-force">↻ Lokale Daten durch Repo-Stand ersetzen</button></div><div id="repo-status" class="status">Die Zentrale startet vollständig lokal. Den aktuellen Repo-Stand lädst du bei Bedarf bewusst über die Schaltfläche.</div></div>
 <div class="card">
   <h2>🛡️ Veröffentlichungsschutz & GitHub-Paket</h2>
   <p class="hint">Beim Laden aus GitHub merkt sich die Pflegezentrale den damaligen Dateistand. Vor einem Export wird geprüft, ob dieselbe Repo-Datei inzwischen verändert wurde. So überschreibst du nicht unbemerkt Änderungen eines anderen Rechners oder Admins.</p>
@@ -504,7 +483,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 <div class="card"><h2>Technischer Selbsttest</h2><p class="hint">Die Datei prüft beim Start zentrale Daten- und Exportfunktionen selbst.</p><div id="selftest-status" class="status">Test läuft …</div><div id="selftest-detail" class="selftest"></div></div>
 </section>
 </main>
-<footer>Studjo | Arbeit und Qualifizierung · Admin-Pflegewerkzeug · Bearbeitung lokal im Browser · Version 2026.10.25</footer>
+<footer>Studjo | Arbeit und Qualifizierung · Lokales Pflegewerkzeug · Version 2026.10.25</footer>
 
 
 <div id="aba-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aba-modal-title"><div class="modal-box aba-modal-box"><button class="modal-close" id="aba-modal-close" type="button" aria-label="Schließen">✕</button><h2 id="aba-modal-title">AbA-Angebot bearbeiten</h2><form id="aba-form"><input type="hidden" id="aba-edit-id"><div class="grid3"><div class="field"><label for="aba-form-site">Standort *</label><select id="aba-form-site" required></select></div><div class="field"><label for="aba-form-type">Typ *</label><select id="aba-form-type" required><option value="regelmaessig">Regelmäßiges Wochenangebot</option><option value="sonder">Weiteres / besonderes Angebot</option></select></div><div class="field"><label for="aba-form-visible">Anzeige</label><select id="aba-form-visible"><option value="true">sichtbar</option><option value="false">vorübergehend ausblenden</option></select></div><div class="field full"><label for="aba-form-name">Name des Angebots *</label><input id="aba-form-name" required maxlength="180"></div><div class="field"><label for="aba-form-category">Kategorie *</label><select id="aba-form-category" required></select></div><div class="field"><label for="aba-form-target">Zielgruppe</label><select id="aba-form-target"><option value="">keine besondere</option><option>AuTmo</option><option>MontagePlus</option><option value="alle">Für alle</option></select></div><div class="field"><label for="aba-form-provider">Anbieter*in / Kurzform</label><input id="aba-form-provider" maxlength="160"></div><div class="field"><label for="aba-form-place">Treffpunkt</label><input id="aba-form-place" maxlength="180"></div></div>
@@ -1555,7 +1534,7 @@ async function init(){
       status('global-status','Lokaler Arbeitsstand wiederhergestellt. Änderungen werden weiterhin automatisch gespeichert.','ok');
       status('repo-status','Lokaler Arbeitsstand ist vorhanden. Online-Daten werden nur auf deinen Klick geladen.','ok');if(Object.keys(repoBaseline).length)status('repo-guard-status','Gespeicherter Repo-Vergleichsstand vorhanden: '+Object.keys(repoBaseline).length+' Datei(en).','ok');
     }else{
-      status('global-status','Pflegezentrale gestartet. Noch kein lokaler Arbeitsstand in diesem Browser vorhanden.','ok');
+      status('global-status','Pflegezentrale lokal gestartet. Noch kein lokaler Arbeitsstand vorhanden.','ok');
       status('repo-status','Kein automatischer Internetzugriff beim Start. Klicke auf „laden“, wenn du den aktuellen Repo-Stand übernehmen möchtest.','');
     }
 
