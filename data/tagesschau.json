@@ -1,12 +1,84 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "21.12.2026, 11:11 Uhr (UTC)",
+  "aktualisiert": "21.12.2026, 17:06 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "7dbb9801d28cfe29f506",
+      "title": "Prüfung von AfD-Verbot: Dobrindt bremst Länderinitiative aus - und jetzt?",
+      "description": "Der Bundesrat fordert eine Arbeitsgruppe, um die Erfolgschancen eines AfD-Verbotsverfahrens auszuloten. Bundesinnenminister Dobrindt hält das für wenig sinnvoll. Mehrere Länder drängen dennoch auf ein abgestimmtes Vorgehen. Von Dagmar Pepping.",
+      "pubDate": "2026-12-21T17:53:50+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-bundesregierung-arbeitsgruppe-verbotsverfahren-100.html",
+      "bild": ""
+    },
+    {
+      "id": "e5856eae53f0d8f11ba6",
+      "title": "Festliche Stimmung: Wenn der \"Weihnachtsmarkt\" in Istanbul lockt",
+      "description": "Weihnachtlich anmutende Märkte: Die gibt es nicht nur in Deutschland, sondern auch in der Türkei - zur Überraschung vieler Touristen. Dabei hat die festliche Dekoration hier eine andere Bedeutung. Von Isabel Gotovac.",
+      "pubDate": "2026-12-21T17:35:32+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/weihnachten-istanbul-100.html",
+      "bild": ""
+    },
+    {
+      "id": "accd76eadb698c97cedb",
+      "title": "IG Metall will zum Jahresanfang zu Warnstreiks bei VW aufrufen",
+      "description": "Die Fronten im Tarifkonflikt bei Volkswagen sind verhärtet. Der Konzern plant deutliche Einschnitte. Die IG Metall fordert dagegen mehr Gehalt für die Beschäftigten. Nun will die Gewerkschaft den Druck mit Warnstreiks erhöhen.",
+      "pubDate": "2026-12-21T16:29:36+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/ig-metall-macht-weg-fuer-warnstreiks-frei-100.html",
+      "bild": ""
+    },
+    {
+      "id": "9d9729a4aab0da0a1242",
+      "title": "Mord an Journalist Hrant Dink: Neue Ermittlungen in der Türkei",
+      "description": "Vor fast 20 Jahren wurde der türkisch-armenische Journalist Dink in Istanbul erschossen. Ein damals minderjähriger Nationalist wurde dafür verurteilt. Doch nun sieht die türkische Justiz Anlass für neue Ermittlungen.",
+      "pubDate": "2026-12-21T16:01:49+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/mord-dink-ermittlungen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "19e49d76e34444691596",
+      "title": "Cyberangriffe auf Banken: EZB-Aufseherin rät zu Bargeld für den Notfall",
+      "description": "Cyberattacken auf Finanzinstitute nehmen zu. Verbraucher sollten deshalb vorsichtshalber ausreichend Bargeld im Haushalt haben, rät Anneli Tuominen, Bankenaufseherin der Europäischen Zentralbank.",
+      "pubDate": "2026-12-21T15:53:47+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/bargeld-cyberangriffe-banken-100.html",
+      "bild": ""
+    },
+    {
+      "id": "a12c16bf3af3afe64a7f",
+      "title": "Verhinderter Brandanschlag: Mehrere mutmaßliche russische Agenten in Polen gefasst",
+      "description": "In Polen sind laut Innenminister Siemoniak vier mutmaßliche Agenten festgenommen worden. Die polnischen Staatsbürger sollen Brandanschläge für das russische Militär geplant haben. Auch ein Italiener war demnach beteiligt.",
+      "pubDate": "2026-12-21T14:45:29+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/polen-russische-agenten-100.html",
+      "bild": ""
+    },
+    {
+      "id": "1792a8ec1bff4f63b211",
+      "title": "Telekom plant riesiges KI-Rechenzentrum",
+      "description": "Auch in Europa denken Unternehmen und Politik mit Blick auf Künstliche Intelligenz mittlerweile in größeren Dimensionen. Die Deutsche Telekom will nun in Bayern ihre erste \"KI-Gigafactory\" errichten.",
+      "pubDate": "2026-12-21T14:45:06+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktbericht-telekom-rechenzentren-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2af44e1f54afee3dda53",
+      "title": "Nach Machtwechsel in Serbien: Ex-Ministerpräsident wegen Korruptionsvorwürfen verhaftet",
+      "description": "Für Serbiens früheren Regierungschef Vucevic und weitere Verdächtige ist wegen Korruptionsvorwürfen U-Haft angeordnet worden. Bei den Ermittlungen geht es um mehr als 300.000 Euro und eine Straße, die nie gebaut wurde.",
+      "pubDate": "2026-12-21T14:44:44+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/serbien-vucevic-verhaftet-korruption-100.html",
+      "bild": ""
+    },
+    {
+      "id": "a8ecb0accd7aeafa2c64",
+      "title": "Nach Angriff der Ukraine auf Krim-Brücke: Erste Züge fahren wieder",
+      "description": "Nach dem ukrainischen Angriff auf die Brücke zur russisch besetzten Halbinsel Krim fahren dort vereinzelt wieder Züge. Zum Ausmaß der Schäden schweigt Russland. Doch klar ist: Die Versorgung der Krim wird schwieriger. Von S. Laack.",
+      "pubDate": "2026-12-21T13:26:40+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/krim-bruecke-angriff-zugverkehr-100.html",
+      "bild": ""
+    },
     {
       "id": "5fc6cf3ab4a028e7f041",
       "title": "SPD für Kompromisslösung bei AfD-Verbotsprüfung",
       "description": "Für die Prüfung eines AfD-Verbotsverfahrens lehnt Innenminister Dobrindt eine vom Bundesrat geforderte Bund-Länder-Arbeitsgruppe ab. Die SPD beharrt auf deren Einsetzung - bringt nun aber eine Kompromisslösung ins Gespräch.",
-      "pubDate": "2026-12-21T11:31:36+01:00",
+      "pubDate": "2026-12-21T12:40:50+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/pruefung-afd-verbot-debatte-100.html",
       "bild": ""
     },
@@ -48,78 +120,6 @@
       "description": "Er hatte eine unverwechselbare Falsettstimme, und seine Gruppe Four Seasons galt als Antwort der amerikanischen Ostküste auf die Beach Boys. Nun ist der Sänger Frankie Valli gestorben.",
       "pubDate": "2026-12-21T08:33:35+01:00",
       "link": "https://www.tagesschau.de/kultur/saenger-frank-valli-tot-four-seasons-100.html",
-      "bild": ""
-    },
-    {
-      "id": "c32b1eccdf651f7fe01c",
-      "title": "Prozess um Verbrechen im Schwarzwald: War es ein rassistischer Mord?",
-      "description": "Mahdi ben Nacer wurde 2023 in einer Geflüchtetenunterkunft erschossen. Hatte der Schütze ein rassistisches Motiv? Nein, urteilte das Landgericht - und verurteilte ihn wegen Totschlags. Jetzt wird der Prozess neu aufgerollt. Von Max Bauer.",
-      "pubDate": "2026-12-21T07:26:13+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/getoeteter-tunesier-schwarzwald-prozess-100.html",
-      "bild": ""
-    },
-    {
-      "id": "fd5be795168df3d017a0",
-      "title": "Steigende Kurse sind nicht selbstverständlich",
-      "description": "Jahr für Jahr beginnt an den Finanzmärkten die Diskussion, ob die Kurse zum Jahresende eine Rally starten oder nicht. 2026 ist diese bislang ausgefallen. Viel Zeit bleibt nicht mehr. Von Stefan Wolff.",
-      "pubDate": "2026-12-21T05:40:55+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/boerse/jahresendrally-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2bd186890ab5cdef173e",
-      "title": "Röwekamp fordert gemeinsames Lagezentrum der Sicherheitsbehörden",
-      "description": "US-Geheimdienste vermuten offenbar Russland hinter der Explosion in Serbien. Das verstärkt auch in Deutschland die Sorge vor Sabotage: Der Chef des Verteidigungsausschusses fordert ein gemeinsames Lagezentrum aller Sicherheitsbehörden.",
-      "pubDate": "2026-12-21T05:09:14+01:00",
-      "link": "https://www.tagesschau.de/inland/roewekamp-lagezentrum-100.html",
-      "bild": ""
-    },
-    {
-      "id": "7ebf86e273b43416762a",
-      "title": "Im Visier des Geheimdienstes: Alice Weidels dubioser Kontakt nach China",
-      "description": "2016 und 2017 will Alice Weidel auf Einladung zu politischen Gesprächen nach China reisen. BR-Recherchen zeigen, dass es sich um eine langfristig angelegte Geheimdienstaktion Chinas handeln könnte.",
-      "pubDate": "2026-12-21T05:00:14+01:00",
-      "link": "https://www.tagesschau.de/investigativ/br-recherche/weidel-china-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d9d895d6a47d4bc97ed8",
-      "title": "Schwarz-rote Koalition: Warum die Steuerreform nicht vor Weihnachten kommt",
-      "description": "Viele Beobachter haben ein Déjà-vu: Wie bei der Rente hält die schwarz-rote Koalition auch bei der Einkommensteuerreform ihren Zeitplan nicht ein. Sie schafft es nicht, ein Paket zu schnüren, das für Union und SPD etwas enthält. Von J. Mayr.",
-      "pubDate": "2026-12-21T04:21:00+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/steuerreform-bundesregierung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f23b9280be9f5b209821",
-      "title": "Nach Explosionen in Serbien: Polens TNT-Fabrik im Fokus",
-      "description": "Die Nitro-Chem im polnischen Bydgoszcz ist einer der wenigen TNT-Hersteller der NATO. Der Sprengstoff wird für Artilleriegeschosse gebraucht. Nach der Explosion in Serbien hat Polen den Schutz der Fabrik verstärkt. Von Palina Milling.",
-      "pubDate": "2026-12-21T03:27:05+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/tnt-polen-nato-100.html",
-      "bild": ""
-    },
-    {
-      "id": "28d1422b7f04237d96bc",
-      "title": "Die Suche nach Antworten - Israels Aufarbeitung des 7. Oktober",
-      "description": "Wurden Warnzeichen übersehen? Warum kam die Armee so spät? Unter Israels neuer Regierung soll eine Kommission die Hintergründe des Hamas-Terrorangriffs untersuchen. Angehörige der Opfer hoffen, endlich mehr Klarheit zu bekommen. Von B. Meier.",
-      "pubDate": "2026-12-21T02:15:00+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/israel-terrorangriff-hamas-aufarbeitung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "4a0b16a0908b2952ee8b",
-      "title": "Brisante Wende im griechischen Abhörskandal",
-      "description": "Politiker, Journalisten und Militärs sind in Griechenland Opfer von Abhör-Aktionen mit der Spähsoftware Predator geworden. Die Regierung hat eine staatliche Beteiligung stets bestritten. Nun gibt es eine brisante Wende. Von Moritz Pompl.",
-      "pubDate": "2026-12-21T01:58:49+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/abhoerskandal-griechenland-100.html",
-      "bild": ""
-    },
-    {
-      "id": "a1c21899dd8337a51940",
-      "title": "Hisbollah mobilisiert in Beirut zu Großkundgebung gegen Regierung",
-      "description": "Seit Anfang Dezember ruft die Hisbollah-Miliz immer wieder zu Protesten gegen die libanesische Regierung auf - so auch heute. Dabei wurde mindestens ein Mensch getötet. Worum es der pro-iranischen Hisbollah geht.",
-      "pubDate": "2026-12-20T21:43:17+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/proteste-im-libanon-worum-geht-es-der-hisbollah-100.html",
       "bild": ""
     }
   ],
