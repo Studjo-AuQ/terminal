@@ -128,7 +128,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 </style>
 </head>
 <body>
-<header><div class="innen"><h1>🛠️ Studjo – Pflegezentrale</h1><p>Neuigkeiten, Tageskarte, Termine, Wochenmottos, Jahres-Losungen, AbA und Terminal-Dateien an einer Stelle sicher pflegen. <span class="badge">Version 2026.10.25</span></p></div></header>
+<header><div class="innen"><h1>🛠️ Studjo – Pflegezentrale</h1><p>Neuigkeiten, Tageskarte, Termine, Wochenmottos, Jahres-Losungen, AbA und Terminal-Dateien an einer Stelle sicher pflegen. <span class="badge">Version 2026.12.21</span></p></div></header>
 <div class="topbar"><nav class="tabs" role="tablist" aria-label="Bereiche der Pflegezentrale">
 <button class="tab" role="tab" aria-selected="true" data-tab="home">🏠 Übersicht</button>
 <button class="tab" role="tab" aria-selected="false" data-tab="news">📰 Neuigkeiten</button>
@@ -281,9 +281,9 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 </section>
 
 <section id="panel-losungen" class="panel" role="tabpanel">
-<div class="card"><h2>📖 Jahres-Losungen</h2><p class="hint">Lade die offizielle Jahres-XML hoch. Die Pflegezentrale erzeugt daraus exakt die Datei <b>data/losungen.json</b>, die deine bestehende losung.html bereits liest.</p><div class="toolbar"><label class="filebtn">📂 XML oder vorhandene losungen.json öffnen<input id="losung-import" type="file" accept=".xml,text/xml,application/xml,.json,application/json"></label><button class="btn btn-secondary" id="losung-repo">🌐 Aktuelle losungen.json aus Repo laden</button></div><div id="losung-status" class="status">Noch kein Losungsjahr geladen.</div></div>
-<div class="card"><h2>Prüfung des Jahres</h2><div id="losung-stats" class="losung-stats"></div><div id="losung-checks" class="status"></div></div>
-<div class="card"><h2>Tages-Vorschau</h2><div class="grid"><div class="field"><label for="losung-date">Datum</label><input id="losung-date" type="date"></div><div></div></div><div id="losung-preview" class="losung-preview preview"></div></div>
+<div class="card"><h2>📖 Jahres-Losungen</h2><p class="hint">Lade die offizielle Jahres-XML oder eine Losungs-JSON hoch. Die Pflegezentrale ergänzt den vorhandenen Bestand um die neuen Tage. Das laufende Jahr und andere vorhandene Jahre bleiben erhalten. Bei abweichenden Texten am selben Datum wirst du gefragt.</p><div class="toolbar"><label class="filebtn">📂 XML oder JSON hinzufügen<input id="losung-import" type="file" accept=".xml,text/xml,application/xml,.json,application/json"></label><button class="btn btn-secondary" id="losung-repo">🌐 Repo-Losungen ergänzen</button></div><div id="losung-status" class="status" role="status" aria-live="polite">Noch keine Losungen geladen.</div></div>
+<div class="card"><h2>Prüfung der Kalenderjahre</h2><div id="losung-stats" class="losung-stats"></div><div id="losung-years" class="losung-stats" aria-label="Vollständigkeit je Kalenderjahr"></div><div id="losung-checks" class="status" role="status" aria-live="polite"></div></div>
+<div class="card"><h2>Tages-Vorschau</h2><div class="grid"><div class="field"><label for="losung-year">Kalenderjahr</label><select id="losung-year" disabled></select></div><div class="field"><label for="losung-date">Datum</label><input id="losung-date" type="date"></div></div><div id="losung-preview" class="losung-preview preview"></div></div>
 <div class="card"><h2>Datei erzeugen</h2><div class="toolbar"><button class="btn btn-green" id="download-losungen" disabled>⬇️ data/losungen.json</button></div></div>
 </section>
 
@@ -483,7 +483,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 <div class="card"><h2>Technischer Selbsttest</h2><p class="hint">Die Datei prüft beim Start zentrale Daten- und Exportfunktionen selbst.</p><div id="selftest-status" class="status">Test läuft …</div><div id="selftest-detail" class="selftest"></div></div>
 </section>
 </main>
-<footer>Studjo | Arbeit und Qualifizierung · Lokales Pflegewerkzeug · Version 2026.10.25</footer>
+<footer>Studjo | Arbeit und Qualifizierung · Lokales Pflegewerkzeug · Version 2026.12.21</footer>
 
 
 <div id="aba-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aba-modal-title"><div class="modal-box aba-modal-box"><button class="modal-close" id="aba-modal-close" type="button" aria-label="Schließen">✕</button><h2 id="aba-modal-title">AbA-Angebot bearbeiten</h2><form id="aba-form"><input type="hidden" id="aba-edit-id"><div class="grid3"><div class="field"><label for="aba-form-site">Standort *</label><select id="aba-form-site" required></select></div><div class="field"><label for="aba-form-type">Typ *</label><select id="aba-form-type" required><option value="regelmaessig">Regelmäßiges Wochenangebot</option><option value="sonder">Weiteres / besonderes Angebot</option></select></div><div class="field"><label for="aba-form-visible">Anzeige</label><select id="aba-form-visible"><option value="true">sichtbar</option><option value="false">vorübergehend ausblenden</option></select></div><div class="field full"><label for="aba-form-name">Name des Angebots *</label><input id="aba-form-name" required maxlength="180"></div><div class="field"><label for="aba-form-category">Kategorie *</label><select id="aba-form-category" required></select></div><div class="field"><label for="aba-form-target">Zielgruppe</label><select id="aba-form-target"><option value="">keine besondere</option><option>AuTmo</option><option>MontagePlus</option><option value="alle">Für alle</option></select></div><div class="field"><label for="aba-form-provider">Anbieter*in / Kurzform</label><input id="aba-form-provider" maxlength="160"></div><div class="field"><label for="aba-form-place">Treffpunkt</label><input id="aba-form-place" maxlength="180"></div></div>
@@ -682,8 +682,53 @@ function showTab(name){
 qa('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 function healthClass(ok,warn=false){return ok?'ok':warn?'warn':'err'}
 function mottoIssues(){const list=state.mottos?.wochenmottos||[],nums=list.map(x=>Number(x.woche)),set=new Set(nums);let missing=[];for(let i=1;i<=100;i++)if(!set.has(i))missing.push(i);const incomplete=list.filter(m=>!m.thema||!m.motto||!m.emoji||!Array.isArray(m.erklaerungen)||m.erklaerungen.length<3||m.erklaerungen.slice(0,3).some(x=>!String(x).trim()));return {count:list.length,unique:set.size,missing,incomplete};}
-function validateLosungen(data){if(!data||typeof data!=='object')return {ok:false,count:0,years:[],missingFields:0,missingDates:[],duplicates:0};const keys=Object.keys(data).sort(),years=[...new Set(keys.map(k=>k.slice(0,4)))];let missingFields=0;keys.forEach(k=>{const x=data[k]||{};if(!x.losung||!x.losung_stelle||!x.lehrtext||!x.lehrtext_stelle)missingFields++});let missingDates=[];if(years.length===1){const y=Number(years[0]),start=new Date(y,0,1),end=new Date(y+1,0,1),have=new Set(keys);for(let d=new Date(start);d<end;d.setDate(d.getDate()+1)){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!have.has(k))missingDates.push(k)}}return {ok:keys.length>0&&years.length===1&&missingFields===0&&missingDates.length===0,count:keys.length,years,missingFields,missingDates,duplicates:state.losungenMeta?.duplicates||0}}
-function renderHealth(){const n=state.news?.nachrichten?.length||0,t=state.termine?.termine?.length||0,h=state.termine?.schulferien?.length||0,m=mottoIssues(),l=validateLosungen(state.losungen),a=abaIssues(),ti=normalizeTagesinfo(state.tagesinfo);const activeRules=ti.vorgaben.filter(v=>v.aktiv!==false).length;const cards=[{icon:'📰',name:'Neuigkeiten',val:n+' Nachrichten',sub:(state.news?.tickerNur?.length||0)+' reine Laufband-Hinweise',cls:healthClass(n>0,true)},{icon:'⭐',name:'Tageskarte',val:activeRules+' Zeitsteuerungen',sub:activeRules?'Automatik wird zeitweise ergänzt':'vollautomatisch',cls:healthClass(true)},{icon:'📅',name:'Termine',val:t+' Termine',sub:h+' NRW-Ferienblöcke',cls:healthClass(t>0,true)},{icon:'🌟',name:'Wochenmottos',val:m.count+' / 100',sub:m.count===100&&m.missing.length===0&&!m.incomplete.length?'vollständig':'Repo laden oder Datei öffnen',cls:healthClass(m.count===100&&m.unique===100&&!m.incomplete.length,m.count>0)},{icon:'📖',name:'Losungen',val:l.count?l.count+' Tage':'nicht geladen',sub:l.ok?'Jahr vollständig':'Jahres-XML bei Bedarf laden',cls:healthClass(l.ok,!state.losungen)},{icon:'🎯',name:'AbA',val:a.count+' Angebote',sub:a.ok?a.sites+' Standorte · Bilder geprüft':a.missingImages.length+' Bild-Verweise prüfen',cls:healthClass(a.ok,a.count>0)}];$('health').innerHTML=cards.map(c=>`<div class="health-card ${c.cls}"><div class="icon">${c.icon}</div><b>${esc(c.name)}</b><div>${esc(c.val)}</div><small>${esc(c.sub)}</small></div>`).join('');}
+// Alle Kalenderjahre nutzen weiterhin dasselbe Datumsschlüssel-Format.
+function gueltigesLosungsdatum(k){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;
+  const d=new Date(k+'T00:00:00Z');
+  return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===k&&Number(k.slice(0,4))>=1000;
+}
+function validateLosungen(data,{requireToday=true,duplicates=0,today=todayIso()}={}){
+  const validObject=!!data&&typeof data==='object'&&!Array.isArray(data);
+  const keys=validObject?Object.keys(data).sort():[];
+  const validKeys=keys.filter(gueltigesLosungsdatum),invalidDates=keys.length-validKeys.length;
+  const years=[...new Set(validKeys.map(k=>k.slice(0,4)))],have=new Set(validKeys);
+  let missingFields=0;
+  for(const k of validKeys){
+    const x=data[k];
+    if(!x||typeof x!=='object'||Array.isArray(x)||['losung','losung_stelle','lehrtext','lehrtext_stelle'].some(f=>typeof x[f]!=='string'||!x[f].trim())||['wochentag','sonntag'].some(f=>x[f]!=null&&typeof x[f]!=='string'))missingFields++;
+  }
+  const missingDates=[],yearStats=[];
+  for(const year of years){
+    const y=Number(year);
+    const start=Date.UTC(y,0,1),end=Date.UTC(y+1,0,1);
+    let count=0,expected=0;
+    for(let ms=start;ms<end;ms+=86400000){
+      const k=new Date(ms).toISOString().slice(0,10);expected++;
+      if(have.has(k))count++;else missingDates.push(k);
+    }
+    yearStats.push({year,count,expected});
+  }
+  const todayPresent=have.has(today);
+  return {ok:validObject&&keys.length>0&&invalidDates===0&&missingFields===0&&missingDates.length===0&&duplicates===0&&(!requireToday||todayPresent),count:keys.length,years,yearStats,missingFields,missingDates,invalidDates,duplicates,todayPresent};
+}
+function losungsKonflikte(a,b){
+  return Object.keys(b||{}).filter(k=>Object.prototype.hasOwnProperty.call(a||{},k)&&!jsonSemantischGleich(JSON.stringify(a[k]),JSON.stringify(b[k])));
+}
+function losungenVereinen(...sources){
+  const out=Object.fromEntries(sources.filter(Boolean).flatMap(source=>Object.entries(source)));
+  return Object.fromEntries(Object.keys(out).sort().map(k=>[k,out[k]]));
+}
+function losungsExportFehler(data,repoText){
+  const v=validateLosungen(data,{duplicates:state.losungenMeta?.duplicates||0});
+  if(!v.ok)return 'Losungen sind noch nicht vollständig oder der heutige Tag fehlt. Bitte zuerst den Losungen-Tab prüfen.';
+  if(repoText){
+    const repo=JSON.parse(repoText);
+    if(Object.keys(repo).some(k=>!Object.prototype.hasOwnProperty.call(data,k)))return 'Im Export fehlen Tage aus dem aktuellen Repository. Bitte zuerst „Repo-Losungen ergänzen“ verwenden.';
+  }
+  return '';
+}
+function renderHealth(){const n=state.news?.nachrichten?.length||0,t=state.termine?.termine?.length||0,h=state.termine?.schulferien?.length||0,m=mottoIssues(),l=losungMeta(),a=abaIssues(),ti=normalizeTagesinfo(state.tagesinfo);const activeRules=ti.vorgaben.filter(v=>v.aktiv!==false).length;const cards=[{icon:'📰',name:'Neuigkeiten',val:n+' Nachrichten',sub:(state.news?.tickerNur?.length||0)+' reine Laufband-Hinweise',cls:healthClass(n>0,true)},{icon:'⭐',name:'Tageskarte',val:activeRules+' Zeitsteuerungen',sub:activeRules?'Automatik wird zeitweise ergänzt':'vollautomatisch',cls:healthClass(true)},{icon:'📅',name:'Termine',val:t+' Termine',sub:h+' NRW-Ferienblöcke',cls:healthClass(t>0,true)},{icon:'🌟',name:'Wochenmottos',val:m.count+' / 100',sub:m.count===100&&m.missing.length===0&&!m.incomplete.length?'vollständig':'Repo laden oder Datei öffnen',cls:healthClass(m.count===100&&m.unique===100&&!m.incomplete.length,m.count>0)},{icon:'📖',name:'Losungen',val:l.count?l.count+' Tage':'nicht geladen',sub:l.ok?l.years.join(', ')+' vollständig':!l.todayPresent?'Heute fehlt – Losungen prüfen':'Jahresdaten prüfen',cls:healthClass(l.ok,!state.losungen)},{icon:'🎯',name:'AbA',val:a.count+' Angebote',sub:a.ok?a.sites+' Standorte · Bilder geprüft':a.missingImages.length+' Bild-Verweise prüfen',cls:healthClass(a.ok,a.count>0)}];$('health').innerHTML=cards.map(c=>`<div class="health-card ${c.cls}"><div class="icon">${c.icon}</div><b>${esc(c.name)}</b><div>${esc(c.val)}</div><small>${esc(c.sub)}</small></div>`).join('');}
 async function fetchText(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),6000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status+' bei '+url);return await r.text()}finally{clearTimeout(timer)}}async function fetchJson(url){return JSON.parse(await fetchText(url))}async function fetchRepoJson(name){try{return await fetchJson(REPO_RAW+'data/'+name)}catch(ersterFehler){try{return await fetchJson(REPO_RAW+name)}catch(zweiterFehler){throw ersterFehler}}}
 function parseNewsHtml(text){const doc=new DOMParser().parseFromString(text,'text/html'),el=doc.getElementById('neuigkeiten-daten');if(!el)throw new Error('In neuigkeiten.html fehlt #neuigkeiten-daten.');return normalizeNews(JSON.parse(el.textContent))}
 async function loadRepo(force=false){if(hadStored&&!force){status('repo-status','Lokale Daten sind vorhanden. Sie wurden nicht überschrieben. Nutze „Lokale Daten durch Repo-Stand ersetzen“, wenn du das wirklich möchtest.','warn');return}status('repo-status','Repo-Dateien werden geladen …');try{const [n,t,m,l,a,ti]=await Promise.all([fetchRepoJson('neuigkeiten.json'),fetchRepoJson('termine.json'),fetchRepoJson('wochenmottos.json'),fetchJson(REPO_RAW+'data/losungen.json'),fetchRepoJson('aba.json'),fetchRepoJson('tagesinfo.json').catch(()=>clone(DEFAULT_TAGESINFO))]);state.news=normalizeNews(n);state.termine=normalizeTermine(t);state.mottos={wochenmottos:Array.isArray(m?.wochenmottos)?m.wochenmottos:[]};state.losungen=l;state.losungenMeta={sourceName:'data/losungen.json (Repo)',duplicates:0,loadedAt:new Date().toISOString()};state.aba=normalizeAba(a);state.tagesinfo=normalizeTagesinfo(ti);hadStored=true;saveState();renderAll();await repoBaselinesAktualisieren();status('repo-status',`Aktueller Repo-Stand geladen: ${state.news.nachrichten.length} Nachrichten, ${state.tagesinfo.vorgaben.length} Tageskarten-Steuerungen, ${state.termine.termine.length} Termine, ${state.mottos.wochenmottos.length} Mottos, ${Object.keys(state.losungen||{}).length} Losungstage und ${state.aba.angebote.length} AbA.`, 'ok')}catch(e){status('repo-status','Repo konnte nicht automatisch vollständig geladen werden: '+e.message+' Du kannst die Dateien in den jeweiligen Tabs manuell öffnen.','warn')}}
@@ -892,12 +937,103 @@ function openMotto(i){const m=state.mottos.wochenmottos[i];if(!m)return;lastFocu
 function closeMotto(){$('motto-modal').classList.add('hidden');lastFocus?.focus?.()};$('motto-modal-close').addEventListener('click',closeMotto);$('motto-modal-cancel').addEventListener('click',closeMotto);$('motto-modal').addEventListener('click',e=>{if(e.target===$('motto-modal'))closeMotto()});document.addEventListener('keydown',e=>{if(!$('motto-modal').classList.contains('hidden')){if(e.key==='Escape')closeMotto();if(e.key==='Tab'){const fs=qa('button,input,select,textarea',[...$('motto-modal').children][0]).filter(x=>!x.disabled);if(fs.length){const a=fs[0],z=fs.at(-1);if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}}});$('motto-theme').addEventListener('change',()=>{const e=THEME_EMOJI[$('motto-theme').value];if(e)$('motto-emoji').value=e});$('motto-form').addEventListener('submit',e=>{e.preventDefault();const i=Number($('motto-edit-index').value),m=state.mottos.wochenmottos[i];if(!m)return;state.mottos.wochenmottos[i]={woche:Number(m.woche),thema:$('motto-theme').value.trim(),motto:$('motto-text').value.trim(),erklaerungen:[$('motto-ex1').value.trim(),$('motto-ex2').value.trim(),$('motto-ex3').value.trim()],emoji:$('motto-emoji').value.trim()||'🌟'};saveState();renderMottos();closeMotto()});$('download-mottos').addEventListener('click',()=>{const issues=mottoIssues();if(!(issues.count===100&&issues.unique===100&&issues.missing.length===0&&!issues.incomplete.length)){if(!confirm('Die Mottodatei ist nicht vollständig. Trotzdem herunterladen?'))return}sicherExportieren('wochenmottos.json',JSON.stringify({wochenmottos:[...state.mottos.wochenmottos].sort((a,b)=>Number(a.woche)-Number(b.woche))},null,2),'motto-status')});
 
 // LOSUNGEN
-function parseLosungenXml(text){const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw new Error('XML ist nicht gültig.');const out={},seen=new Set();let dup=0;qa('Losungen',doc).forEach(x=>{const get=t=>(x.getElementsByTagName(t)[0]?.textContent||'').trim(),raw=get('Datum');if(!raw)return;const date=raw.split('T')[0];if(seen.has(date))dup++;seen.add(date);out[date]={wochentag:get('Wtag'),sonntag:get('Sonntag'),losung:get('Losungstext'),losung_stelle:get('Losungsvers'),lehrtext:get('Lehrtext'),lehrtext_stelle:get('Lehrtextvers')}});return {data:out,duplicates:dup}}
-function losungMeta(){const v=validateLosungen(state.losungen);const year=v.years?.[0]||'';return {...v,year}}
-function renderLosungen(){const v=losungMeta();$('losung-stats').innerHTML=[['Jahr',v.year||'–'],['Tage',v.count||0],['Fehlende Tage',v.missingDates?.length||0],['Unvollständige Datensätze',v.missingFields||0],['Doppelte Daten',v.duplicates||0]].map(x=>`<div class="stat"><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join('');if(!state.losungen){status('losung-checks','Noch kein Losungsjahr geladen.','warn');$('download-losungen').disabled=true;$('losung-preview').textContent='Bitte zuerst eine Jahres-XML oder losungen.json öffnen.';return}const ok=v.ok&&v.duplicates===0;status('losung-checks',ok?'Prüfung bestanden: vollständiges Jahresformat, keine Pflichtfelder fehlen.':`Prüfung mit Hinweisen: ${v.missingDates.length} fehlende Tage, ${v.missingFields} unvollständige Datensätze, ${v.duplicates} doppelte Datumswerte.`,ok?'ok':'warn');$('download-losungen').disabled=!ok;const keys=Object.keys(state.losungen).sort();if(keys.length&&!$('losung-date').value)$('losung-date').value=keys[0];renderLosungPreview();renderHealth()}
-function renderLosungPreview(){const d=$('losung-date').value,x=state.losungen?.[d];$('losung-preview').innerHTML=x?`<b>${esc(x.wochentag||'')} ${esc(d)}</b>${x.sonntag?'<div class="badge purple">'+esc(x.sonntag)+'</div>':''}<blockquote><b>Losung</b><br>${esc(x.losung)}<br><small>${esc(x.losung_stelle)}</small></blockquote><blockquote><b>Lehrtext</b><br>${esc(x.lehrtext)}<br><small>${esc(x.lehrtext_stelle)}</small></blockquote>`:'Für dieses Datum ist kein Datensatz vorhanden.'}
-$('losung-repo').addEventListener('click',async()=>{try{const l=await fetchJson(REPO_RAW+'data/losungen.json');state.losungen=l;state.losungenMeta={sourceName:'data/losungen.json (Repo)',duplicates:0,loadedAt:new Date().toISOString()};await merkeRepoBaselineAusRepo('losungen.json');saveState();renderLosungen();const v=losungMeta();status('losung-status',`Repo-Losungen geladen: ${v.count} Tage${v.year?' für '+v.year:''}.`,v.ok?'ok':'warn')}catch(e){status('losung-status','Repo-Losungen konnten nicht geladen werden: '+e.message,'err')}});
-$('losung-date').addEventListener('change',renderLosungPreview);$('losung-import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const text=await readFile(f);if(f.name.toLowerCase().endsWith('.xml')){const p=parseLosungenXml(text);state.losungen=p.data;state.losungenMeta={sourceName:f.name,duplicates:p.duplicates,loadedAt:new Date().toISOString()}}else{state.losungen=JSON.parse(text);state.losungenMeta={sourceName:f.name,duplicates:0,loadedAt:new Date().toISOString()}}baselineVergessen('losungen.json');saveState();renderLosungen();const v=losungMeta();status('losung-status',`${f.name} geladen: ${v.count} Tagesdatensätze${v.year?' für '+v.year:''}.`,v.ok&&v.duplicates===0?'ok':'warn')}catch(err){status('losung-status','Datei konnte nicht geladen werden: '+err.message,'err')}e.target.value=''});$('download-losungen').addEventListener('click',()=>sicherExportieren('losungen.json',JSON.stringify(state.losungen,null,2),'losung-status'));
+function parseLosungenXml(text){
+  const doc=new DOMParser().parseFromString(text,'application/xml');
+  if(doc.querySelector('parsererror'))throw new Error('XML ist nicht gültig.');
+  const out={},seen=new Set();let dup=0;
+  qa('Losungen',doc).forEach(x=>{
+    const get=t=>(x.getElementsByTagName(t)[0]?.textContent||'').trim(),date=get('Datum').split('T')[0];
+    if(!gueltigesLosungsdatum(date))throw new Error('Ungültiges oder fehlendes Datum in XML.');
+    if(seen.has(date))dup++;seen.add(date);
+    out[date]={wochentag:get('Wtag'),sonntag:get('Sonntag'),losung:get('Losungstext'),losung_stelle:get('Losungsvers'),lehrtext:get('Lehrtext'),lehrtext_stelle:get('Lehrtextvers')};
+  });
+  return {data:out,duplicates:dup};
+}
+function losungMeta(){return validateLosungen(state.losungen,{duplicates:state.losungenMeta?.duplicates||0})}
+function renderLosungen(preferredYear){
+  const v=losungMeta(),date=$('losung-date'),select=$('losung-year'),keys=Object.keys(state.losungen||{}).filter(gueltigesLosungsdatum).sort();
+  $('losung-stats').innerHTML=[['Kalenderjahre',v.years.join(', ')||'–'],['Tage insgesamt',v.count],['Fehlende Tage',v.missingDates.length],['Ungültige Daten',v.invalidDates],['Unvollständige Datensätze',v.missingFields],['Doppelte Daten',v.duplicates]].map(x=>`<div class="stat"><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join('');
+  $('losung-years').innerHTML=v.yearStats.map(y=>`<div class="stat"><b>${esc(y.year)}</b><small>${y.count} / ${y.expected} Tage · ${y.count===y.expected?'vollständig':'unvollständig'}</small></div>`).join('');
+  select.replaceChildren(...v.years.map(y=>new Option(y,y)));select.disabled=!keys.length;date.disabled=!keys.length;
+  $('download-losungen').disabled=!v.ok||losungBusy;
+  if(!keys.length){date.value='';status('losung-checks','Noch keine gültigen Losungstage geladen.','warn');$('losung-preview').textContent='Bitte zuerst eine Jahres-XML oder losungen.json hinzufügen.';renderHealth();return}
+  date.min=keys[0];date.max=keys[keys.length-1];
+  if(preferredYear&&v.years.includes(preferredYear))date.value=preferredYear===todayIso().slice(0,4)&&state.losungen[todayIso()]?todayIso():keys.find(k=>k.startsWith(preferredYear));
+  else if(!date.value||!v.years.includes(date.value.slice(0,4)))date.value=state.losungen[todayIso()]?todayIso():keys[0];
+  select.value=date.value.slice(0,4);
+  const hinweise=[];
+  if(!v.todayPresent)hinweise.push('Die Losung für heute ('+todayIso()+') fehlt.');
+  if(v.missingDates.length)hinweise.push(v.missingDates.length+' fehlende Tage.');
+  if(v.invalidDates||v.missingFields||v.duplicates)hinweise.push('Ungültige, unvollständige oder doppelte Datensätze prüfen.');
+  status('losung-checks',v.ok?'Prüfung bestanden: alle geladenen Kalenderjahre vollständig; Losung für heute vorhanden.':hinweise.join(' ')+' Export erst nach Korrektur möglich.',v.ok?'ok':'warn');
+  renderLosungPreview();renderHealth();
+}
+function renderLosungPreview(){
+  const d=$('losung-date').value,x=state.losungen?.[d];
+  if([...$('losung-year').options].some(o=>o.value===d.slice(0,4)))$('losung-year').value=d.slice(0,4);
+  $('losung-preview').innerHTML=x?`<b>${esc(x.wochentag||'')} ${esc(d)}</b>${x.sonntag?'<div class="badge purple">'+esc(x.sonntag)+'</div>':''}<blockquote><b>Losung</b><br>${esc(x.losung)}<br><small>${esc(x.losung_stelle)}</small></blockquote><blockquote><b>Lehrtext</b><br>${esc(x.lehrtext)}<br><small>${esc(x.lehrtext_stelle)}</small></blockquote>`:'Für dieses Datum ist kein Datensatz vorhanden.';
+}
+let losungBusy=false;
+function setLosungBusy(b){
+  losungBusy=b;$('losung-import').disabled=b;$('losung-repo').disabled=b;$('download-losungen').disabled=b||!losungMeta().ok;
+}
+async function losungenErgaenzen(importData=null,sourceName='Repository',duplicates=0){
+  if(importData&&!validateLosungen(importData,{requireToday:false,duplicates}).ok)throw new Error('Import ist leer, unvollständig oder enthält ungültige/doppelte Daten. Bestehende Losungen bleiben unverändert.');
+  const previous=state.losungen;
+  let repo=null,repoText=null;
+  try{repoText=await fetchRepoText('losungen.json');repo=JSON.parse(repoText)}
+  catch(e){
+    if(!importData)throw e;
+    if(!confirm('Repo-Losungen konnten nicht gelesen werden. Nur mit dem lokal vorhandenen Bestand ergänzen? Vor Veröffentlichung unbedingt den Repo-Stand prüfen.'))return false;
+    repo=null;repoText=null;
+  }
+  if(repo&&(!validateLosungen(repo,{requireToday:false}).ok))throw new Error('Repo-Losungen sind nicht vollständig oder ungültig. Bitte zuerst prüfen; nichts wurde überschrieben.');
+  if(previous&&losungsKonflikte(previous,repo).length&&!confirm('Lokale und Repo-Losungen unterscheiden sich an '+losungsKonflikte(previous,repo).length+' Tagen. Für diese Tage den aktuellen Repo-Text übernehmen? Andere lokale Tage bleiben erhalten.'))return false;
+  const basis=losungenVereinen(previous,repo);
+  const konflikte=losungsKonflikte(basis,importData);
+  if(konflikte.length&&!confirm('Die Importdatei enthält für '+konflikte.length+' vorhandene Tage abweichende Texte (z. B. '+konflikte.slice(0,3).join(', ')+'). Diese Texte bewusst übernehmen? Bei Abbrechen bleibt der gesamte Bestand unverändert.'))return false;
+  if(state.losungen!==previous)throw new Error('Der lokale Losungsbestand wurde während des Imports geändert. Bitte erneut versuchen.');
+  const result=losungenVereinen(basis,importData);
+  const v=validateLosungen(result);
+  if(v.invalidDates||v.missingFields||v.missingDates.length)throw new Error('Der zusammengeführte Bestand ist unvollständig. Bitte vorhandene Jahresdateien prüfen. Es wurde nichts überschrieben.');
+  state.losungen=result;state.losungenMeta={sourceName,duplicates:0,loadedAt:new Date().toISOString()};
+  if(repoText!==null){repoBaseline['losungen.json']={hash:textHash(repoText),stand:standAusJsonText(repoText),geladenAm:new Date().toISOString()};saveRepoBaseline()}
+  saveState();
+  const importedYears=importData?validateLosungen(importData,{requireToday:false}).years:[];
+  renderLosungen(importedYears[importedYears.length-1]);renderTagesPreview();
+  status('losung-status',v.count+' Tage für '+v.years.join(', ')+' zusammengeführt. '+(repoText===null?'Repo-Abgleich vor Upload nötig.':'Repo-Bestand berücksichtigt. Andere Jahre bleiben erhalten.'),v.ok&&repoText!==null?'ok':'warn');
+  return true;
+}
+$('losung-year').addEventListener('change',()=>{
+  const year=$('losung-year').value,today=todayIso();
+  $('losung-date').value=today.startsWith(year)&&state.losungen?.[today]?today:Object.keys(state.losungen||{}).sort().find(k=>k.startsWith(year))||'';
+  renderLosungPreview();
+});
+$('losung-date').addEventListener('change',renderLosungPreview);
+$('losung-repo').addEventListener('click',async()=>{
+  if(losungBusy)return;setLosungBusy(true);
+  try{await losungenErgaenzen()}catch(e){status('losung-status','Repo-Losungen konnten nicht ergänzt werden: '+e.message,'err')}finally{setLosungBusy(false)}
+});
+$('losung-import').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f||losungBusy)return;setLosungBusy(true);
+  try{
+    const text=await readFile(f),p=f.name.toLowerCase().endsWith('.xml')?parseLosungenXml(text):{data:JSON.parse(text),duplicates:0};
+    if(!p.data)throw new Error('Keine Losungsdaten vorhanden.');
+    await losungenErgaenzen(p.data,f.name,p.duplicates);
+  }catch(err){status('losung-status','Datei konnte nicht ergänzt werden: '+err.message,'err')}finally{e.target.value='';setLosungBusy(false)}
+});
+$('download-losungen').addEventListener('click',async()=>{
+  if(losungBusy)return;setLosungBusy(true);
+  try{
+    const data=state.losungen,p=await pruefeRepoVorExport('losungen.json');
+    if(!p.ok)return;
+    const err=losungsExportFehler(data,p.aktuell);
+    if(err)throw new Error(err);
+    if(state.losungen!==data)throw new Error('Losungsbestand wurde während der Prüfung verändert. Bitte erneut exportieren.');
+    download('losungen.json',JSON.stringify(data,null,2)+'\n');
+    status('losung-status','Losungen für '+losungMeta().years.join(', ')+' exportiert.'+(p.typ!=='gleich'?' Achtung: Repo-Abgleich vor Upload prüfen.':''),p.typ==='gleich'?'ok':'warn');
+  }catch(e){status('losung-status','Export abgebrochen: '+e.message,'err')}finally{setLosungBusy(false)}
+});
 
 
 // ABA
@@ -1463,7 +1599,10 @@ async function githubPaketErstellen(){
   const zipDateien=[];
   for(const [name,text] of Object.entries(lokal)){
     const repo=repoTexte[name];
-    if(!repo||!jsonSemantischGleich(repo,text))zipDateien.push({path:'data/'+name,data:text});
+    if(!repo||!jsonSemantischGleich(repo,text)){
+      if(name==='losungen.json'){const err=losungsExportFehler(JSON.parse(text),repo);if(err)throw new Error(err)}
+      zipDateien.push({path:'data/'+name,data:text});
+    }
   }
   for(const [name,blob] of abaNeueBilder.entries())zipDateien.push({path:'img/'+name,data:blob});
   if(!zipDateien.length){

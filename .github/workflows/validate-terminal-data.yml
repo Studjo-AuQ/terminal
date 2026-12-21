@@ -812,6 +812,11 @@ jobs:
                           'Teilimporte sind möglich, bitte prüfen.'
                       )
 
+              from zoneinfo import ZoneInfo
+              heute = datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()
+              if heute not in losungen:
+                  warn(losung_path, f'Losung für heute ({heute}) fehlt; Jahreswechsel prüfen.')
+
               stats.append(
                   f'{len(losungen)} Losungstage geprüft'
               )
