@@ -5,8 +5,15 @@ on:
     - cron: '*/30 * * * *'
   workflow_dispatch:
 
+# Alle schreibenden Daten-Workflows je Branch nacheinander ausführen.
+concurrency:
+  group: terminal-data-write-${{ github.ref }}
+  queue: max
+  cancel-in-progress: false
+
 jobs:
   wetter-holen:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -14,6 +21,9 @@ jobs:
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
+        with:
+          # Erst nach der Wartezeit den neuesten Stand des Zielbranches holen.
+          ref: ${{ github.ref }}
 
       - name: Datenordner sicherstellen
         run: mkdir -p data
@@ -246,8 +256,4 @@ jobs:
 
       - name: Änderungen ins Repository übertragen
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/wetter.json
-          git diff --staged --quiet || git commit -m "Wetter-Update: $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git push
+          bash .github/publish-generated-data.sh wetter "Wetter-Update: $(date -u +'%Y-%m-%d %H:%M UTC')"
