@@ -37,7 +37,7 @@
      ════════════════════════════════════════════════════ */
   document.body.insertAdjacentHTML('beforeend', `
 
-    <div class="a11y-bar" id="a11y-bar" role="toolbar" aria-label="Barrierefreiheit">
+    <div class="a11y-bar" id="a11y-bar" role="group" aria-label="Barrierefreiheit" inert>
 
       <button class="a11y-btn" id="btn-groesser"
               title="Schrift vergrößern" aria-label="Schrift vergrößern">A+</button>
@@ -69,30 +69,49 @@
      ════════════════════════════════════════════════════ */
   let leistOffen = false;
 
-  function leistToggle() {
-    leistOffen = !leistOffen;
-    document.getElementById('a11y-bar').classList.toggle('offen', leistOffen);
+  function leistToggle(perTastatur = false) {
+    if (leistOffen) { leistSchliessen(); return; }
+    leistOffen = true;
+    const bar = document.getElementById('a11y-bar');
+    bar.inert = false;
+    bar.classList.add('offen');
     const h = document.getElementById('btn-help');
     h.classList.toggle('offen', leistOffen);
     h.textContent = leistOffen ? '✕' : 'H';
     h.title       = leistOffen ? 'Schließen' : 'Bedienungshilfen';
     h.setAttribute('aria-expanded', leistOffen);
+    h.setAttribute('aria-label', 'Bedienungshilfen schließen');
+    if (perTastatur) bar.querySelector('button:not(:disabled)')?.focus();
   }
 
   function leistSchliessen() {
     if (!leistOffen) return;
     leistOffen = false;
-    document.getElementById('a11y-bar').classList.remove('offen');
+    const bar = document.getElementById('a11y-bar');
     const h = document.getElementById('btn-help');
+    if (bar.contains(document.activeElement)) h.focus();
+    bar.inert = true;
+    bar.classList.remove('offen');
     h.classList.remove('offen');
     h.textContent = 'H';
     h.title       = 'Bedienungshilfen';
     h.setAttribute('aria-expanded', false);
+    h.setAttribute('aria-label', 'Bedienungshilfen öffnen');
   }
 
   document.getElementById('btn-help').addEventListener('click', function (e) {
     e.stopPropagation();
-    leistToggle();
+    leistToggle(e.detail === 0);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !leistOffen) return;
+    const bar = document.getElementById('a11y-bar');
+    const help = document.getElementById('btn-help');
+    if (bar.contains(document.activeElement) || document.activeElement === help) {
+      e.preventDefault();
+      leistSchliessen();
+    }
   });
 
   document.addEventListener('click', function (e) {
@@ -196,7 +215,11 @@
     const kandidaten = Array.from(container.querySelectorAll(LESE_SELEKTOREN));
 
     const elemente = kandidaten
-      .filter(el => !el.closest(SKIP_SELEKTOREN))
+      .filter(el => {
+        const skip = el.closest(SKIP_SELEKTOREN);
+        // Nur ausdrücklich markierte Nachrichtentexte in Kartenköpfen weiter vorlesen.
+        return !skip || (skip.matches('button.card-header') && el.matches('[data-vorlesen]'));
+      })
       .filter(el => el.offsetParent !== null)
       .filter(el => (el.innerText || '').trim().length > 2)
       .map(el => ({

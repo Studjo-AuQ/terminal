@@ -103,14 +103,18 @@
 
     aktiviereTab();
 
+    // Die HTML-Seite hält Aufklappzustand und Screenreader-Status zusammen.
+    const setOffen = typeof window.setzeKarteOffen === 'function'
+      ? window.setzeKarteOffen
+      : (k, offen) => k.classList.toggle('offen', offen);
     document.querySelectorAll('.news-card.offen')
-      .forEach(k => k.classList.remove('offen'));
+      .forEach(k => setOffen(k, false));
 
-    karte.classList.add('offen');
+    setOffen(karte, true);
 
     setTimeout(() => {
       karte.scrollIntoView({
-        behavior: 'smooth',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
         block: 'start'
       });
     }, 80);
