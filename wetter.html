@@ -462,58 +462,65 @@ function kleidungsTipp(stadtDaten) {
     };
 }
 
+function wetterElement(tag, klasse, text) {
+    const element = document.createElement(tag);
+    if (klasse) element.className = klasse;
+    if (text !== undefined) element.textContent = text;
+    return element;
+}
+
 function erstelleStadtKarte(stadtDaten) {
     const a = stadtDaten.aktuell;
     const tipp = kleidungsTipp(stadtDaten);
+    const karte = wetterElement('div', 'stadt-karte');
+    const kopf = wetterElement('div', 'karte-kopf');
+    const reihe = wetterElement('div', 'aktuell-reihe');
+    const zustand = wetterElement('div', 'zustand-block');
+    zustand.append(
+        wetterElement('div', 'zustand-text', a.zustand),
+        wetterElement('div', 'gefuehlt', `Gefühlt ${a.gefuehlt}°C`)
+    );
+    reihe.append(
+        wetterElement('div', 'gross-temp', `${a.temp}°`),
+        wetterElement('div', 'wetter-emoji', a.emoji),
+        zustand
+    );
+    kopf.append(wetterElement('div', 'stadtname', `📍 ${stadtDaten.stadt}`), reihe);
 
-    // Tageskacheln (5 Tage)
-    const tageHtml = stadtDaten.tage.map((tag, i) => {
+    const details = wetterElement('div', 'karte-details');
+    details.append(
+        wetterElement('span', '', `💨 Wind ${a.wind} km/h`),
+        wetterElement('span', '', `💧 Feuchte ${a.luftfeuchte} %`)
+    );
+    if (a.niederschlag > 0) details.append(wetterElement('span', '', `🌧️ ${a.niederschlag} mm`));
+
+    const tippBox = wetterElement('div', 'wetter-tipp ' + tipp.klasse);
+    const tippIcon = wetterElement('div', 'wetter-tipp-icon', tipp.icon);
+    tippIcon.setAttribute('aria-hidden', 'true');
+    const tippText = wetterElement('div', 'wetter-tipp-text');
+    tippText.append(
+        wetterElement('div', 'wetter-tipp-label', 'Tipp für heute'),
+        wetterElement('div', 'wetter-tipp-titel', tipp.titel),
+        wetterElement('div', 'wetter-tipp-hinweis', tipp.text)
+    );
+    tippBox.append(tippIcon, tippText);
+
+    const tage = wetterElement('div', 'vorschau-tage');
+    stadtDaten.tage.forEach((tag, i) => {
         const istHeute = i === 0;
-        const regenHtml = tag.niederschlag > 0
-            ? `<div class="tag-regen">💧 ${tag.niederschlag} mm</div>` : '';
-        return `
-            <div class="tag-kachel${istHeute ? ' heute' : ''}">
-                <div class="tag-name">${istHeute ? 'Heute' : tag.wochentag.substring(0,2)}</div>
-                <div class="tag-datum">${tag.datum}</div>
-                <span class="tag-emoji">${tag.emoji}</span>
-                <div class="tag-temp">${tag.max}°</div>
-                <div class="tag-min">${tag.min}°</div>
-                ${regenHtml}
-            </div>`;
-    }).join('');
+        const kachel = wetterElement('div', 'tag-kachel' + (istHeute ? ' heute' : ''));
+        kachel.append(
+            wetterElement('div', 'tag-name', istHeute ? 'Heute' : String(tag.wochentag || '').substring(0, 2)),
+            wetterElement('div', 'tag-datum', tag.datum),
+            wetterElement('span', 'tag-emoji', tag.emoji),
+            wetterElement('div', 'tag-temp', `${tag.max}°`),
+            wetterElement('div', 'tag-min', `${tag.min}°`)
+        );
+        if (tag.niederschlag > 0) kachel.append(wetterElement('div', 'tag-regen', `💧 ${tag.niederschlag} mm`));
+        tage.append(kachel);
+    });
 
-    const karte = document.createElement('div');
-    karte.className = 'stadt-karte';
-    karte.innerHTML = `
-        <div class="karte-kopf">
-            <div class="stadtname">📍 ${stadtDaten.stadt}</div>
-            <div class="aktuell-reihe">
-                <div class="gross-temp">${a.temp}°</div>
-                <div class="wetter-emoji">${a.emoji}</div>
-                <div class="zustand-block">
-                    <div class="zustand-text">${a.zustand}</div>
-                    <div class="gefuehlt">Gefühlt ${a.gefuehlt}°C</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="karte-details">
-            <span>💨 Wind ${a.wind} km/h</span>
-            <span>💧 Feuchte ${a.luftfeuchte} %</span>
-            ${a.niederschlag > 0 ? `<span>🌧️ ${a.niederschlag} mm</span>` : ''}
-        </div>
-
-        <div class="wetter-tipp ${tipp.klasse}">
-            <div class="wetter-tipp-icon" aria-hidden="true">${tipp.icon}</div>
-            <div class="wetter-tipp-text">
-                <div class="wetter-tipp-label">Tipp für heute</div>
-                <div class="wetter-tipp-titel">${tipp.titel}</div>
-                <div class="wetter-tipp-hinweis">${tipp.text}</div>
-            </div>
-        </div>
-
-        <div class="vorschau-kopf">5-Tage-Vorschau</div>
-        <div class="vorschau-tage">${tageHtml}</div>`;
+    karte.append(kopf, details, tippBox, wetterElement('div', 'vorschau-kopf', '5-Tage-Vorschau'), tage);
     return karte;
 }
 
@@ -549,7 +556,7 @@ async function ladeWetter() {
             return;
         }
 
-        grid.innerHTML = '';
+        grid.replaceChildren();
         daten.staedte.forEach(s => grid.appendChild(erstelleStadtKarte(s)));
 
     } catch (err) {
