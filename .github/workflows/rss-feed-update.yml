@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      commit_sha: ${{ steps.publish.outputs.commit_sha }}
 
     steps:
       - name: Repository auschecken
@@ -314,5 +316,17 @@ jobs:
           PYTHON
 
       - name: Änderungen ins Repository übertragen
+        id: publish
         run: |
           bash .github/publish-generated-data.sh rss "RSS-Update: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          grep -Eq '^commit_sha=[0-9a-f]{40}$' "$GITHUB_OUTPUT"
+
+  daten-pruefen:
+    name: Veröffentlichten Datenstand prüfen
+    needs: rss-holen
+    permissions:
+      contents: read
+    uses: ./.github/workflows/validate-terminal-data.yml
+    with:
+      exact_commit: true
+      commit_sha: ${{ needs.rss-holen.outputs.commit_sha }}

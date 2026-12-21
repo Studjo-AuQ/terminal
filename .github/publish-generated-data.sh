@@ -34,6 +34,15 @@ case "$mode" in
 esac
 guarded=("${outputs[@]}" "${inputs[@]}" "$workflow" .github/publish-generated-data.sh)
 
+# Nur nach erfolgreichem Push oder nach bestätigtem unverändertem Remote-Stand.
+# GitHub Actions übergibt diese SHA an den nachgelagerten Nur-Lese-Validator.
+record_published() {
+  local sha=$1
+  if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+    printf 'commit_sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
+  fi
+}
+
 base=$(git rev-parse HEAD)
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -59,6 +68,7 @@ for ((attempt=1; attempt<=max_attempts; attempt++)); do
     # Falls die vorige Übertragung trotz Verbindungsfehler erfolgreich war.
     if [[ -n "$generated" && "$tip" == "$(git rev-parse HEAD)" ]]; then
       echo "Datencommit ist bereits veröffentlicht: $tip"
+      record_published "$tip"
       exit 0
     fi
 
@@ -68,7 +78,8 @@ for ((attempt=1; attempt<=max_attempts; attempt++)); do
     fi
 
     if [[ -z "$generated" ]]; then
-      echo "Keine Datenänderungen erforderlich."
+      echo "Keine Datenänderungen erforderlich: $tip"
+      record_published "$tip"
       exit 0
     fi
 
@@ -83,7 +94,9 @@ for ((attempt=1; attempt<=max_attempts; attempt++)); do
       fi
     fi
     if git push origin "HEAD:$target"; then
-      echo "Datencommit veröffentlicht: $(git rev-parse HEAD)"
+      published=$(git rev-parse HEAD)
+      echo "Datencommit veröffentlicht: $published"
+      record_published "$published"
       exit 0
     fi
   fi
