@@ -36,7 +36,7 @@ Produktiv: https://studjo-auq.github.io/terminal/
 - Schulferien ignorieren. Schließungen, Feiertage und Brückentage sind geschützt und nicht verdrängbar.
 - Termine, AbA, Wochenmotto (insbesondere Montag), Losung, Wetter (Lüdenscheid/Bochum), Mittagessen und manuell hervorgehobene Nachrichten berücksichtigen.
 - Mittagessen: bis 13:14 aktueller Tag; ab 13:15 Montag–Donnerstag Folgetag; Freitag ab 13:15 kein Essen-Tipp. Bestehende Wochenendregeln erhalten.
-- AbA nur bei tatsächlichem Stattfinden anzeigen; direkt auf die Standort-Unterseite verlinken.
+- AbA nur bei tatsächlichem Stattfinden anzeigen; direkt auf das Standortprogramm in `bildungsangebote.html?aba=<Standort-ID>&tag=heute` verlinken. Alte `aba*.html`-Seiten nicht wieder anlegen.
 - Manuell hervorgehobene Nachrichten intern auf `nachrichten-allgemein.html` öffnen.
 - Nachrichten-Deep-Links primär über stabile RSS-ID; Titel nur als Fallback.
 - Tageskarte bei relevanten Zeitgrenzen und bei Rückkehr in die App neu berechnen. Funktionierende Logik nicht ohne konkreten Anlass umbauen.
@@ -53,7 +53,7 @@ Produktiv: https://studjo-auq.github.io/terminal/
 - Startkachel führt zu `bildungsangebote.html`.
 - Bereiche: Übergreifendes Lernen (BE), Lernen im Berufsfeld (QE), Sicher arbeiten (AS), Arbeitsbegleitende Angebote (AbA).
 - Nur freigegebene veröffentlichte Einheiten aus dem separaten Bildungs-/Zertifikatsworkflow (ConSense-Export) übernehmen. Eingebetteten Veröffentlichungskatalog nicht durch unbestätigte oder alte Daten ersetzen.
-- AbA separat aus `data/aba.json` beziehen.
+- AbA separat aus `data/aba.json` beziehen. Bildpfade im JSON unter `img/` exportieren; auch derzeit nicht zugewiesene AbA-Katalogbilder erhalten. Abweichungen zur eingebetteten AbA-Offline-Sicherung werden im Validator gemeldet; Sicherung beim nächsten freigegebenen Export aktualisieren, Veröffentlichungskatalog unverändert lassen.
 - Suche mit Synonymen und relevanten Treffern, Berufsfeldfilter, Summen, aufklappbare Lernziele, Berufsfeld- und Sicherheitszeichen, Vorlesen sowie AbA-Tagesnavigation und Markierungen erhalten.
 - Gesamtzahl der drei Lernbereiche ohne AbA nicht durch Mehrfachzuordnungen erhöhen.
 - Lernziele nur kontrolliert sprachlich vereinfachen, ohne fachliche Verfälschung.
