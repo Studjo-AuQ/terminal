@@ -142,7 +142,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 </nav></div>
 <main>
 <section id="panel-home" class="panel aktiv" role="tabpanel">
-<div class="card"><h2>Pflege-Status</h2><p class="hint">Die Zentrale speichert Änderungen automatisch lokal in diesem Browser. Persönliche Eingaben werden nicht an GitHub übertragen.</p><div id="health" class="health"></div><div id="global-status" class="status">Bereit.</div></div>
+<div class="card"><h2>Pflege-Status</h2><p class="hint">Die Zentrale speichert Entwürfe nur in diesem Browser und liest öffentliche Repo-Dateien. Veröffentlicht wird erst durch deinen manuellen GitHub-Upload. Keine vertraulichen Angaben, Zugangsdaten oder Daten von Werkstattbeschäftigten eintragen.</p><div id="health" class="health"></div><div id="global-status" class="status">Bereit.</div></div>
 <div class="card"><h2>Aktuellen Stand aus dem GitHub-Repo laden</h2><p class="hint">Empfohlen beim ersten Start oder bevor du neue Änderungen beginnst. Es werden nur die öffentlichen Dateien gelesen; deine Eingaben werden dabei nicht hochgeladen.</p><div class="toolbar"><button class="btn btn-primary" id="repo-load">🌐 Neuigkeiten, Tageskarte, Termine, 100 Mottos, Losungen und AbA laden</button><button class="btn btn-secondary" id="repo-load-force">↻ Lokale Daten durch Repo-Stand ersetzen</button></div><div id="repo-status" class="status">Die Zentrale startet vollständig lokal. Den aktuellen Repo-Stand lädst du bei Bedarf bewusst über die Schaltfläche.</div></div>
 <div class="card">
   <h2>🛡️ Veröffentlichungsschutz & GitHub-Paket</h2>
@@ -282,7 +282,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 
 <section id="panel-losungen" class="panel" role="tabpanel">
 <div class="card"><h2>📖 Jahres-Losungen</h2><p class="hint">Lade die offizielle Jahres-XML oder eine Losungs-JSON hoch. Die Pflegezentrale ergänzt den vorhandenen Bestand um die neuen Tage. Das laufende Jahr und andere vorhandene Jahre bleiben erhalten. Bei abweichenden Texten am selben Datum wirst du gefragt.</p><div class="toolbar"><label class="filebtn">📂 XML oder JSON hinzufügen<input id="losung-import" type="file" accept=".xml,text/xml,application/xml,.json,application/json"></label><button class="btn btn-secondary" id="losung-repo">🌐 Repo-Losungen ergänzen</button></div><div id="losung-status" class="status" role="status" aria-live="polite">Noch keine Losungen geladen.</div></div>
-<div class="card"><h2>Prüfung der Kalenderjahre</h2><div id="losung-stats" class="losung-stats"></div><div id="losung-years" class="losung-stats" aria-label="Vollständigkeit je Kalenderjahr"></div><div id="losung-checks" class="status" role="status" aria-live="polite"></div></div>
+<div class="card"><h2>Prüfung der Kalenderjahre</h2><div id="losung-stats" class="losung-stats"></div><div id="losung-years" class="losung-stats" aria-label="Vollständigkeit je Kalenderjahr"></div><div id="losung-checks" class="status" role="status" aria-live="polite"></div><div class="toolbar"><div class="field"><label for="losung-remove-year">Abgelaufenes Kalenderjahr</label><select id="losung-remove-year" disabled></select></div><button class="btn btn-danger" id="losung-remove" disabled>🗑 Jahr entfernen</button></div><p class="hint" id="losung-remove-hint">Nur vollständig abgelaufene Jahre können nach Repo-Abgleich entfernt werden. Das laufende und zukünftige Jahre bleiben geschützt.</p></div>
 <div class="card"><h2>Tages-Vorschau</h2><div class="grid"><div class="field"><label for="losung-year">Kalenderjahr</label><select id="losung-year" disabled></select></div><div class="field"><label for="losung-date">Datum</label><input id="losung-date" type="date"></div></div><div id="losung-preview" class="losung-preview preview"></div></div>
 <div class="card"><h2>Datei erzeugen</h2><div class="toolbar"><button class="btn btn-green" id="download-losungen" disabled>⬇️ data/losungen.json</button></div></div>
 </section>
@@ -362,7 +362,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
     <p class="hint">
       Für einfache statische HTML-Seiten kannst du die Seite hier ansehen.
       Klicke direkt auf einen sichtbaren Text und ändere ihn rechts.
-      JavaScript der Vorschauseite bleibt aus Sicherheitsgründen deaktiviert.
+      JavaScript und externe Inhalte der Vorschauseite bleiben deaktiviert. Lokale Terminal-Bilder und -Styles werden angezeigt, sofern erreichbar.
     </p>
 
     <div class="web-page-select">
@@ -402,12 +402,14 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
     <h2>3. Geänderte Dateien prüfen und herunterladen</h2>
     <p class="hint">
       Änderungen bleiben zunächst nur lokale Entwürfe. Vor dem Hochladen ins Repo kannst du jede Datei prüfen,
-      vergleichen und als vollständige Datei herunterladen.
+      vergleichen und als vollständige Datei herunterladen. Vor dem Download wird der aktuelle Repo-Stand erneut verglichen.
     </p>
     <div class="toolbar">
       <button class="btn btn-secondary" id="web-simple-validate">✓ Alle Änderungen prüfen</button>
       <button class="btn btn-green" id="web-simple-download-all">⬇️ Alle geänderten Dateien herunterladen</button>
     </div>
+    <div id="web-draft-status" class="status" role="status" aria-live="polite">Lokale Entwürfe werden automatisch gespeichert.</div>
+    <div id="web-download-status" class="status" role="status" aria-live="polite">Vor dem Download wird der Repo-Stand geprüft.</div>
     <div id="web-simple-changed" class="web-changed">
       <div class="status">Noch keine Dateien geändert.</div>
     </div>
@@ -478,8 +480,8 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 </section>
 
 <section id="panel-backup" class="panel" role="tabpanel">
-<div class="card"><h2>💾 Gesamtsicherung</h2><p class="hint">Die Sicherung enthält alle Daten der Pflegezentrale. Falls ein Losungsjahr geladen wurde, wird es ebenfalls mitgesichert.</p><div class="toolbar"><button class="btn btn-green" id="backup-download">⬇️ Gesamtsicherung herunterladen</button><label class="filebtn">📂 Sicherung wiederherstellen<input id="backup-import" type="file" accept=".json,application/json"></label></div><div id="backup-status" class="status"></div></div>
-<div class="card"><h2>Lokaler Browser-Speicher</h2><p class="hint">Änderungen werden automatisch gespeichert. Lösche den lokalen Stand nur, wenn du bewusst neu anfangen willst.</p><div class="toolbar"><button class="btn btn-danger" id="reset-local">🗑 Lokalen Stand löschen und neu starten</button></div></div>
+<div class="card"><h2>💾 Gesamtsicherung</h2><p class="hint">Die JSON-Sicherung enthält die gepflegten Daten einschließlich Losungen, jedoch keine Webseiteneditor-Entwürfe und keine neu vorbereiteten Bilddateien. Lade diese bei Bedarf separat herunter.</p><div class="toolbar"><button class="btn btn-green" id="backup-download">⬇️ Gesamtsicherung herunterladen</button><label class="filebtn">📂 Sicherung wiederherstellen<input id="backup-import" type="file" accept=".json,application/json"></label></div><div id="backup-status" class="status"></div></div>
+<div class="card"><h2>Lokaler Browser-Speicher</h2><p class="hint">Änderungen werden automatisch gespeichert. Auf gemeinsam genutzten PCs kannst du nach der Sicherung alle Pflegeentwürfe dieses Browsers entfernen. Das Repository und deine übrigen Terminal-Einstellungen bleiben unverändert.</p><div class="toolbar"><button class="btn btn-danger" id="reset-local">🗑 Lokale Pflegedaten zurücksetzen</button><button class="btn btn-danger" id="reset-all-local">🗑 Alle lokalen Pflegeentwürfe löschen</button></div></div>
 <div class="card"><h2>Technischer Selbsttest</h2><p class="hint">Die Datei prüft beim Start zentrale Daten- und Exportfunktionen selbst.</p><div id="selftest-status" class="status">Test läuft …</div><div id="selftest-detail" class="selftest"></div></div>
 </section>
 </main>
@@ -720,14 +722,34 @@ function losungenVereinen(...sources){
   const out=Object.fromEntries(sources.filter(Boolean).flatMap(source=>Object.entries(source)));
   return Object.fromEntries(Object.keys(out).sort().map(k=>[k,out[k]]));
 }
-function losungsExportFehler(data,repoText){
-  const v=validateLosungen(data,{duplicates:state.losungenMeta?.duplicates||0});
+function losungEntfernbareJahre(data,today=todayIso()){
+  return validateLosungen(data,{requireToday:false,today}).yearStats
+    .filter(y=>y.year<today.slice(0,4)&&y.count===y.expected).map(y=>y.year);
+}
+function losungsExportFehler(data,repoText,meta=state.losungenMeta,today=todayIso()){
+  const v=validateLosungen(data,{duplicates:meta?.duplicates||0,today});
   if(!v.ok)return 'Losungen sind noch nicht vollständig oder der heutige Tag fehlt. Bitte zuerst den Losungen-Tab prüfen.';
+  const entfernt=Array.isArray(meta?.entfernteJahre)?meta.entfernteJahre:[];
+  if(entfernt.length&&!repoText)return 'Entfernte Losungsjahre können nur nach aktuellem Online-Repo-Abgleich exportiert werden.';
   if(repoText){
-    const repo=JSON.parse(repoText);
-    if(Object.keys(repo).some(k=>!Object.prototype.hasOwnProperty.call(data,k)))return 'Im Export fehlen Tage aus dem aktuellen Repository. Bitte zuerst „Repo-Losungen ergänzen“ verwenden.';
+    const repo=JSON.parse(repoText),fehlend=Object.keys(repo).filter(k=>!Object.prototype.hasOwnProperty.call(data,k));
+    if(fehlend.length){
+      const erlaubte=losungEntfernbareJahre(repo,today).filter(y=>entfernt.includes(y)&&!v.years.includes(y));
+      if(meta?.entfernungRepoHash!==textHash(repoText)||fehlend.some(k=>!erlaubte.includes(k.slice(0,4))))
+        return 'Im Export fehlen nicht freigegebene Tage aus dem aktuellen Repository. Bitte zuerst „Repo-Losungen ergänzen“ verwenden und bei Bedarf das abgelaufene Jahr erneut entfernen.';
+    }
   }
   return '';
+}
+function losungEntfernungVorbereiten(data,year,repoText,meta,today=todayIso()){
+  if(!losungEntfernbareJahre(data,today).includes(year))throw new Error('Nur vollständige, abgelaufene Kalenderjahre dürfen entfernt werden.');
+  const result=Object.fromEntries(Object.entries(data).filter(([k])=>!k.startsWith(year+'-')));
+  const hash=textHash(repoText);
+  const bisher=meta?.entfernungRepoHash===hash&&Array.isArray(meta.entfernteJahre)?meta.entfernteJahre:[];
+  const nextMeta={...meta,entfernteJahre:[...new Set([...bisher,year])],entfernungRepoHash:hash};
+  const err=losungsExportFehler(result,repoText,nextMeta,today);
+  if(err)throw new Error(err);
+  return {result,meta:nextMeta};
 }
 function renderHealth(){const n=state.news?.nachrichten?.length||0,t=state.termine?.termine?.length||0,h=state.termine?.schulferien?.length||0,m=mottoIssues(),l=losungMeta(),a=abaIssues(),ti=normalizeTagesinfo(state.tagesinfo);const activeRules=ti.vorgaben.filter(v=>v.aktiv!==false).length;const cards=[{icon:'📰',name:'Neuigkeiten',val:n+' Nachrichten',sub:(state.news?.tickerNur?.length||0)+' reine Laufband-Hinweise',cls:healthClass(n>0,true)},{icon:'⭐',name:'Tageskarte',val:activeRules+' Zeitsteuerungen',sub:activeRules?'Automatik wird zeitweise ergänzt':'vollautomatisch',cls:healthClass(true)},{icon:'📅',name:'Termine',val:t+' Termine',sub:h+' NRW-Ferienblöcke',cls:healthClass(t>0,true)},{icon:'🌟',name:'Wochenmottos',val:m.count+' / 100',sub:m.count===100&&m.missing.length===0&&!m.incomplete.length?'vollständig':'Repo laden oder Datei öffnen',cls:healthClass(m.count===100&&m.unique===100&&!m.incomplete.length,m.count>0)},{icon:'📖',name:'Losungen',val:l.count?l.count+' Tage':'nicht geladen',sub:l.ok?l.years.join(', ')+' vollständig':!l.todayPresent?'Heute fehlt – Losungen prüfen':'Jahresdaten prüfen',cls:healthClass(l.ok,!state.losungen)},{icon:'🎯',name:'AbA',val:a.count+' Angebote',sub:a.ok?a.sites+' Standorte · Bilder geprüft':a.missingImages.length+' Bild-Verweise prüfen',cls:healthClass(a.ok,a.count>0)}];$('health').innerHTML=cards.map(c=>`<div class="health-card ${c.cls}"><div class="icon">${c.icon}</div><b>${esc(c.name)}</b><div>${esc(c.val)}</div><small>${esc(c.sub)}</small></div>`).join('');}
 async function fetchText(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),6000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status+' bei '+url);return await r.text()}finally{clearTimeout(timer)}}async function fetchJson(url){return JSON.parse(await fetchText(url))}async function fetchRepoJson(name){try{return await fetchJson(REPO_RAW+'data/'+name)}catch(ersterFehler){try{return await fetchJson(REPO_RAW+name)}catch(zweiterFehler){throw ersterFehler}}}
@@ -1074,6 +1096,7 @@ function renderLosungen(preferredYear){
   $('losung-years').innerHTML=v.yearStats.map(y=>`<div class="stat"><b>${esc(y.year)}</b><small>${y.count} / ${y.expected} Tage · ${y.count===y.expected?'vollständig':'unvollständig'}</small></div>`).join('');
   select.replaceChildren(...v.years.map(y=>new Option(y,y)));select.disabled=!keys.length;date.disabled=!keys.length;
   $('download-losungen').disabled=!v.ok||losungBusy;
+  renderLosungEntfernung();
   if(!keys.length){date.value='';status('losung-checks','Noch keine gültigen Losungstage geladen.','warn');$('losung-preview').textContent='Bitte zuerst eine Jahres-XML oder losungen.json hinzufügen.';renderHealth();return}
   date.min=keys[0];date.max=keys[keys.length-1];
   if(preferredYear&&v.years.includes(preferredYear))date.value=preferredYear===todayIso().slice(0,4)&&state.losungen[todayIso()]?todayIso():keys.find(k=>k.startsWith(preferredYear));
@@ -1092,9 +1115,34 @@ function renderLosungPreview(){
   $('losung-preview').innerHTML=x?`<b>${esc(x.wochentag||'')} ${esc(d)}</b>${x.sonntag?'<div class="badge purple">'+esc(x.sonntag)+'</div>':''}<blockquote><b>Losung</b><br>${esc(x.losung)}<br><small>${esc(x.losung_stelle)}</small></blockquote><blockquote><b>Lehrtext</b><br>${esc(x.lehrtext)}<br><small>${esc(x.lehrtext_stelle)}</small></blockquote>`:'Für dieses Datum ist kein Datensatz vorhanden.';
 }
 let losungBusy=false;
+function renderLosungEntfernung(){
+  const select=$('losung-remove-year'),alt=select.value,jahre=losungEntfernbareJahre(state.losungen);
+  select.replaceChildren(...(jahre.length?jahre.map(y=>new Option(y,y)):[new Option('Keine abgelaufenen Jahre','')]));
+  if(jahre.includes(alt))select.value=alt;
+  select.disabled=losungBusy||!jahre.length;
+  $('losung-remove').disabled=select.disabled;
+  const entfernt=Array.isArray(state.losungenMeta?.entfernteJahre)?state.losungenMeta.entfernteJahre:[];
+  $('losung-remove-hint').textContent=entfernt.length?'Lokal entfernt: '+entfernt.join(', ')+'. Exportiere data/losungen.json und lade sie erst danach ins Repo hoch. „Repo-Losungen ergänzen“ lädt bis dahin die alten Jahre wieder. Nach dem GitHub-Upload erneut abgleichen.':'Nur vollständig abgelaufene Jahre können nach Repo-Abgleich entfernt werden. Laufende und zukünftige Jahre bleiben geschützt.';
+}
 function setLosungBusy(b){
   losungBusy=b;$('losung-import').disabled=b;$('losung-repo').disabled=b;$('download-losungen').disabled=b||!losungMeta().ok;
+  renderLosungEntfernung();
 }
+$('losung-remove').addEventListener('click',async()=>{
+  if(losungBusy)return;
+  const year=$('losung-remove-year').value,previous=state.losungen,meta=state.losungenMeta;
+  setLosungBusy(true);
+  try{
+    const repoText=await fetchRepoText('losungen.json');
+    if(repoBaseline['losungen.json']?.hash!==textHash(repoText))throw new Error('Bitte zuerst „Repo-Losungen ergänzen“ verwenden, damit der aktuelle Stand berücksichtigt wird.');
+    if(state.losungen!==previous||state.losungenMeta!==meta)throw new Error('Lokaler Bestand wurde geändert. Bitte erneut versuchen.');
+    const next=losungEntfernungVorbereiten(previous,year,repoText,meta);
+    if(!confirm('Das vollständig abgelaufene Kalenderjahr '+year+' lokal entfernen? Andere Jahre bleiben erhalten. GitHub wird erst durch deinen Upload geändert.'))return;
+    state.losungen=next.result;state.losungenMeta=next.meta;
+    saveState();renderLosungen(todayIso().slice(0,4));renderTagesPreview();
+    status('losung-status',year+' lokal entfernt. Bitte losungen.json herunterladen und bei GitHub hochladen.','ok');
+  }catch(e){status('losung-status','Jahr nicht entfernt: '+e.message,'err')}finally{setLosungBusy(false)}
+});
 async function losungenErgaenzen(importData=null,sourceName='Repository',duplicates=0){
   if(importData&&!validateLosungen(importData,{requireToday:false,duplicates}).ok)throw new Error('Import ist leer, unvollständig oder enthält ungültige/doppelte Daten. Bestehende Losungen bleiben unverändert.');
   const previous=state.losungen;
@@ -1143,11 +1191,11 @@ $('losung-import').addEventListener('change',async e=>{
 $('download-losungen').addEventListener('click',async()=>{
   if(losungBusy)return;setLosungBusy(true);
   try{
-    const data=state.losungen,p=await pruefeRepoVorExport('losungen.json');
+    const data=state.losungen,meta=state.losungenMeta,p=await pruefeRepoVorExport('losungen.json');
     if(!p.ok)return;
-    const err=losungsExportFehler(data,p.aktuell);
+    const err=losungsExportFehler(data,p.aktuell,meta);
     if(err)throw new Error(err);
-    if(state.losungen!==data)throw new Error('Losungsbestand wurde während der Prüfung verändert. Bitte erneut exportieren.');
+    if(state.losungen!==data||state.losungenMeta!==meta)throw new Error('Losungsbestand wurde während der Prüfung verändert. Bitte erneut exportieren.');
     download('losungen.json',JSON.stringify(data,null,2)+'\n');
     status('losung-status','Losungen für '+losungMeta().years.join(', ')+' exportiert.'+(p.typ!=='gleich'?' Achtung: Repo-Abgleich vor Upload prüfen.':''),p.typ==='gleich'?'ok':'warn');
   }catch(e){status('losung-status','Export abgebrochen: '+e.message,'err')}finally{setLosungBusy(false)}
@@ -1240,6 +1288,7 @@ let web2VisualMap=new Map();
 let web2SelectedVisual=null;
 let web2Logs=new Map();
 let web2LastFocus=null;
+let web2PreviewRun=0;
 
 function web2Size(n){n=Number(n)||0;return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function web2Enc(path){return String(path).split('/').map(encodeURIComponent).join('/')}
@@ -1252,7 +1301,8 @@ function web2Save(){
   try{
     const files=[...web2Files.values()].filter(f=>f.current!==f.original);
     localStorage.setItem(WEB2_STORE,JSON.stringify({savedAt:new Date().toISOString(),files}));
-  }catch(e){}
+    status('web-draft-status','Webseitenentwürfe lokal gespeichert.','ok');
+  }catch(e){status('web-draft-status','Lokales Speichern fehlgeschlagen. Bitte die geänderten Dateien vor dem Schließen herunterladen.','err')}
 }
 function web2Restore(){
   try{
@@ -1519,6 +1569,14 @@ function web2PreviewMarkup(source){
         const closing=!!m[1],tag=m[2].toLowerCase(),self=/\/\s*>$/.test(token)||WEB2_VOID.has(tag);
         if(!closing){if(!self)stack.push(tag)}else{for(let k=stack.length-1;k>=0;k--){if(stack[k]===tag){stack.length=k;break}}}
       }
+      // Nur die Vorschau verändern, nie den gespeicherten Quelltext.
+      if(m&&!m[1]){
+        const tag=m[2].toLowerCase();
+        if(tag==='base'||tag==='meta'&&/\bhttp-equiv\s*=/i.test(token)){i=j;continue}
+        // Keine Prefetch-/Preconnect-Hinweise und keine Navigation aus der Vorschau.
+        if(tag==='link'&&!/\brel\s*=\s*(?:"stylesheet"|'stylesheet'|stylesheet(?=\s|\/?>))/i.test(token)){i=j;continue}
+        if(tag==='a'||tag==='area')token=token.replace(/\s+(?:href|xlink:href|ping|target|download)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,'');
+      }
       out+=token;i=j;continue;
     }
     const j=source.indexOf('<',i),end=j<0?source.length:j,raw=source.slice(i,end),p=parent();
@@ -1528,30 +1586,36 @@ function web2PreviewMarkup(source){
     }else out+=raw;i=end;
   }
   out=out.replace(/<script\b[\s\S]*?<\/script>/gi,'<!-- Script deaktiviert -->').replace(/<iframe\b[\s\S]*?<\/iframe>/gi,'<div style="padding:16px;border:2px dashed #bbb">Eingebetteter Inhalt deaktiviert.</div>');
-  const extra=`<base href="${WEB2_LIVE}"><style>[data-w2]{cursor:pointer}[data-w2]:hover{outline:3px solid #f0b400!important;outline-offset:2px}[data-w2sel]{outline:4px solid #b61f29!important;outline-offset:3px;background:#fff3a8!important}</style>`;
-  return /<head[\s>]/i.test(out)?out.replace(/<head([^>]*)>/i,'<head$1>'+extra):extra+out;
+  // Die Richtlinie muss vor jedem importierten Markup im Dokument stehen.
+  const csp=`default-src 'none'; script-src 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'; form-action 'none'; base-uri ${WEB2_LIVE}; img-src ${WEB2_LIVE} data:; style-src 'unsafe-inline' ${WEB2_LIVE}; font-src ${WEB2_LIVE} data:`;
+  const extra=`<meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><base href="${WEB2_LIVE}"><style>[data-w2]{cursor:pointer}[data-w2]:hover{outline:3px solid #f0b400!important;outline-offset:2px}[data-w2sel]{outline:4px solid #b61f29!important;outline-offset:3px;background:#fff3a8!important}</style>`;
+  return '<!doctype html><html><head>'+extra+'</head>'+out.replace(/^\s*<!doctype[^>]*>/i,'');
 }
 async function web2OpenVisual(path){
   if(!path)return;
-  const f=await web2LoadFile(path);web2Current=path;
-  const frame=$('web-simple-preview');frame.srcdoc=web2PreviewMarkup(f.current);
+  const run=++web2PreviewRun;web2SelectedVisual=null;
+  const f=await web2LoadFile(path);if(run!==web2PreviewRun)return;web2Current=path;
+  const frame=$('web-simple-preview'),source=f.current,markup=web2PreviewMarkup(source);
   $('web-visual-empty').classList.remove('hidden');$('web-visual-form').classList.add('hidden');
   status('web-visual-note','Geöffnet: '+path+'. Klicke auf einen sichtbaren Text. JavaScript bleibt in der Vorschau deaktiviert.','ok');
   frame.onload=()=>{
+    if(run!==web2PreviewRun)return;
     try{
       const doc=frame.contentDocument;
       qa('[data-w2]',doc).forEach(el=>el.addEventListener('click',e=>{
         e.preventDefault();e.stopPropagation();qa('[data-w2sel]',doc).forEach(x=>x.removeAttribute('data-w2sel'));el.setAttribute('data-w2sel','1');
-        const m=web2VisualMap.get(el.dataset.w2);if(!m)return;web2SelectedVisual=m;
+        const m=web2VisualMap.get(el.dataset.w2);if(!m||run!==web2PreviewRun)return;web2SelectedVisual={...m,path,source};
         $('web-visual-empty').classList.add('hidden');$('web-visual-form').classList.remove('hidden');$('web-visual-tag').textContent='<'+m.tag+'> sichtbarer Text';$('web-visual-value').value=web2Decode(m.raw);
       }));
       qa('a,button,form',doc).forEach(el=>el.addEventListener('click',e=>e.preventDefault()));
     }catch(e){}
   };
+  frame.srcdoc=markup;
 }
 async function web2ApplyVisual(){
   if(!web2Current||!web2SelectedVisual)return;
   const f=web2Files.get(web2Current),m=web2SelectedVisual,newText=$('web-visual-value').value;
+  if(!f||m.path!==f.path||f.current!==m.source){status('web-visual-note','Der Entwurf wurde inzwischen geändert. Bitte Seite neu öffnen und Text erneut auswählen.','warn');return}
   f.current=f.current.slice(0,m.start)+web2EscText(newText)+f.current.slice(m.end);
   web2Log(f.path,{kind:'Visueller Text',before:web2Decode(m.raw),after:newText,count:1});web2Save();web2RenderChanged();await web2OpenVisual(f.path);
   status('web-visual-note','Änderung als lokaler Entwurf gespeichert.','ok');
@@ -1588,7 +1652,24 @@ function web2ShowCheck(path){
   $('web-diff2-view').textContent=web2Diff(f);$('web-diff2-modal').classList.remove('hidden');$('web-diff2-close').focus();
 }
 function web2CloseCheck(){$('web-diff2-modal').classList.add('hidden');if(web2LastFocus?.focus)web2LastFocus.focus()}
-function web2Download(path){const f=web2Files.get(path);if(!f)return;const type=/\.html?$/i.test(path)?'text/html;charset=utf-8':/\.css$/i.test(path)?'text/css;charset=utf-8':/\.js$/i.test(path)?'text/javascript;charset=utf-8':'application/json;charset=utf-8';download(web2Base(path),f.current,type)}
+async function web2Download(path){
+  const f=web2Files.get(path);if(!f)return false;
+  const current=f.current,original=f.original;
+  const errs=web2Validate(path,original,current).filter(x=>x.level==='err');
+  if(errs.length){status('web-download-status','Download abgebrochen: '+path+' enthält Fehler. Bitte prüfen.','err');return false}
+  let repo=null,geprueft=false;
+  try{repo=await fetchText(WEB2_RAW+web2Enc(path)+'?v='+Date.now());geprueft=true}catch(e){}
+  if(geprueft&&repo!==original&&repo!==current&&f.source==='repo'){
+    status('web-download-status','Repo-Konflikt: '+path+' wurde inzwischen geändert. Entwurf bleibt lokal erhalten. Bitte aktuellen Stand vergleichen, nicht überschreiben.','err');return false;
+  }
+  if((!geprueft||repo!==original&&repo!==current)&&!confirm(path+' konnte nicht als unveränderter Repo-Ausgangsstand bestätigt werden. Trotzdem als lokale Austauschdatei herunterladen? Vor einem Upload unbedingt vergleichen.')){status('web-download-status','Download abgebrochen. Entwurf bleibt lokal erhalten.','warn');return false}
+  if(web2Files.get(path)!==f||f.current!==current||f.original!==original){status('web-download-status','Entwurf wurde während des Vergleichs geändert. Bitte erneut herunterladen.','warn');return false}
+  const type=/\.html?$/i.test(path)?'text/html;charset=utf-8':/\.css$/i.test(path)?'text/css;charset=utf-8':/\.js$/i.test(path)?'text/javascript;charset=utf-8':'application/json;charset=utf-8';
+  download(web2Base(path),current,type);
+  const sicher=geprueft&&(repo===original||repo===current);
+  status('web-download-status',path+(sicher?' geprüft und heruntergeladen.':' als lokale Datei heruntergeladen; Repo vor Upload vergleichen.'),sicher?'ok':'warn');
+  return true;
+}
 function web2Reset(path){const f=web2Files.get(path);if(!f)return;if(!confirm(path+' wirklich auf die ursprüngliche Fassung zurücksetzen?'))return;f.current=f.original;web2Logs.delete(path);web2Save();web2RenderChanged();if(web2Current===path)web2OpenVisual(path)}
 function web2RenderChanged(){
   const list=[...web2Files.values()].filter(f=>f.current!==f.original).sort((a,b)=>a.path.localeCompare(b.path,'de')),box=$('web-simple-changed');
@@ -1626,7 +1707,7 @@ function web2Selftest(){
 
 $('web-simple-load').addEventListener('click',()=>web2LoadTree().catch(e=>status('web-simple-status','Repo konnte nicht geladen werden: '+e.message,'err')));
 $('web-simple-local').addEventListener('change',async e=>{if(e.target.files?.length)await web2Local([...e.target.files]);e.target.value=''});
-$('web-simple-clear').addEventListener('click',()=>{if(confirm('Alle lokalen Dateibearbeitungs-Entwürfe löschen?')){localStorage.removeItem(WEB2_STORE);for(const [k,f] of [...web2Files])if(f.current!==f.original)web2Files.delete(k);web2Logs.clear();web2RenderChanged();status('web-simple-status','Entwürfe gelöscht.','ok')}});
+$('web-simple-clear').addEventListener('click',()=>{if(confirm('Alle lokalen Dateibearbeitungs-Entwürfe löschen?')){localStorage.removeItem(WEB2_STORE);for(const [k,f] of [...web2Files])if(f.current!==f.original)web2Files.delete(k);web2Logs.clear();web2RenderChanged();status('web-simple-status','Entwürfe gelöscht.','ok');status('web-draft-status','Keine lokalen Webseitenentwürfe vorhanden.','ok')}});
 $('web-simple-find').addEventListener('click',web2Find);
 $('web-simple-search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();web2Find()}});
 $('web-simple-prepare').addEventListener('click',web2Prepare);
@@ -1640,8 +1721,9 @@ $('web-simple-validate').addEventListener('click',()=>{
 });
 $('web-simple-download-all').addEventListener('click',async()=>{
   const changed=[...web2Files.values()].filter(f=>f.current!==f.original);if(!changed.length){status('web-simple-status','Keine geänderten Dateien.','warn');return}
-  for(const f of changed){web2Download(f.path);await new Promise(r=>setTimeout(r,450))}
-  status('web-simple-status',changed.length+' Datei-Downloads gestartet.','ok');
+  let count=0;
+  for(const f of changed){if(await web2Download(f.path))count++;await new Promise(r=>setTimeout(r,450))}
+  status('web-download-status',count+' von '+changed.length+' Datei-Downloads gestartet. '+(count===changed.length?'Vor Upload den Repo-Stand prüfen.':'Nicht heruntergeladene Entwürfe bitte einzeln prüfen.'),count===changed.length?'ok':'warn');
 });
 $('web-common2-scan').addEventListener('click',web2Common);
 $('web-expert-open').addEventListener('click',()=>web2ExpertOpen().catch(e=>status('web-simple-status','Datei konnte nicht geladen werden: '+e.message,'err')));
@@ -1696,6 +1778,7 @@ function exportDateienAktuell(){
 }
 async function githubPaketErstellen(){
   status('package-status','Repo wird vor dem Paketexport geprüft …');
+  const losungsStand=state.losungen,losungsMetaStand=state.losungenMeta;
   const lokal=exportDateienAktuell(),repoTexte={},konflikte=[],ohneBasis=[],offline=[];
   for(const name of Object.keys(lokal)){
     const p=await pruefeRepoVorExport(name,{still:true});
@@ -1718,7 +1801,10 @@ async function githubPaketErstellen(){
   for(const [name,text] of Object.entries(lokal)){
     const repo=repoTexte[name];
     if(!repo||!jsonSemantischGleich(repo,text)){
-      if(name==='losungen.json'){const err=losungsExportFehler(JSON.parse(text),repo);if(err)throw new Error(err)}
+      if(name==='losungen.json'){
+        if(state.losungen!==losungsStand||state.losungenMeta!==losungsMetaStand)throw new Error('Losungsbestand wurde während des Paketexports geändert. Bitte erneut versuchen.');
+        const err=losungsExportFehler(JSON.parse(text),repo,losungsMetaStand);if(err)throw new Error(err);
+      }
       zipDateien.push({path:'data/'+name,data:text});
     }
   }
@@ -1738,7 +1824,20 @@ $('download-github-package').addEventListener('click',()=>githubPaketErstellen()
 
 
 // BACKUP
-function backupObject(){return {app:'Studjo Pflegezentrale',schemaVersion:1,exportedAt:new Date().toISOString(),data:{news:state.news,tagesinfo:state.tagesinfo,termine:state.termine,mottos:state.mottos,losungen:state.losungen,losungenMeta:state.losungenMeta,aba:state.aba}}}$('backup-download').addEventListener('click',()=>download('studjo-pflege-backup-'+todayIso()+'.json',JSON.stringify(backupObject(),null,2)));$('backup-import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await readFile(f));if(o.app!=='Studjo Pflegezentrale'||o.schemaVersion!==1||!o.data)throw new Error('Keine gültige Studjo-Pflegezentrale-Sicherung.');state={schemaVersion:1,news:normalizeNews(o.data.news||{}),tagesinfo:normalizeTagesinfo(o.data.tagesinfo||DEFAULT_TAGESINFO),termine:normalizeTermine(o.data.termine||{}),mottos:o.data.mottos||{wochenmottos:[]},losungen:o.data.losungen||null,losungenMeta:o.data.losungenMeta||null,aba:normalizeAba(o.data.aba||DEFAULT_ABA),lastSaved:''};hadStored=true;saveState();renderAll();status('backup-status',f.name+' wurde wiederhergestellt.','ok')}catch(err){status('backup-status','Sicherung konnte nicht geladen werden: '+err.message,'err')}e.target.value=''});$('reset-local').addEventListener('click',()=>{if(confirm('Lokalen Stand wirklich löschen? Die Seite startet danach neu.')){localStorage.removeItem(STORAGE_KEY);location.reload()}});
+function backupObject(){return {app:'Studjo Pflegezentrale',schemaVersion:1,exportedAt:new Date().toISOString(),data:{news:state.news,tagesinfo:state.tagesinfo,termine:state.termine,mottos:state.mottos,losungen:state.losungen,losungenMeta:state.losungenMeta,aba:state.aba}}}$('backup-download').addEventListener('click',()=>download('studjo-pflege-backup-'+todayIso()+'.json',JSON.stringify(backupObject(),null,2)));$('backup-import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await readFile(f));if(o.app!=='Studjo Pflegezentrale'||o.schemaVersion!==1||!o.data)throw new Error('Keine gültige Studjo-Pflegezentrale-Sicherung.');state={schemaVersion:1,news:normalizeNews(o.data.news||{}),tagesinfo:normalizeTagesinfo(o.data.tagesinfo||DEFAULT_TAGESINFO),termine:normalizeTermine(o.data.termine||{}),mottos:o.data.mottos||{wochenmottos:[]},losungen:o.data.losungen||null,losungenMeta:o.data.losungenMeta||null,aba:normalizeAba(o.data.aba||DEFAULT_ABA),lastSaved:''};hadStored=true;saveState();renderAll();status('backup-status',f.name+' wurde wiederhergestellt.','ok')}catch(err){status('backup-status','Sicherung konnte nicht geladen werden: '+err.message,'err')}e.target.value=''});$('reset-local').addEventListener('click',()=>{if(confirm('Lokalen Stand wirklich löschen? Die Seite startet danach neu.')){localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(REPO_BASELINE_KEY);location.reload()}});
+$('reset-all-local').addEventListener('click',async()=>{
+  if(!confirm('Alle lokalen Pflegedaten, Webseitenentwürfe, neuen AbA-Bilder und Repo-Vergleichsstände auf diesem Browser löschen? Lade benötigte Dateien vorher separat herunter. GitHub bleibt unverändert.'))return;
+  $('reset-all-local').disabled=true;
+  let db;
+  try{
+    db=await abaBildDb();
+    await new Promise((res,rej)=>{const tx=db.transaction('bilder','readwrite');tx.objectStore('bilder').clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('Bildspeicher nicht gelöscht'));});
+    db.close();db=null;
+    for(const key of [STORAGE_KEY,REPO_BASELINE_KEY,WEB2_STORE])localStorage.removeItem(key);
+    location.reload();
+  }catch(e){status('backup-status','Lokales Löschen nicht vollständig abgeschlossen: '+e.message,'err');$('reset-all-local').disabled=false}
+  finally{db?.close()}
+});
 
 // SELF TEST
 function selfTest(){const tests=[];const t=(name,fn)=>{try{const ok=!!fn();tests.push({name,ok})}catch(e){tests.push({name,ok:false,error:e.message})}};t('Slug-Umlaute',()=>slug('Übersicht & Grüße')==='ubersicht-grusse');t('Datumsbereich gültig',()=>validRange('2026-01-01','2026-01-02')&&!validRange('2026-01-02','2026-01-01'));t('Motto Nr. KW 42/2026',()=>mottoNumberForDate(new Date(2026,9,12),100)===42);t('Losungs-XML Parser',()=>parseLosungenXml('<?xml version="1.0"?><FreeXml><Losungen><Datum>2026-01-01T00:00:00.000</Datum><Wtag>Donnerstag</Wtag><Losungstext>A</Losungstext><Losungsvers>B</Losungsvers><Lehrtext>C</Lehrtext><Lehrtextvers>D</Lehrtextvers></Losungen></FreeXml>').data['2026-01-01'].losung==='A');const old=state.news;t('Ticker max 5 wird Terminal-seitig unterstützt',()=>tickerObject().maxEintraege===5);t('Neuigkeiten-JSON Schema 2',()=>newsExportObject().schemaVersion===2&&Array.isArray(newsExportObject().nachrichten));t('Kein Neuigkeiten-HTML-Generator mehr',()=>typeof newsWebsiteHtml==='undefined');t('Termine Export Schema 2',()=>termExport().schemaVersion===2);t('AbA 7 Standorte',()=>abaIssues().sites===7);t('AbA-Bilder gültig',()=>abaIssues().missingImages.length===0);t('AbA Export Schema 1',()=>abaExportObject().schemaVersion===1);t('Webeditor sichtbare DIV-Texte',()=>web2Selftest());t('Webeditor Quelltextschutz vorhanden',()=>typeof web2Validate==='function'&&typeof web2Occurrences==='function');t('Tagesinfo Schema 3',()=>tagesExportObject().schemaVersion===3&&tagesExportObject().anzahl===3);t('Tagesinfo drei Plätze',()=>normalizeTagesinfo({vorgaben:[{datum:'2026-10-16',fixieren:['wetter']}]}).vorgaben[0].plaetze.length===3);
