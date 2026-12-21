@@ -377,6 +377,9 @@ jobs:
                           f'{oid}: unbekannter typ {typ!r}.'
                       )
 
+                  if 'ausfall' in offer and not isinstance(offer['ausfall'], bool):
+                      error(aba_path, f'{oid}: ausfall muss true oder false sein.')
+
                   if rhythmus and rhythmus not in known_rhythms:
                       warn(
                           aba_path,

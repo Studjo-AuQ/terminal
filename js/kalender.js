@@ -194,8 +194,8 @@
     }
 
     async function ladeDaten(force = false) {
+      if (ladePromise) return ladePromise;
       if (datenGeladen && !force) return;
-      if (ladePromise && !force) return ladePromise;
 
       ladePromise = (async () => {
         try {
@@ -220,18 +220,17 @@
 
           const daten = await antwort.json();
 
-          window.StudjoTermineDaten = daten;
+          if (!Array.isArray(daten?.termine)) throw new Error('Ungültige Termindaten');
           baueDatenstrukturen(daten);
+          window.StudjoTermineDaten = daten;
 
         } catch (fehler) {
           console.warn(
             '[Studjo Kalender] data/termine.json konnte nicht geladen werden:',
             fehler
           );
-        } finally {
-          ladePromise = null;
         }
-      })();
+      })().finally(() => { ladePromise = null; });
 
       return ladePromise;
     }
@@ -273,6 +272,8 @@
 
       return {
         primaer: besondereTage.length ? besondereTage[0] : null,
+        // Ohne gültige Termindaten keinen offenen Betrieb unterstellen.
+        betriebOffen: datenGeladen && !F.istArbeitsfreierTag(datum) && schliessungen.length === 0,
         besondereTage,
         ferien,
         termine
