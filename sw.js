@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CACHE_PREFIX  = 'studjo-terminal-';
-const CACHE_VERSION = 'v46';
+const CACHE_VERSION = 'v47';
 const PRECACHE = CACHE_PREFIX + CACHE_VERSION + '-precache';
 const RUNTIME  = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 const SPEISEPLAN_CACHE = CACHE_PREFIX + CACHE_VERSION + '-speiseplaene';
@@ -27,14 +27,6 @@ const OFFLINE_DATEIEN = [
   './',
 
   /* Root */
-  "aba.html",
-  "aba_adh.html",
-  "aba_db.html",
-  "aba_fbs.html",
-  "aba_kh.html",
-  "aba_ki.html",
-  "aba_wd.html",
-  "aba_whs.html",
   "abfahrt.html",
   "anzeige busse.html",
   "arbeitssicherheit.html",
@@ -59,7 +51,6 @@ const OFFLINE_DATEIEN = [
   "offline.html",
   "opnv.html",
   "pflegezentrale.html",
-  "regeln.html",
   "speiseplan-ansicht.html",
   "speiseplan.html",
   "termine.html",
@@ -76,7 +67,6 @@ const OFFLINE_DATEIEN = [
   /* CSS */
   "css/a11y.css",
   "css/speiseplan-ansicht.css",
-  "css/style-aba.css",
   "css/style-index.css",
   "css/style-news.css",
   "css/style.css",
@@ -84,7 +74,6 @@ const OFFLINE_DATEIEN = [
 
   /* JavaScript */
   "js/a11y.js",
-  "js/aba.js",
   "js/feiertage.js",
   "js/gong.js",
   "js/kacheln.js",
@@ -156,12 +145,10 @@ const OFFLINE_DATEIEN = [
   "img/aba_walken.jpg",
   "img/aba_zirkus.jpg",
   "img/abfahrt.jpg",
-  "img/antrag.jpg",
   "img/app.jpg",
   "img/apple-touch-icon.png",
   "img/arbeitssicherheit.jpg",
   "img/aussenpraktikum.jpg",
-  "img/back.jpg",
   "img/berufsfelder.jpg",
   "img/bildung.jpg",
   "img/bistro.jpg",
@@ -180,14 +167,12 @@ const OFFLINE_DATEIEN = [
   "img/bst-wefelshohl.jpg",
   "img/bst-werdohl.jpg",
   "img/bst-whs.jpg",
-  "img/bus.png",
   "img/essen.jpg",
   "img/ev_bbb.jpg",
   "img/faq-arbeit.jpg",
   "img/faq-beschwerde.jpg",
   "img/faq-blanko.jpg",
   "img/faq-entgelt.jpg",
-  "img/faq-gewalt.jpg",
   "img/faq-krank.jpg",
   "img/faq-quali.jpg",
   "img/faq-sonstiges.jpg",
@@ -195,7 +180,6 @@ const OFFLINE_DATEIEN = [
   "img/faq-wr.jpg",
   "img/faq-zeiten.jpg",
   "img/faq.jpg",
-  "img/feedback.jpg",
   "img/fem.jpg",
   "img/fem_konzept.jpg",
   "img/filme.jpg",
@@ -209,14 +193,12 @@ const OFFLINE_DATEIEN = [
   "img/icon-1024-maskable-v2.png",
   "img/icon-512-v2.png",
   "img/icon-1024-v2.png",
-  "img/information.jpg",
   "img/kompetenzen_im_bbb.jpg",
   "img/kontakt.jpg",
   "img/liebe.jpg",
   "img/lohn.jpg",
   "img/losung.jpg",
   "img/neues.jpg",
-  "img/news-001allgemein.jpg",
   "img/news.jpg",
   "img/notfall.jpg",
   "img/opnv.jpg",
@@ -224,7 +206,6 @@ const OFFLINE_DATEIEN = [
   "img/ppp_vorstellung_wr.jpg",
   "img/qr-terminal.jpg",
   "img/regeln.jpg",
-  "img/schulung.jpg",
   "img/screenshot-neuigkeiten.png",
   "img/screenshot-startseite.png",
   "img/screenshot-wochenmotto.png",
@@ -232,16 +213,13 @@ const OFFLINE_DATEIEN = [
   "img/speiseplan_diese_woche.jpg",
   "img/speiseplan_kommende_kommende_woche.jpg",
   "img/speiseplan_kommende_woche.jpg",
-  "img/start.png",
   "img/studjo_logo_kfz.png",
   "img/termine.jpg",
   "img/text.jpg",
   "img/video.jpg",
-  "img/werkstatt.jpg",
   "img/werkstattrat.jpg",
   "img/wetter.jpg",
   "img/wochenmotto.jpg",
-  "img/ziel.png",
   "img/zuhoeren.jpg",
   "img/zusammenarbeit.jpg",
 

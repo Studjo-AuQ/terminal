@@ -321,6 +321,10 @@ jobs:
                       site.get('seite'),
                       f'Standort {sid}: Seite'
                   )
+                  expected_page = f'bildungsangebote.html?aba={sid}&tag=heute'
+                  if site.get('seite') != expected_page:
+                      error(aba_path, f'Standort {sid}: bitte den aktuellen Bildungslink verwenden: {expected_page}.')
+
 
               for image in aba.get('bildkatalog') or []:
                   require_repo_file(
@@ -1253,6 +1257,61 @@ jobs:
               stats.append(
                   f'{len(cities)} Wetterstädte geprüft'
               )
+
+          # --------------------------------------------------
+          # 9a. AbA-Offline-Snapshot der eigenständigen Bildungsseite
+          # --------------------------------------------------
+          education_path = 'bildungsangebote.html'
+          if (ROOT / education_path).is_file() and isinstance(aba, dict):
+              education_html = (ROOT / education_path).read_text(encoding='utf-8')
+              def embedded_aba_json(script_id):
+                  match = re.search(
+                      r'<script\s+id="' + re.escape(script_id) +
+                      r'"\s+type="application/json"\s*>(.*?)</script>',
+                      education_html, re.S
+                  )
+                  if not match:
+                      raise ValueError(f'{script_id} fehlt')
+                  return json.loads(match.group(1))
+
+              try:
+                  snapshot = embedded_aba_json('aba-data')
+                  fallback_images = embedded_aba_json('aba-images')
+                  if (not isinstance(snapshot, dict) or snapshot.get('schemaVersion') != 1
+                      or not isinstance(snapshot.get('programm'), dict)
+                      or not isinstance(snapshot.get('standorte'), list)
+                      or not isinstance(snapshot.get('angebote'), list)
+                      or not isinstance(snapshot.get('kategorien'), dict)
+                      or not isinstance(fallback_images, dict)):
+                      raise ValueError('Snapshot- bzw. Bilddatenstruktur ungültig')
+                  for field in ('standorte', 'angebote'):
+                      if any(not isinstance(item, dict) or not item.get('id') for item in snapshot[field]):
+                          raise ValueError(f'{field}: ungültiger Eintrag im Snapshot')
+                      if len({item['id'] for item in snapshot[field]}) != len(snapshot[field]):
+                          raise ValueError(f'{field}: doppelte ID im Snapshot')
+                  live_offers = {item['id']: item for item in aba['angebote']}
+                  backup_offers = {item['id']: item for item in snapshot['angebote']}
+                  changed_ids = sorted(key for key in live_offers.keys() | backup_offers.keys()
+                                       if live_offers.get(key) != backup_offers.get(key))
+                  def sites_display(d):
+                      return {site['id']: site.get('name') for site in d['standorte']}
+                  programme_fields = ('bezeichnung', 'gueltigVon', 'gueltigBis', 'wechsel', 'referenzDatum')
+                  programme_changed = any(snapshot['programm'].get(key) != aba['programm'].get(key)
+                                          for key in programme_fields)
+                  if (changed_ids or programme_changed or sites_display(snapshot) != sites_display(aba)
+                      or snapshot['kategorien'] != aba['kategorien'] or snapshot.get('stand') != aba.get('stand')):
+                      warn(education_path, 'AbA-Sicherung weicht vom aktuellen data/aba.json ab '
+                           f'({len(changed_ids)} abweichende Angebots-IDs). '
+                           'Beim nächsten freigegebenen Export der Bildungsseite aktualisieren; '
+                           'reguläre Datenpflege bleibt möglich.')
+                  missing_fallback_images = sorted({item['bild'] for item in snapshot['angebote']
+                                                    if item.get('bild') and not fallback_images.get(item['bild'])})
+                  if missing_fallback_images:
+                      warn(education_path, 'Eigenständiger AbA-Offline-Sicherung fehlen Bild-Fallbacks: '
+                           + ', '.join(missing_fallback_images))
+                  stats.append(f'AbA-Sicherung: {len(backup_offers)} Angebote / {len(live_offers)} im Repo verglichen')
+              except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                  error(education_path, f'AbA-Sicherung konnte nicht geprüft werden: {exc}')
 
           # --------------------------------------------------
           # 10. Service Worker: Pflicht-Offline-Paket
