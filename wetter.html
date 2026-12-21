@@ -116,6 +116,8 @@
             font-weight: 800;
             letter-spacing: 0.3px;
         }
+        .stadt-stand { font-size: 0.79rem; font-weight: 600; margin-top: 4px; }
+        .wetter-stand-hinweis { margin: 10px 14px; padding: 10px; border-radius: 10px; background: #fff3cd; color: #664d03; font-size: 0.9rem; font-weight: 600; }
         .karte-kopf .aktuell-reihe {
             display: flex;
             align-items: center;
@@ -336,7 +338,7 @@
 
     <div class="stand-bar">
         <div class="quelle">Quelle: <strong>Open-Meteo (openmeteo.com)</strong></div>
-        <div class="zeit">Stand: <span id="stand-zeit">wird geladen…</span> · Aktualisierung alle 30 Minuten</div>
+        <div class="zeit">Stand: <span id="stand-zeit">wird geladen…</span> · Abruf geplant alle 30 Minuten</div>
     </div>
 
     <div class="loading-box" id="loading-box">
@@ -347,8 +349,7 @@
         ⚠️ Wetterdaten konnten nicht geladen werden. Bitte Seite neu laden.
     </div>
     <div class="warten-box" id="warten-box">
-        ⏳ Wetterdaten werden eingerichtet – bitte in ca. 30 Minuten erneut aufrufen.<br>
-        <small>Der Workflow muss einmalig auf GitHub gestartet werden.</small>
+        ⏳ Zurzeit sind keine Wetterdaten verfügbar. Bitte versuche es später noch einmal.
     </div>
 
     <div class="stadt-grid" id="stadt-grid"></div>
@@ -371,9 +372,53 @@ const WOCHENTAGE_KURZ = ['So','Mo','Di','Mi','Do','Fr','Sa'];
    5. kühl/windig
    6. mild/warm
    ═════════════════════════════════════════════════════════ */
-function kleidungsTipp(stadtDaten) {
+// Wetterdaten: Stand und Prognosetag getrennt prüfen (auch am Jahreswechsel).
+function wetterStandDatum(text) {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})(?:,|\s|$)/.exec(String(text || '').trim());
+  if (!m) return null;
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12);
+  return d.getFullYear() === Number(m[3]) && d.getMonth() === Number(m[2]) - 1 &&
+    d.getDate() === Number(m[1]) ? d : null;
+}
+function wetterGleicherTag(a, b) {
+  return !!a && !!b && a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+function wetterStadtStand(daten, stadt) {
+  return wetterStandDatum(stadt?.datenstand || (!stadt?.veraltet ? daten?.aktualisiert : ''));
+}
+function wetterPrognoseDatum(tag, stand) {
+  if (!stand || !tag) return null;
+  const m = /^(\d{2})\.(\d{2})\.$/.exec(String(tag.datum || '').trim());
+  if (!m) return null;
+  // Das JSON enthält fünf Tage ab dem Abrufdatum, aber kein Jahr pro Tag.
+  for (let i = 0; i < 5; i++) {
+    const d = new Date(stand);
+    d.setDate(d.getDate() + i);
+    if (d.getDate() === Number(m[1]) && d.getMonth() + 1 === Number(m[2])) return d;
+  }
+  return null;
+}
+function wetterHeutigePrognose(daten, stadt, heute) {
+  if (!stadt || stadt.veraltet === true ||
+      !wetterGleicherTag(wetterStandDatum(daten?.aktualisiert), heute)) return null;
+  const stand = wetterStadtStand(daten, stadt);
+  if (!wetterGleicherTag(stand, heute) || !Array.isArray(stadt.tage)) return null;
+  return stadt.tage.find(tag =>
+    wetterGleicherTag(wetterPrognoseDatum(tag, stand), heute) &&
+    Number.isFinite(tag.max) && Number.isFinite(tag.min)) || null;
+}
+function wetterKurztext(daten, heute) {
+  const staedte = Array.isArray(daten?.staedte) ? daten.staedte : [];
+  return ['Lüdenscheid', 'Bochum'].map(name => {
+    const stadt = staedte.find(s => s?.stadt === name);
+    const tag = wetterHeutigePrognose(daten, stadt, heute);
+    return tag ? name + ': ' + (tag.emoji || '') + ' bis ' + tag.max + ' °C' : '';
+  }).filter(Boolean).join('\n');
+}
+
+function kleidungsTipp(stadtDaten, heute) {
     const aktuell = stadtDaten.aktuell || {};
-    const heute = (stadtDaten.tage && stadtDaten.tage[0]) || {};
 
     const min = Number(heute.min);
     const max = Number(heute.max);
@@ -469,9 +514,14 @@ function wetterElement(tag, klasse, text) {
     return element;
 }
 
-function erstelleStadtKarte(stadtDaten) {
-    const a = stadtDaten.aktuell;
-    const tipp = kleidungsTipp(stadtDaten);
+function erstelleStadtKarte(stadtDaten, daten, heute) {
+    const a = stadtDaten.aktuell || {};
+    const stand = wetterStadtStand(daten, stadtDaten);
+    const heuteTag = wetterHeutigePrognose(daten, stadtDaten, heute);
+    const tipp = heuteTag ? kleidungsTipp(stadtDaten, heuteTag) : null;
+    const standText = stadtDaten.datenstand || (!stadtDaten.veraltet ? daten.aktualisiert : '');
+    const gespeicherterStand = stadtDaten.veraltet === true ||
+        !wetterGleicherTag(stand, heute) || !wetterGleicherTag(wetterStandDatum(daten.aktualisiert), heute);
     const karte = wetterElement('div', 'stadt-karte');
     const kopf = wetterElement('div', 'karte-kopf');
     const reihe = wetterElement('div', 'aktuell-reihe');
@@ -485,7 +535,11 @@ function erstelleStadtKarte(stadtDaten) {
         wetterElement('div', 'wetter-emoji', a.emoji),
         zustand
     );
-    kopf.append(wetterElement('div', 'stadtname', `📍 ${stadtDaten.stadt}`), reihe);
+    kopf.append(wetterElement('div', 'stadtname', `📍 ${stadtDaten.stadt}`));
+    const standHinweis = gespeicherterStand
+        ? 'Gespeicherter Wetterstand: ' + (standText || 'Datum nicht bekannt')
+        : 'Wetterstand: ' + (standText || 'Datum nicht bekannt');
+    kopf.append(wetterElement('div', 'stadt-stand', standHinweis), reihe);
 
     const details = wetterElement('div', 'karte-details');
     details.append(
@@ -494,20 +548,27 @@ function erstelleStadtKarte(stadtDaten) {
     );
     if (a.niederschlag > 0) details.append(wetterElement('span', '', `🌧️ ${a.niederschlag} mm`));
 
-    const tippBox = wetterElement('div', 'wetter-tipp ' + tipp.klasse);
-    const tippIcon = wetterElement('div', 'wetter-tipp-icon', tipp.icon);
-    tippIcon.setAttribute('aria-hidden', 'true');
-    const tippText = wetterElement('div', 'wetter-tipp-text');
-    tippText.append(
-        wetterElement('div', 'wetter-tipp-label', 'Tipp für heute'),
-        wetterElement('div', 'wetter-tipp-titel', tipp.titel),
-        wetterElement('div', 'wetter-tipp-hinweis', tipp.text)
-    );
-    tippBox.append(tippIcon, tippText);
+    let tippBox;
+    if (tipp) {
+        tippBox = wetterElement('div', 'wetter-tipp ' + tipp.klasse);
+        const tippIcon = wetterElement('div', 'wetter-tipp-icon', tipp.icon);
+        tippIcon.setAttribute('aria-hidden', 'true');
+        const tippText = wetterElement('div', 'wetter-tipp-text');
+        tippText.append(
+            wetterElement('div', 'wetter-tipp-label', 'Tipp für heute'),
+            wetterElement('div', 'wetter-tipp-titel', tipp.titel),
+            wetterElement('div', 'wetter-tipp-hinweis', tipp.text)
+        );
+        tippBox.append(tippIcon, tippText);
+    } else {
+        tippBox = wetterElement('div', 'wetter-stand-hinweis',
+            gespeicherterStand ? 'Die Daten sind nicht aktuell. Kein Kleidungstipp für heute.' :
+                'Keine Vorhersage für heute. Kein Kleidungstipp für heute.');
+    }
 
     const tage = wetterElement('div', 'vorschau-tage');
-    stadtDaten.tage.forEach((tag, i) => {
-        const istHeute = i === 0;
+    (Array.isArray(stadtDaten.tage) ? stadtDaten.tage : []).forEach(tag => {
+        const istHeute = tag === heuteTag;
         const kachel = wetterElement('div', 'tag-kachel' + (istHeute ? ' heute' : ''));
         kachel.append(
             wetterElement('div', 'tag-name', istHeute ? 'Heute' : String(tag.wochentag || '').substring(0, 2)),
@@ -520,7 +581,7 @@ function erstelleStadtKarte(stadtDaten) {
         tage.append(kachel);
     });
 
-    karte.append(kopf, details, tippBox, wetterElement('div', 'vorschau-kopf', '5-Tage-Vorschau'), tage);
+    karte.append(kopf, details, tippBox, wetterElement('div', 'vorschau-kopf', gespeicherterStand ? 'Gespeicherte 5-Tage-Vorschau' : '5-Tage-Vorschau'), tage);
     return karte;
 }
 
@@ -557,7 +618,8 @@ async function ladeWetter() {
         }
 
         grid.replaceChildren();
-        daten.staedte.forEach(s => grid.appendChild(erstelleStadtKarte(s)));
+        const heute = new Date();
+        daten.staedte.forEach(s => grid.appendChild(erstelleStadtKarte(s, daten, heute)));
 
     } catch (err) {
         console.error('[Studjo Wetter] data/wetter.json konnte nicht geladen werden:', err);
@@ -614,8 +676,10 @@ function vorlesenUndMarkieren() {
         const tippTitel = karte.querySelector('.wetter-tipp-titel')?.textContent || '';
         const tippText  = karte.querySelector('.wetter-tipp-hinweis')?.textContent || '';
 
+        const stand = karte.querySelector('.stadt-stand')?.textContent || '';
+        const hinweis = karte.querySelector('.wetter-stand-hinweis')?.textContent || '';
         const text = entferneEmojis(
-            `${name}: ${temp} Grad, ${zust}. ${wind}. Tipp für heute: ${tippTitel}. ${tippText}`
+            `${name}. ${stand}. ${temp} Grad, ${zust}. ${wind}. ${tippTitel ? 'Tipp für heute: ' + tippTitel + '. ' + tippText : hinweis}`
         );
 
         const u = new SpeechSynthesisUtterance(text);
@@ -649,8 +713,18 @@ function vorlesenUndMarkieren() {
 window.vorlesenUndMarkieren = vorlesenUndMarkieren;
 
 ladeWetter();
-// Alle 30 Minuten neu laden
-setTimeout(() => location.reload(), 30 * 60 * 1000);
+// Bei Mitternacht und bei Rückkehr aus dem Hintergrund alte Heute-Markierung erneuern.
+const wetterSeitenDatum = new Date();
+const wetterMitternacht = new Date(wetterSeitenDatum);
+wetterMitternacht.setHours(24, 0, 1, 0);
+setTimeout(() => location.reload(), Math.min(30 * 60 * 1000, wetterMitternacht - wetterSeitenDatum));
+function wetterPruefeDatumswechsel() {
+    if (!wetterGleicherTag(wetterSeitenDatum, new Date())) location.reload();
+}
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') wetterPruefeDatumswechsel();
+});
+window.addEventListener('pageshow', event => { if (event.persisted) wetterPruefeDatumswechsel(); });
 </script>
 
 <!-- ══ FOOTER ══ -->
@@ -766,9 +840,9 @@ setTimeout(() => location.reload(), 30 * 60 * 1000);
     </h2>
 
     <ul style="margin:0; padding-left:22px; font-size:1rem; line-height:1.8; color:#0f2f37;">
-      <li>Hier siehst du das aktuelle Wetter.</li>
-      <li>Du siehst das Wetter an mehreren Standorten.</li>
-      <li>Du bekommst auch einen einfachen Tipp für heute.</li>
+      <li>Hier siehst du das Wetter an unseren Standorten.</li>
+      <li>Bei aktuellen Daten bekommst du einen einfachen Tipp für heute.</li>
+      <li>Ohne aktuelle Daten siehst du den letzten gespeicherten Stand.</li>
       <li>So weißt du besser, was du anziehen oder mitnehmen kannst.</li>
       <li>Die Werte werden regelmäßig aktualisiert.</li>
     </ul>

@@ -669,7 +669,7 @@ function abaAusfall(a){return a?.ausfall===true||/ausfall/i.test(a?.anbieter||''
 function normalizeAba(o){const base=clone(DEFAULT_ABA),x=o&&typeof o==='object'?o:{};return {schemaVersion:1,stand:String(x.stand||base.stand||todayIso()),programm:{...base.programm,...(x.programm||{})},standorte:Array.isArray(x.standorte)&&x.standorte.length?x.standorte:base.standorte,kategorien:{...base.kategorien,...(x.kategorien||{})},bildkatalog:Array.isArray(x.bildkatalog)&&x.bildkatalog.length?[...new Set(x.bildkatalog)]:base.bildkatalog,angebote:(Array.isArray(x.angebote)?x.angebote:base.angebote).map(a=>abaAusfall(a)?{...a,ausfall:true}:a)}}
 function normalizeTagesDateTime(v,end=false){v=String(v||'').trim();if(!v)return '';if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v+(end?'T23:59':'T00:00');return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v)?v.slice(0,16):''}
 function normalizeTagesSlot(x){if(typeof x==='string')return {modus:x||'auto'};const y=x&&typeof x==='object'?x:{};const modus=String(y.modus||y.typ||'auto');const out={modus};if(modus==='nachricht'&&y.nachricht){const n=y.nachricht;out.nachricht={id:String(n.id||''),quelleKey:String(n.quelleKey||''),quelle:String(n.quelle||''),titel:String(n.titel||n.title||''),text:String(n.text||n.description||''),pubDate:String(n.pubDate||''),link:String(n.link||''),emoji:String(n.emoji||'📰')}}return out}
-function normalizeTagesinfo(o){const x=o&&typeof o==='object'?o:{};const vorgaben=(Array.isArray(x.vorgaben)?x.vorgaben:[]).map((v,i)=>{let plaetze=Array.isArray(v.plaetze)?v.plaetze.map(normalizeTagesSlot):[];if(!plaetze.length&&Array.isArray(v.fixieren))plaetze=v.fixieren.slice(0,3).map(t=>({modus:String(t||'auto')}));while(plaetze.length<3)plaetze.push({modus:'auto'});return {id:String(v.id||('tages-'+Date.now().toString(36)+'-'+i)),name:String(v.name||v.titel||''),von:normalizeTagesDateTime(v.von||v.datum,false),bis:normalizeTagesDateTime(v.bis||v.von||v.datum,true),aktiv:v.aktiv!==false,plaetze:plaetze.slice(0,3),ausblenden:Array.isArray(v.ausblenden)?[...new Set(v.ausblenden.map(String))]:[],hinweis:String(v.hinweis||'')}});return {schemaVersion:3,stand:String(x.stand||todayIso()),hinweis:String(x.hinweis||DEFAULT_TAGESINFO.hinweis),anzahl:3,rubriken:[...DEFAULT_TAGESINFO.rubriken],vorgaben}}
+function normalizeTagesinfo(o){const x=o&&typeof o==='object'?o:{};const vorgaben=(Array.isArray(x.vorgaben)?x.vorgaben:[]).map((v,i)=>{let plaetze=Array.isArray(v.plaetze)?v.plaetze.map(normalizeTagesSlot):[];if(!plaetze.length&&Array.isArray(v.fixieren))plaetze=v.fixieren.slice(0,3).map(t=>({modus:String(t||'auto')}));while(plaetze.length<3)plaetze.push({modus:'auto'});return {id:String(v.id||('tages-'+Date.now().toString(36)+'-'+i)),name:String(v.name||v.titel||''),von:normalizeTagesDateTime(v.von||v.datum,false),bis:normalizeTagesDateTime(v.bis||v.von||v.datum,true),aktiv:v.aktiv!==false,plaetze:plaetze.slice(0,3),ausblenden:Array.isArray(v.ausblenden)?[...new Set(v.ausblenden.map(String))]:[],hinweis:String(v.hinweis||'')}});return {schemaVersion:3,stand:String(x.stand||todayIso()),hinweis:String(x.hinweis||DEFAULT_TAGESINFO.hinweis),anzahl:Math.max(1,Math.min(3,Number(x.anzahl)||3)),rubriken:[...DEFAULT_TAGESINFO.rubriken],vorgaben}}
 
 function abaIssues(){const a=normalizeAba(state.aba),ids=a.angebote.map(x=>x.id).filter(Boolean),dup=ids.filter((x,i)=>ids.indexOf(x)!==i),sites=new Set(a.standorte.map(x=>x.id)),imgs=new Set([...(a.bildkatalog||[]),...abaNeueBilder.keys()]),missingImages=a.angebote.filter(x=>x.bild&&!imgs.has(x.bild)),badSites=a.angebote.filter(x=>!sites.has(x.standort)),badDates=a.angebote.filter(x=>(x.aktivAb&&x.aktivBis&&x.aktivBis<x.aktivAb)||(x.von&&x.bis&&x.bis<x.von)),incomplete=a.angebote.filter(x=>!x.name||!x.standort||!x.typ);return {count:a.angebote.length,regular:a.angebote.filter(x=>x.typ==='regelmaessig').length,special:a.angebote.filter(x=>x.typ==='sonder').length,sites:a.standorte.length,images:a.bildkatalog.length,missingImages,badSites,badDates,incomplete,duplicates:[...new Set(dup)],ok:a.standorte.length===7&&!missingImages.length&&!badSites.length&&!badDates.length&&!incomplete.length&&!dup.length}}
 function showTab(name){
@@ -771,9 +771,24 @@ function tagesSetWholeDay(d){const a=new Date(d),b=new Date(d);a.setHours(0,0,0,
 function tagesHash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function tagesStable(list,date,key=''){const tag=date.getFullYear()+'-'+tagesPad(date.getMonth()+1)+'-'+tagesPad(date.getDate());return [...list].sort((a,b)=>tagesHash(tag+'|'+key+'|'+(a.id||a.typ||a.text||''))-tagesHash(tag+'|'+key+'|'+(b.id||b.typ||b.text||'')))}
 function tagesDecode(s){const t=document.createElement('textarea');t.innerHTML=String(s||'');return t.value.replace(/\s+/g,' ').trim()}
-function tagesCut(s,max=118){s=tagesDecode(s);if(s.length<=max)return s;const p=s.slice(0,max),i=p.lastIndexOf(' ');return (i>60?p.slice(0,i):p).trim()+'…'}
-function tagesRuleActive(v,d){if(v?.aktiv===false)return false;const a=tagesDateValue(v?.von),b=tagesDateValue(v?.bis);return !!a&&!!b&&d>=a&&d<=b}
-function tagesActiveRule(d){return normalizeTagesinfo(state.tagesinfo).vorgaben.filter(v=>tagesRuleActive(v,d)).sort((a,b)=>String(b.von).localeCompare(String(a.von)))[0]||null}
+function tagesCut(s,max=118){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<=max)return s;const p=s.slice(0,max),i=p.lastIndexOf(' ');return (i>60?p.slice(0,i):p).trim()+'…'}
+function tagesZeitwert(text,ende=false){
+  let roh=String(text||'').trim();
+  if(!roh)return null;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(roh))roh+=ende?'T23:59:59':'T00:00:00';
+  else if(ende&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(roh))roh+=':59';
+  const d=new Date(roh);return Number.isNaN(d.getTime())?null:d;
+}
+function tagesRuleActive(v,d){
+  if(v?.aktiv===false)return false;
+  const a=tagesZeitwert(v?.von||v?.datum),b=tagesZeitwert(v?.bis||v?.von||v?.datum,true);
+  return !!a&&!!b&&d>=a&&d<=b;
+}
+function tagesActiveRule(d,draft=null){
+  const rules=normalizeTagesinfo(state.tagesinfo).vorgaben.filter(v=>!draft||v.id!==draft.id);
+  if(draft)rules.push(draft);
+  return rules.filter(v=>tagesRuleActive(v,d)).sort((a,b)=>String(b.von).localeCompare(String(a.von)))[0]||null;
+}
 function tagesTypOptionen(){return Object.entries(TAGES_TYPEN).map(([k,v])=>`<option value="${k}">${v.emoji} ${esc(v.label)}</option>`).join('')}
 function tagesHideHtml(){return ['termine','aba','motto','losung','wetter','essen'].map(k=>`<label class="check"><input type="checkbox" data-tages-hide="${k}"> ${TAGES_TYPEN[k].emoji} ${esc(TAGES_TYPEN[k].label)}</label>`).join('')}
 function resetTagesForm(){tagesFormDirty=false;state.tagesinfo=normalizeTagesinfo(state.tagesinfo);$('tages-form').reset();$('tages-edit-id').value='';$('tages-name').value='';$('tages-active').checked=true;updateTagesActiveHint();tagesFormSlots=[{modus:'auto'},{modus:'auto'},{modus:'auto'}];for(let i=1;i<=3;i++){$('tages-slot-'+i).innerHTML=tagesTypOptionen();$('tages-slot-'+i).value='auto'}$('tages-hide-grid').innerHTML=tagesHideHtml();const now=new Date();tagesSetWholeDay(now);$('tages-hint').value='';$('tages-save').textContent='💾 Zeitsteuerung speichern';$('tages-cancel').classList.add('hidden');renderTagesSlotNotes();renderTagesPreview()}
@@ -819,16 +834,82 @@ $('download-tagesinfo').addEventListener('click',()=>sicherExportieren('tagesinf
 // Vorschau: dieselben Quellen und Grundregeln wie auf der Startseite.
 function tagesOstern(j){const a=j%19,b=Math.floor(j/100),c=j%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mon=Math.floor((h+l-7*m+114)/31)-1,tag=((h+l-7*m+114)%31)+1;return new Date(j,mon,tag)}
 function tagesPlus(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}function tagesIso(d){return d.getFullYear()+'-'+tagesPad(d.getMonth()+1)+'-'+tagesPad(d.getDate())}
-function tagesSpecial(d){const iso=tagesIso(d),j=d.getFullYear(),o=tagesOstern(j),rows=[[new Date(j,0,1),'Neujahr','🎉'],[tagesPlus(o,-2),'Karfreitag','🎉'],[tagesPlus(o,1),'Ostermontag','🎉'],[new Date(j,4,1),'Tag der Arbeit','🎉'],[tagesPlus(o,39),'Christi Himmelfahrt','🎉'],[tagesPlus(o,50),'Pfingstmontag','🎉'],[tagesPlus(o,60),'Fronleichnam','🎉'],[new Date(j,9,3),'Tag der Deutschen Einheit','🎉'],[new Date(j,10,1),'Allerheiligen','🎉'],[new Date(j,11,24),'Heiligabend','🔒'],[new Date(j,11,25),'1. Weihnachtstag','🎉'],[new Date(j,11,26),'2. Weihnachtstag','🎉'],[new Date(j,11,31),'Silvester','🔒'],[tagesPlus(o,40),'Brückentag nach Christi Himmelfahrt','🌉'],[tagesPlus(o,61),'Brückentag nach Fronleichnam','🌉']];const fest=rows.find(x=>tagesIso(x[0])===iso);const sch=(state.termine?.termine||[]).find(t=>t.kategorie==='schliessungstage'&&iso>=t.von&&iso<=(t.bis||t.von));if(sch)return{id:'besonderes',typ:'besonderes',rubrik:'Heute wichtig',emoji:'🔒',text:(sch.ort||'Studjo geschlossen')+(sch.hinweis?' · '+sch.hinweis:''),href:'termine.html'};return fest?{id:'besonderes',typ:'besonderes',rubrik:fest[2]==='🌉'?'Brückentag':'Feiertag',emoji:fest[2],text:fest[1],href:'termine.html'}:null}
-function tagesTermin(d){const iso=tagesIso(d),list=(state.termine?.termine||[]).filter(t=>t.kategorie!=='schliessungstage'&&iso>=t.von&&iso<=(t.bis||t.von)).sort((a,b)=>String(a.uhrzeit||'').localeCompare(String(b.uhrzeit||'')));if(!list.length)return null;const x=list[0];return{id:'termine',typ:'termine',rubrik:'Termin',emoji:x.kategorie==='andachten'?'⛪':x.kategorie==='werkstattfeste'?'🎉':'📅',text:(list.length>1?list.length+' Termine heute · ':'')+[x.ort,x.uhrzeit,x.hinweis].filter(Boolean).join(' · '),href:'termine.html'}}
+function tagesTerminOrt(t){
+  return String(t.ort||t.titel||'').trim().replace(/^\s*(?:Betriebsstätte|BST)\s+/i,'').trim();
+}
+function tagesSpecial(d){
+  const iso=tagesIso(d),j=d.getFullYear(),o=tagesOstern(j);
+  const rows=[[new Date(j,0,1),'Neujahr'],[tagesPlus(o,-2),'Karfreitag'],[tagesPlus(o,1),'Ostermontag'],[new Date(j,4,1),'Tag der Arbeit'],[tagesPlus(o,39),'Christi Himmelfahrt'],[tagesPlus(o,50),'Pfingstmontag'],[tagesPlus(o,60),'Fronleichnam'],[new Date(j,9,3),'Tag der Deutschen Einheit'],[new Date(j,10,1),'Allerheiligen'],[new Date(j,11,24),'Heiligabend'],[new Date(j,11,25),'1. Weihnachtstag'],[new Date(j,11,26),'2. Weihnachtstag'],[new Date(j,11,31),'Silvester'],[tagesPlus(o,40),'Brückentag nach Christi Himmelfahrt','brueckentag'],[tagesPlus(o,61),'Brückentag nach Fronleichnam','brueckentag']];
+  const sch=(state.termine?.termine||[]).find(t=>t.kategorie==='schliessungstage'&&iso>=t.von&&iso<=(t.bis||t.von));
+  if(sch)return{id:'besonderes',typ:'besonderes',rubrik:'Heute wichtig',emoji:'🔒',text:(tagesTerminOrt(sch)||'Betriebsurlaub')+' · Studjo ist ganztägig geschlossen.',href:'termine.html'};
+  const fest=rows.find(x=>tagesIso(x[0])===iso);
+  if(!fest)return null;
+  const bruecke=fest[2]==='brueckentag',zusatz=iso.endsWith('-12-24')||iso.endsWith('-12-31');
+  const geschlossen=zusatz||(d.getDay()>=1&&d.getDay()<=5);
+  return{id:'besonderes',typ:'besonderes',rubrik:bruecke?'Heute wichtig':'Feiertag',emoji:bruecke?'🌉':'🎉',text:fest[1]+(geschlossen?' · Studjo ist an diesem Tag geschlossen.':''),href:'termine.html'};
+}
+function tagesTermin(d){
+  const iso=tagesIso(d),kategorien={andachten:['Andachten','⛪'],werkstattfeste:['Werkstattfeste','🎉'],weitere:['Weitere Termine','📌']};
+  const list=(state.termine?.termine||[]).filter(t=>Object.prototype.hasOwnProperty.call(kategorien,t.kategorie)&&iso>=t.von&&iso<=(t.bis||t.von));
+  if(!list.length)return null;
+  const x=list[0],details=[x.uhrzeit,x.ansprechpartner?'Ansprechpartner: '+x.ansprechpartner:'',x.hinweis].filter(Boolean);
+  const zeit=details.find(t=>/\d{1,2}:\d{2}/.test(t))||'',hinweis=details.find(t=>t!==zeit&&!/^Ansprechpartner:/i.test(t))||'';
+  return{id:'termine',typ:'termine',rubrik:'Termin',emoji:kategorien[x.kategorie][1],text:(list.length>1?list.length+' Termine heute · ':'')+[tagesTerminOrt(x)||kategorien[x.kategorie][0],zeit,hinweis].filter(Boolean).join(' · '),href:'termine.html'};
+}
 function tagesBetriebOffen(d){return Array.isArray(state.termine?.termine)&&d.getDay()>=1&&d.getDay()<=5&&!tagesSpecial(d)}
 function tagesAbaDatumGueltig(s){const d=parseDate(s);return !!d&&!Number.isNaN(d.getTime())&&tagesIso(d)===s}
 function tagesAbaOccurs(data,a,d){if(abaAusfall(a)||a.sichtbar===false||a.typ!=='regelmaessig'||Number(a.wochentag)!==d.getDay())return false;const iso=tagesIso(d);if(a.aktivAb&&(!tagesAbaDatumGueltig(a.aktivAb)||iso<a.aktivAb))return false;if(a.aktivBis&&(!tagesAbaDatumGueltig(a.aktivBis)||iso>a.aktivBis))return false;const p=data.programm||{};if(!tagesAbaDatumGueltig(p.gueltigVon)||!tagesAbaDatumGueltig(p.gueltigBis)||iso<p.gueltigVon||iso>p.gueltigBis)return false;if(a.rhythmus==='woechentlich'||!a.rhythmus)return true;if(a.rhythmus==='14taegig'){const ref=tagesAbaDatumGueltig(p.referenzDatum)?parseDate(p.referenzDatum):parseDate(p.gueltigVon),m=new Date(d);m.setDate(m.getDate()-(m.getDay()===0?6:m.getDay()-1));m.setHours(0,0,0,0);const r=new Date(ref);r.setDate(r.getDate()-(r.getDay()===0?6:r.getDay()-1));r.setHours(0,0,0,0);const even=Math.round((m-r)/604800000)%2===0;return a.referenzFindet===false?!even:even}if(a.rhythmus==='monatlich'){const n=Number(a.monatlichWoche||1);if(!Number.isInteger(n)||n<1||n>5)return false;let count=0;for(let day=1;day<=d.getDate();day++){const x=new Date(d.getFullYear(),d.getMonth(),day);if(x.getDay()===d.getDay())count++}return count===n}return false}
-function tagesAba(d){if(!tagesBetriebOffen(d))return null;const data=normalizeAba(state.aba),arr=data.angebote.filter(a=>tagesAbaOccurs(data,a,d));if(!arr.length)return null;const a=tagesStable(arr,d,'aba')[0],site=data.standorte.find(x=>x.id===a.standort);return{id:'aba',typ:'aba',rubrik:'AbA-Tipp',emoji:'🧩',text:[a.name,site?.kurzname||site?.name,a.zeit].filter(Boolean).join(' · '),href:site?.id?'bildungsangebote.html?aba='+encodeURIComponent(site.id)+'&tag=heute':'bildungsangebote.html?bereich=aba'}}
+function tagesAba(d){if(!tagesBetriebOffen(d))return null;const data=normalizeAba(state.aba),arr=data.angebote.filter(a=>tagesAbaOccurs(data,a,d));if(!arr.length)return null;const a=tagesStable(arr,d,'aba')[0],site=data.standorte.find(x=>x.id===a.standort);return{id:'aba',typ:'aba',rubrik:'AbA-Tipp',emoji:'🧩',text:[a.name,site?.kurzname||site?.name,String(a.zeit||'').trim()].filter(Boolean).join(' · '),href:site?.id?'bildungsangebote.html?aba='+encodeURIComponent(site.id)+'&tag=heute':'bildungsangebote.html?bereich=aba'}}
 function tagesMotto(d){const list=state.mottos?.wochenmottos||[];if(!list.length)return null;const nr=mottoNumberForDate(d,list.length),m=list.find(x=>Number(x.woche)===nr);return m?{id:'motto',typ:'motto',rubrik:'Wochenmotto',emoji:m.emoji||'📖',text:tagesCut(m.motto,105),href:'wochenmotto.html'}:null}
-function tagesLosung(d){const x=state.losungen?.[tagesIso(d)];return x?.losung?{id:'losung',typ:'losung',rubrik:'Losung',emoji:'⛪',text:tagesCut(x.losung,100)+(x.losung_stelle?' · '+x.losung_stelle:''),href:'losung.html'}:null}
-function tagesDateIsWeatherToday(text,d){const m=/^(\d{2})\.(\d{2})\.(\d{4})/.exec(String(text||''));return !!m&&Number(m[1])===d.getDate()&&Number(m[2])===d.getMonth()+1&&Number(m[3])===d.getFullYear()}
-function tagesWeather(d){const data=tagesExtra.wetter;if(!data||!tagesDateIsWeatherToday(data.aktualisiert,d))return null;const dd=tagesPad(d.getDate())+'.'+tagesPad(d.getMonth()+1)+'.';const one=name=>{const s=(data.staedte||[]).find(x=>x.stadt===name);if(!s)return'';const t=(s.tage||[]).find(x=>x.datum===dd)||(s.tage||[])[0];return t?name+': '+(t.emoji||'')+' bis '+t.max+' °C':''};const parts=[one('Lüdenscheid'),one('Bochum')].filter(Boolean);return parts.length?{id:'wetter',typ:'wetter',rubrik:'Wetter',emoji:'☀️',text:parts.join('\n'),href:'wetter.html'}:null}
+function tagesLosung(d){const x=state.losungen?.[tagesIso(d)];return x?.losung?{id:'losung',typ:'losung',rubrik:'Losung',emoji:'⛪',text:tagesCut(x.losung,100)+(String(x.losung_stelle||'').trim()?' · '+String(x.losung_stelle).trim():''),href:'losung.html'}:null}
+// Wetterdaten: Stand und Prognosetag getrennt prüfen (auch am Jahreswechsel).
+function wetterStandDatum(text) {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})(?:,|\s|$)/.exec(String(text || '').trim());
+  if (!m) return null;
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12);
+  return d.getFullYear() === Number(m[3]) && d.getMonth() === Number(m[2]) - 1 &&
+    d.getDate() === Number(m[1]) ? d : null;
+}
+function wetterGleicherTag(a, b) {
+  return !!a && !!b && a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+function wetterStadtStand(daten, stadt) {
+  return wetterStandDatum(stadt?.datenstand || (!stadt?.veraltet ? daten?.aktualisiert : ''));
+}
+function wetterPrognoseDatum(tag, stand) {
+  if (!stand || !tag) return null;
+  const m = /^(\d{2})\.(\d{2})\.$/.exec(String(tag.datum || '').trim());
+  if (!m) return null;
+  // Das JSON enthält fünf Tage ab dem Abrufdatum, aber kein Jahr pro Tag.
+  for (let i = 0; i < 5; i++) {
+    const d = new Date(stand);
+    d.setDate(d.getDate() + i);
+    if (d.getDate() === Number(m[1]) && d.getMonth() + 1 === Number(m[2])) return d;
+  }
+  return null;
+}
+function wetterHeutigePrognose(daten, stadt, heute) {
+  if (!stadt || stadt.veraltet === true ||
+      !wetterGleicherTag(wetterStandDatum(daten?.aktualisiert), heute)) return null;
+  const stand = wetterStadtStand(daten, stadt);
+  if (!wetterGleicherTag(stand, heute) || !Array.isArray(stadt.tage)) return null;
+  return stadt.tage.find(tag =>
+    wetterGleicherTag(wetterPrognoseDatum(tag, stand), heute) &&
+    Number.isFinite(tag.max) && Number.isFinite(tag.min)) || null;
+}
+function wetterKurztext(daten, heute) {
+  const staedte = Array.isArray(daten?.staedte) ? daten.staedte : [];
+  return ['Lüdenscheid', 'Bochum'].map(name => {
+    const stadt = staedte.find(s => s?.stadt === name);
+    const tag = wetterHeutigePrognose(daten, stadt, heute);
+    return tag ? name + ': ' + (tag.emoji || '') + ' bis ' + tag.max + ' °C' : '';
+  }).filter(Boolean).join('\n');
+}
+function tagesWeather(d){
+  const text=wetterKurztext(tagesExtra.wetter,d);
+  return text?{id:'wetter',typ:'wetter',rubrik:'Wetter',emoji:'☀️',text,href:'wetter.html'}:null;
+}
 function tagesFoodZiel(now){
   if(!tagesBetriebOffen(now))return null;
   const d=new Date(now);
@@ -875,15 +956,49 @@ function updateTagesFoodStatus(now,rule){
     status('tages-food-status','⚠️ Keine vollständigen Essensdaten für '+iso+'. Terminal würde auf Automatik zurückfallen.','warn');
   }
 }
-function tagesNewsCandidate(slot){const n=slot?.nachricht;if(!n?.titel)return null;return{id:'nachricht-'+(n.id||slug(n.titel)),typ:'nachricht',rubrik:'Wichtige Nachricht'+(n.quelle?' · '+n.quelle:''),emoji:n.emoji||'📰',text:tagesCut(n.titel,118),href:n.link||'nachrichten-allgemein.html'}}
-function tagesBuild(d,ruleOverride=null){const special=tagesSpecial(d),termin=tagesTermin(d),aba=tagesAba(d),motto=tagesMotto(d),losung=tagesLosung(d),wetter=tagesWeather(d),essen=tagesFood(d);const all=[termin,aba,motto,losung,wetter,essen].filter(Boolean),map=new Map(all.map(x=>[x.typ,x])),rule=ruleOverride||tagesActiveRule(d),out=[];const hidden=t=>rule?.ausblenden?.includes(t);const add=x=>{if(x&&out.length<3&&!out.some(y=>y.id===x.id))out.push(x)};add(special);const auto=[];if(termin&&!hidden('termine'))auto.push(termin);if(d.getDay()===1&&motto&&!hidden('motto'))auto.push(motto);tagesStable(all.filter(x=>x!==termin&&!(d.getDay()===1&&x===motto)&&!hidden(x.typ)),d,'tageskarte').forEach(x=>{if(!auto.some(y=>y.id===x.id))auto.push(x)});let ai=0;const nextAuto=()=>{while(ai<auto.length){const x=auto[ai++];if(!out.some(y=>y.id===x.id))return x}return null};if(rule){for(const slot of rule.plaetze||[]){if(out.length>=3)break;let x=null;if(slot.modus==='auto')x=nextAuto();else if(slot.modus==='nachricht')x=tagesNewsCandidate(slot);else x=map.get(slot.modus);add(x||nextAuto())}}while(out.length<3){
-  const naechster=nextAuto();
-  if(!naechster) break;
-  add(naechster);
+function tagesNewsCandidate(slot){
+  const n=slot?.nachricht,titel=String(n?.titel||n?.title||'').trim();
+  if(!titel)return null;
+  const quelle=String(n.quelle||'').trim(),direkt=String(n.quelleKey||'').trim().toLowerCase(),q=quelle.toLowerCase();
+  const key=['leicht','tagesschau','kobinet'].includes(direkt)?direkt:q.includes('kobinet')?'kobinet':q.includes('tagesschau')?'tagesschau':'leicht';
+  const params=new URLSearchParams();params.set('quelle',key);
+  const id=String(n.id||'').trim();if(id)params.set('id',id);params.set('titel',titel);
+  return{id:'nachricht-'+String(n.id||tagesHash(titel)).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80),typ:'nachricht',rubrik:'Wichtige Nachricht'+(quelle?' · '+quelle:''),emoji:String(n.emoji||'📰'),text:tagesCut(titel,118),href:'nachrichten-allgemein.html?'+params.toString()};
 }
-return out}
-async function loadTagesPreviewData(show=true){if(show)status('tages-preview-status','Wetter und Speiseplan werden geladen …');const [w,e]=await Promise.all([fetchRepoJson('wetter.json').catch(()=>null),fetchRepoJson('speiseplan-kurz.json').catch(()=>null)]);tagesExtra={wetter:w,essen:e};renderTagesPreview();status('tages-preview-status',(w?'Wetter geladen. ':'Wetter nicht verfügbar. ')+(e?'Speiseplan geladen.':'Speiseplan nicht verfügbar.'),w||e?'ok':'warn')}
-function renderTagesPreview(){const input=$('tages-preview-date');if(!input)return;const d=tagesDateValue(input.value)||new Date();let draft=null;try{if(tagesFormDirty||$('tages-edit-id').value){const r=tagesReadForm(),a=tagesDateValue(r.von),b=tagesDateValue(r.bis);if(a&&b&&d>=a&&d<=b&&r.aktiv)draft=r}}catch(e){}const active=draft||tagesActiveRule(d),items=tagesBuild(d,active);updateTagesFoodStatus(d,active);$('tages-preview').innerHTML=`<div class="tages-preview-head"><span>Heute bei Studjo …</span><span class="badge ${active?'red':'green'}">${active?'manuell ergänzt':'automatisch'}</span></div><div class="tages-preview-list">${items.map(x=>`<div class="tages-preview-item"><div class="tages-preview-emoji">${esc(x.emoji)}</div><div><span class="tages-preview-rubrik">${esc(x.rubrik)}</span><span class="tages-preview-text">${esc(x.text)}</span></div></div>`).join('')||'<div class="status warn">Für dieses Datum konnten noch keine Inhalte ermittelt werden.</div>'}</div><div class="tages-preview-note">${active&&active.hinweis?esc(active.hinweis)+' · ':''}Geschützte Feiertage/Schließungen werden zuerst eingesetzt. Bei nicht verfügbaren fixierten Inhalten springt Terminal automatisch zum nächsten passenden Inhalt.</div>`}
+// Auswahlregeln bewusst wie in js/kacheln.js. Vorschau bleibt eigenständig/offline.
+function tagesBuild(d,rule=tagesActiveRule(d)){
+  const special=tagesSpecial(d),termin=tagesTermin(d),aba=tagesAba(d),motto=tagesMotto(d),losung=tagesLosung(d),wetter=tagesWeather(d),essen=tagesFood(d);
+  const anzahl=normalizeTagesinfo(state.tagesinfo).anzahl;
+  const all=[special,termin,aba,motto,losung,wetter,essen].filter(Boolean),map=new Map(all.map(x=>[x.typ,x])),out=[];
+  const hidden=t=>Array.isArray(rule?.ausblenden)&&rule.ausblenden.includes(t);
+  const add=(x,ausdruecklich=false)=>{
+    if(!x||out.length>=anzahl||out.some(y=>y.id===x.id)||(!ausdruecklich&&hidden(x.typ)&&x.typ!=='besonderes'))return false;
+    out.push(x);return true;
+  };
+  add(special,true);
+  const auto=[];
+  const autoMerken=x=>{if(x&&x.typ!=='besonderes'&&!hidden(x.typ)&&!auto.some(y=>y.id===x.id))auto.push(x)};
+  autoMerken(termin);if(d.getDay()===1)autoMerken(motto);
+  tagesStable(all.filter(x=>x.typ!=='besonderes'&&x.typ!=='termine'&&!(d.getDay()===1&&x.typ==='motto')),d,'tageskarte').forEach(autoMerken);
+  let ai=0;
+  const nextAuto=()=>{while(ai<auto.length){const x=auto[ai++];if(!out.some(y=>y.id===x.id))return x}return null};
+  const plaetze=Array.isArray(rule?.plaetze)?rule.plaetze.slice(0,3):null;
+  if(plaetze&&plaetze.length){
+    for(const slot of plaetze){
+      if(out.length>=anzahl)break;
+      const modus=String(slot?.modus||'auto');
+      const x=modus==='auto'?nextAuto():modus==='nachricht'?tagesNewsCandidate(slot):map.get(modus);
+      if(!add(x,modus!=='auto'))add(nextAuto());
+    }
+    while(out.length<anzahl){if(!add(nextAuto()))break}
+  }else{
+    (Array.isArray(rule?.fixieren)?rule.fixieren:[]).forEach(typ=>add(map.get(typ),true));
+    add(termin);if(d.getDay()===1)add(motto);auto.forEach(x=>add(x));
+  }
+  return out;
+}
+async function loadTagesPreviewData(show=true){if(show)status('tages-preview-status','Wetter und Speiseplan werden geladen …');const [w,e]=await Promise.all([fetchRepoJson('wetter.json').catch(()=>null),fetchRepoJson('speiseplan-kurz.json').catch(()=>null)]);tagesExtra={wetter:w,essen:e};renderTagesPreview();status('tages-preview-status',(w?'Wetterdaten geladen. ':'Wetter nicht verfügbar. ')+(e?'Speiseplan geladen.':'Speiseplan nicht verfügbar.'),w||e?'ok':'warn')}
+function renderTagesPreview(){const input=$('tages-preview-date');if(!input)return;const d=tagesDateValue(input.value)||new Date();let draft=null;try{if(tagesFormDirty||$('tages-edit-id').value)draft=tagesReadForm()}catch(e){}const active=tagesActiveRule(d,draft),items=tagesBuild(d,active);updateTagesFoodStatus(d,active);$('tages-preview').innerHTML=`<div class="tages-preview-head"><span>Heute bei Studjo …</span><span class="badge ${active?'red':'green'}">${active?'manuell ergänzt':'automatisch'}</span></div><div class="tages-preview-list">${items.map(x=>`<div class="tages-preview-item"><div class="tages-preview-emoji">${esc(x.emoji)}</div><div><span class="tages-preview-rubrik">${esc(x.rubrik)}</span><span class="tages-preview-text">${esc(x.text)}</span></div></div>`).join('')||'<div class="status warn">Für dieses Datum konnten noch keine Inhalte ermittelt werden.</div>'}</div><div class="tages-preview-note">${active&&active.hinweis?esc(active.hinweis)+' · ':''}Vorschau des lokalen Arbeitsstands (max. ${normalizeTagesinfo(state.tagesinfo).anzahl} Inhalte). ${tagesExtra.wetter&&!tagesWeather(d)?'Kein aktueller Wetter-Tipp für dieses Datum. ':''} Geschützte Feiertage/Schließungen bleiben zuerst. Fehlende oder doppelt belegte Plätze werden automatisch ergänzt.</div>`}
 $('tages-preview-date').addEventListener('change',renderTagesPreview);$('tages-preview-refresh').addEventListener('click',()=>loadTagesPreviewData(true));
 function renderTageskarte(){state.tagesinfo=normalizeTagesinfo(state.tagesinfo);renderTagesRules();renderTagesSlotNotes();renderTagesPreview();renderHealth()}
 

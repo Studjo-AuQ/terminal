@@ -934,41 +934,55 @@
     };
   }
 
-  function datumTextIstHeute(text, heute) {
-    const m = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(String(text || '').trim());
-    if (!m) return false;
-    return Number(m[1]) === heute.getDate() &&
-           Number(m[2]) === heute.getMonth() + 1 &&
-           Number(m[3]) === heute.getFullYear();
+  // Wetterdaten: Stand und Prognosetag getrennt prüfen (auch am Jahreswechsel).
+  function wetterStandDatum(text) {
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})(?:,|\s|$)/.exec(String(text || '').trim());
+    if (!m) return null;
+    const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12);
+    return d.getFullYear() === Number(m[3]) && d.getMonth() === Number(m[2]) - 1 &&
+      d.getDate() === Number(m[1]) ? d : null;
   }
-
-  function wetterIstVonHeute(daten, heute) {
-    return datumTextIstHeute(daten?.aktualisiert, heute);
+  function wetterGleicherTag(a, b) {
+    return !!a && !!b && a.getFullYear() === b.getFullYear() &&
+      a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
   }
-
-  function wetterStadtKurz(stadt, heute) {
-    if (!stadt) return '';
-    if (stadt.veraltet && !datumTextIstHeute(stadt.datenstand, heute)) return '';
-
-    const ddmm = String(heute.getDate()).padStart(2, '0') + '.' +
-                 String(heute.getMonth() + 1).padStart(2, '0') + '.';
-    const tag = (stadt.tage || []).find(t => t.datum === ddmm) || (stadt.tage || [])[0];
-    if (!tag) return '';
-
-    /* In der kompakten Tageskarte zählt nur die Wetter-Aussage.
-       Technische Abrufzeiten bleiben auf der ausführlichen Wetterseite. */
-    return stadt.stadt + ': ' +
-           (tag.emoji || '') + ' bis ' + tag.max + ' °C';
+  function wetterStadtStand(daten, stadt) {
+    return wetterStandDatum(stadt?.datenstand || (!stadt?.veraltet ? daten?.aktualisiert : ''));
+  }
+  function wetterPrognoseDatum(tag, stand) {
+    if (!stand || !tag) return null;
+    const m = /^(\d{2})\.(\d{2})\.$/.exec(String(tag.datum || '').trim());
+    if (!m) return null;
+    // Das JSON enthält fünf Tage ab dem Abrufdatum, aber kein Jahr pro Tag.
+    for (let i = 0; i < 5; i++) {
+      const d = new Date(stand);
+      d.setDate(d.getDate() + i);
+      if (d.getDate() === Number(m[1]) && d.getMonth() + 1 === Number(m[2])) return d;
+    }
+    return null;
+  }
+  function wetterHeutigePrognose(daten, stadt, heute) {
+    if (!stadt || stadt.veraltet === true ||
+        !wetterGleicherTag(wetterStandDatum(daten?.aktualisiert), heute)) return null;
+    const stand = wetterStadtStand(daten, stadt);
+    if (!wetterGleicherTag(stand, heute) || !Array.isArray(stadt.tage)) return null;
+    return stadt.tage.find(tag =>
+      wetterGleicherTag(wetterPrognoseDatum(tag, stand), heute) &&
+      Number.isFinite(tag.max) && Number.isFinite(tag.min)) || null;
+  }
+  function wetterKurztext(daten, heute) {
+    const staedte = Array.isArray(daten?.staedte) ? daten.staedte : [];
+    return ['Lüdenscheid', 'Bochum'].map(name => {
+      const stadt = staedte.find(s => s?.stadt === name);
+      const tag = wetterHeutigePrognose(daten, stadt, heute);
+      return tag ? name + ': ' + (tag.emoji || '') + ' bis ' + tag.max + ' °C' : '';
+    }).filter(Boolean).join('\n');
   }
 
   async function kandidatWetter(heute) {
     const daten = await ladeJson('data/wetter.json');
-    if (!daten || !wetterIstVonHeute(daten, heute)) return null;
-
-    const lu = (daten.staedte || []).find(s => s.stadt === 'Lüdenscheid');
-    const bo = (daten.staedte || []).find(s => s.stadt === 'Bochum');
-    const teile = [wetterStadtKurz(lu, heute), wetterStadtKurz(bo, heute)].filter(Boolean);
-    if (!teile.length) return null;
+    const text = wetterKurztext(daten, heute);
+    if (!text) return null;
 
     return {
       id: 'wetter',
@@ -976,7 +990,7 @@
       rubrik: 'Wetter',
       emoji: '☀️',
       /* Jeder Ort beginnt bewusst in einer eigenen Zeile. */
-      text: teile.join('\n'),
+      text,
       href: 'wetter.html'
     };
   }
