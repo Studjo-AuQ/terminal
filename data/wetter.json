@@ -1,14 +1,14 @@
 {
-  "aktualisiert": "22.12.2026, 12:54 Uhr",
+  "aktualisiert": "22.12.2026, 19:36 Uhr",
   "staedte": [
     {
       "stadt": "Lüdenscheid",
       "datenstand": "22.12.2026, 12:54 Uhr",
-      "veraltet": false,
+      "veraltet": true,
       "aktuell": {
         "temp": 6,
         "gefuehlt": 3,
-        "zustand": "Bedeckt",
+        "zustand": "Letzter Stand 12:54 Uhr · Bedeckt",
         "emoji": "☁️",
         "wind": 9,
         "luftfeuchte": 84,
@@ -65,11 +65,11 @@
     {
       "stadt": "Werdohl",
       "datenstand": "22.12.2026, 12:54 Uhr",
-      "veraltet": false,
+      "veraltet": true,
       "aktuell": {
         "temp": 7,
         "gefuehlt": 4,
-        "zustand": "Bedeckt",
+        "zustand": "Letzter Stand 12:54 Uhr · Bedeckt",
         "emoji": "☁️",
         "wind": 9,
         "luftfeuchte": 80,
@@ -126,11 +126,11 @@
     {
       "stadt": "Kierspe",
       "datenstand": "22.12.2026, 12:54 Uhr",
-      "veraltet": false,
+      "veraltet": true,
       "aktuell": {
         "temp": 6,
         "gefuehlt": 3,
-        "zustand": "Bedeckt",
+        "zustand": "Letzter Stand 12:54 Uhr · Bedeckt",
         "emoji": "☁️",
         "wind": 10,
         "luftfeuchte": 88,
@@ -187,11 +187,11 @@
     {
       "stadt": "Bochum",
       "datenstand": "22.12.2026, 12:54 Uhr",
-      "veraltet": false,
+      "veraltet": true,
       "aktuell": {
         "temp": 8,
         "gefuehlt": 6,
-        "zustand": "Bedeckt",
+        "zustand": "Letzter Stand 12:54 Uhr · Bedeckt",
         "emoji": "☁️",
         "wind": 10,
         "luftfeuchte": 72,
@@ -246,5 +246,10 @@
       ]
     }
   ],
-  "fehler": []
+  "fehler": [
+    "Lüdenscheid: aktueller Abruf fehlgeschlagen; verwende letzten Stand von heute (22.12.2026, 12:54 Uhr). Fehler: HTTP Error 429: Too Many Requests",
+    "Werdohl: aktueller Abruf fehlgeschlagen; verwende letzten Stand von heute (22.12.2026, 12:54 Uhr). Fehler: HTTP Error 429: Too Many Requests",
+    "Kierspe: aktueller Abruf fehlgeschlagen; verwende letzten Stand von heute (22.12.2026, 12:54 Uhr). Fehler: HTTP Error 429: Too Many Requests",
+    "Bochum: aktueller Abruf fehlgeschlagen; verwende letzten Stand von heute (22.12.2026, 12:54 Uhr). Fehler: HTTP Error 429: Too Many Requests"
+  ]
 }
