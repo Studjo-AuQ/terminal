@@ -211,6 +211,15 @@ const iso = d => F.datumSchluessel(d);
   assert(read('index.html').includes('B.arbeitsphase(jetzt,betriebsdaten)'));
   assert(!read('index.html').includes('minutenBisNaechsteArbeit'));
   console.log('PASS: A18 – Arbeitsbeginn nach Schließung, alle Phasengrenzen, verkürzte Tage und unbekannter Datenstand');
+  // A18.1: Layout-Schutz; echte Umbruch-/Überlaufprüfung separat im Browser.
+  const zeitKachel=read('index.html');
+  assert(zeitKachel.includes('grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr))'));
+  assert(zeitKachel.includes('class="zk-mini-label">Jetzt:</span>'));
+  assert(zeitKachel.includes('class="zk-mini-label">Danach:</span>'));
+  assert(!zeitKachel.includes('zk-pfeil-phase'));
+  assert(!zeitKachel.includes('zk-mini-bald'));
+  assert(/\.zk-datum-klein, \.zk-uhr-klein, \.zk-mini-heading, \.zk-mini-countdown\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;[^}]*hyphens: none;/.test(zeitKachel));
+  console.log('PASS: A18.1 – adaptives Phasenraster und Schutz vor Worttrennung');
   for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
     assert.equal(B.bewerte(day(d),betriebsferien).status,'geschlossen',d);
     assert.equal(B.essen(day(d,13,16),betriebsferien).label,'Heute',d);

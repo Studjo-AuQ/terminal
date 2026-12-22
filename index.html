@@ -52,56 +52,55 @@
   box-sizing: border-box;
 }
 
-/* Eine einzige kompakte Zeile: Datum/Uhrzeit → Gong → Pfeil →
-   aktuelle Phase → Pfeil → nächste Phase. Ersetzt die frühere
-   dreizeilige Darstellung (rote Kopfzeile + 2 Statuskarten), damit
-   sofort sichtbar bleibt, dass darunter noch mehr Kacheln per Wischen
-   erreichbar sind. */
+/* Uhr und Bedienelemente stehen oben. Phasen wechseln abhängig von
+   der verfügbaren Kachelbreite selbstständig zwischen einer und zwei Spalten. */
 .zk-row {
   background: #b61f29;
   color: #ffffff;
-  padding: 10px 16px;
+  padding: 8px 6px;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
+  flex-direction: column;
+  gap: 8px;
   box-sizing: border-box;
 }
-
-/* Datum + Uhrzeit eng gestapelt, linksbündig */
+.zk-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 0 2px;
+}
 .zk-zeit-block {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  line-height: 1.15;
+  flex: 1 1 min-content;
+  min-width: 0;
+  line-height: 1.2;
 }
 .zk-datum-klein {
-  font-size: 0.62rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  opacity: .85;
-  white-space: nowrap;
+  font-size: .78rem;
+  font-weight: 700;
 }
 .zk-uhr-klein {
-  font-size: 1.3rem;
-  font-weight: 900;
-  letter-spacing: .02em;
-  white-space: nowrap;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: .01em;
 }
 .zk-uhr-zeile {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 .zk-kalender-btn {
   flex-shrink: 0;
   background: rgba(255,255,255,0.20);
   border: none;
-  border-radius: 7px;
-  width: 26px;
-  height: 26px;
-  font-size: 0.95rem;
+  border-radius: 9px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
   line-height: 1;
   color: #fff;
   cursor: pointer;
@@ -112,59 +111,57 @@
 }
 .zk-kalender-btn:active { background: rgba(255,255,255,0.34); }
 
-/* Pfeile zwischen den Blöcken */
-.zk-pfeil {
-  font-size: 1.2rem;
-  font-weight: 700;
-  opacity: .7;
-  flex-shrink: 0;
-  line-height: 1;
+/* Keine starre Viewport-Grenze: mindestens 19rem pro Spalte.
+   Bei vergrößerter Schrift wächst auch die erforderliche Spaltenbreite. */
+.zk-phasen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 6px;
+  min-width: 0;
 }
-
-/* Kompakter Phasen-Block (aktuell ODER nächste Phase) */
 .zk-mini {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   border-radius: 12px;
-  padding: 6px 12px;
-  flex: 1 1 0;
+  padding: 8px 6px;
   min-width: 0;
+  box-sizing: border-box;
+  /* Nur für außergewöhnlich lange, untrennbare Eingaben aus dem Kalender:
+     die Karte bleibt scrollbar statt Text abzuschneiden. */
+  overflow-x: auto;
 }
 .zk-mini-icon {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   line-height: 1;
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 .zk-mini-text {
+  /* Das Symbol weicht auf eine eigene Zeile aus, bevor ein Wort gequetscht wird. */
+  flex: 1 1 min-content;
   min-width: 0;
 }
-.zk-mini-label {
-  font-size: 0.56rem;
+.zk-mini-heading {
+  font-size: 1rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  opacity: .7;
-  line-height: 1;
-  margin-bottom: 1px;
-}
-.zk-mini-status {
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
+  line-height: 1.25;
 }
 .zk-mini-countdown {
-  font-size: 0.76rem;
+  font-size: .9rem;
   font-weight: 700;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
+  line-height: 1.3;
+  margin-top: 1px;
 }
-/* Die "Bald"-Phase ist bewusst etwas zurückhaltender dargestellt als
-   die aktuelle Phase, damit klar bleibt, was gerade JETZT gilt. */
-.zk-mini-bald {
-  opacity: .82;
+/* Umbrüche ausschließlich an Wortgrenzen; keine Trennstriche oder Ellipsen. */
+.zk-datum-klein, .zk-uhr-klein, .zk-mini-heading, .zk-mini-countdown {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
+/* Beide Phasen sind gleich kontrastreich. Die Beschriftungen Jetzt/Danach
+   und die Symbole unterscheiden die Phasen auch ohne Farbe. */
 
 /* Hinweise außerhalb der Phasenkarten – keine Überlagerung bei wenig Platz. */
 .zk-weihnachtsgruss,.zk-betriebs-hinweis {
@@ -181,8 +178,8 @@
 
 /* Gong-Ein/Aus-Schalter (Glocken-Icon) */
 .zk-gong-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   border: none;
   border-radius: 50%;
@@ -222,69 +219,8 @@
   cursor: default;
 }
 
-/* Auf schmalen Bildschirmen kleiner */
-@media (max-width: 600px) {
-  .zk-row {
-    padding: 8px 10px;
-    gap: 6px;
-  }
-  .zk-uhr-klein {
-    font-size: 1.05rem;
-  }
-  .zk-datum-klein {
-    font-size: 0.55rem;
-  }
-  .zk-pfeil {
-    font-size: 1rem;
-  }
-  .zk-mini {
-    padding: 5px 8px;
-    gap: 6px;
-  }
-  .zk-mini-icon {
-    font-size: 1.1rem;
-  }
-  .zk-mini-status {
-    font-size: 0.8rem;
-  }
-  .zk-mini-countdown {
-    font-size: 0.68rem;
-  }
-  .zk-gong-btn {
-    width: 34px;
-    height: 34px;
-    font-size: 1.05rem;
-  }
-  .zk-kalender-btn {
-    width: 22px;
-    height: 22px;
-    font-size: 0.8rem;
-  }
-}
-
-/* Mobile: Uhr und Gong oben, beide Phasen auf einer klaren zweiten Zeile. */
-@media (max-width: 600px) {
-  .zk-row {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-    row-gap:6px;
-  }
-  .zk-zeit-block {grid-column:1/3;min-width:0;}
-  .zk-gong-btn {grid-column:3;justify-self:end;}
-  .zk-pfeil-zeit {display:none;}
-  #zk-arbeit {grid-column:1;}
-  .zk-pfeil-phase {grid-column:2;}
-  #zk-pause {grid-column:3;}
-  .zk-mini {align-self:stretch;}
-  .zk-mini-status,.zk-mini-countdown {white-space:normal;}
-}
-@media (max-width: 340px) {
-  .zk-mini {padding:5px;gap:4px;}
-  .zk-mini-icon {font-size:.95rem;}
-}
-
 /* Farbvarianten */
-.zk-gruen  { background: #dcfce7; color: #15803d; }
+.zk-gruen  { background: #dcfce7; color: #166534; }
 .zk-orange { background: #fff3e0; color: #b45309; }
 .zk-blau   { background: #dbeafe; color: #1e40af; }
 .zk-grau   { background: #f1f5f9; color: #475569; }
@@ -604,7 +540,7 @@
   <div class="zk-widget" role="region" aria-label="Tageszeit und Arbeitszeit">
 
     <div class="zk-row">
-
+      <div class="zk-kopf">
       <div class="zk-zeit-block">
         <div id="zk-datum" class="zk-datum-klein">…</div>
         <div class="zk-uhr-zeile">
@@ -618,6 +554,7 @@
 
       <button id="zk-gong-btn" class="zk-gong-btn" type="button"
               aria-pressed="true" aria-label="Klingelzeichen ein-/ausschalten">🔔</button>
+      </div>
 
       <div id="gong-aktiv-popup"
            role="dialog"
@@ -652,30 +589,26 @@
       </div>
 
 
-      <div class="zk-pfeil zk-pfeil-zeit" aria-hidden="true">→</div>
+      <div class="zk-phasen">
 
       <!-- Aktuelle Phase (JETZT) -->
       <div class="zk-mini" id="zk-arbeit" aria-live="polite">
         <div class="zk-mini-icon" id="zk-a-icon">⏳</div>
         <div class="zk-mini-text">
-          <div class="zk-mini-label">Jetzt</div>
-          <div class="zk-mini-status"    id="zk-a-status">…</div>
+          <div class="zk-mini-heading"><span class="zk-mini-label">Jetzt:</span> <span class="zk-mini-status" id="zk-a-status">…</span></div>
           <div class="zk-mini-countdown" id="zk-a-countdown"></div>
         </div>
       </div>
 
-      <div class="zk-pfeil zk-pfeil-phase" aria-hidden="true">→</div>
-
-      <!-- Nächste Phase (BALD) -->
-      <div class="zk-mini zk-mini-bald" id="zk-pause" aria-live="polite">
+      <!-- Nächste Phase (DANACH) -->
+      <div class="zk-mini" id="zk-pause" aria-live="polite">
         <div class="zk-mini-icon" id="zk-p-icon">☕</div>
         <div class="zk-mini-text">
-          <div class="zk-mini-label">Danach</div>
-          <div class="zk-mini-status"    id="zk-p-status">…</div>
+          <div class="zk-mini-heading"><span class="zk-mini-label">Danach:</span> <span class="zk-mini-status" id="zk-p-status">…</span></div>
           <div class="zk-mini-countdown" id="zk-p-countdown"></div>
         </div>
       </div>
-
+      </div><!-- /.zk-phasen -->
     </div>
       <div id="zk-weihnachtsgruss" class="zk-weihnachtsgruss" aria-live="polite" hidden>
         🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr
@@ -823,8 +756,8 @@
        lebt jetzt komplett in kalender.js – der 📅-Button unten trägt
        dafür nur noch das Attribut data-kalender-oeffnen. */
 
-    function setPhase(prefix,block,phase,zusatzKlasse=''){
-      const el=document.getElementById(block),klasse='zk-mini '+zusatzKlasse+' '+phase.css;
+    function setPhase(prefix,block,phase){
+      const el=document.getElementById(block),klasse='zk-mini '+phase.css;
       if(el.className!==klasse)el.className=klasse;
       for(const [suffix,wert] of [['-icon',phase.icon],['-status',phase.status],['-countdown',phase.info]]){
         const ziel=document.getElementById(prefix+suffix);
@@ -846,7 +779,7 @@
       const phase=B?.arbeitsphase?B.arbeitsphase(jetzt,betriebsdaten):fallback;
       if(!geladen&&!betriebsdaten&&phase.jetzt.status==='Betriebsstatus unklar')phase.jetzt.info='Termine werden geprüft …';
       setPhase('zk-a','zk-arbeit',phase.jetzt);
-      setPhase('zk-p','zk-pause',phase.danach,'zk-mini-bald');
+      setPhase('zk-p','zk-pause',phase.danach);
       const hinweis=document.getElementById('zk-betriebs-hinweis');
       hinweis.hidden=!(B?.gespeicherterStand()&&betriebsdaten);
     }
