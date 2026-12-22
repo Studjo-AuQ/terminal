@@ -54,6 +54,7 @@ Produktiv: https://studjo-auq.github.io/terminal/
 - Neuigkeiten/Laufband, Tageskarte, Termine, Wochenmottos, Jahreslosungen, AbA, Webseiteneditor und Sicherungen erhalten.
 - Importvalidierung, lokale Entwürfe, Speicherfehlerschutz, Konfliktprüfung gegen Repo-Stand, Bildverkleinerung/Dateinamen, Datenschutz-Hinweis und ZIP-Export bewahren.
 - Eintagestermine als Standard.
+- Unter Sicherung getrennt lokale Pflegedaten als JSON (mit Wiederherstellung) und aktuellen main-Dateibestand als GitHub-ZIP-Direktdownload anbieten. ZIP nicht im Browser neu erzeugen; Git-Historie, Repo-Einstellungen und lokale Entwürfe sind nicht darin enthalten.
 - Gezielter Repo-Abgleich für Neuigkeiten/Laufband, Termine/Schulferien und Tageskarte nur nach erfolgreichem vollständigem Datenabruf, Strukturprüfung und Bestätigung. Neuigkeiten und daraus erzeugte ticker.json auf Konsistenz prüfen. Repo-Vergleichshashes aus exakt den übernommenen Antworttexten bilden; andere Rubriken und bei Abruf-/Prüffehlern sämtliche lokalen Entwürfe erhalten.
 - Termine und Schulferien standardmäßig auf heute und Zukunft filtern (laufende Zeiträume eingeschlossen). Altbestände separat und nur nach ausdrücklicher Bestätigung lokal entfernen; ungültige Datumsangaben schützen. Repo-Laden, Vorschau, Konfliktschutz und Export nicht automatisch bereinigen.
 

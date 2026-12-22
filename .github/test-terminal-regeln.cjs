@@ -28,6 +28,13 @@ for (const path of ['js/feiertage.js','js/betriebsstatus.js','js/kalender.js']) 
 // Ausschließlich im Test die privaten Regeln des zweiten IIFE erreichbar machen.
 // A15: tatsächliche Pflegezentrale-Regeln und Sammelaktion isoliert prüfen.
 const pflegeHtml=read('pflegezentrale.html');
+// A17: Der native GitHub-Archivlink bleibt vom JSON-Backup getrennt.
+const backupPanel=pflegeHtml.slice(pflegeHtml.indexOf('<section id="panel-backup"'),pflegeHtml.indexOf('</section>',pflegeHtml.indexOf('<section id="panel-backup"')));
+const repoBackupLink=backupPanel.match(/<a\b[^>]*\bid="repo-backup-download"[^>]*>/)?.[0];
+assert(repoBackupLink?.includes('href="https://github.com/Studjo-AuQ/terminal/archive/refs/heads/main.zip"'));
+assert(repoBackupLink.includes('target="_blank"')&&repoBackupLink.includes('rel="noopener noreferrer"'));
+assert(backupPanel.includes('id="backup-download"')&&backupPanel.includes('id="backup-import"')&&backupPanel.includes('accept=".json,application/json"'));
+console.log('PASS: A17 – GitHub-ZIP-Direktlink und getrennte JSON-Sicherung');
 const regeln=pflegeHtml.slice(pflegeHtml.indexOf('function pflegeHeute('),pflegeHtml.indexOf('// Ende A15-Regeln'));
 const bereinigung=pflegeHtml.slice(pflegeHtml.indexOf('function pflegeBereinigen('),pflegeHtml.indexOf("$('term-prune').addEventListener"));
 assert(regeln.startsWith('function pflegeHeute(')&&bereinigung.startsWith('function pflegeBereinigen('));
