@@ -1504,6 +1504,10 @@ jobs:
       - name: Datums-, Schließungs- und Wetterregeln testen
         run: TZ=Europe/Berlin node .github/test-terminal-regeln.cjs
 
+      - name: Zeitkachel im Browser auf Worttrennung und Überläufe prüfen
+        if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
+        run: TZ=Europe/Berlin node .github/test-zeitkachel-layout.cjs
+
       - name: Veröffentlichung und Commit-Weitergabe testen
         if: ${{ !inputs.exact_commit }}
         run: bash .github/test-publish-generated-data.sh
