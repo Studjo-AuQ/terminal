@@ -1,7 +1,31 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "21.12.2026, 23:45 Uhr (UTC)",
+  "aktualisiert": "22.12.2026, 06:22 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "6be30cd6948268a1c44a",
+      "title": "EU-Asylpolitik: Italien nimmt Asylbewerber zurück - und dann?",
+      "description": "Nach vier Jahren nimmt Italien offenbar wieder Asylbewerber aus Deutschland zurück - sogenannte Dublin-Fälle. Doch der Fall eines Syrers zeigt, dass dies der Anfang einer Odyssee durch das Land sein kann. Von Lisa Weiß.",
+      "pubDate": "2026-12-22T07:11:22+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/italien-ruecknahme-asylbewerber-odyssee-100.html",
+      "bild": ""
+    },
+    {
+      "id": "34a6f2f8f349c206fe39",
+      "title": "EU und China protestieren: US-Kongress verschärft Chip-Exportkontrollen",
+      "description": "Insbesondere China soll der Zugang zu den fortschrittlichsten Computerchips amerikanischer Unternehmen erschwert werden. Der US-Kongress stimmte über entsprechende Gesetze im Zuge des Nvidia-Skandals ab.",
+      "pubDate": "2026-12-22T02:36:04+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/usa-chipexportkontrolle-100.html",
+      "bild": ""
+    },
+    {
+      "id": "53a35e9f581c216fe5dd",
+      "title": "Nach Explosion: Russland bietet Serbien Katastrophenhilfe an",
+      "description": "Nach der Explosion in Serbiens Sprengstofffabrik ist überraschend der russische Wirtschaftsminister in Serbien aufgetaucht, um Katastrophenhilfe anzubieten. Ist das ernst gemeint oder Heuchelei? Von O. Soos.",
+      "pubDate": "2026-12-22T02:22:36+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/serbien-russland-102.html",
+      "bild": ""
+    },
     {
       "id": "3466081d2bc6502b95d1",
       "title": "UN-Sicherheitsrat nominiert Pollard als vorläufige Generalsekretärin",
@@ -13,7 +37,7 @@
     {
       "id": "614e1d936187b68b3d54",
       "title": "Nach der Explosion in einer Sprengstofffabrik ist Serbien in der Zwickmühle",
-      "description": "Nach der verheerenden Explosion in einer serbischen Sprengstofffabrik und Hinweisen auf eine mögliche russische Beteiligung, verhält sich die serbische Regierung auffallend ruhig. Das hat nicht nur wirtschaftliche Gründe. Von Oliver Soos.",
+      "description": "Nach der verheerenden Explosion in einer serbischen Sprengstofffabrik und Hinweisen auf eine mögliche russische Beteiligung, verhält sich die serbische Regierung auffallend ruhig. Das hat nicht nur wirtschaftliche Gründe. Von O. Soos.",
       "pubDate": "2026-12-21T21:51:23+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/serbien-explosion-sprengstofffabrik-100.html",
       "bild": ""
@@ -96,30 +120,6 @@
       "description": "Auch in Europa denken Unternehmen und Politik mit Blick auf Künstliche Intelligenz mittlerweile in größeren Dimensionen. Die Deutsche Telekom will nun in Bayern ihre erste \"KI-Gigafactory\" errichten.",
       "pubDate": "2026-12-21T14:45:06+01:00",
       "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktbericht-telekom-rechenzentren-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2af44e1f54afee3dda53",
-      "title": "Nach Machtwechsel in Serbien: Ex-Ministerpräsident wegen Korruptionsvorwürfen verhaftet",
-      "description": "Für Serbiens früheren Regierungschef Vucevic und weitere Verdächtige ist wegen Korruptionsvorwürfen U-Haft angeordnet worden. Bei den Ermittlungen geht es um mehr als 300.000 Euro und eine Straße, die nie gebaut wurde.",
-      "pubDate": "2026-12-21T14:44:44+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/serbien-vucevic-verhaftet-korruption-100.html",
-      "bild": ""
-    },
-    {
-      "id": "a8ecb0accd7aeafa2c64",
-      "title": "Nach Angriff der Ukraine auf Krim-Brücke: Erste Züge fahren wieder",
-      "description": "Nach dem ukrainischen Angriff auf die Brücke zur russisch besetzten Halbinsel Krim fahren dort vereinzelt wieder Züge. Zum Ausmaß der Schäden schweigt Russland. Doch klar ist: Die Versorgung der Krim wird schwieriger. Von S. Laack.",
-      "pubDate": "2026-12-21T13:26:40+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/krim-bruecke-angriff-zugverkehr-100.html",
-      "bild": ""
-    },
-    {
-      "id": "5fc6cf3ab4a028e7f041",
-      "title": "SPD für Kompromisslösung bei AfD-Verbotsprüfung",
-      "description": "Für die Prüfung eines AfD-Verbotsverfahrens lehnt Innenminister Dobrindt eine vom Bundesrat geforderte Bund-Länder-Arbeitsgruppe ab. Die SPD beharrt auf deren Einsetzung - bringt nun aber eine Kompromisslösung ins Gespräch.",
-      "pubDate": "2026-12-21T12:40:50+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/pruefung-afd-verbot-debatte-100.html",
       "bild": ""
     }
   ],
