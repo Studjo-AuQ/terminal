@@ -159,7 +159,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 </section>
 
 <section id="panel-news" class="panel" role="tabpanel">
-<div class="card"><h2>📰 Neuigkeiten / Laufband</h2><div class="privacy"><b>Etappe 2:</b> Die feste Terminal-Seite <b>neuigkeiten.html</b> wird nicht mehr von diesem Werkzeug erzeugt. Hier pflegst du ausschließlich die Daten. Für das Repo erzeugt die Pflegezentrale <b>neuigkeiten.json</b> und <b>ticker.json</b>. Lade beide Dateien anschließend in den Repo-Ordner <b>data/</b> hoch.</div><div class="toolbar"><label class="filebtn">📂 Vorhandene neuigkeiten.json öffnen<input id="news-import" type="file" accept=".json,application/json,.html,text/html"></label><button class="btn btn-secondary" id="news-new">🧹 Neu beginnen</button></div><div class="hint" style="margin-top:10px">Alte <b>neuigkeiten.html</b>-Dateien können einmalig weiterhin importiert werden, damit frühere Daten nicht verloren gehen. Exportiert wird jedoch niemals mehr HTML.</div><div id="news-status" class="status"></div></div>
+<div class="card"><h2>📰 Neuigkeiten / Laufband</h2><div class="privacy"><b>Etappe 2:</b> Die feste Terminal-Seite <b>neuigkeiten.html</b> wird nicht mehr von diesem Werkzeug erzeugt. Hier pflegst du ausschließlich die Daten. Für das Repo erzeugt die Pflegezentrale <b>neuigkeiten.json</b> und <b>ticker.json</b>. Lade beide Dateien anschließend in den Repo-Ordner <b>data/</b> hoch.</div><div class="toolbar"><button type="button" class="btn btn-primary" id="news-repo">🌐 Aktuelle Neuigkeiten aus Repo laden</button><label class="filebtn">📂 Vorhandene neuigkeiten.json öffnen<input id="news-import" type="file" accept=".json,application/json,.html,text/html"></label><button class="btn btn-secondary" id="news-new">🧹 Neu beginnen</button></div><div class="hint" style="margin-top:10px">Alte <b>neuigkeiten.html</b>-Dateien können einmalig weiterhin importiert werden, damit frühere Daten nicht verloren gehen. Exportiert wird jedoch niemals mehr HTML.</div><div id="news-status" class="status" role="status"></div></div>
 <div class="card"><h2>Normale Nachricht</h2><form id="news-form"><input type="hidden" id="news-edit"><div class="grid"><div class="field"><label for="news-date">Erstellungsdatum *</label><input id="news-date" type="date" required></div><div class="field"><label for="news-title">Überschrift *</label><input id="news-title" required maxlength="90"></div><div class="field full"><label for="news-teaser">Teasersatz *</label><textarea id="news-teaser" required maxlength="240"></textarea><small id="news-teaser-count"></small></div><div class="field full"><label for="news-content">Inhalt *</label><textarea id="news-content" required></textarea></div><div class="field"><label for="news-symbol-mode">Bild-Zeichen</label><select id="news-symbol-mode"><option value="auto">✨ Automatisch – empfohlen</option><option value="manual">✏️ Manuell</option></select></div><div class="field"><label for="news-symbol">Symbol</label><select id="news-symbol"></select></div><div class="field full"><label class="check"><input id="news-ticker" type="checkbox"> Nachricht auch im Laufband anzeigen</label></div><div class="field"><label for="news-ticker-text">Optionaler Laufbandtext</label><input id="news-ticker-text" maxlength="100" placeholder="Leer = Überschrift"></div><div class="field"><label for="news-ticker-from">Laufband ab</label><input id="news-ticker-from" type="date"></div><div class="field"><label for="news-ticker-to">Laufband bis</label><input id="news-ticker-to" type="date"></div><div class="field"><label>Vorschau Symbol</label><div id="news-symbol-preview" style="font-size:2.5rem">📰</div></div></div><div class="toolbar"><button class="btn btn-primary" type="submit" id="news-save">➕ Nachricht hinzufügen</button><button class="btn btn-secondary hidden" type="button" id="news-cancel">Bearbeiten abbrechen</button></div></form></div>
 <div class="card"><h2>Nur-Laufband-Hinweis</h2><form id="ticker-form"><input type="hidden" id="ticker-edit"><div class="grid"><div class="field full"><label for="ticker-text">Kurzer Text *</label><input id="ticker-text" required maxlength="120"></div><div class="field"><label for="ticker-symbol">Symbol</label><select id="ticker-symbol"></select></div><div class="field"><label for="ticker-link">Optionaler Link</label><input id="ticker-link" placeholder="z. B. wochenmotto.html"></div><div class="field"><label for="ticker-from">Anzeigen ab</label><input id="ticker-from" type="date"></div><div class="field"><label for="ticker-to">Anzeigen bis</label><input id="ticker-to" type="date"></div></div><div class="toolbar"><button class="btn btn-primary" type="submit" id="ticker-save">➕ Laufband-Hinweis hinzufügen</button><button class="btn btn-secondary hidden" type="button" id="ticker-cancel">Bearbeiten abbrechen</button></div></form></div>
 <div class="card"><h2>Nachrichten <span id="news-count"></span></h2><div id="news-list" class="list"></div></div>
@@ -175,11 +175,11 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
     <p class="hint">Ohne manuelle Vorgabe arbeitet die Startseite vollständig automatisch. Hier greifst du nur ein, wenn ein Thema an einem bestimmten Tag wichtiger ist.</p>
     <div class="tages-protected"><b>Geschützte Information:</b> Schließungstage, gesetzliche Feiertage und Studjo-Brückentage haben im Terminal immer Vorrang. Sie können hier nicht versehentlich verdrängt oder ausgeblendet werden.</div>
     <div class="toolbar">
-      <button class="btn btn-primary" id="tages-repo">🌐 Aktuelle Tageskarten-Daten aus Repo laden</button>
+      <button class="btn btn-primary" type="button" id="tages-repo">🌐 Aktuelle Tageskarten-Daten aus Repo laden</button>
       <label class="filebtn">📂 data/tagesinfo.json öffnen<input id="tages-import" type="file" accept=".json,application/json"></label>
       <button class="btn btn-secondary" id="tages-new">➕ Neue Zeitsteuerung</button>
     </div>
-    <div id="tages-status" class="status">Bereit. Die automatische Tageskarte bleibt aktiv, solange keine passende Zeitsteuerung greift.</div>
+    <div id="tages-status" class="status" role="status">Bereit. Die automatische Tageskarte bleibt aktiv, solange keine passende Zeitsteuerung greift.</div>
   </div>
 
   <div class="card">
@@ -255,7 +255,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 </section>
 
 <section id="panel-termine" class="panel" role="tabpanel">
-<div class="card"><h2>📅 Termine / Kalender</h2><div class="privacy"><b>Datenschutz:</b> Trage keine Namen von Werkstattbeschäftigten ein. Bei Andachten nur freigegebene dienstliche Ansprechpartner verwenden.</div><div class="toolbar"><label class="filebtn">📂 data/termine.json öffnen<input id="term-import" type="file" accept=".json,application/json"></label><button class="btn btn-secondary" id="term-new">🧹 Neu beginnen</button></div><div id="term-status" class="status"></div></div>
+<div class="card"><h2>📅 Termine / Kalender</h2><div class="privacy"><b>Datenschutz:</b> Trage keine Namen von Werkstattbeschäftigten ein. Bei Andachten nur freigegebene dienstliche Ansprechpartner verwenden.</div><div class="toolbar"><button type="button" class="btn btn-primary" id="term-repo">🌐 Aktuelle Termine aus Repo laden</button><label class="filebtn">📂 data/termine.json öffnen<input id="term-import" type="file" accept=".json,application/json"></label><button class="btn btn-secondary" id="term-new">🧹 Neu beginnen</button></div><div id="term-status" class="status" role="status"></div></div>
 <div class="card"><h2>Termin hinzufügen / bearbeiten</h2><form id="term-form"><input type="hidden" id="term-edit"><div class="grid3"><div class="field"><label for="term-cat">Kategorie *</label><select id="term-cat"><option value="andachten">Andacht</option><option value="werkstattfeste">Werkstattfest</option><option value="schliessungstage">Schließungstag</option><option value="weitere">Weiterer Termin</option></select></div><div class="field">
 <label for="term-from">Datum *</label>
 <input id="term-from" type="date" required>
@@ -558,8 +558,8 @@ function loadRepoBaseline(){
   }catch(e){repoBaseline={};console.warn('Repo baseline load failed',e)}
 }
 function saveRepoBaseline(){
-  try{localStorage.setItem(REPO_BASELINE_KEY,JSON.stringify(repoBaseline))}
-  catch(e){status('repo-guard-status','Repo-Vergleichsstand konnte lokal nicht gespeichert werden: '+(e?.message||e),'warn')}
+  try{localStorage.setItem(REPO_BASELINE_KEY,JSON.stringify(repoBaseline));return true;}
+  catch(e){status('repo-guard-status','Repo-Vergleichsstand konnte lokal nicht gespeichert werden: '+(e?.message||e),'warn');return false;}
 }
 async function fetchRepoText(name){
   try{return await fetchText(REPO_RAW+'data/'+name)}
@@ -789,7 +789,7 @@ $('ticker-form').addEventListener('submit',e=>{e.preventDefault();const i=$('tic
 function editTicker(i){const n=state.news.tickerNur[i];$('ticker-edit').value=i;$('ticker-text').value=n.text;$('ticker-symbol').value=n.symbol||'📢';$('ticker-link').value=n.link||'';$('ticker-from').value=n.von||'';$('ticker-to').value=n.bis||'';$('ticker-save').textContent='💾 Änderung speichern';$('ticker-cancel').classList.remove('hidden');$('ticker-form').scrollIntoView({behavior:'smooth',block:'start'})}
 function deleteTicker(i){if(confirm('Diesen Laufband-Hinweis wirklich löschen?')){state.news.tickerNur.splice(i,1);saveState();renderNews()}}
 function isCurrent(x,iso=todayIso()){return(!x.von||iso>=x.von)&&(!x.bis||iso<=x.bis)}
-function tickerObject(){const entries=[];[...state.news.nachrichten].sort((a,b)=>String(b.datum).localeCompare(String(a.datum))).forEach(n=>{if(n.tickerAktiv)entries.push({id:n.id||newsId(n.datum,n.titel),typ:'nachricht',symbol:n.symbol||'📰',text:n.tickerText||n.titel,link:'neuigkeiten.html#'+(n.id||newsId(n.datum,n.titel)),von:n.tickerVon||n.datum||'',bis:n.tickerBis||''})});state.news.tickerNur.forEach(n=>entries.push({id:n.id,typ:'ticker',symbol:n.symbol||'📢',text:n.text,link:n.link||'',von:n.von||'',bis:n.bis||''}));return {schemaVersion:1,stand:todayIso(),maxEintraege:5,eintraege:entries}}
+function tickerObject(news=state.news){const entries=[];[...news.nachrichten].sort((a,b)=>String(b.datum).localeCompare(String(a.datum))).forEach(n=>{if(n.tickerAktiv)entries.push({id:n.id||newsId(n.datum,n.titel),typ:'nachricht',symbol:n.symbol||'📰',text:n.tickerText||n.titel,link:'neuigkeiten.html#'+(n.id||newsId(n.datum,n.titel)),von:n.tickerVon||n.datum||'',bis:n.tickerBis||''})});news.tickerNur.forEach(n=>entries.push({id:n.id,typ:'ticker',symbol:n.symbol||'📢',text:n.text,link:n.link||'',von:n.von||'',bis:n.bis||''}));return {schemaVersion:1,stand:todayIso(),maxEintraege:5,eintraege:entries}}
 
 function newsExportObject(){const n=normalizeNews(state.news);return {schemaVersion:2,stand:todayIso(),nachrichten:n.nachrichten,tickerNur:n.tickerNur}}
 function renderNews(){$('news-count').textContent='('+state.news.nachrichten.length+')';$('ticker-count').textContent='('+state.news.tickerNur.length+')';const arr=state.news.nachrichten.map((n,i)=>({n,i})).sort((a,b)=>String(b.n.datum).localeCompare(String(a.n.datum)));$('news-list').innerHTML=arr.length?arr.map(({n,i})=>`<div class="item"><div class="item-head"><div class="item-symbol">${esc(n.symbol||'📰')}</div><div class="item-main"><div class="item-meta">${esc(fmtDate(n.datum))}</div><div class="item-title">${esc(n.titel)}</div><div class="item-text">${esc(n.teaser)}</div><div class="item-meta">${n.tickerAktiv?'<span class="badge red">Laufband</span>':''}${n.symbolModus==='auto'?'<span class="badge">Symbol automatisch</span>':''}</div></div><div class="item-actions"><button class="btn btn-secondary btn-small" onclick="editNews(${i})">Bearbeiten</button><button class="btn btn-danger btn-small" onclick="deleteNews(${i})">Löschen</button></div></div></div>`).join(''):'<div class="status warn">Keine Nachrichten vorhanden.</div>';$('ticker-list').innerHTML=state.news.tickerNur.length?state.news.tickerNur.map((n,i)=>`<div class="item"><div class="item-head"><div class="item-symbol">${esc(n.symbol||'📢')}</div><div class="item-main"><div class="item-title">${esc(n.text)}</div><div class="item-meta">${n.link?'Link: '+esc(n.link):'ohne Link'} ${n.von?' · ab '+esc(n.von):''}${n.bis?' · bis '+esc(n.bis):''}</div></div><div class="item-actions"><button class="btn btn-secondary btn-small" onclick="editTicker(${i})">Bearbeiten</button><button class="btn btn-danger btn-small" onclick="deleteTicker(${i})">Löschen</button></div></div></div>`).join(''):'<div class="hint">Keine reinen Laufband-Hinweise.</div>';const current=tickerObject().eintraege.filter(x=>isCurrent(x)).slice(0,5);$('ticker-preview').innerHTML=current.length?current.map(x=>`<span class="ticker-entry">${esc(x.symbol)} ${esc(x.text)}</span>`).join(''):'Keine aktuell gültigen Laufband-Einträge.';renderHealth()}
@@ -864,7 +864,92 @@ function tagesFeedId(key,m){return String(m.id||key+'-'+slug((m.title||'')+'-'+(
 async function loadTagesFeeds(showStatus=true){if(showStatus)status('tages-feed-status','Aktuelle Meldungen werden geladen …');try{const rows=await Promise.all(Object.entries(TAGES_FEED_CONFIG).map(async([key,cfg])=>{const d=await fetchRepoJson(cfg.file);return (d.meldungen||[]).map(m=>({id:tagesFeedId(key,m),quelleKey:key,quelle:cfg.short,titel:tagesDecode(m.title),text:tagesDecode(m.description),pubDate:String(m.pubDate||''),link:String(m.link||''),emoji:cfg.emoji}))}));tagesFeeds=rows.flat();tagesFeedsLoaded=true;renderTagesFeeds();status('tages-feed-status',tagesFeeds.length+' aktuelle Meldungen aus drei Quellen geladen.','ok')}catch(e){status('tages-feed-status','Meldungen konnten nicht vollständig geladen werden: '+e.message,'warn');renderTagesFeeds()}}
 function renderTagesFeeds(){const q=($('tages-feed-search').value||'').trim().toLocaleLowerCase('de-DE'),src=$('tages-feed-source').value;const arr=tagesFeeds.filter(n=>(!src||n.quelleKey===src)&&(!q||[n.titel,n.text,n.quelle].join(' ').toLocaleLowerCase('de-DE').includes(q))).sort((a,b)=>String(b.pubDate).localeCompare(String(a.pubDate)));$('tages-feed-list').innerHTML=arr.length?arr.map(n=>`<div class="tages-feed-item"><div class="tages-feed-head"><div><div><span class="tages-feed-source ${esc(n.quelleKey)}">${esc(n.quelle)}</span></div><div class="tages-feed-title">${esc(n.titel)}</div><div class="tages-feed-desc">${esc(tagesCut(n.text,190))}</div><div class="tages-feed-meta">${esc(n.pubDate?new Date(n.pubDate).toLocaleString('de-DE'):'ohne Datum')}${n.link?' · Original-Link vorhanden':' · noch ohne Original-Link'}</div></div><div class="tages-feed-actions"><button class="btn btn-small btn-primary" data-news-slot="0" data-news-id="${esc(n.id)}">⭐ Platz 1</button><button class="btn btn-small btn-secondary" data-news-slot="1" data-news-id="${esc(n.id)}">Platz 2</button><button class="btn btn-small btn-secondary" data-news-slot="2" data-news-id="${esc(n.id)}">Platz 3</button></div></div></div>`).join(''):'<div class="status warn">Keine passenden Meldungen.</div>';qa('[data-news-slot]',$('tages-feed-list')).forEach(b=>b.addEventListener('click',()=>{const n=tagesFeeds.find(x=>x.id===b.dataset.newsId);const i=Number(b.dataset.newsSlot);if(!n)return;tagesFormDirty=true;tagesFormSlots[i]={modus:'nachricht',nachricht:clone(n)};$('tages-slot-'+(i+1)).value='nachricht';renderTagesSlotNotes();renderTagesPreview();status('tages-status','Meldung für Platz '+(i+1)+' vorgemerkt. Zeitraum prüfen und Zeitsteuerung speichern.','ok');$('tages-slot-'+(i+1)).scrollIntoView({behavior:'smooth',block:'center'})}))}
 $('tages-feed-load').addEventListener('click',()=>loadTagesFeeds(true));$('tages-feed-search').addEventListener('input',renderTagesFeeds);$('tages-feed-source').addEventListener('change',renderTagesFeeds);
-$('tages-repo').addEventListener('click',async()=>{try{state.tagesinfo=normalizeTagesinfo(await fetchRepoJson('tagesinfo.json'));await merkeRepoBaselineAusRepo('tagesinfo.json');saveState();renderTageskarte();resetTagesForm();status('tages-status','Aktuelle data/tagesinfo.json aus dem Repo geladen.','ok')}catch(e){status('tages-status','data/tagesinfo.json konnte nicht geladen werden: '+e.message,'err')}});
+// A16: gezieltes Laden; alle Dateien vor der Übernahme prüfen, nur einmal abrufen.
+const PFLEGE_REPO_BEREICHE={
+  news:{key:'news',label:'Neuigkeiten und Laufband',dateien:['neuigkeiten.json','ticker.json']},
+  term:{key:'termine',label:'Termine und Schulferien',dateien:['termine.json']},
+  tages:{key:'tagesinfo',label:'Tageskarte (Zeitsteuerungen)',dateien:['tagesinfo.json']}
+};
+function pflegeRepoListe(x,pruefen){return Array.isArray(x)&&x.every(e=>e&&typeof e==='object'&&!Array.isArray(e)&&pruefen(e))}
+function pflegeRepoTextwert(v){return typeof v==='string'&&v.trim().length>0}
+async function pflegeRepoVorbereiten(bereich,abruf){
+  const cfg=PFLEGE_REPO_BEREICHE[bereich];
+  if(!cfg)throw new Error('Unbekannter Pflegebereich.');
+  const quellen=await Promise.all(cfg.dateien.map(async name=>{
+    const text=await abruf(name);
+    let json;
+    try{json=JSON.parse(text)}catch(e){throw new Error(name+': ungültiges JSON.')}
+    return {name,text,json};
+  }));
+  const daten=quellen[0].json;
+  let wert;
+  if(bereich==='news'){
+    if(daten?.schemaVersion!==2||!pflegeRepoListe(daten.nachrichten,n=>pflegeRepoTextwert(n.id)&&pflegeRepoTextwert(n.titel)&&pflegeGueltigesDatum(n.datum))||
+       !pflegeRepoListe(daten.tickerNur,n=>pflegeRepoTextwert(n.id)&&pflegeRepoTextwert(n.text)))
+      throw new Error('neuigkeiten.json: unerwartete Datenstruktur.');
+    const ticker=quellen[1].json;
+    wert=normalizeNews(daten);
+    const erwartet=tickerObject(wert);
+    // ticker.json wird aus neuigkeiten.json erzeugt. Inhalt und Reihenfolge müssen übereinstimmen.
+    // Den Stand (Exportdatum) kann man nicht zum Inhaltsvergleich verwenden.
+    if(ticker?.schemaVersion!==1||ticker.maxEintraege!==erwartet.maxEintraege||
+       !Array.isArray(ticker.eintraege)||!jsonSemantischGleich(JSON.stringify(ticker.eintraege),JSON.stringify(erwartet.eintraege)))
+      throw new Error('neuigkeiten.json und ticker.json passen nicht zusammen. Bitte beide Repo-Dateien prüfen und erneut laden.');
+  }else if(bereich==='term'){
+    const gueltig=(v,b)=>pflegeGueltigesDatum(v)&&pflegeGueltigesDatum(b)&&v<=b;
+    if(daten?.schemaVersion!==2||!pflegeRepoListe(daten.termine,t=>pflegeRepoTextwert(t.id)&&['andachten','werkstattfeste','schliessungstage','weitere'].includes(t.kategorie)&&gueltig(t.von,t.bis||t.von))||
+       !pflegeRepoListe(daten.schulferien,h=>pflegeRepoTextwert(h.name)&&gueltig(h.von,h.bis)))
+      throw new Error('termine.json: unerwartete Datenstruktur oder ungültiger Zeitraum.');
+    wert=normalizeTermine(daten);
+  }else{
+    if(daten?.schemaVersion!==3||!pflegeRepoListe(daten.vorgaben,v=>pflegeRepoTextwert(v.id)&&pflegeRepoTextwert(v.von)&&pflegeRepoTextwert(v.bis)&&
+       Number.isFinite(new Date(v.von).getTime())&&Number.isFinite(new Date(v.bis).getTime())&&v.von<=v.bis&&
+       Array.isArray(v.plaetze)&&v.plaetze.length===3&&v.plaetze.every(p=>p&&Object.hasOwn(TAGES_TYPEN,p.modus))&&Array.isArray(v.ausblenden)))
+      throw new Error('tagesinfo.json: unerwartete Datenstruktur oder ungültige Zeitsteuerung.');
+    wert=normalizeTagesinfo(daten);
+  }
+  const basis=Object.fromEntries(quellen.map(q=>[q.name,{hash:textHash(q.text),stand:standAusJsonText(q.text),geladenAm:new Date().toISOString()}]));
+  return {wert,basis};
+}
+// Ende A16-Vorbereitung
+async function pflegeRepoLaden(bereich){
+  const cfg=PFLEGE_REPO_BEREICHE[bereich],btn=$(bereich+'-repo'),statusId=bereich+'-status';
+  if(btn.disabled)return;
+  btn.disabled=true;
+  let uebernommen=false;
+  try{
+    status(statusId,'Aktueller Repo-Stand wird geladen und geprüft …');
+    const {wert,basis}=await pflegeRepoVorbereiten(bereich,name=>fetchText(REPO_RAW+'data/'+name));
+    // Erst nach vollständigem Abruf fragen: auch während des Abrufs erstellte Entwürfe sind geschützt.
+    if(!confirm('Den lokalen Arbeitsstand für „'+cfg.label+'“ durch den aktuellen Repo-Stand ersetzen? Nicht exportierte Änderungen und offene Eingaben in dieser Rubrik gehen verloren. Andere Rubriken bleiben erhalten.')){
+      status(statusId,'Abgebrochen. Lokale Daten bleiben unverändert.','warn');return;
+    }
+    const next={...state,[cfg.key]:wert,lastSaved:new Date().toISOString()};
+    // Erst die neuen Pflegedaten speichern; bei Speicherfehler weder Arbeitsstand noch Basis ändern.
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(next));
+    state=next;hadStored=true;uebernommen=true;
+    repoBaseline={...repoBaseline,...basis};
+    const basisGespeichert=saveRepoBaseline();
+    if(bereich==='news'){
+      resetNewsForm();resetTickerForm();renderNews();
+    }else if(bereich==='term'){
+      resetTermForm();resetHolidayForm();renderTerms();
+      const p=$('term-json-preview');if(!p.classList.contains('hidden'))p.value=JSON.stringify(termExport(),null,2);
+      for(const id of ['term-prune-status','holiday-prune-status'])$(id).classList.add('hidden');
+      renderTagesPreview();
+    }else{
+      resetTagesForm();renderTageskarte();
+      const p=$('tages-json-preview');if(!p.classList.contains('hidden'))p.value=JSON.stringify(tagesExportObject(),null,2);
+    }
+    const anzahl=bereich==='news'?wert.nachrichten.length+' Nachrichten, '+wert.tickerNur.length+' reine Laufband-Hinweise':
+      bereich==='term'?wert.termine.length+' Termine, '+wert.schulferien.length+' Schulferienblöcke':wert.vorgaben.length+' Zeitsteuerungen';
+    status(statusId,'Repo-Stand geladen: '+anzahl+'. '+(basisGespeichert?'Vergleichsstand aktualisiert.':'Vergleichsstand konnte nicht dauerhaft gespeichert werden. Vor dem Export erneut prüfen.'),basisGespeichert?'ok':'warn');
+  }catch(e){
+    status(statusId,(uebernommen?'Repo-Daten wurden übernommen; Nachbereitung fehlgeschlagen: ':'Repo-Stand nicht übernommen. Lokale Daten bleiben unverändert. ')+e.message,'err');
+  }finally{btn.disabled=false;}
+}
+for(const bereich of Object.keys(PFLEGE_REPO_BEREICHE))$(bereich+'-repo').addEventListener('click',()=>pflegeRepoLaden(bereich));
+
 $('tages-import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{state.tagesinfo=normalizeTagesinfo(JSON.parse(await readFile(f)));baselineVergessen('tagesinfo.json');saveState();renderTageskarte();resetTagesForm();status('tages-status',f.name+' geladen.','ok')}catch(err){status('tages-status','Datei konnte nicht geladen werden: '+err.message,'err')}e.target.value=''});
 $('download-tagesinfo').addEventListener('click',()=>sicherExportieren('tagesinfo.json',JSON.stringify(tagesExportObject(),null,2),'tages-status'));$('tages-preview-json-toggle').addEventListener('click',()=>{$('tages-json-preview').classList.toggle('hidden');$('tages-json-preview').value=JSON.stringify(tagesExportObject(),null,2)});
 

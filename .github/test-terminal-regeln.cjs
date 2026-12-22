@@ -79,6 +79,69 @@ assert.equal(gespeichert,2);
 pctx.pflegeBereinigen('term');assert.equal(gespeichert,2);
 console.log('PASS: Pflegezentrale – Zeitfilter, Originalindizes, Schutz laufender/ungültiger Daten, Bestätigung und getrennte Sammelbereinigung');
 
+
+// A16: Originalcode zum gezielten Repo-Abgleich, ohne Netzwerk oder Browser.
+async function testPflegeRepo(){
+  const src=pflegeHtml;
+  const abschnitt=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);assert(i>=0&&j>i,a);return src.slice(i,j);};
+  const source=[
+    abschnitt('function textHash(','function loadRepoBaseline('),
+    abschnitt('function kanonisch(','function loadStored('),
+    abschnitt('function normalizeNews(','function normalizeTerminBild('),
+    abschnitt('function tickerObject(','function newsExportObject('),
+    abschnitt('function pflegeGueltigesDatum(','function pflegeAbgelaufen('),
+    abschnitt('const PFLEGE_REPO_BEREICHE=','for(const bereich of Object.keys(PFLEGE_REPO_BEREICHE))')
+  ].join('\n');
+  const raw=Object.fromEntries(Object.entries({
+    'neuigkeiten.json':{schemaVersion:2,stand:'2026-12-22',nachrichten:[{id:'news-test',datum:'2026-12-22',titel:'Test',symbol:'📚',tickerAktiv:true,tickerVon:'2026-12-22',tickerBis:''}],tickerNur:[{id:'ticker-test',symbol:'📢',text:'Hinweis',link:'',von:'',bis:''}]},
+    'ticker.json':{schemaVersion:1,stand:'2026-12-22',maxEintraege:5,eintraege:[{id:'news-test',typ:'nachricht',symbol:'📚',text:'Test',link:'neuigkeiten.html#news-test',von:'2026-12-22',bis:''},{id:'ticker-test',typ:'ticker',symbol:'📢',text:'Hinweis',link:'',von:'',bis:''}]},
+    'termine.json':{schemaVersion:2,stand:'2026-12-22',termine:[{id:'schluss-test',kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05'}],schulferien:[{name:'Testferien',von:'2026-12-21',bis:'2027-01-05'}]},
+    'tagesinfo.json':{schemaVersion:3,stand:'2026-12-22',vorgaben:[{id:'tages-test',von:'2026-12-22T00:00',bis:'2026-12-22T23:59',plaetze:[{modus:'auto'},{modus:'auto'},{modus:'auto'}],ausblenden:[]}]}
+  }).map(([n,x])=>[n,JSON.stringify(x)]));
+  const buttons={},msgs={},calls=[];
+  let erlaubt=true,failStore=false,failName='',baselineSaves=0,localSaves=0,reset=[];
+  const old={news:{entwurf:'N'},termine:{entwurf:'T'},tagesinfo:{entwurf:'K'},aba:{entwurf:'A'}};
+  const mocks={
+    state:{...old},repoBaseline:{'aba.json':{hash:'vorher'},'termine.json':{hash:'alt'}},hadStored:false,
+    TAGES_TYPEN:Object.fromEntries(['auto','termine','aba','motto','losung','wetter','essen','nachricht'].map(k=>[k,{}])),
+    REPO_RAW:'https://example.invalid/',STORAGE_KEY:'test',
+    todayIso:()=> '2026-12-22', normalizeTermin:x=>x,normalizeTagesinfo:x=>x,
+    $:id=>buttons[id]??(buttons[id]={disabled:false,classList:{contains:()=>true,add(){}}}),
+    fetchText:async url=>{const n=url.split('/').pop();calls.push(n);if(n===failName)throw Error('Abruf fehlgeschlagen');return raw[n];},
+    localStorage:{setItem:(k,v)=>{if(failStore)throw Error('Speicher voll');localSaves++;}},
+    saveRepoBaseline:()=>{baselineSaves++;return true;},confirm:()=>erlaubt,
+    status:(id,s,kind)=>{msgs[id]={s,kind}},
+    resetNewsForm:()=>reset.push('news'),resetTickerForm:()=>reset.push('ticker'),
+    resetTermForm:()=>reset.push('term'),resetHolidayForm:()=>reset.push('holiday'),
+    resetTagesForm:()=>reset.push('tages'),renderNews(){},renderTerms(){},renderTagesPreview(){},renderTageskarte(){}
+  };
+  const ctx=vm.createContext(mocks);vm.runInContext(source,ctx);
+  const oldTerms=mocks.state.termine,oldTages=mocks.state.tagesinfo,oldAba=mocks.state.aba;
+  erlaubt=false;await ctx.pflegeRepoLaden('news');assert.equal(localSaves,0);assert.equal(mocks.state.news,old.news);assert.equal(baselineSaves,0);
+  erlaubt=true;failName='ticker.json';await ctx.pflegeRepoLaden('news');assert.equal(localSaves,0);assert.equal(mocks.state.news,old.news);
+  failName='';const ticker=raw['ticker.json'];
+  // A changed ticker must never become the comparison baseline.
+  const real=JSON.parse(ticker);
+  raw['ticker.json']=JSON.stringify({...real,eintraege:[]});
+  await ctx.pflegeRepoLaden('news');assert.equal(localSaves,0);assert.equal(baselineSaves,0);
+  raw['ticker.json']=ticker;failStore=true;await ctx.pflegeRepoLaden('news');assert.equal(mocks.state.news,old.news);assert.equal(baselineSaves,0);
+  failStore=false;calls.length=0;await ctx.pflegeRepoLaden('news');
+  assert.deepEqual(calls.sort(),['neuigkeiten.json','ticker.json']);assert.equal(localSaves,1);assert.equal(baselineSaves,1);
+  assert.equal(mocks.state.news.nachrichten.length,JSON.parse(raw['neuigkeiten.json']).nachrichten.length);
+  assert.equal(mocks.repoBaseline['neuigkeiten.json'].hash,ctx.textHash(raw['neuigkeiten.json']));
+  assert.equal(mocks.repoBaseline['ticker.json'].hash,ctx.textHash(ticker));
+  assert.equal(mocks.state.termine,oldTerms);assert.equal(mocks.state.tagesinfo,oldTages);assert.equal(mocks.state.aba,oldAba);
+  assert.deepEqual(reset,['news','ticker']);
+  calls.length=0;await ctx.pflegeRepoLaden('term');assert.deepEqual(calls,['termine.json']);assert.equal(mocks.state.termine.termine.length,JSON.parse(raw['termine.json']).termine.length);
+  assert.equal(mocks.repoBaseline['termine.json'].hash,ctx.textHash(raw['termine.json']));assert.equal(mocks.state.tagesinfo,oldTages);
+  const saved=mocks.state.termine,oldHash=mocks.repoBaseline['termine.json'].hash,termRaw=raw['termine.json'];raw['termine.json']='{"schemaVersion":2}';
+  await ctx.pflegeRepoLaden('term');assert.equal(mocks.state.termine,saved);assert.equal(mocks.repoBaseline['termine.json'].hash,oldHash);raw['termine.json']=termRaw;
+  calls.length=0;await ctx.pflegeRepoLaden('tages');assert.deepEqual(calls,['tagesinfo.json']);assert.equal(mocks.repoBaseline['tagesinfo.json'].hash,ctx.textHash(raw['tagesinfo.json']));
+  assert.equal(mocks.state.termine,saved);assert.equal(mocks.state.aba,oldAba);assert.equal(mocks.repoBaseline['aba.json'].hash,'vorher');
+  assert.equal(localSaves,3);assert.equal(baselineSaves,3);assert.deepEqual(reset,['news','ticker','term','holiday','tages']);
+  console.log('PASS: A16 – gezielter Repo-Abgleich, exakte Hashes, Abbruch, Daten-/Abruf-/Speicherfehler und Rubrikentrennung');
+}
+
 const code = read('js/kacheln.js');
 const end = code.lastIndexOf('})();');
 assert(end > 0);
@@ -95,6 +158,7 @@ const day = (s, h=12, m=0) => {
 };
 const iso = d => F.datumSchluessel(d);
 (async () => {
+  await testPflegeRepo();
   await C.datenBereit(true);
   const betriebsferien={termine:[{kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05',ort:'Betriebsferien'}],schulferien:[]};
   for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
