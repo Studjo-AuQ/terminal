@@ -501,6 +501,8 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 <div class="toolbar"><button class="btn btn-primary" type="submit">💾 Angebot speichern</button><button class="btn btn-secondary" type="button" id="aba-modal-cancel">Abbrechen</button></div></form></div></div>
 <div id="motto-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="motto-modal-title"><div class="modal-box"><button class="modal-close" id="motto-modal-close" aria-label="Schließen">✕</button><h2 id="motto-modal-title">Motto bearbeiten</h2><form id="motto-form"><input type="hidden" id="motto-edit-index"><div class="grid"><div class="field"><label for="motto-number">Motto-Nr.</label><input id="motto-number" readonly></div><div class="field"><label for="motto-emoji">Emoji *</label><input id="motto-emoji" required maxlength="10"></div><div class="field full"><label for="motto-theme">Thema *</label><input id="motto-theme" list="theme-list" required><datalist id="theme-list"></datalist></div><div class="field full"><label for="motto-text">Motto *</label><input id="motto-text" required maxlength="180"></div><div class="field full"><label for="motto-ex1">Erklärung 1 *</label><input id="motto-ex1" required maxlength="220"></div><div class="field full"><label for="motto-ex2">Erklärung 2 *</label><input id="motto-ex2" required maxlength="220"></div><div class="field full"><label for="motto-ex3">Erklärung 3 *</label><input id="motto-ex3" required maxlength="220"></div></div><div class="toolbar"><button class="btn btn-primary" type="submit">💾 Motto speichern</button><button class="btn btn-secondary" type="button" id="motto-modal-cancel">Abbrechen</button></div></form></div></div>
 
+<script src="js/feiertage.js"></script>
+<script src="js/betriebsstatus.js"></script>
 <script>
 'use strict';
 const REPO_RAW='https://raw.githubusercontent.com/Studjo-AuQ/terminal/main/';
@@ -866,21 +868,17 @@ $('tages-import').addEventListener('change',async e=>{const f=e.target.files[0];
 $('download-tagesinfo').addEventListener('click',()=>sicherExportieren('tagesinfo.json',JSON.stringify(tagesExportObject(),null,2),'tages-status'));$('tages-preview-json-toggle').addEventListener('click',()=>{$('tages-json-preview').classList.toggle('hidden');$('tages-json-preview').value=JSON.stringify(tagesExportObject(),null,2)});
 
 // Vorschau: dieselben Quellen und Grundregeln wie auf der Startseite.
-function tagesOstern(j){const a=j%19,b=Math.floor(j/100),c=j%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mon=Math.floor((h+l-7*m+114)/31)-1,tag=((h+l-7*m+114)%31)+1;return new Date(j,mon,tag)}
-function tagesPlus(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}function tagesIso(d){return d.getFullYear()+'-'+tagesPad(d.getMonth()+1)+'-'+tagesPad(d.getDate())}
+function tagesIso(d){return d.getFullYear()+'-'+tagesPad(d.getMonth()+1)+'-'+tagesPad(d.getDate())}
 function tagesTerminOrt(t){
   return String(t.ort||t.titel||'').trim().replace(/^\s*(?:Betriebsstätte|BST)\s+/i,'').trim();
 }
 function tagesSpecial(d){
-  const iso=tagesIso(d),j=d.getFullYear(),o=tagesOstern(j);
-  const rows=[[new Date(j,0,1),'Neujahr'],[tagesPlus(o,-2),'Karfreitag'],[tagesPlus(o,1),'Ostermontag'],[new Date(j,4,1),'Tag der Arbeit'],[tagesPlus(o,39),'Christi Himmelfahrt'],[tagesPlus(o,50),'Pfingstmontag'],[tagesPlus(o,60),'Fronleichnam'],[new Date(j,9,3),'Tag der Deutschen Einheit'],[new Date(j,10,1),'Allerheiligen'],[new Date(j,11,24),'Heiligabend'],[new Date(j,11,25),'1. Weihnachtstag'],[new Date(j,11,26),'2. Weihnachtstag'],[new Date(j,11,31),'Silvester'],[tagesPlus(o,40),'Brückentag nach Christi Himmelfahrt','brueckentag'],[tagesPlus(o,61),'Brückentag nach Fronleichnam','brueckentag']];
-  const sch=(state.termine?.termine||[]).find(t=>t.kategorie==='schliessungstage'&&iso>=t.von&&iso<=(t.bis||t.von));
-  if(sch)return{id:'besonderes',typ:'besonderes',rubrik:'Heute wichtig',emoji:'🔒',text:(tagesTerminOrt(sch)||'Betriebsurlaub')+' · Studjo ist ganztägig geschlossen.',href:'termine.html'};
-  const fest=rows.find(x=>tagesIso(x[0])===iso);
-  if(!fest)return null;
-  const bruecke=fest[2]==='brueckentag',zusatz=iso.endsWith('-12-24')||iso.endsWith('-12-31');
-  const geschlossen=zusatz||(d.getDay()>=1&&d.getDay()<=5);
-  return{id:'besonderes',typ:'besonderes',rubrik:bruecke?'Heute wichtig':'Feiertag',emoji:bruecke?'🌉':'🎉',text:fest[1]+(geschlossen?' · Studjo ist an diesem Tag geschlossen.':''),href:'termine.html'};
+  const b=window.StudjoBetriebsstatus?.bewerte(d,state.termine);
+  if(!b||b.status!=='geschlossen'||b.art==='wochenende')return null;
+  return {id:'besonderes',typ:'besonderes',rubrik:b.art==='feiertag'?'Feiertag':'Heute wichtig',
+    emoji:b.art==='schliessung'?'🔒':b.art==='brueckentag'?'🌉':'🎉',
+    text:b.grund+(b.art==='schliessung'?' · Studjo ist ganztägig geschlossen.':b.istWochenende?'':' · Studjo ist an diesem Tag geschlossen.'),
+    href:'termine.html'};
 }
 function tagesTermin(d){
   const iso=tagesIso(d),kategorien={andachten:['Andachten','⛪'],werkstattfeste:['Werkstattfeste','🎉'],weitere:['Weitere Termine','📌']};
@@ -890,7 +888,7 @@ function tagesTermin(d){
   const zeit=details.find(t=>/\d{1,2}:\d{2}/.test(t))||'',hinweis=details.find(t=>t!==zeit&&!/^Ansprechpartner:/i.test(t))||'';
   return{id:'termine',typ:'termine',rubrik:'Termin',emoji:kategorien[x.kategorie][1],text:(list.length>1?list.length+' Termine heute · ':'')+[tagesTerminOrt(x)||kategorien[x.kategorie][0],zeit,hinweis].filter(Boolean).join(' · '),href:'termine.html'};
 }
-function tagesBetriebOffen(d){return Array.isArray(state.termine?.termine)&&d.getDay()>=1&&d.getDay()<=5&&!tagesSpecial(d)}
+function tagesBetriebOffen(d){return window.StudjoBetriebsstatus?.bewerte(d,state.termine).status==='geoeffnet'}
 function tagesAbaDatumGueltig(s){const d=parseDate(s);return !!d&&!Number.isNaN(d.getTime())&&tagesIso(d)===s}
 function tagesAbaOccurs(data,a,d){if(abaAusfall(a)||a.sichtbar===false||a.typ!=='regelmaessig'||Number(a.wochentag)!==d.getDay())return false;const iso=tagesIso(d);if(a.aktivAb&&(!tagesAbaDatumGueltig(a.aktivAb)||iso<a.aktivAb))return false;if(a.aktivBis&&(!tagesAbaDatumGueltig(a.aktivBis)||iso>a.aktivBis))return false;const p=data.programm||{};if(!tagesAbaDatumGueltig(p.gueltigVon)||!tagesAbaDatumGueltig(p.gueltigBis)||iso<p.gueltigVon||iso>p.gueltigBis)return false;if(a.rhythmus==='woechentlich'||!a.rhythmus)return true;if(a.rhythmus==='14taegig'){const ref=tagesAbaDatumGueltig(p.referenzDatum)?parseDate(p.referenzDatum):parseDate(p.gueltigVon),m=new Date(d);m.setDate(m.getDate()-(m.getDay()===0?6:m.getDay()-1));m.setHours(0,0,0,0);const r=new Date(ref);r.setDate(r.getDate()-(r.getDay()===0?6:r.getDay()-1));r.setHours(0,0,0,0);const even=Math.round((m-r)/604800000)%2===0;return a.referenzFindet===false?!even:even}if(a.rhythmus==='monatlich'){const n=Number(a.monatlichWoche||1);if(!Number.isInteger(n)||n<1||n>5)return false;let count=0;for(let day=1;day<=d.getDate();day++){const x=new Date(d.getFullYear(),d.getMonth(),day);if(x.getDay()===d.getDay())count++}return count===n}return false}
 function tagesAba(d){if(!tagesBetriebOffen(d))return null;const data=normalizeAba(state.aba),arr=data.angebote.filter(a=>tagesAbaOccurs(data,a,d));if(!arr.length)return null;const a=tagesStable(arr,d,'aba')[0],site=data.standorte.find(x=>x.id===a.standort);return{id:'aba',typ:'aba',rubrik:'AbA-Tipp',emoji:'🧩',text:[a.name,site?.kurzname||site?.name,String(a.zeit||'').trim()].filter(Boolean).join(' · '),href:site?.id?'bildungsangebote.html?aba='+encodeURIComponent(site.id)+'&tag=heute':'bildungsangebote.html?bereich=aba'}}
@@ -945,12 +943,8 @@ function tagesWeather(d){
   return text?{id:'wetter',typ:'wetter',rubrik:'Wetter',emoji:'☀️',text,href:'wetter.html'}:null;
 }
 function tagesFoodZiel(now){
-  if(!tagesBetriebOffen(now))return null;
-  const d=new Date(now);
-  const next=now.getHours()>13||(now.getHours()===13&&now.getMinutes()>=15);
-  if(now.getDay()===5&&next)return null;
-  if(next)d.setDate(d.getDate()+1);
-  return tagesBetriebOffen(d)?d:null;
+  const info=window.StudjoBetriebsstatus?.essen(now,state.termine);
+  return info?.status==='geoeffnet'?info.ziel:null;
 }
 function tagesFood(now){
   const d=tagesFoodZiel(now);

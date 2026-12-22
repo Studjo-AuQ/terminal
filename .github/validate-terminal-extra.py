@@ -20,7 +20,7 @@ CORE = {
     'pflegezentrale.html', 'bildungsangebote.html', 'speiseplan.html',
     'speiseplan-ansicht.html', 'bistropdf.html', 'bistroplan.pdf',
     'js/offline.js', 'js/gong.js', 'js/a11y.js', 'js/ui-a11y.js',
-    'js/kacheln.js', 'js/kalender.js', 'js/feiertage.js',
+    'js/kacheln.js', 'js/kalender.js', 'js/feiertage.js', 'js/betriebsstatus.js',
     'js/pdf-ansicht.js', 'js/speiseplan-ansicht.js', 'js/speiseplan-heute.js',
     'css/pdf-ansicht.css', 'css/speiseplan-ansicht.css',
     'pdfjs/pdf.min.mjs', 'pdfjs/pdf.worker.min.mjs',

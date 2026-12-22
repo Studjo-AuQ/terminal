@@ -30,8 +30,10 @@ function kandidatenFuerDatum(datum) {
     ];
 }
 
+const B = window.StudjoBetriebsstatus;
+let betriebsdaten=null;
 function wochenBasisDatum() {
-    const jetzt = new Date();
+    const jetzt = B?.jetzt() || new Date();
     if (jetzt.getDay() === 1 && jetzt.getHours() < 7) {
         const zurueck = new Date(jetzt);
         zurueck.setDate(zurueck.getDate() - 3);
@@ -40,32 +42,9 @@ function wochenBasisDatum() {
     return jetzt;
 }
 
-function abUmschaltzeit(jetzt) {
-    return jetzt.getHours() > 13 || (jetzt.getHours() === 13 && jetzt.getMinutes() >= 15);
-}
-
-function istBlackout(jetzt) {
-    const tag = jetzt.getDay();
-    if (tag === 6 || tag === 0) return true;
-    if (tag === 5 && abUmschaltzeit(jetzt)) return true;
-    if (tag === 1 && jetzt.getHours() < 7) return true;
-    return false;
-}
-
 function effektiverTag() {
-    const jetzt = new Date();
-    if (istBlackout(jetzt)) return null;
-
-    let ziel = new Date(jetzt);
-    let istMorgen = false;
-    if (abUmschaltzeit(jetzt)) {
-        ziel.setDate(ziel.getDate() + 1);
-        istMorgen = true;
-    }
-
-    const wochentagIndex = (ziel.getDay() + 6) % 7;
-    const label = istMorgen ? 'Morgen' : 'Heute';
-    return { ziel, wochentagIndex, label };
+    const tag=B?.essen(B.jetzt(),betriebsdaten,{montagVor7:true});
+    return tag?.status==='geoeffnet' ? tag : null;
 }
 
 function basisDatumFuerOffset(offsetWochen) {
@@ -211,6 +190,7 @@ async function zeichneTagesRahmen(seite, ziel, groesse) {
     if (tag === null) return '';
     const { wochentagIndex } = tag;
     const { linien, hoehe } = await analysiereTagesLinien(seite);
+    if (effektiverTag()?.ziel.toDateString() !== tag.ziel.toDateString()) return '';
     if (linien.length < 7) return '';
     const startY = linien[1 + wochentagIndex], endeY = linien[2 + wochentagIndex];
     if (startY === undefined || endeY === undefined) return '';
@@ -296,13 +276,41 @@ async function start() {
 }
 
 ladeEl.hidden = false;
-let letzterZustand = basisDatumFuerOffset(offset).toDateString() + '|' + istBlackout(new Date());
-start();
-
-setInterval(() => {
-    const neuerZustand = basisDatumFuerOffset(offset).toDateString() + '|' + istBlackout(new Date());
-    if (neuerZustand !== letzterZustand) {
-        letzterZustand = neuerZustand;
-        start();
+let letzteWoche='', letzterZustand='';
+async function refresh(force=false) {
+    betriebsdaten=B ? await B.laden(force) : null;
+    const basis=basisDatumFuerOffset(offset);
+    const {jahr,woche}=getISOWocheJahr(basis);
+    const key=jahr+'-'+woche;
+    const montag=new Date(basis);
+    montag.setDate(montag.getDate()-(montag.getDay()+6)%7);
+    const geschlossen=[];
+    let unklar=false;
+    for(let i=0;i<5;i++){
+        const d=new Date(montag); d.setDate(d.getDate()+i);
+        const status=B?.bewerte(d,betriebsdaten);
+        if(status?.status==='geschlossen') geschlossen.push(WOCHENTAGE[i].slice(0,2)+' '+d.getDate()+'.'+(d.getMonth()+1)+'.');
+        else if(status?.status!=='geoeffnet') unklar=true;
     }
-}, 5 * 60 * 1000);
+    const hinweis=document.getElementById('sp-schliessungen');
+    const teile=[];
+    if(geschlossen.length) teile.push('🔒 Studjo geschlossen: '+geschlossen.join(', ')+'. Kein Mittagessen.');
+    if(unklar) teile.push('Schließungstage nicht vollständig prüfbar.');
+    if(B?.gespeicherterStand()) teile.push('Gespeicherte Termindaten.');
+    hinweis.textContent=teile.join(' ');
+    hinweis.hidden=!teile.length;
+    const tag=effektiverTag();
+    const zustand=tag ? tag.ziel.toDateString()+'|'+tag.label : '';
+    if(key!==letzteWoche) {
+        letzteWoche=key; letzterZustand=zustand; start();
+    } else if (zustand!==letzterZustand) {
+        letzterZustand=zustand;
+        if(pdfDokument) renderSeite(gewuenschteSeite).catch(zeigeRenderFehler);
+    }
+}
+refresh();
+setInterval(()=>refresh(),30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true);});
+window.addEventListener('pageshow',()=>refresh(true));
+window.addEventListener('online',()=>refresh(true));
+window.addEventListener('offline',()=>refresh(true));

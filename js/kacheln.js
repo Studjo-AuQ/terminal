@@ -893,22 +893,7 @@
 
 
   function essensZieldatum(jetzt) {
-    const tag = jetzt.getDay();
-    if (tag === 0 || tag === 6) return null;
-
-    const nachUmschaltzeit =
-      jetzt.getHours() > 13 ||
-      (jetzt.getHours() === 13 && jetzt.getMinutes() >= 15);
-
-    /* Freitag nach 13:15 Uhr gibt es keinen Folgetag mit Mittagessen.
-       Am Wochenende wird deshalb ebenfalls kein Essen-Tipp angeboten. */
-    if (tag === 5 && nachUmschaltzeit) return null;
-
-    const ziel = new Date(jetzt);
-    if (nachUmschaltzeit) ziel.setDate(ziel.getDate() + 1);
-    ziel.setHours(12, 0, 0, 0);
-
-    return { ziel, istFolgetag: nachUmschaltzeit };
+    return window.StudjoBetriebsstatus?.essensZiel(jetzt) || null;
   }
 
   async function kandidatEssen(jetzt, termindaten) {

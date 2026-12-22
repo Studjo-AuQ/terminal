@@ -39,11 +39,12 @@
 
         <!-- ══ Heutiges Tagesangebot (automatisch aus dem PDF erkannt) ══ -->
         <section class="sp-heute-bereich" id="sp-heute-bereich" aria-label="Heutiges Tagesangebot">
-            <h2 class="sp-heute-titel" data-vorlesen>
+            <h2 class="sp-heute-titel" data-vorlesen hidden>
                 🍽️ <span id="sp-heute-heute-morgen">Heute</span>
                 (<span id="sp-heute-tag-label">…</span>) im Angebot
             </h2>
 
+            <div class="sp-heute-wochenende" id="sp-heute-betrieb" role="status" aria-live="polite" data-vorlesen hidden></div>
             <div class="sp-heute-lade" id="sp-heute-lade">
                 <div class="sp-heute-spinner"></div>
                 Tagesangebot wird erkannt …
@@ -85,7 +86,7 @@
                 </div>
             </div>
 
-            <p class="sp-heute-hinweis">
+            <p class="sp-heute-hinweis" hidden>
                 🤖 Automatisch aus dem PDF erkannt (Bilderkennung) – kann gelegentlich
                 kleine Fehler enthalten. Im Zweifel gilt der
                 <a href="speiseplan-ansicht.html?woche=0">Original-Speiseplan</a>.
@@ -208,6 +209,8 @@
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+<script src="js/feiertage.js"></script>
+<script src="js/betriebsstatus.js"></script>
 <script type="module" src="js/speiseplan-heute.js"></script>
 <link rel="stylesheet" href="css/a11y.css">
 <script src="js/a11y.js"></script>
