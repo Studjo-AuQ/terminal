@@ -22,26 +22,26 @@
   /* ════════════════════════════════════════════════════
      1. GONG-ENGINE
      ════════════════════════════════════════════════════ */
-  const GONG_CFG = {
-    WORK_START:  8 * 60,
-    WORK_END_N:  15 * 60 + 15,
-    WORK_END_K:  14 * 60 + 45,
-    BREAK1_S:    10 * 60,
-    BREAK1_E:    10 * 60 + 20,
-    BREAK2_S:    12 * 60,
-    BREAK2_E:    13 * 60,
-  };
-
-  function gongErsterDienstagDerMonats(d) {
-    return d.getDay() === 2 && d.getDate() <= 7;
+  // Lokale, nicht personenbezogene Einstellungen. Speicherfehler
+  // dürfen den Gong und insbesondere die Unterseiten-Navigation nicht stoppen.
+  const GONG_AKTIV_KEY = 'studjo-gong-aktiv';
+  const GONG_SIGNAL_KEY = 'studjo-gong-signale-v1';
+  function gongLiesSpeicher(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
-
-  let gongAktiv = (localStorage.getItem('studjo-gong-aktiv') !== 'false');
+  function gongSchreibSpeicher(key,wert) {
+    try { localStorage.setItem(key,wert); return true; } catch { return false; }
+  }
+  let gongAktiv = (gongLiesSpeicher(GONG_AKTIV_KEY) !== 'false');
   let gongAudioContext = null;
   let gongBuffer       = null;
   let gongBereit       = false;
   let gongFehlerArt    = null;
+  let gongTag = '';
   const gongHeuteAusgeloest = new Set();
+  let gongBetriebsAnfrage = null;
+  let gongDokumentBereit = false;
+  let gongSignalAnfrage = false;
   const gongStatusListener  = [];
 
   function gongStatus() {
@@ -160,54 +160,133 @@
   );
 
   function gongSpiele(nochOft) {
-    if (nochOft <= 0 || !gongAudioContext || !gongBuffer) return;
-
-    const quelle = gongAudioContext.createBufferSource();
-    quelle.buffer = gongBuffer;
-    quelle.connect(gongAudioContext.destination);
-
-    if (nochOft > 1) {
-      quelle.onended = () => setTimeout(() => gongSpiele(nochOft - 1), 300);
-    }
-    quelle.start(0);
+    // Auch beim zweiten Schlag Ausschalten bzw. fehlende Audiofreigabe beachten.
+    if (nochOft <= 0 || !gongAktiv || !gongBuffer ||
+        !gongAudioContext || gongAudioContext.state !== 'running') return false;
+    try {
+      const quelle = gongAudioContext.createBufferSource();
+      quelle.buffer = gongBuffer;
+      quelle.connect(gongAudioContext.destination);
+      if (nochOft > 1) {
+        quelle.onended = () => setTimeout(() => gongSpiele(nochOft - 1), 300);
+      }
+      quelle.start(0);
+      return true;
+    } catch { return false; }
   }
 
-  function gongWorkEnd(jetzt) {
-    const kurzTag = jetzt.getDay() === 5 || gongErsterDienstagDerMonats(jetzt);
-    return kurzTag ? GONG_CFG.WORK_END_K : GONG_CFG.WORK_END_N;
+  // Auf der Startseite und Kalender-/Speiseplanseiten sind die gemeinsamen
+  // Module bereits vorhanden. Auf anderen bisherigen Gong-Seiten nach dem
+  // DOM-Aufbau nur fehlende Module in der richtigen Reihenfolge nachladen.
+  function gongLadeModul(datei) {
+    return new Promise((resolve,reject) => {
+      const script = document.createElement('script');
+      script.src = 'js/' + datei;
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = () => { script.remove(); reject(Error(datei)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function gongAktualisiereBetrieb(force=false) {
+    if (!gongDokumentBereit || !gongAktiv) return Promise.resolve();
+    if (gongBetriebsAnfrage) return gongBetriebsAnfrage;
+    gongBetriebsAnfrage = Promise.resolve().then(async () => {
+      if (!window.StudjoFeiertage) await gongLadeModul('feiertage.js');
+      if (!window.StudjoBetriebsstatus) await gongLadeModul('betriebsstatus.js');
+      const B = window.StudjoBetriebsstatus;
+      // Bei gemischtem Cache/fehlendem Modul niemals zur alten Wochentagslogik zurückfallen.
+      if (B?.gongSignal) await B.laden(force);
+    }).catch(() => {
+      // Bei fehlenden Modulen/Daten bleibt der Gong still; nächster Abruf versucht es erneut.
+    }).finally(() => { gongBetriebsAnfrage = null; });
+    return gongBetriebsAnfrage;
+  }
+
+  function gongSignalJetzt() {
+    if (!gongAktiv || gongBetriebsAnfrage || !gongBuffer ||
+        !gongAudioContext || gongAudioContext.state !== 'running') return null;
+    const B = window.StudjoBetriebsstatus;
+    return B?.gongSignal ? B.gongSignal(B.jetzt()) : null;
+  }
+
+  // Nur der aktuelle Betriebstag wird gespeichert; Navigation oder Reload
+  // innerhalb derselben Signalminute dürfen kein zweites Signal erzeugen.
+  function gongGespeicherteSignale(datum) {
+    try {
+      const stand = JSON.parse(gongLiesSpeicher(GONG_SIGNAL_KEY));
+      return stand?.datum === datum && Array.isArray(stand.signale)
+        ? stand.signale.filter(x => typeof x === 'string') : [];
+    } catch { return []; }
+  }
+
+  function gongSchonGespielt(signal) {
+    if (gongTag !== signal.datum) {
+      gongTag = signal.datum;
+      gongHeuteAusgeloest.clear();
+    }
+    if (gongHeuteAusgeloest.has(signal.name)) return true;
+    if (gongGespeicherteSignale(signal.datum).includes(signal.name)) {
+      gongHeuteAusgeloest.add(signal.name);
+      return true;
+    }
+    return false;
+  }
+
+  function gongAusloesen(erwartet) {
+    // Nach einer asynchronen Sperre erneut Uhrzeit, Freigabe und Betriebsstatus
+    // prüfen. Kein Nachholen eines Signals außerhalb seiner Minute.
+    const signal = gongSignalJetzt();
+    if (!signal || signal.datum !== erwartet.datum || signal.name !== erwartet.name ||
+        gongSchonGespielt(signal)) return;
+    if (!gongSpiele(signal.anzahl)) return;
+    gongHeuteAusgeloest.add(signal.name);
+    const signale = [...new Set([...gongGespeicherteSignale(signal.datum),...gongHeuteAusgeloest])];
+    gongSchreibSpeicher(GONG_SIGNAL_KEY, JSON.stringify({datum:signal.datum,signale}));
   }
 
   function gongPruefeZeit() {
-    if (!gongAktiv || !gongAudioContext || gongAudioContext.state !== 'running') return;
-
-    const jetzt = new Date();
-    const tag   = jetzt.getDay();
-    if (tag < 1 || tag > 5) return;
-
-    const tm    = jetzt.getHours() * 60 + jetzt.getMinutes();
-    const heute = jetzt.toDateString();
-
-    const ereignisse = [
-      ['arbeitsbeginn', GONG_CFG.WORK_START, 1],
-      ['pause1-beginn', GONG_CFG.BREAK1_S,   1],
-      ['pause1-ende',   GONG_CFG.BREAK1_E,   2],
-      ['mittag-beginn', GONG_CFG.BREAK2_S,   1],
-      ['mittag-ende',   GONG_CFG.BREAK2_E,   2],
-      ['feierabend',    gongWorkEnd(jetzt),  2],
-    ];
-
-    for (const [name, minuten, mal] of ereignisse) {
-      if (tm === minuten) {
-        const schluessel = heute + '|' + name;
-        if (!gongHeuteAusgeloest.has(schluessel)) {
-          gongHeuteAusgeloest.add(schluessel);
-          gongSpiele(mal);
-        }
-      }
-    }
+    if (gongSignalAnfrage) return;
+    const signal = gongSignalJetzt();
+    if (!signal || gongSchonGespielt(signal)) return;
+    // In Browsern mit Web Locks auch zeitgleich offene Terminal-Tabs
+    // koordinieren. Ohne Web Locks bleibt die lokale Dublettenprüfung aktiv.
+    if (typeof navigator.locks?.request === 'function') {
+      gongSignalAnfrage = true;
+      Promise.resolve().then(() => navigator.locks.request(
+        'studjo-gong-signal', {ifAvailable:true}, lock => { if (lock) gongAusloesen(signal); }
+      )).catch(() => gongAusloesen(signal))
+        .finally(() => { gongSignalAnfrage = false; });
+    } else gongAusloesen(signal);
   }
 
+  function gongStarteBetriebspruefung() {
+    gongDokumentBereit = true;
+    gongAktualisiereBetrieb();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', gongStarteBetriebspruefung, {once:true});
+  } else gongStarteBetriebspruefung();
+  window.addEventListener('pageshow', () => gongAktualisiereBetrieb(true));
+  window.addEventListener('online', () => gongAktualisiereBetrieb(true));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) gongAktualisiereBetrieb(true);
+  });
   setInterval(gongPruefeZeit, 1000);
+  setInterval(() => gongAktualisiereBetrieb(), 5 * 60 * 1000);
+
+  // Die Schalterstellung gilt innerhalb desselben Browserprofils auch
+  // dann, wenn noch eine andere Terminal-Seite geöffnet ist.
+  window.addEventListener('storage', event => {
+    if (event.key !== GONG_AKTIV_KEY) return;
+    gongAktiv = event.newValue !== 'false';
+    if (gongAktiv) {
+      gongVersucheFreischaltung();
+      gongAktualisiereBetrieb(true);
+    }
+    gongStatusMelden();
+  });
 
   window.studjoGong = {
     istAktiv: () => gongAktiv,
@@ -230,13 +309,11 @@
 
       gongAktiv = !gongAktiv;
 
-      localStorage.setItem(
-        'studjo-gong-aktiv',
-        String(gongAktiv)
-      );
+      gongSchreibSpeicher(GONG_AKTIV_KEY, String(gongAktiv));
 
       if (gongAktiv) {
         gongVersucheFreischaltung();
+        gongAktualisiereBetrieb(true);
       }
 
       gongStatusMelden();
@@ -246,12 +323,10 @@
     aktivieren: () => {
       gongAktiv = true;
 
-      localStorage.setItem(
-        'studjo-gong-aktiv',
-        'true'
-      );
+      gongSchreibSpeicher(GONG_AKTIV_KEY, 'true');
 
       gongVersucheFreischaltung();
+      gongAktualisiereBetrieb(true);
       gongStatusMelden();
       return true;
     },

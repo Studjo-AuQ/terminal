@@ -38,10 +38,12 @@
   }
 
   // Das Kalenderdatum wird in der Zeitzone des Betriebs bestimmt, nicht UTC.
+  // Wiederverwendung auch bei sekündlicher Gong-/Uhr-Prüfung.
+  const berlinUhr = new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',
+    second:'2-digit',hourCycle:'h23'});
   function jetzt() {
-    const parts = new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',
-      year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',
-      second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const parts = berlinUhr.formatToParts(new Date());
     const p = Object.fromEntries(parts.map(x=>[x.type,x.value]));
     return new Date(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
   }
@@ -69,6 +71,25 @@
   // Arbeitszeiten wie im bestehenden Studjo-Zeitplan (Freitag/1. Dienstag kürzer).
   const ARBEIT = {start:480,pause1:600,pause1Ende:620,pause2:720,pause2Ende:780,ende:915,kurz:885};
   function arbeitsende(tag){return tag.getDay()===5||(tag.getDay()===2&&tag.getDate()<=7)?ARBEIT.kurz:ARBEIT.ende;}
+
+  // A19: Aus demselben Zeitplan wie arbeitsphase. Signale ausschließlich
+  // in der vorgesehenen Minute und an einem bestätigten Arbeitstag.
+  // Ohne expliziten Bestand wird der zuletzt erfolgreich geladene verwendet.
+  function gongSignal(zeit,bestand=daten){
+    const tm=zeit.getHours()*60+zeit.getMinutes();
+    let name,anzahl;
+    switch(tm){
+      case ARBEIT.start: name='arbeitsbeginn'; anzahl=1; break;
+      case ARBEIT.pause1: name='pause1-beginn'; anzahl=1; break;
+      case ARBEIT.pause1Ende: name='pause1-ende'; anzahl=2; break;
+      case ARBEIT.pause2: name='mittag-beginn'; anzahl=1; break;
+      case ARBEIT.pause2Ende: name='mittag-ende'; anzahl=2; break;
+      case arbeitsende(zeit): name='feierabend'; anzahl=2; break;
+      default: return null;
+    }
+    if(bewerte(zeit,bestand).status!=='geoeffnet')return null;
+    return {datum:F.datumSchluessel(zeit),name,anzahl};
+  }
 
   // Suche jeden Kalendertag mit der vollständigen Schließungslogik, nicht nur den Wochentag.
   // Ohne gesicherte Daten darf kein Arbeitsbeginn behauptet werden.
@@ -138,6 +159,6 @@
     return anfrage;
   }
 
-  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,naechsterArbeitsbeginn,arbeitsphase,
+  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,naechsterArbeitsbeginn,arbeitsphase,gongSignal,
     gespeicherterStand:()=>gespeichert || (typeof navigator!=='undefined' && navigator.onLine===false)};
 })();
