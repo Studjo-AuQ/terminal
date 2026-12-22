@@ -1,20 +1,7 @@
 {
   "schemaVersion": 2,
-  "stand": "2026-12-14",
+  "stand": "2026-12-22",
   "nachrichten": [
-    {
-      "datum": "2026-10-06",
-      "titel": "Verbesserungen am Terminal",
-      "teaser": "In den letzten Wochen sind noch einige Funktionen dazu gekommen.",
-      "inhalt": "1) Die Anzeige \"Arbeitszeit / Freizeit\" ist nun schmaler.\n2) Du kannst durch Klicken in ein freies Feld den \"Gong\" aktivieren. Das ist ein Signal für Arbeit und Pausen.\n3) Beim Kalender-Symbol und unter \"Termine\" siehst du nun alle wichtigen Termine für Studjo. Auch Schulferien sind dort markiert.\n4) Unten rechts auf der Startseite siehst du ein \"Stift\" Symbol. Damit kannst du dir die Kacheln auf der Startseite selbst verschieben oder für dich unwichtige ausblenden.\n5) Unten rechts neben dem Stift siehst du ein Handy-Symbol. Dieses öffnet einen QR-Code, sodass du das Terminal anderen schnell übermitteln kannst.",
-      "symbol": "💻",
-      "symbolModus": "auto",
-      "id": "news-2026-10-06-verbesserungen-am-terminal",
-      "tickerAktiv": true,
-      "tickerText": "",
-      "tickerVon": "2026-10-06",
-      "tickerBis": ""
-    },
     {
       "datum": "2026-10-30",
       "titel": "3 Lernspiele zur Gewalt",
@@ -27,6 +14,32 @@
       "tickerVon": "2026-10-30",
       "tickerBis": "",
       "id": "news-2026-10-30-3-lernspiele-zur-gewalt"
+    },
+    {
+      "datum": "2026-12-22",
+      "titel": "Gutes Jahr 2027",
+      "teaser": "Studjo wünscht guten Jahresübergang",
+      "inhalt": "Studjo wünscht allen Mitarbeitenden einen gelingenden Übergang ins neue Jahr. \nAllen eine erholsame und besinnliche Zeit. \nWir freuen uns, wenn wir uns ab dem 6. Januar wieder bei Studjo sehen.",
+      "symbol": "❤️",
+      "symbolModus": "manuell",
+      "tickerAktiv": true,
+      "tickerText": "",
+      "tickerVon": "2026-12-22",
+      "tickerBis": "",
+      "id": "news-2026-12-22-gutes-jahr-2027"
+    },
+    {
+      "datum": "2026-12-22",
+      "titel": "Bildungsangebote im Überblick",
+      "teaser": "Angebote zum Lernen nun online",
+      "inhalt": "Im Bereich \"Lernen und begleitende Angebote\" gibt es Neuigkeiten: \nNeben den bekannten AbA sind nun Lernmöglichkeiten, v.a. für den BBB, aufgelistet. \nSo hat man einen schnellen Überblick zu den Bildungsangeboten.",
+      "symbol": "📚",
+      "symbolModus": "auto",
+      "tickerAktiv": true,
+      "tickerText": "",
+      "tickerVon": "2026-12-22",
+      "tickerBis": "",
+      "id": "news-2026-12-22-bildungsangebote-im-uberblick"
     }
   ],
   "tickerNur": [
