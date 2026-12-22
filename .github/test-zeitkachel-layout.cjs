@@ -24,20 +24,31 @@ async function pruefeLayout() {
   const frei = {termine: [], schulferien: []};
   const winter = {termine: [{kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05',ort:'Winterferien'}],schulferien:[]};
   const schliessung = ort => ({termine:[{kategorie:'schliessungstage',von:'2027-01-06',bis:'2027-01-06',ort}],schulferien:[]});
+  // Erwartete Segmente und Hinweis explizit vorgeben, nicht aus Modell ableiten.
   const faelle = [
-    ['Vor der Arbeit','2027-01-06T07:59:00',frei],
-    ['Arbeitszeit morgens','2027-01-06T08:00:00',frei],
-    ['Pause','2027-01-06T10:00:00',frei],
-    ['Vor Mittagspause','2027-01-06T11:00:00',frei],
-    ['Mittagspause','2027-01-06T12:00:00',frei],
-    ['Arbeitszeit nachmittags','2027-01-06T13:00:00',frei],
-    ['Freizeit vor Betriebsferien','2026-12-22T20:50:00',winter],
-    ['Winterferien','2026-12-23T09:00:00',winter],
-    ['Feiertag','2027-05-06T09:00:00',frei],
-    ['Wochenende','2027-01-09T09:00:00',frei],
-    ['Daten fehlen','2027-01-06T09:00:00',null],
-    ['Betriebsversammlung','2027-01-06T09:00:00',schliessung('Betriebsversammlung')],
-    ['Extremwort','2027-01-06T09:00:00',schliessung('Betriebsstättenschließungsankündigung')]
+    ['Vor der Arbeit','2027-01-06T07:59:00',frei,0],
+    ['Arbeitszeit morgens','2027-01-06T08:00:00',frei,6],
+    ['Hälfte Arbeitszeit','2027-01-06T09:00:00',frei,3],
+    ['Restzeit 25 Minuten','2027-01-06T09:35:00',frei,2],
+    ['6 Minuten vor Pause','2027-01-06T09:54:00',frei,1],
+    ['5 Minuten vor Pause','2027-01-06T09:55:00',frei,1,'☕ Gleich ist Pause.'],
+    ['Pause','2027-01-06T10:00:00',frei,6],
+    ['5 Minuten vor Pausenende','2027-01-06T10:15:00',frei,2,'✅ Gleich geht die Arbeit weiter.'],
+    ['Vor Mittagspause','2027-01-06T11:00:00',frei,4],
+    ['5 Minuten vor Mittagspause','2027-01-06T11:55:00',frei,1,'🍽️ Gleich ist Mittagspause.'],
+    ['Mittagspause','2027-01-06T12:00:00',frei,6],
+    ['5 Minuten vor Mittagspausenende','2027-01-06T12:55:00',frei,1,'✅ Gleich geht die Arbeit weiter.'],
+    ['Arbeitszeit nachmittags','2027-01-06T13:00:00',frei,6],
+    ['5 Minuten vor Feierabend','2027-01-06T15:10:00',frei,1,'🏠 Gleich ist Feierabend.'],
+    ['Feierabend','2027-01-06T15:15:00',frei,0],
+    ['5 Minuten vor kurzem Feierabend','2027-01-08T14:40:00',frei,1,'🏠 Gleich ist Feierabend.'],
+    ['Freizeit vor Betriebsferien','2026-12-22T20:50:00',winter,0],
+    ['Winterferien','2026-12-23T09:00:00',winter,0],
+    ['Feiertag','2027-05-06T09:00:00',frei,0],
+    ['Wochenende','2027-01-09T09:00:00',frei,0],
+    ['Daten fehlen','2027-01-06T09:00:00',null,0],
+    ['Betriebsversammlung','2027-01-06T09:00:00',schliessung('Betriebsversammlung'),0],
+    ['Extremwort','2027-01-06T09:00:00',schliessung('Betriebsstättenschließungsankündigung'),0]
   ];
   await Promise.all([document.fonts.load('800 16px "Nunito Sans"'),document.fonts.load('700 16px "Nunito Sans"')]);
   await document.fonts.ready;
@@ -50,7 +61,7 @@ async function pruefeLayout() {
     q('#test-viewport').style.width=breite+'px';
     for(const schrift of [16,20,24,32]) {
       document.documentElement.style.fontSize=schrift+'px';
-      for(const [name,zeit,daten] of faelle) {
+      for(const [name,zeit,daten,segmente,hinweis=''] of faelle) {
         const d=new Date(zeit), p=B.arbeitsphase(d,daten);
         q('#zk-datum').textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
         q('#zk-uhr').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
@@ -70,7 +81,28 @@ async function pruefeLayout() {
         }
         if(a.left<w.left-1||b.left<w.left-1||a.right>w.right+1||b.right>w.right+1)fail('Karte außerhalb der Zeitkachel');
 
-        for(const selector of ['.zk-datum-klein','.zk-uhr-klein','.zk-mini-heading','.zk-mini-countdown']) {
+        // A20: Sichtbarkeit, exakte Segmentzahl, Füllung, Geometrie und Reset.
+        const balken=q('#zk-a-restzeit'), info=q('#zk-a-hinweis');
+        if(balken.children.length!==6)fail('Nicht genau sechs Segmente');
+        if(balken.hidden!==(segmente===0) || (getComputedStyle(balken).display==='none')!==(segmente===0))fail('Sichtbarkeit Restzeitbalken');
+        if(balken.querySelectorAll('.zk-segment-voll').length!==segmente)fail('Falsche Restzeitfüllung');
+        if(info.hidden!==!hinweis || (getComputedStyle(info).display==='none')!==!hinweis || info.textContent!==hinweis)fail('Falscher/alter Wechselhinweis');
+        if(balken.getAttribute('aria-hidden')!=='true')fail('Visueller Balken stört Textansage');
+        if(segmente){
+          const bar=balken.getBoundingClientRect();
+          if(bar.left<a.left-1||bar.right>a.right+1||bar.top<a.top-1||bar.bottom>a.bottom+1)fail('Balken außerhalb');
+          [...balken.children].forEach((el,i)=>{
+            const r=el.getBoundingClientRect(),c=getComputedStyle(el);
+            if(r.width<=2||r.height<10||r.left<bar.left-1||r.right>bar.right+1)fail('Segment ohne Platz');
+            if((c.backgroundColor===c.color)!==(i<segmente))fail('Füllung nicht sichtbar');
+          });
+        }
+        if(hinweis){
+          const r=info.getBoundingClientRect();
+          if(r.left<a.left-1||r.right>a.right+1||r.top<a.top-1||r.bottom>a.bottom+1)fail('Hinweis außerhalb');
+        }
+
+        for(const selector of ['.zk-datum-klein','.zk-uhr-klein','.zk-mini-heading','.zk-mini-countdown','.zk-mini-hinweis']) {
           for(const el of document.querySelectorAll(selector)) {
             const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
             let n;
@@ -133,7 +165,7 @@ try {
   assert(result,'Browser hat kein Layoutergebnis geliefert');
   const r=JSON.parse(decodeURIComponent(result));
   assert.equal(r.fehler.length,0,r.fehler.slice(0,30).join('\n'));
-  console.log('PASS: A18.1 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
+  console.log('PASS: A18.1/A20 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
     ' zweispaltig); keine Worttrennung; '+r.scrollFaelle+' scrollbar dargestellte Extrembegriffe.');
 } finally {
   fs.rmSync(dir,{recursive:true,force:true});

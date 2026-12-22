@@ -153,6 +153,42 @@
   line-height: 1.3;
   margin-top: 1px;
 }
+/* A20: kompakte Zeitsegmente nur in der aktuellen Arbeits-/Pausenphase.
+   Gefüllt bedeutet verbleibende Zeit; leere Segmente haben eine sichtbare
+   Kontur. Die danebenstehende Minutenangabe ist auch ohne Farbe verständlich. */
+.zk-mini-restzeit {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 5px;
+  min-width: 0;
+}
+.zk-mini-segment {
+  box-sizing: border-box;
+  height: 12px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: #fff;
+}
+.zk-mini-segment.zk-segment-voll { background: currentColor; }
+.zk-mini-hinweis {
+  margin-top: 5px;
+  padding: 3px 4px;
+  border-radius: 6px;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.zk-mini-restzeit[hidden],.zk-mini-hinweis[hidden] {display:none;}
+@media (forced-colors: active) {
+  .zk-mini-segment { forced-color-adjust: none; background: Canvas; border-color: CanvasText; }
+  .zk-mini-segment.zk-segment-voll { background: CanvasText; }
+}
+
 /* Umbrüche ausschließlich an Wortgrenzen; keine Trennstriche oder Ellipsen. */
 .zk-datum-klein, .zk-uhr-klein, .zk-mini-heading, .zk-mini-countdown {
   white-space: normal;
@@ -597,6 +633,11 @@
         <div class="zk-mini-text">
           <div class="zk-mini-heading"><span class="zk-mini-label">Jetzt:</span> <span class="zk-mini-status" id="zk-a-status">…</span></div>
           <div class="zk-mini-countdown" id="zk-a-countdown"></div>
+          <div class="zk-mini-restzeit" id="zk-a-restzeit" aria-hidden="true" hidden>
+            <span class="zk-mini-segment"></span><span class="zk-mini-segment"></span><span class="zk-mini-segment"></span>
+            <span class="zk-mini-segment"></span><span class="zk-mini-segment"></span><span class="zk-mini-segment"></span>
+          </div>
+          <div class="zk-mini-hinweis" id="zk-a-hinweis" hidden></div>
         </div>
       </div>
 
@@ -762,6 +803,20 @@
       for(const [suffix,wert] of [['-icon',phase.icon],['-status',phase.status],['-countdown',phase.info]]){
         const ziel=document.getElementById(prefix+suffix);
         if(ziel.textContent!==wert)ziel.textContent=wert;
+      }
+      // Nur "Jetzt" hat eine Restzeit. Bei Schließung, unbekannten Daten
+      // oder einem Phasenwechsel alte Segmente/Hinweise sofort zurücksetzen.
+      if(prefix==='zk-a'){
+        const rest=phase.restzeit,balken=document.getElementById('zk-a-restzeit');
+        const anzahl=Number.isInteger(rest?.segmente)&&rest.segmente>=1&&rest.segmente<=6?rest.segmente:0;
+        if(balken.hidden!==(anzahl===0))balken.hidden=anzahl===0;
+        Array.from(balken.children).forEach((segment,i)=>segment.classList.toggle('zk-segment-voll',i<anzahl));
+        const hinweis=document.getElementById('zk-a-hinweis'),meldung=anzahl?rest.hinweis:null;
+        const text=meldung?meldung.icon+' '+meldung.text:'';
+        const hinweisKlasse='zk-mini-hinweis'+(meldung?' '+meldung.css:'');
+        if(hinweis.className!==hinweisKlasse)hinweis.className=hinweisKlasse;
+        if(hinweis.textContent!==text)hinweis.textContent=text;
+        if(hinweis.hidden!==!meldung)hinweis.hidden=!meldung;
       }
     }
 

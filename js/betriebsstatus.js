@@ -134,13 +134,26 @@
     }
     if(tm<ARBEIT.start)return {jetzt:phase('zk-blau','🌅','Vor der Arbeit','noch '+minutenText(ARBEIT.start-tm)),danach:weiter()};
     if(tm>=ende)return {jetzt:phase('zk-rot','🏠','Freizeit','seit '+uhrText(ende)),danach:weiter()};
-    const bis=(ziel)=>'noch '+minutenText(ziel-tm);
-    const arbeit=(ziel)=>phase('zk-gruen','✅','Arbeitszeit',bis(ziel));
-    if(tm<ARBEIT.pause1)return {jetzt:arbeit(ARBEIT.pause1),danach:phase('zk-orange','☕','Pause',uhrText(ARBEIT.pause1))};
-    if(tm<ARBEIT.pause1Ende)return {jetzt:phase('zk-orange','☕','Pause',bis(ARBEIT.pause1Ende)),danach:phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause1Ende))};
-    if(tm<ARBEIT.pause2)return {jetzt:arbeit(ARBEIT.pause2),danach:phase('zk-orange','🍽️','Mittagspause',uhrText(ARBEIT.pause2))};
-    if(tm<ARBEIT.pause2Ende)return {jetzt:phase('zk-orange','🍽️','Mittagspause',bis(ARBEIT.pause2Ende)),danach:phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause2Ende))};
-    return {jetzt:arbeit(ende),danach:phase('zk-rot','🏠','Feierabend',uhrText(ende))};
+    // A20: Nur tatsächliche Arbeits-/Pausenphasen haben eine definierte
+    // Dauer. Sechs gleich große Zeitanteile, aufgerundet: bis zum Wechsel
+    // bleibt mindestens ein Segment sichtbar. Minutenangabe bleibt exakt.
+    const aktiv=(start,ziel,css,icon,status,danach,hinweis)=>{
+      const minuten=ziel-tm,dauer=ziel-start;
+      const jetzt=phase(css,icon,status,'noch '+minutenText(minuten));
+      jetzt.restzeit={minuten,dauer,segmente:Math.ceil(6*minuten/dauer),
+        hinweis:minuten<=5?{text:hinweis,icon:danach.icon,css:danach.css}:null};
+      return {jetzt,danach};
+    };
+    if(tm<ARBEIT.pause1)return aktiv(ARBEIT.start,ARBEIT.pause1,'zk-gruen','✅','Arbeitszeit',
+      phase('zk-orange','☕','Pause',uhrText(ARBEIT.pause1)),'Gleich ist Pause.');
+    if(tm<ARBEIT.pause1Ende)return aktiv(ARBEIT.pause1,ARBEIT.pause1Ende,'zk-orange','☕','Pause',
+      phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause1Ende)),'Gleich geht die Arbeit weiter.');
+    if(tm<ARBEIT.pause2)return aktiv(ARBEIT.pause1Ende,ARBEIT.pause2,'zk-gruen','✅','Arbeitszeit',
+      phase('zk-orange','🍽️','Mittagspause',uhrText(ARBEIT.pause2)),'Gleich ist Mittagspause.');
+    if(tm<ARBEIT.pause2Ende)return aktiv(ARBEIT.pause2,ARBEIT.pause2Ende,'zk-orange','🍽️','Mittagspause',
+      phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause2Ende)),'Gleich geht die Arbeit weiter.');
+    return aktiv(ARBEIT.pause2Ende,ende,'zk-gruen','✅','Arbeitszeit',
+      phase('zk-rot','🏠','Feierabend',uhrText(ende)),'Gleich ist Feierabend.');
   }
 
   function laden(force=false) {

@@ -239,6 +239,52 @@ const iso = d => F.datumSchluessel(d);
   assert.equal(B.gongSignal(day('2027-01-12',14,45),frei),null);
   assert.equal(B.gongSignal(day('2027-01-12',15,15),frei).anzahl,2);
   await require('./test-gong.cjs')();
+  // A20: Alle Minuten sämtlicher Arbeits-/Pausenphasen, einschließlich
+  // normalem und verkürztem Arbeitstag. Kein neuer Zeitplan in der UI.
+  const orientierung=(d,h,m,bestand=frei)=>B.arbeitsphase(day(d,h,m),bestand);
+  const phasenVorlage=[
+    [480,600,'Arbeitszeit','Gleich ist Pause.','zk-orange'],
+    [600,620,'Pause','Gleich geht die Arbeit weiter.','zk-gruen'],
+    [620,720,'Arbeitszeit','Gleich ist Mittagspause.','zk-orange'],
+    [720,780,'Mittagspause','Gleich geht die Arbeit weiter.','zk-gruen'],
+  ];
+  for(const [d,ende] of [['2027-01-06',915],['2027-01-05',885],['2027-01-08',885],['2027-01-12',915]]){
+    const phasen=[...phasenVorlage,[780,ende,'Arbeitszeit','Gleich ist Feierabend.','zk-rot']];
+    for(const [start,schluss,status,hinweis,css] of phasen){
+      let vorher=6;
+      for(let minute=start;minute<schluss;minute++){
+        const p=orientierung(d,Math.floor(minute/60),minute%60);
+        const r=p.jetzt.restzeit,rest=schluss-minute;
+        assert.equal(p.jetzt.status,status);
+        assert.equal(r.minuten,rest);
+        assert.equal(r.dauer,schluss-start);
+        assert.equal(r.segmente,Math.ceil(6*rest/(schluss-start)));
+        assert(r.segmente>=1&&r.segmente<=vorher,'Segmente nehmen bis zum Wechsel nur ab');
+        assert.equal(r.hinweis?.text??null,rest<=5?hinweis:null);
+        if(rest<=5){
+          assert.equal(r.hinweis.css,css);
+          assert.equal(r.hinweis.icon,p.danach.icon);
+        }
+        assert.equal(p.danach.restzeit,undefined);
+        vorher=r.segmente;
+      }
+    }
+    assert.equal(orientierung(d,Math.floor(ende/60),ende%60).jetzt.restzeit,undefined,'nach Feierabend keine Segmente');
+    assert.equal(orientierung(d,7,55).jetzt.restzeit,undefined,'vor Arbeitsbeginn kein Balken');
+  }
+  assert.equal(orientierung('2027-01-06',9,0).jetzt.restzeit.segmente,3);
+  assert.equal(orientierung('2027-01-06',9,35).jetzt.restzeit.segmente,2);
+  assert.equal(orientierung('2027-01-06',9,59).jetzt.restzeit.segmente,1);
+  assert.equal(orientierung('2027-01-06',10,0).jetzt.restzeit.segmente,6);
+  for(const d of ['2026-12-23','2026-12-24','2027-01-05','2027-01-09','2027-05-06','2027-05-07']){
+    assert.equal(orientierung(d,9,55,betriebsferien).jetzt.restzeit,undefined,d);
+  }
+  assert.equal(orientierung('2027-01-06',9,55,null).jetzt.restzeit,undefined,'fehlender Bestand');
+  assert.equal(orientierung('2027-01-06',9,55,{termine:[{kategorie:'schliessungstage',von:'2027-02-31'}]}).jetzt.restzeit,undefined,'ungültiger Bestand');
+  assert.equal(orientierung('2027-01-04',9,55).jetzt.restzeit.hinweis.text,'Gleich ist Pause.','Schulferien sind Arbeitstage');
+  assert(zeitKachel.includes('id="zk-a-restzeit" aria-hidden="true" hidden'));
+  assert(zeitKachel.includes('id="zk-a-hinweis" hidden'));
+  console.log('PASS: A20 – Restzeitanteile, alle Phasenminuten, 5-Minuten-Hinweise, Schließungen und fehlende Daten');
   for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
     assert.equal(B.bewerte(day(d),betriebsferien).status,'geschlossen',d);
     assert.equal(B.essen(day(d,13,16),betriebsferien).label,'Heute',d);
