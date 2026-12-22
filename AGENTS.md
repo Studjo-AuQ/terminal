@@ -45,6 +45,7 @@ Produktiv: https://studjo-auq.github.io/terminal/
 
 ## Gemeinsamer Betriebsstatus
 - `js/betriebsstatus.js` nutzt `js/feiertage.js` und `data/termine.json` als zentrale Schließungslogik für Kalender, Tageskarte, AbA, Speiseplan und Pflegevorschau. Schließungstage gelten wie bisher für alle Studjo-Betriebsstätten, nicht automatisch für Bistro95. Schulferien sind keine Schließungen.
+- Arbeitszeit-Anzeige der Startseite nutzt `arbeitsphase` und `naechsterArbeitsbeginn` aus der gemeinsamen Betriebslogik. Nächsten Arbeitsbeginn über alle Schließungen hinweg suchen, Datum und 8:00 Uhr ausgeben; bei unbekanntem Status keinen Arbeitstag behaupten. Phasen bis zum nächsten Wechsel zählen, regulären Zeitplan (Freitag/erster Dienstag verkürzt), Glockenbedienung und Kalender erhalten.
 - An geschlossenen Tagen keine AbA-Tagesangebote, keine Essensauslesung und kein grüner PDF-Tagesrahmen. Original-PDFs und OCR-Rohdaten unverändert lassen. Fehlende Termindaten als unbekannt behandeln; gespeicherte Stände nicht als garantiert aktuell ausgeben. Die Wochenansicht zeigt die Schließungstage der dargestellten Woche.
 
 ## Pflegezentrale

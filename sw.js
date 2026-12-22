@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CACHE_PREFIX  = 'studjo-terminal-';
-const CACHE_VERSION = 'v50';
+const CACHE_VERSION = 'v51';
 const PRECACHE = CACHE_PREFIX + CACHE_VERSION + '-precache';
 const RUNTIME  = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 const SPEISEPLAN_CACHE = CACHE_PREFIX + CACHE_VERSION + '-speiseplaene';
@@ -657,6 +657,7 @@ function istStartseitenKernDatei(url) {
     basis + 'js/kacheln.js',
     basis + 'js/a11y.js',
     basis + 'js/kalender.js',
+    basis + 'js/betriebsstatus.js',
     basis + 'js/nachrichten-deeplink.js',
     basis + 'js/termine-komfort.js',
     basis + 'js/gong.js',

@@ -66,6 +66,62 @@
     return {...tag,...bewerte(tag.ziel,bestand)};
   }
 
+  // Arbeitszeiten wie im bestehenden Studjo-Zeitplan (Freitag/1. Dienstag kürzer).
+  const ARBEIT = {start:480,pause1:600,pause1Ende:620,pause2:720,pause2Ende:780,ende:915,kurz:885};
+  function arbeitsende(tag){return tag.getDay()===5||(tag.getDay()===2&&tag.getDate()<=7)?ARBEIT.kurz:ARBEIT.ende;}
+
+  // Suche jeden Kalendertag mit der vollständigen Schließungslogik, nicht nur den Wochentag.
+  // Ohne gesicherte Daten darf kein Arbeitsbeginn behauptet werden.
+  function naechsterArbeitsbeginn(zeit,bestand){
+    if(!gueltigeDaten(bestand))return null;
+    const tag=new Date(zeit); tag.setHours(8,0,0,0);
+    if(tag<=zeit)tag.setDate(tag.getDate()+1);
+    // Sicherheitsgrenze: bei jahrelanger Schließung keinen Termin erfinden.
+    for(let i=0;i<3660;i++,tag.setDate(tag.getDate()+1)){
+      if(bewerte(tag,bestand).status==='geoeffnet')return new Date(tag);
+    }
+    return null;
+  }
+
+  function minutenText(min){
+    const h=Math.floor(min/60),m=min%60;
+    return h?(h+' Std.'+(m?' '+m+' Min.':'')):(m+' Min.');
+  }
+  function uhrText(min){return Math.floor(min/60)+':'+String(min%60).padStart(2,'0')+' Uhr';}
+  function arbeitsbeginnText(d,zeit){
+    if(F.datumSchluessel(d)===F.datumSchluessel(zeit))return 'Heute, 8:00 Uhr';
+    const wt=['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()];
+    return wt+' '+String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+
+      (d.getFullYear()!==zeit.getFullYear()?d.getFullYear()+' ':' ')+'· 8:00 Uhr';
+  }
+  // Ein Modell für die aktuelle und die unmittelbar folgende Phase.
+  function arbeitsphase(zeit,bestand){
+    const betrieb=bewerte(zeit,bestand);
+    const tm=zeit.getHours()*60+zeit.getMinutes(),ende=arbeitsende(zeit);
+    const phase=(css,icon,status,info)=>({css,icon,status,info});
+    const weiter=()=>{
+      const ziel=naechsterArbeitsbeginn(zeit,bestand);
+      return ziel?phase('zk-gruen','🌅','Arbeitsbeginn',arbeitsbeginnText(ziel,zeit)):
+        phase('zk-grau','❔','Arbeitsbeginn unklar','Termine prüfen');
+    };
+    if(betrieb.status==='unbekannt')return {
+      jetzt:phase('zk-grau','❔','Betriebsstatus unklar','Termine nicht verfügbar'),danach:weiter()};
+    if(betrieb.status==='geschlossen'){
+      const wochenende=betrieb.art==='wochenende'||(betrieb.art==='feiertag'&&betrieb.istWochenende);
+      const icon=wochenende?'🏠':betrieb.art==='schliessung'?'🔒':betrieb.art==='brueckentag'?'🌉':'🎉';
+      return {jetzt:phase(wochenende?'zk-grau':'zk-lila',icon,'Studjo geschlossen',betrieb.grund),danach:weiter()};
+    }
+    if(tm<ARBEIT.start)return {jetzt:phase('zk-blau','🌅','Vor der Arbeit','noch '+minutenText(ARBEIT.start-tm)),danach:weiter()};
+    if(tm>=ende)return {jetzt:phase('zk-rot','🏠','Freizeit','seit '+uhrText(ende)),danach:weiter()};
+    const bis=(ziel)=>'noch '+minutenText(ziel-tm);
+    const arbeit=(ziel)=>phase('zk-gruen','✅','Arbeitszeit',bis(ziel));
+    if(tm<ARBEIT.pause1)return {jetzt:arbeit(ARBEIT.pause1),danach:phase('zk-orange','☕','Pause',uhrText(ARBEIT.pause1))};
+    if(tm<ARBEIT.pause1Ende)return {jetzt:phase('zk-orange','☕','Pause',bis(ARBEIT.pause1Ende)),danach:phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause1Ende))};
+    if(tm<ARBEIT.pause2)return {jetzt:arbeit(ARBEIT.pause2),danach:phase('zk-orange','🍽️','Mittagspause',uhrText(ARBEIT.pause2))};
+    if(tm<ARBEIT.pause2Ende)return {jetzt:phase('zk-orange','🍽️','Mittagspause',bis(ARBEIT.pause2Ende)),danach:phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause2Ende))};
+    return {jetzt:arbeit(ende),danach:phase('zk-rot','🏠','Feierabend',uhrText(ende))};
+  }
+
   function laden(force=false) {
     if (anfrage) return anfrage;
     if (!force && zuletzt && Date.now()-zuletzt<5*60*1000)
@@ -82,6 +138,6 @@
     return anfrage;
   }
 
-  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,
+  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,naechsterArbeitsbeginn,arbeitsphase,
     gespeicherterStand:()=>gespeichert || (typeof navigator!=='undefined' && navigator.onLine===false)};
 })();

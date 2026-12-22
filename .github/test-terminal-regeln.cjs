@@ -168,6 +168,49 @@ const iso = d => F.datumSchluessel(d);
   await testPflegeRepo();
   await C.datenBereit(true);
   const betriebsferien={termine:[{kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05',ort:'Betriebsferien'}],schulferien:[]};
+  // A18: Der nächste reale Arbeitsbeginn wird auch vor/innerhalb der Betriebsferien korrekt bestimmt.
+  const frei={termine:[],schulferien:[{von:'2027-01-04',bis:'2027-01-08'}]};
+  const beginn=(d,h=12,m=0,dat=betriebsferien)=>B.naechsterArbeitsbeginn(day(d,h,m),dat);
+  for(const [d,h,m] of [['2026-12-22',15,15],['2026-12-23',7,59],['2026-12-24',9,0],['2026-12-26',14,0],['2027-01-01',8,0],['2027-01-05',18,0]]){
+    const ziel=beginn(d,h,m);
+    assert.equal(iso(ziel),'2027-01-06',d);
+    assert.equal(ziel.getHours(),8);
+    assert(B.arbeitsphase(day(d,h,m),betriebsferien).danach.info.includes('06.01.'));
+  }
+  assert.equal(iso(beginn('2027-01-06',7,59)),'2027-01-06');
+  assert.equal(B.arbeitsphase(day('2027-01-06',7,59),betriebsferien).danach.info,'Heute, 8:00 Uhr');
+  assert.equal(B.arbeitsphase(day('2026-12-22',18),betriebsferien).jetzt.status,'Freizeit');
+  assert.equal(B.arbeitsphase(day('2026-12-23',8),betriebsferien).jetzt.status,'Studjo geschlossen');
+  assert.equal(B.arbeitsphase(day('2026-12-23',8),betriebsferien).jetzt.info,'Betriebsferien');
+  assert.equal(iso(beginn('2027-05-05',15,15,frei)),'2027-05-10','Feiertag, Brückentag, Wochenende');
+  assert.equal(iso(beginn('2027-01-08',14,45,frei)),'2027-01-11','Freitag bis Montag; Schulferien ignoriert');
+  assert.equal(iso(beginn('2027-01-04',7,59,frei)),'2027-01-04','Schulferien sind offen');
+  assert.equal(beginn('2027-01-06',7,59,null),null);
+  assert.equal(B.arbeitsphase(day('2027-01-06',8),null).jetzt.status,'Betriebsstatus unklar');
+  assert.equal(B.arbeitsphase(day('2026-12-25',8),null).jetzt.status,'Studjo geschlossen');
+  assert.equal(B.arbeitsphase(day('2026-12-25',8),null).danach.status,'Arbeitsbeginn unklar');
+  for(const [h,m,jetzt,danach,info] of [
+    [7,59,'Vor der Arbeit','Arbeitsbeginn','noch 1 Min.'],
+    [8,0,'Arbeitszeit','Pause','noch 2 Std.'],
+    [9,59,'Arbeitszeit','Pause','noch 1 Min.'],
+    [10,0,'Pause','Arbeitszeit','noch 20 Min.'],
+    [10,20,'Arbeitszeit','Mittagspause','noch 1 Std. 40 Min.'],
+    [12,0,'Mittagspause','Arbeitszeit','noch 1 Std.'],
+    [13,0,'Arbeitszeit','Feierabend','noch 2 Std. 15 Min.'],
+    [15,14,'Arbeitszeit','Feierabend','noch 1 Min.'],
+    [15,15,'Freizeit','Arbeitsbeginn','seit 15:15 Uhr']
+  ]){
+    const p=B.arbeitsphase(day('2027-01-06',h,m),frei);
+    assert.equal(p.jetzt.status,jetzt,h+':'+m);assert.equal(p.danach.status,danach);assert.equal(p.jetzt.info,info);
+  }
+  for(const d of ['2027-01-05','2027-01-08']){
+    assert.equal(B.arbeitsphase(day(d,14,44),frei).danach.info,'14:45 Uhr');
+    assert.equal(B.arbeitsphase(day(d,14,45),frei).jetzt.status,'Freizeit');
+  }
+  assert.equal(B.arbeitsphase(day('2027-01-12',14,45),frei).jetzt.status,'Arbeitszeit','zweiter Dienstag normal');
+  assert(read('index.html').includes('B.arbeitsphase(jetzt,betriebsdaten)'));
+  assert(!read('index.html').includes('minutenBisNaechsteArbeit'));
+  console.log('PASS: A18 – Arbeitsbeginn nach Schließung, alle Phasengrenzen, verkürzte Tage und unbekannter Datenstand');
   for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
     assert.equal(B.bewerte(day(d),betriebsferien).status,'geschlossen',d);
     assert.equal(B.essen(day(d,13,16),betriebsferien).label,'Heute',d);

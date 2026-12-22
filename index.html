@@ -152,15 +152,13 @@
   font-size: 0.92rem;
   font-weight: 800;
   line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .zk-mini-countdown {
   font-size: 0.76rem;
   font-weight: 700;
   line-height: 1.1;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 /* Die "Bald"-Phase ist bewusst etwas zurückhaltender dargestellt als
    die aktuelle Phase, damit klar bleibt, was gerade JETZT gilt. */
@@ -168,21 +166,18 @@
   opacity: .82;
 }
 
-/* Weihnachtsgruß (23.–30. Dezember), nur an diesen Tagen sichtbar */
-.zk-weihnachtsgruss {
-  background: #fff;
+/* Hinweise außerhalb der Phasenkarten – keine Überlagerung bei wenig Platz. */
+.zk-weihnachtsgruss,.zk-betriebs-hinweis {
+  padding: 5px 12px;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: #b61f29;
-  font-weight: 800;
-  font-size: 0.82rem;
-  line-height: 1.2;
-  border-radius: 10px;
-  padding: 6px 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex-shrink: 1;
-  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
+.zk-betriebs-hinweis { color: #475569; }
+.zk-weihnachtsgruss[hidden],.zk-betriebs-hinweis[hidden] {display:none;}
 
 /* Gong-Ein/Aus-Schalter (Glocken-Icon) */
 .zk-gong-btn {
@@ -260,11 +255,6 @@
     height: 34px;
     font-size: 1.05rem;
   }
-  .zk-weihnachtsgruss {
-    font-size: 0.68rem;
-    padding: 5px 8px;
-    max-width: 120px;
-  }
   .zk-kalender-btn {
     width: 22px;
     height: 22px;
@@ -272,18 +262,26 @@
   }
 }
 
-/* Auf sehr schmalen Bildschirmen: Zeile darf umbrechen, statt Inhalte
-   unleserlich zu quetschen. */
-@media (max-width: 420px) {
+/* Mobile: Uhr und Gong oben, beide Phasen auf einer klaren zweiten Zeile. */
+@media (max-width: 600px) {
   .zk-row {
-    flex-wrap: wrap;
-    row-gap: 8px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    row-gap:6px;
   }
-  .zk-mini {
-    flex-basis: 100%;
-  }
+  .zk-zeit-block {grid-column:1/3;min-width:0;}
+  .zk-gong-btn {grid-column:3;justify-self:end;}
+  .zk-pfeil-zeit {display:none;}
+  #zk-arbeit {grid-column:1;}
+  .zk-pfeil-phase {grid-column:2;}
+  #zk-pause {grid-column:3;}
+  .zk-mini {align-self:stretch;}
+  .zk-mini-status,.zk-mini-countdown {white-space:normal;}
 }
-
+@media (max-width: 340px) {
+  .zk-mini {padding:5px;gap:4px;}
+  .zk-mini-icon {font-size:.95rem;}
+}
 
 /* Farbvarianten */
 .zk-gruen  { background: #dcfce7; color: #15803d; }
@@ -653,11 +651,8 @@
         </div>
       </div>
 
-      <div id="zk-weihnachtsgruss" class="zk-weihnachtsgruss" aria-live="polite" hidden>
-        🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr
-      </div>
 
-      <div class="zk-pfeil" aria-hidden="true">→</div>
+      <div class="zk-pfeil zk-pfeil-zeit" aria-hidden="true">→</div>
 
       <!-- Aktuelle Phase (JETZT) -->
       <div class="zk-mini" id="zk-arbeit" aria-live="polite">
@@ -669,19 +664,23 @@
         </div>
       </div>
 
-      <div class="zk-pfeil" aria-hidden="true">→</div>
+      <div class="zk-pfeil zk-pfeil-phase" aria-hidden="true">→</div>
 
       <!-- Nächste Phase (BALD) -->
       <div class="zk-mini zk-mini-bald" id="zk-pause" aria-live="polite">
         <div class="zk-mini-icon" id="zk-p-icon">☕</div>
         <div class="zk-mini-text">
-          <div class="zk-mini-label">Bald</div>
+          <div class="zk-mini-label">Danach</div>
           <div class="zk-mini-status"    id="zk-p-status">…</div>
           <div class="zk-mini-countdown" id="zk-p-countdown"></div>
         </div>
       </div>
 
     </div>
+      <div id="zk-weihnachtsgruss" class="zk-weihnachtsgruss" aria-live="polite" hidden>
+        🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr
+      </div>
+    <div id="zk-betriebs-hinweis" class="zk-betriebs-hinweis" hidden>Termindaten: gespeicherter Stand</div>
   </div>
 
   <script src="js/gong.js"></script>
@@ -693,59 +692,11 @@
   <script>
   (function () {
 
-    const CFG = {
-      WORK_START:  8 * 60,
-      WORK_END_N:  15 * 60 + 15,
-      WORK_END_K:  14 * 60 + 45,
-      BREAK1_S:    10 * 60,
-      BREAK1_E:    10 * 60 + 20,
-      BREAK2_S:    12 * 60,
-      BREAK2_E:    13 * 60,
-    };
-
-    const WOCHENTAGE = ['Sonntag','Montag','Dienstag','Mittwoch',
-                        'Donnerstag','Freitag','Samstag'];
-    const MONATE     = ['Januar','Februar','März','April','Mai','Juni',
-                        'Juli','August','September','Oktober','November','Dezember'];
-
-    function pad(n) { return String(n).padStart(2, '0'); }
-
-    function minText(m) {
-      if (m <= 0) return '0 Min.';
-      const h = Math.floor(m / 60), r = m % 60;
-      if (h === 0) return r + ' Min.';
-      if (r === 0) return h + ' Std.';
-      return h + ' Std. ' + r + ' Min.';
-    }
-
-    function minutenBisNaechsteMo8(jetzt) {
-      const tag    = jetzt.getDay();
-      const daysTo = tag === 0 ? 1 : tag === 6 ? 2 : 1;
-      const z      = new Date(jetzt);
-      z.setDate(jetzt.getDate() + daysTo);
-      z.setHours(8, 0, 0, 0);
-      return Math.max(0, Math.floor((z - jetzt) / 60000));
-    }
-
-    function minutenBisNaechsteArbeit(jetzt, tag) {
-      const daysTo = tag === 5 ? 3 : 1;
-      const z      = new Date(jetzt);
-      z.setDate(jetzt.getDate() + daysTo);
-      z.setHours(8, 0, 0, 0);
-      return Math.max(0, Math.floor((z - jetzt) / 60000));
-    }
-
-    function ersterDienstagDerMonats(d) {
-      return d.getDay() === 2 && d.getDate() <= 7;
-    }
-
-    /* ══ FEIERTAGE, BRÜCKENTAGE, WEIHNACHTS-ÜBERGANG ══
-       Die eigentliche Berechnung (Oster-Formel, NRW-Feiertage,
-       Brückentage) lebt jetzt zentral in feiertage.js – wird auch
-       vom Kalender-Popup (kalender.js) genutzt. "F" ist die dort
-       bereitgestellte Schnittstelle (window.StudjoFeiertage). */
-    const F = window.StudjoFeiertage;
-
+    const B = window.StudjoBetriebsstatus;
+    const WOCHENTAGE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+    const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+    function pad(n){return String(n).padStart(2,'0');}
+    let betriebsdaten=null, letzterAnzeigeKey='', aktualisierung=null, geladen=false;
     /* Freundliche Jahresendgrüße vom 23. bis 30. Dezember – rein
        kalendarisch, jedes Jahr automatisch, keine Datenpflege nötig.
        Tatsächliche Feiertage (z. B. 25./26. Dezember) haben dank des
@@ -872,155 +823,48 @@
        lebt jetzt komplett in kalender.js – der 📅-Button unten trägt
        dafür nur noch das Attribut data-kalender-oeffnen. */
 
-    /* "detail" (z. B. "Feierabend um 15:15 Uhr") wird bewusst nicht mehr
-       angezeigt – die Uhrzeit steckt ohnehin schon im Countdown, eine
-       eigene Zeile dafür würde die kompakte Zeile sprengen. Der
-       Parameter bleibt in den Aufrufen unten erhalten (einfacher, als
-       an jeder der ca. 10 Aufrufstellen ein Argument zu entfernen),
-       wird hier aber schlicht ignoriert. */
-    function setArbeit(css, icon, status, countdown, detail) {
-      document.getElementById('zk-arbeit').className        = 'zk-mini ' + css;
-      document.getElementById('zk-a-icon').textContent      = icon;
-      document.getElementById('zk-a-status').textContent    = status;
-      document.getElementById('zk-a-countdown').textContent = countdown;
+    function setPhase(prefix,block,phase,zusatzKlasse=''){
+      const el=document.getElementById(block),klasse='zk-mini '+zusatzKlasse+' '+phase.css;
+      if(el.className!==klasse)el.className=klasse;
+      for(const [suffix,wert] of [['-icon',phase.icon],['-status',phase.status],['-countdown',phase.info]]){
+        const ziel=document.getElementById(prefix+suffix);
+        if(ziel.textContent!==wert)ziel.textContent=wert;
+      }
     }
 
-    function setPause(css, icon, status, countdown, detail) {
-      document.getElementById('zk-pause').className         = 'zk-mini zk-mini-bald ' + css;
-      document.getElementById('zk-p-icon').textContent      = icon;
-      document.getElementById('zk-p-status').textContent    = status;
-      document.getElementById('zk-p-countdown').textContent = countdown;
+    function update(){
+      const jetzt=B?.jetzt()||new Date();
+      const tag=jetzt.getDay(),std=jetzt.getHours(),min=jetzt.getMinutes();
+      // Nur bei Änderung der angezeigten Minute beziehungsweise der Termindaten neu schreiben.
+      const key=[jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate(),std,min,geladen,B?.gespeicherterStand()].join('|');
+      if(key===letzterAnzeigeKey)return;
+      letzterAnzeigeKey=key;
+      document.getElementById('zk-uhr').textContent=pad(std)+':'+pad(min)+' Uhr';
+      document.getElementById('zk-datum').textContent=WOCHENTAGE[tag]+', '+jetzt.getDate()+'. '+MONATE[jetzt.getMonth()]+' '+jetzt.getFullYear();
+      document.getElementById('zk-weihnachtsgruss').hidden=!istWeihnachtsUebergang(jetzt);
+      const fallback={jetzt:{css:'zk-grau',icon:'❔',status:'Betriebsstatus unklar',info:'Termine nicht verfügbar'},danach:{css:'zk-grau',icon:'❔',status:'Arbeitsbeginn unklar',info:'Termine prüfen'}};
+      const phase=B?.arbeitsphase?B.arbeitsphase(jetzt,betriebsdaten):fallback;
+      if(!geladen&&!betriebsdaten&&phase.jetzt.status==='Betriebsstatus unklar')phase.jetzt.info='Termine werden geprüft …';
+      setPhase('zk-a','zk-arbeit',phase.jetzt);
+      setPhase('zk-p','zk-pause',phase.danach,'zk-mini-bald');
+      const hinweis=document.getElementById('zk-betriebs-hinweis');
+      hinweis.hidden=!(B?.gespeicherterStand()&&betriebsdaten);
     }
-
-    function update() {
-      const jetzt = new Date();
-      const tag   = jetzt.getDay();
-      const std   = jetzt.getHours();
-      const min   = jetzt.getMinutes();
-      const tm    = std * 60 + min;
-
-      document.getElementById('zk-uhr').textContent =
-        pad(std) + ':' + pad(min) + ' Uhr';
-      document.getElementById('zk-datum').textContent =
-        WOCHENTAGE[tag] + ', ' + jetzt.getDate() + '. ' +
-        MONATE[jetzt.getMonth()] + ' ' + jetzt.getFullYear();
-
-      /* Weihnachtsgruß (23.–30. Dezember) unabhängig von der
-         restlichen Arbeitszeit-Logik ein-/ausblenden – läuft parallel
-         zur normalen Anzeige weiter, da an diesen Tagen (außer den
-         Feiertagen selbst) meist ganz normal gearbeitet wird. */
-      const grussEl = document.getElementById('zk-weihnachtsgruss');
-      if (grussEl) grussEl.hidden = !istWeihnachtsUebergang(jetzt);
-
-      /* FEIERTAG, BRÜCKENTAG ODER BETRIEBSSCHLIESSUNG: Studjo ist
-         komplett geschlossen. Hat Vorrang vor der normalen
-         Arbeitstag-/Wochenend-Logik. Nutzt dieselbe zusammengeführte
-         Prüfung wie der Kalender (kalender.js) – inklusive der in
-         termine.html gepflegten Schließungstage, damit hier nichts
-         ein zweites Mal von Hand gepflegt werden muss.
-         Ausnahme: Ein gesetzlicher Feiertag, der auf ein Wochenende
-         fällt, überschreibt hier NICHT die normale Wochenend-Anzeige
-         – das Wochenende ist ohnehin schon geschlossen, eine eigene
-         Karte dafür wäre nur eine leere Wiederholung. */
-      let primaer = window.StudjoKalender ? window.StudjoKalender.tagesInfo(jetzt).primaer : null;
-      if (primaer && primaer.art === 'feiertag' && primaer.details.length === 0) {
-        primaer = null; // Feiertag am Wochenende -> normale Wochenend-Logik übernehmen lassen
-      }
-      if (primaer) {
-        const naechster = F.naechsterArbeitstag(jetzt);
-        const icon = primaer.art === 'schliessung' ? '🔒' : (primaer.art === 'feiertag' ? '🎉' : '🌉');
-        const countdownText = primaer.details.length ? primaer.details[0] : 'Studjo geschlossen';
-        setArbeit('zk-lila', icon, primaer.titel, countdownText, '');
-        setPause('zk-gruen', '🌅', 'Nächster Arbeitstag',
-          F.tagBezeichnung(naechster, jetzt) + ' um 8:00 Uhr', '');
-        return;
-      }
-
-      const kurzTag  = tag === 5 || ersterDienstagDerMonats(jetzt);
-      const WORK_END = kurzTag ? CFG.WORK_END_K : CFG.WORK_END_N;
-      const feierStr = kurzTag ? '14:45' : '15:15';
-      const istArbeitstag = tag >= 1 && tag <= 5;
-
-      /* WOCHENENDE */
-      if (!istArbeitstag) {
-        const min2 = minutenBisNaechsteMo8(jetzt);
-        setArbeit('zk-grau','🏠','Wochenende','noch ' + minText(min2),
-          'Montag 8:00 Uhr → Arbeitsbeginn');
-        setPause('zk-grau','🌙','Ruhetag','–','Keine Arbeitszeiten heute');
-        return;
-      }
-
-      /* VOR DER ARBEIT */
-      if (tm < CFG.WORK_START) {
-        const min2 = CFG.WORK_START - tm;
-        setArbeit('zk-blau','🌅','Vor der Arbeit','noch ' + minText(min2),
-          'Arbeit beginnt um 8:00 Uhr');
-        setPause('zk-grau','☕','Noch keine Pause','–',
-          'Erste Pause um 10:00 Uhr');
-        return;
-      }
-
-      /* FREIZEIT */
-      if (tm >= WORK_END) {
-        const min2      = minutenBisNaechsteArbeit(jetzt, tag);
-        const naechster = tag === 5 ? 'Montag' : 'Morgen';
-        setArbeit('zk-rot','🏠','Freizeit',
-          'seit ' + feierStr + ' Uhr','Guten Feierabend! 🎉');
-        setPause('zk-gruen','🌅','Nächste Arbeitszeit',
-          'in ' + minText(min2), naechster + ' um 8:00 Uhr');
-        return;
-      }
-
-      /* PAUSE 1 */
-      if (tm >= CFG.BREAK1_S && tm < CFG.BREAK1_E) {
-        const min2 = CFG.BREAK1_E - tm;
-        setArbeit('zk-orange','☕','Pause läuft',
-          'noch ' + minText(min2),'Ende um 10:20 Uhr');
-        setPause('zk-gruen','✅','Arbeitszeit',
-          'ab 10:20 Uhr','Weiterarbeit in ' + minText(min2));
-        return;
-      }
-
-      /* MITTAGSPAUSE */
-      if (tm >= CFG.BREAK2_S && tm < CFG.BREAK2_E) {
-        const min2 = CFG.BREAK2_E - tm;
-        setArbeit('zk-orange','🍽️','Pause läuft',
-          'noch ' + minText(min2),'Ende um 13:00 Uhr');
-        setPause('zk-gruen','✅','Arbeitszeit',
-          'ab 13:00 Uhr','Weiterarbeit in ' + minText(min2));
-        return;
-      }
-
-      /* NORMALE ARBEITSZEIT */
-      const minBisFeier = WORK_END - tm;
-
-      if (tm < CFG.BREAK1_S) {
-        const min2 = CFG.BREAK1_S - tm;
-        setArbeit('zk-gruen','✅','Arbeitszeit',
-          'noch ' + minText(minBisFeier),'Feierabend um ' + feierStr + ' Uhr');
-        setPause('zk-orange','☕','Nächste Pause um 10:00',
-          'in ' + minText(min2),'Dauer: 20 Min. (bis 10:20 Uhr)');
-        return;
-      }
-
-      if (tm < CFG.BREAK2_S) {
-        const min2 = CFG.BREAK2_S - tm;
-        setArbeit('zk-gruen','✅','Arbeitszeit',
-          'noch ' + minText(minBisFeier),'Feierabend um ' + feierStr + ' Uhr');
-        setPause('zk-orange','🍽️','Mittagspause um 12:00',
-          'in ' + minText(min2),'Dauer: 1 Std. (bis 13:00 Uhr)');
-        return;
-      }
-
-      /* LETZTE ARBEITSPHASE */
-      setArbeit('zk-gruen','✅','Arbeitszeit',
-        'noch ' + minText(minBisFeier),'Feierabend um ' + feierStr + ' Uhr');
-      setPause('zk-rot','🏠','Freizeit',
-        'in ' + minText(minBisFeier),'ab ' + feierStr + ' Uhr');
+    async function aktualisiereBetrieb(force=false){
+      if(!B?.arbeitsphase||aktualisierung)return;
+      aktualisierung=B.laden(force);
+      try{betriebsdaten=await aktualisierung;}
+      catch(e){console.warn('[Studjo Zeitkachel] Termindaten nicht verfügbar:',e);}
+      finally{aktualisierung=null;geladen=true;letzterAnzeigeKey='';update();}
     }
+    update();aktualisiereBetrieb();
+    setInterval(update,1000);
+    setInterval(()=>aktualisiereBetrieb(),5*60*1000);
+    window.addEventListener('pageshow',()=>aktualisiereBetrieb(true));
+    window.addEventListener('online',()=>aktualisiereBetrieb(true));
+    window.addEventListener('offline',()=>{letzterAnzeigeKey='';update();});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){letzterAnzeigeKey='';update();aktualisiereBetrieb(true);}});
 
-    update();
-    setInterval(update, 1000);
 
   })();
   </script>
