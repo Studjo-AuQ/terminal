@@ -4,32 +4,54 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-  workflow_run:
-    workflows:
-      - "RSS-Feed aktualisieren"
-      - "Speiseplan-Kurztexte aktualisieren"
-    types:
-      - completed
+  workflow_call:
+    inputs:
+      commit_sha:
+        description: Exakt veröffentlichter Datencommit
+        required: true
+        type: string
+      exact_commit:
+        description: Nachlauf eines Datenworkflows
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: terminal-data-pruefen-${{ github.ref || github.event.workflow_run.head_branch || 'main' }}
-  cancel-in-progress: true
+  group: terminal-data-pruefen-${{ inputs.commit_sha || github.sha }}-${{ github.event_name }}
+  cancel-in-progress: false
 
 jobs:
   daten-pruefen:
     name: JSON, Pfade und Offline-Paket prüfen
     runs-on: ubuntu-latest
 
-    # Nach einem fehlgeschlagenen vorgelagerten Workflow muss nicht noch
-    # dessen unverändertes Repository geprüft werden.
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-
     steps:
+      - name: Prüfcommit festlegen
+        id: target
+        env:
+          COMMIT_SHA: ${{ inputs.exact_commit && inputs.commit_sha || github.sha }}
+          PUBLISHED_SHA: ${{ inputs.commit_sha }}
+          EXACT_COMMIT: ${{ inputs.exact_commit }}
+        run: |
+          if [[ "$EXACT_COMMIT" == true ]]; then COMMIT_SHA="$PUBLISHED_SHA"; fi
+          [[ "$COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Ungültige Commit-SHA"; exit 1; }
+          echo "sha=$COMMIT_SHA" >> "$GITHUB_OUTPUT"
+
       - name: Repository auschecken
         uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+          persist-credentials: false
+
+      - name: Exakten Prüfstand bestätigen
+        env:
+          EXPECTED_SHA: ${{ steps.target.outputs.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          echo "Prüfe Commit $EXPECTED_SHA"
+          printf "**Geprüfter Commit:** %s\n" "$EXPECTED_SHA" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Terminal-Daten validieren
         shell: bash
@@ -1475,3 +1497,13 @@ jobs:
                   '✅ Validierung vollständig erfolgreich.'
               )
           PYTHON
+
+      - name: HTML, JavaScript, Katalog und Kernassets prüfen
+        run: python3 .github/validate-terminal-extra.py
+
+      - name: Datums-, Schließungs- und Wetterregeln testen
+        run: TZ=Europe/Berlin node .github/test-terminal-regeln.cjs
+
+      - name: Veröffentlichung und Commit-Weitergabe testen
+        if: ${{ !inputs.exact_commit }}
+        run: bash .github/test-publish-generated-data.sh
