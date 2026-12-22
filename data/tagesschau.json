@@ -1,7 +1,71 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "22.12.2026, 14:29 Uhr (UTC)",
+  "aktualisiert": "22.12.2026, 20:30 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "9674d7bf9ff3426d5250",
+      "title": "Atemwegs-Virus: Was zu den MERS-Fällen in China bekannt ist",
+      "description": "Drei Menschen in China haben sich mit MERS infiziert - ein Erreger aus der Familie der Coronaviren, der vor allem auf der Arabischen Halbinsel bekannt ist. Unklar ist, wo sie sich angesteckt haben. Gibt es Anlass zur Sorge auch in Europa? Von J. Budde.",
+      "pubDate": "2026-12-22T19:40:59+01:00",
+      "link": "https://www.tagesschau.de/wissen/gesundheit/mers-coronavirus-in-china-100.html",
+      "bild": ""
+    },
+    {
+      "id": "eebdae81ff3c664b16ab",
+      "title": "Marktbericht: Weihnachtsrally am Aktienmarkt",
+      "description": "Zwei Tage vor Heiligabend ging die Weihnachtsrally weiter. Der DAX legte zum vierten Mal in Folge zu. Getrübt wurde die Stimmung durch die neuen US-Exportkontrollen für Halbleiterprodukte.",
+      "pubDate": "2026-12-22T18:43:20+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/boerse-dow-dax-100.html",
+      "bild": ""
+    },
+    {
+      "id": "9864084bc548ffc76153",
+      "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
+      "description": "2020 beschloss der Bund ein Gesetz, das Angehörige von Pflegebedürftigen finanziell entlastet. Die Kosten tragen die Kommunen. Aus NRW klagten sieben von ihnen vor dem Bundesverfassungsgericht - ohne Erfolg. Von Nikolai Vack.",
+      "pubDate": "2026-12-22T19:54:11+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "e290e35e020e038d097d",
+      "title": "Syrische Mutter mit Kind hängt am Flughafen München fest",
+      "description": "Zum ersten Mal seit dem Sturz des Assad-Regimes sollen eine Frau und ein Kind nach Syrien abgeschoben werden. Bislang wurden lediglich Männer in das Land abgeschoben, die \"strafrechtlich in Erscheinung getreten\" waren. Von Philipp Eckstein.",
+      "pubDate": "2026-12-22T19:40:44+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-nach-syrien-mutter-und-tochter-am-flughafen-muenchen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "cccb56bd69784b6f98a9",
+      "title": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
+      "description": "Kanzler Merz und Innenminister Dobrindt stellen sich gegen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD. Wie es jetzt weitergehen könnte, welche Rolle die Länder spielen und wie belastbar die bisherigen Erkenntnisse sind.",
+      "pubDate": "2026-12-22T17:39:52+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html",
+      "bild": ""
+    },
+    {
+      "id": "7f5605ecbd9d5647c5d4",
+      "title": "Wirtschaftsministerin Reiche: Mit Energie anecken",
+      "description": "Wirtschaftsministerin Reiche setzt auf mehr Marktwirtschaft und weniger staatliche Förderung in der Energiepolitik. Ihr Kurs sorgte in diesem Jahr mehrmals für Spannungen - auch innerhalb der schwarz-roten Koalition. Von Jakob Mayr.",
+      "pubDate": "2026-12-22T16:34:34+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/reiche-wirtschaftsministerin-bilanz-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f2ccad78ab87e936b0f5",
+      "title": "Kommentar: Merz sagt das Falsche zur falschen Zeit am falschen Ort",
+      "description": "Statt mit anderen Demokraten hinter verschlossenen Türen über den richtigen Weg zu streiten, erteilt Merz per Podcast eine Absage an die Bund-Länder-Gruppe. Es ist das Falsche zur falschen Zeit am falschen Ort, meint Georg Schwarte.",
+      "pubDate": "2026-12-22T16:17:46+01:00",
+      "link": "https://www.tagesschau.de/kommentar/merz-bund-laender-gruppe-100.html",
+      "bild": ""
+    },
+    {
+      "id": "5f35fb40813f4c318afc",
+      "title": "Absage an Prüfung von AfD-Verbotsverfahren: Kritik an Kanzler Merz",
+      "description": "Das Ringen um ein mögliches AfD-Verbotsverfahren geht weiter: Bundeskanzler Merz lehnt die vom Bundesrat geforderte Prüfung ab - und erntet dafür scharfe Kritik aus mehreren Parteien.",
+      "pubDate": "2026-12-22T18:55:17+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-kritik-100.html",
+      "bild": ""
+    },
     {
       "id": "69e249a11ee8f69d351b",
       "title": "US-Zentrale des Roten Kreuzes vor Verkauf an Trump-Stiftung?",
@@ -13,17 +77,17 @@
     {
       "id": "0c2694bfb779eae14498",
       "title": "Lotterie \"El Gordo\" versetzt spanische Stadt in Freudentaumel",
-      "description": "\"Der Dicke\" hat einer Provinzstadt in Spanien schon vor Weihnachten einen wahren Freudentaumel beschert. Mehr als 800 Millionen Euro aus der Mega-Lotterie gehen dorthin. So viele Gewinner auf einem Fleck sind jedoch nichts ungewöhnliches.",
+      "description": "\"Der Dicke\" hat einer Provinzstadt in Spanien schon vor Weihnachten einen wahren Freudentaumel beschert. Mehr als 800 Millionen Euro aus der Mega-Lotterie gehen dorthin. So viele Gewinner auf einem Fleck sind jedoch nicht ungewöhnlich.",
       "pubDate": "2026-12-22T14:29:00+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/spanien-lotterie-elgordo-100.html",
       "bild": ""
     },
     {
       "id": "ff56864bb4cda538acef",
-      "title": "Marktbericht: US-Exportkontrollen sollen auch Europäer treffen",
+      "title": "US-Exportkontrollen sollen auch Europäer treffen",
       "description": "Mit seinen strikteren Exportkontrollen für Computerchips trifft der US-Kongress auch Unternehmen in Europa. Besonders der Anlagenbauer ASML könnte Geschäft einbüßen - und mit ihm seine deutschen Zulieferer. Von Detlev Landmesser.",
       "pubDate": "2026-12-22T14:19:58+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktbericht-us-exportkontrollen-asml-zeiss-100.html",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/us-exportkontrollen-asml-zeiss-100.html",
       "bild": ""
     },
     {
@@ -56,70 +120,6 @@
       "description": "Nach langer Debatte hatte sich Schwarz-Rot auf das Ende der Krankschreibung per Telefon geeinigt - eigentlich. Doch kurz vor dem Jahreswechsel ist unklar, ob sie zum 1. Januar wie geplant wegfällt. Kassenärzte kritisieren das.",
       "pubDate": "2026-12-22T12:14:52+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/unklarheit-zum-ende-der-telefonischen-krankschreibung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "64a218d943b93ad71b4c",
-      "title": "Energiekrise: Iran schließt Schulen und Behörden für einen Tag",
-      "description": "Um Brennstoff zu sparen, bleiben in Iran heute alle Schulen und Behörden geschlossen. Das Land fördert selbst viel Gas, leidet aber seit Langem unter Engpässen. Der Krieg hat die Lage noch verschärft.",
-      "pubDate": "2026-12-22T11:20:33+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/iran-energiekrise-100.html",
-      "bild": ""
-    },
-    {
-      "id": "ee937178ad717c93d54a",
-      "title": "Stimmung in Russland: \"Vollständiger Sieg\" oder Verhandlungen?",
-      "description": "Moskaus Zentrum strahlt im weihnachtlichen Lichterglanz. Doch hinter der vermeintlich heilen Welt sorgen sich die Menschen: Laut Umfragen wünschen mehr als zwei Drittel ein Ende der Feindseligkeiten - mehr als je zuvor. Von Silke Diettrich.",
-      "pubDate": "2026-12-22T10:05:03+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/russland-krieg-stimmung-104.html",
-      "bild": ""
-    },
-    {
-      "id": "eebdae81ff3c664b16ab",
-      "title": "Marktbericht: DAX steigt vor Weihnachtsfeiertagen weiter",
-      "description": "Kurz vor den Feiertagen springt der DAX nach oben, zeitweise sogar über die Marke von 26.000 Punkten. Doch die Sorgen in der KI-Welt wegen der neuen US-Exportkontrollen für Chips werden größer.",
-      "pubDate": "2026-12-22T10:02:41+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/boerse-dow-dax-100.html",
-      "bild": ""
-    },
-    {
-      "id": "8900770e27863e3235ba",
-      "title": "US-Kongress verbietet Wetten auf Todesfälle und Kriege",
-      "description": "Der US-Kongress verbietet gewisse Wetten bei sogenannten Prediction Markets. Das soll Wetten auf Terrorismus, Attentate, Krieg, militärische Operationen der USA oder ähnliche Aktivitäten ausschließen. Nun muss US-Präsident Trump noch zustimmen.",
-      "pubDate": "2026-12-22T09:59:05+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/usa-todesfaelle-kriege-wetten-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e9e0740994abac0302a1",
-      "title": "Commerzbank-Übernahme: Vorstände bieten UniCredit Rücktritt an",
-      "description": "Im Übernahmekampf mit UniCredit haben vier Vorstände der Commerzbank die Unterzeichnung von Aufhebungsverträgen angeboten. Damit wurde eine weitere Eskalation auf der Hauptversammlung verhindert.",
-      "pubDate": "2026-12-22T09:30:37+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/commerzbank-unicredit-uebernahme-vorstaende-ruecktritt-100.html",
-      "bild": ""
-    },
-    {
-      "id": "67fe27e6cafc4724a46a",
-      "title": "Spanien: Rekord für Tourismus - Rund 100 Millionen Besucher in 2026",
-      "description": "Rund 100 Millionen ausländische Besucher kamen in diesem Jahr nach Spanien. Vermutlich löst Spanien damit Frankreich als meistbesuchtes Land der Welt ab. Der Erfolg hat unterschiedliche Gründe. Von Sebastian Kisters.",
-      "pubDate": "2026-12-22T09:29:09+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/spanien-tourismus-rekord-100.html",
-      "bild": ""
-    },
-    {
-      "id": "afc96e66c4ed740d388e",
-      "title": "Frühstartrente für Kinder: Worauf Eltern achten sollten",
-      "description": "Ab Januar zahlt der Staat Kindern zehn Euro monatlich in ein Altersvorsorge-Depot. Verbraucherschützer raten, die Kosten genau zu prüfen. Denn die sind entscheidend für den Erfolg. Von Heidi Radvilas.",
-      "pubDate": "2026-12-22T09:17:52+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/fruehstartrente-aktien-sparen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b26d30a625a4194f52eb",
-      "title": "Mit Roboterhunden gegen den Stress für Kinder im Krankenhaus",
-      "description": "Krankenhausaufenthalte sind für Kinder oft beängstigend. Sie bekommen schmerzhafte Behandlungen, sind in ihrer Bewegung eingeschränkt und müssen oft lange warten. Um ihnen beizustehen, erprobt eine Klinik den Einsatz von Roboterhunden. Von Anke Hahn.",
-      "pubDate": "2026-12-22T09:06:00+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/roboter-hunde-fuer-kranke-kinder-100.html",
       "bild": ""
     }
   ],
