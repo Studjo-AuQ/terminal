@@ -54,6 +54,7 @@ Produktiv: https://studjo-auq.github.io/terminal/
 - Neuigkeiten/Laufband, Tageskarte, Termine, Wochenmottos, Jahreslosungen, AbA, Webseiteneditor und Sicherungen erhalten.
 - Importvalidierung, lokale Entwürfe, Speicherfehlerschutz, Konfliktprüfung gegen Repo-Stand, Bildverkleinerung/Dateinamen, Datenschutz-Hinweis und ZIP-Export bewahren.
 - Eintagestermine als Standard.
+- Termine und Schulferien standardmäßig auf heute und Zukunft filtern (laufende Zeiträume eingeschlossen). Altbestände separat und nur nach ausdrücklicher Bestätigung lokal entfernen; ungültige Datumsangaben schützen. Repo-Laden, Vorschau, Konfliktschutz und Export nicht automatisch bereinigen.
 
 ## Lernen und begleitende Angebote
 - Startkachel führt zu `bildungsangebote.html`.

@@ -26,6 +26,59 @@ for (const path of ['js/feiertage.js','js/betriebsstatus.js','js/kalender.js']) 
   vm.runInContext(read(path), context, {filename:path});
 }
 // Ausschließlich im Test die privaten Regeln des zweiten IIFE erreichbar machen.
+// A15: tatsächliche Pflegezentrale-Regeln und Sammelaktion isoliert prüfen.
+const pflegeHtml=read('pflegezentrale.html');
+const regeln=pflegeHtml.slice(pflegeHtml.indexOf('function pflegeHeute('),pflegeHtml.indexOf('// Ende A15-Regeln'));
+const bereinigung=pflegeHtml.slice(pflegeHtml.indexOf('function pflegeBereinigen('),pflegeHtml.indexOf("$('term-prune').addEventListener"));
+assert(regeln.startsWith('function pflegeHeute(')&&bereinigung.startsWith('function pflegeBereinigen('));
+const tage=[
+  {id:'alt',von:'2026-12-19',bis:'2026-12-21'},
+  {id:'heute',von:'2026-12-22'},
+  {id:'laufend',von:'2026-12-19',bis:'2026-12-22'},
+  {id:'winter',von:'2026-12-23',bis:'2027-01-05'},
+  {id:'alt-einzel',von:'2026-12-20'},
+  {id:'kaputt',von:'2026-02-31',bis:'2026-03-01'},
+  {id:'falsch',von:'2026-12-19',bis:'2026-12-18'},
+  {id:'unbekannt',von:'2026-12-01',bis:'?'}
+];
+const ferien=[
+  {id:'alt',von:'2026-10-01',bis:'2026-10-10'},
+  {id:'laufend',von:'2026-12-20',bis:'2027-01-05'},
+  {id:'ohne-ende',von:'2026-10-01'}
+];
+let gespeichert=0,rendered=0,confirmCalls=0,erlaubt=false,edit='',meldung='';
+const pflegeState={termine:{termine:tage.slice(),schulferien:ferien.slice()}};
+const pctx=vm.createContext({
+  state:pflegeState,saveState:()=>gespeichert++,renderTerms:()=>rendered++,
+  $:id=>id==='term-json-preview'?{classList:{contains:()=>true}}:{value:edit},
+  confirm:()=>{confirmCalls++;return erlaubt;},status:(id,s)=>{meldung=s;}
+});
+vm.runInContext(regeln+'\n'+bereinigung,pctx);
+assert.equal(pctx.pflegeHeute(new Date('2026-12-21T23:30:00Z')),'2026-12-22','Berliner Tagesgrenze');
+const heute='2026-12-22',ids=x=>Array.from(x,v=>v.id);
+assert.deepEqual(ids(pctx.pflegeAktuelleEintraege(tage,heute)),['heute','laufend','winter','kaputt','falsch','unbekannt']);
+assert.deepEqual(Array.from(pctx.pflegeZeitListe(tage,'vergangen',heute),x=>x.i),[0,4],'Originalindizes bewahren');
+assert.equal(pctx.pflegeZeitListe(tage,'alle',heute).length,tage.length);
+assert.equal(pctx.pflegeZeitListe(tage,'aktuell',heute).length,6);
+assert.deepEqual(ids(pctx.pflegeAktuelleEintraege(ferien,heute,true)),['laufend','ohne-ende']);
+assert.equal(pctx.pflegeAbgelaufen(tage[3],'2027-01-05'),false);
+assert.equal(pctx.pflegeAbgelaufen(tage[3],'2027-01-06'),true);
+vm.runInContext("pflegeHeute=()=> '2026-12-22'",pctx);
+pctx.pflegeBereinigen('term'); // Abbruch
+assert.equal(gespeichert,0);assert.equal(pflegeState.termine.termine.length,8);
+edit='0';erlaubt=true;pctx.pflegeBereinigen('term'); // laufender Editor
+assert.equal(gespeichert,0);assert(meldung.includes('Bearbeitung'));assert.equal(confirmCalls,1);
+edit='';pctx.pflegeBereinigen('term');
+assert.equal(gespeichert,1);assert.equal(rendered,1);
+assert.deepEqual(ids(pflegeState.termine.termine),['heute','laufend','winter','kaputt','falsch','unbekannt']);
+assert.equal(pflegeState.termine.schulferien.length,3);
+pctx.pflegeBereinigen('holiday');
+assert.deepEqual(ids(pflegeState.termine.schulferien),['laufend','ohne-ende']);
+assert.equal(pflegeState.termine.termine.length,6);
+assert.equal(gespeichert,2);
+pctx.pflegeBereinigen('term');assert.equal(gespeichert,2);
+console.log('PASS: Pflegezentrale – Zeitfilter, Originalindizes, Schutz laufender/ungültiger Daten, Bestätigung und getrennte Sammelbereinigung');
+
 const code = read('js/kacheln.js');
 const end = code.lastIndexOf('})();');
 assert(end > 0);
