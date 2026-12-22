@@ -57,55 +57,8 @@ function kandidatenFuerDatum(datum) {
     ];
 }
 
-function wochenBasisDatum() {
-    const jetzt = new Date();
-
-    if (jetzt.getDay() === 1 && jetzt.getHours() < 7) {
-        const zurueck = new Date(jetzt);
-        zurueck.setDate(zurueck.getDate() - 3);
-        return zurueck;
-    }
-
-    return jetzt;
-}
-
-function abUmschaltzeit(jetzt) {
-    return jetzt.getHours() > 13 ||
-        (jetzt.getHours() === 13 && jetzt.getMinutes() >= 15);
-}
-
-function istBlackout(jetzt) {
-    const tag = jetzt.getDay();
-
-    if (tag === 6 || tag === 0) return true;
-    if (tag === 5 && abUmschaltzeit(jetzt)) return true;
-    if (tag === 1 && jetzt.getHours() < 7) return true;
-
-    return false;
-}
-
-function effektiverTag() {
-    const jetzt = new Date();
-
-    if (istBlackout(jetzt)) return null;
-
-    const ziel = new Date(jetzt);
-    let istMorgen = false;
-
-    if (abUmschaltzeit(jetzt)) {
-        ziel.setDate(ziel.getDate() + 1);
-        istMorgen = true;
-    }
-
-    const wochentagIndex = (ziel.getDay() + 6) % 7;
-
-    return {
-        ziel,
-        wochentagIndex,
-        label: istMorgen ? 'Morgen' : 'Heute'
-    };
-}
-
+const B = window.StudjoBetriebsstatus;
+let generation=0, lauf=false, pending=null, letzterKey='';
 async function findeDatei(kandidaten) {
     for (const pfad of kandidaten) {
         try {
@@ -419,7 +372,7 @@ function schwarzWeiss(quelle, schwellenwert = 165) {
     return ziel;
 }
 
-async function start() {
+async function start(tag, gen) {
     const ladeEl        = document.getElementById('sp-heute-lade');
     const fehlerEl      = document.getElementById('sp-heute-fehler');
     const kartenWrap    = document.getElementById('sp-heute-karten');
@@ -437,14 +390,6 @@ async function start() {
         img.removeAttribute('src');
     });
 
-    const tag = effektiverTag();
-
-    if (tag === null) {
-        ladeEl.hidden = true;
-        wochenendEl.hidden = false;
-        return;
-    }
-
     const { wochentagIndex, label } = tag;
 
     heuteMorgenEl.textContent =
@@ -457,11 +402,12 @@ async function start() {
 
     const kandidaten =
         kandidatenFuerDatum(
-            wochenBasisDatum()
+            tag.ziel
         );
 
     let stufe = 'Datei suchen';
     let worker = null;
+    let pdfDokument = null;
 
     try {
         const pfad =
@@ -469,6 +415,7 @@ async function start() {
                 kandidaten
             );
 
+        if (gen !== generation) return;
         if (!pfad) {
             ladeEl.hidden = true;
 
@@ -483,7 +430,7 @@ async function start() {
 
         stufe = 'PDF laden';
 
-        const pdfDokument =
+        pdfDokument =
             await pdfjsLib.getDocument({ url: pfad, disableRange: true }).promise;
 
         stufe = 'Seite 1 rendern (Analyse)';
@@ -587,6 +534,7 @@ async function start() {
                 raster.linienX;
         }
 
+        if (gen !== generation) return;
         stufe = 'Texterkennung (OCR)';
 
         worker =
@@ -610,6 +558,7 @@ async function start() {
             spalte < 3;
             spalte++
         ) {
+            if (gen !== generation) return;
             const x0 =
                 spaltenGrenzen[
                     spalte
@@ -639,6 +588,7 @@ async function start() {
                     zelleSw
                 );
 
+            if (gen !== generation) return;
             const zeilenMitKonfidenz =
                 data.lines &&
                 data.lines.length > 0
@@ -766,6 +716,7 @@ async function start() {
             worker = null;
         }
 
+        if (gen !== generation) return;
         ladeEl.hidden = true;
         kartenWrap.hidden = false;
 
@@ -776,6 +727,8 @@ async function start() {
             } catch (e) {}
         }
 
+        worker = null;
+        if (gen !== generation) return;
         console.error(
             'Tagesangebot konnte nicht ermittelt werden ' +
             '(Schritt: ' + stufe + '):',
@@ -798,31 +751,49 @@ async function start() {
             ') Schau bitte direkt im Speiseplan nach.';
 
         fehlerEl.hidden = false;
+    } finally {
+        if (worker) await worker.terminate().catch(()=>{});
+        if (pdfDokument) await pdfDokument.destroy().catch(()=>{});
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    let letzterZustand =
-        wochenBasisDatum().toDateString() +
-        '|' +
-        istBlackout(new Date());
-
-    start();
-
-    setInterval(() => {
-        const neuerZustand =
-            wochenBasisDatum().toDateString() +
-            '|' +
-            istBlackout(new Date());
-
-        if (
-            neuerZustand !==
-            letzterZustand
-        ) {
-            letzterZustand =
-                neuerZustand;
-
-            start();
+async function abarbeiten() {
+    if (lauf) return;
+    lauf=true;
+    try {
+        while(pending) {
+            const job=pending; pending=null;
+            await start(job.tag,job.gen);
         }
-    }, 5 * 60 * 1000);
+    } finally {lauf=false;}
+}
+async function refresh(force=false) {
+    const daten=B ? await B.laden(force) : null;
+    const tag=B ? B.essen(B.jetzt(),daten,{montagVor7:true}) : {status:'unbekannt',grund:'Schließungstage konnten nicht geprüft werden.'};
+    const key=[tag.status,tag.ziel?.toDateString(),tag.label,tag.grund,B?.gespeicherterStand()].join('|');
+    if(key===letzterKey)return;
+    letzterKey=key;
+    const gen=++generation; pending=null;
+    const status=document.getElementById('sp-heute-betrieb');
+    const titel=document.querySelector('.sp-heute-titel');
+    const hinweis=document.querySelector('.sp-heute-hinweis');
+    document.getElementById('sp-heute-karten').hidden=true;
+    document.getElementById('sp-heute-fehler').hidden=true;
+    document.getElementById('sp-heute-wochenende').hidden=true;
+    document.getElementById('sp-heute-lade').hidden=tag.status!=='geoeffnet';
+    titel.hidden=hinweis.hidden=tag.status!=='geoeffnet';
+    status.hidden=tag.status==='geoeffnet' && !B?.gespeicherterStand();
+    status.textContent=tag.status==='geschlossen' ? '🔒 Studjo '+tag.label.toLowerCase()+' geschlossen. '+tag.grund+' – kein Mittagessen.' :
+        tag.status==='unbekannt' ? 'Schließungstage konnten nicht geprüft werden. Kein automatischer Essens-Tipp.' :
+        tag.status==='pause' ? '🛋️ '+tag.grund : 'Gespeicherte Termindaten – Änderungen sind offline möglicherweise noch nicht bekannt.';
+    if(tag.status==='geschlossen' && B?.gespeicherterStand()) status.textContent+=' (Gespeicherter Stand)';
+    if(tag.status==='geoeffnet') {pending={tag,gen}; abarbeiten();}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+    refresh();
+    setInterval(()=>refresh(),30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true);});
+    window.addEventListener('pageshow',()=>refresh(true));
+    window.addEventListener('online',()=>refresh(true));
+    window.addEventListener('offline',()=>refresh(true));
 });

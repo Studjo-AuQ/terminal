@@ -43,6 +43,10 @@ Produktiv: https://studjo-auq.github.io/terminal/
 - Nachrichten-Deep-Links primär über stabile RSS-ID; Titel nur als Fallback.
 - Tageskarte bei relevanten Zeitgrenzen und bei Rückkehr in die App neu berechnen. Funktionierende Logik nicht ohne konkreten Anlass umbauen.
 
+## Gemeinsamer Betriebsstatus
+- `js/betriebsstatus.js` nutzt `js/feiertage.js` und `data/termine.json` als zentrale Schließungslogik für Kalender, Tageskarte, AbA, Speiseplan und Pflegevorschau. Schließungstage gelten wie bisher für alle Studjo-Betriebsstätten, nicht automatisch für Bistro95. Schulferien sind keine Schließungen.
+- An geschlossenen Tagen keine AbA-Tagesangebote, keine Essensauslesung und kein grüner PDF-Tagesrahmen. Original-PDFs und OCR-Rohdaten unverändert lassen. Fehlende Termindaten als unbekannt behandeln; gespeicherte Stände nicht als garantiert aktuell ausgeben. Die Wochenansicht zeigt die Schließungstage der dargestellten Woche.
+
 ## Pflegezentrale
 - Maßgeblich ist die aktuelle `pflegezentrale.html` im Repository. Keine ältere lokale Version ungeprüft verwenden.
 - Admin-Symbol im Footer mit Hinweis-Popup erhalten. Die öffentlich erreichbare Seite ist keine Zugriffskontrolle.

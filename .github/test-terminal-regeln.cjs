@@ -22,7 +22,7 @@ const context = vm.createContext({
   })
 });
 const read = path => fs.readFileSync(path, 'utf8');
-for (const path of ['js/feiertage.js','js/kalender.js']) {
+for (const path of ['js/feiertage.js','js/betriebsstatus.js','js/kalender.js']) {
   vm.runInContext(read(path), context, {filename:path});
 }
 // Ausschließlich im Test die privaten Regeln des zweiten IIFE erreichbar machen.
@@ -34,6 +34,7 @@ vm.runInContext(code.slice(0,end) +
   code.slice(end), context, {filename:'js/kacheln.js'});
 const F = context.window.StudjoFeiertage;
 const C = context.window.StudjoKalender;
+const B = context.window.StudjoBetriebsstatus;
 const R = context.window.testRegeln;
 const day = (s, h=12, m=0) => {
   const [y,mo,d] = s.split('-').map(Number);
@@ -42,6 +43,25 @@ const day = (s, h=12, m=0) => {
 const iso = d => F.datumSchluessel(d);
 (async () => {
   await C.datenBereit(true);
+  const betriebsferien={termine:[{kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05',ort:'Betriebsferien'}],schulferien:[]};
+  for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
+    assert.equal(B.bewerte(day(d),betriebsferien).status,'geschlossen',d);
+    assert.equal(B.essen(day(d,13,16),betriebsferien).label,'Heute',d);
+  }
+  assert.equal(B.bewerte(day('2027-01-06'),betriebsferien).status,'geoeffnet');
+  assert.equal(B.bewerte(day('2027-01-04'),termine).status,'geoeffnet');
+  assert.equal(B.essen(day('2026-12-22',13,14),betriebsferien).status,'geoeffnet');
+  assert.equal(B.essen(day('2026-12-22',13,15),betriebsferien).status,'geschlossen');
+  assert.equal(B.essen(day('2026-12-22',13,15),betriebsferien).label,'Morgen');
+  assert.equal(B.essen(day('2027-01-05',13,15),betriebsferien).label,'Heute');
+  assert.equal(B.bewerte(day('2027-01-06'),null).status,'unbekannt');
+  assert.equal(B.bewerte(day('2026-12-24'),null).status,'geschlossen');
+  assert.equal(B.bewerte(day('2027-05-07'),null).status,'geschlossen');
+  assert.equal(B.bewerte(day('2027-01-06'),{termine:[{kategorie:'schliessungstage',von:'2027-02-31'}]}).status,'unbekannt');
+  assert.equal(B.essen(day('2027-01-08',13,15),termine).status,'pause');
+  assert.equal(B.essen(day('2027-01-04',6,59),termine,{montagVor7:true}).status,'pause');
+  assert.equal(B.essen(day('2027-01-04',7),termine,{montagVor7:true}).status,'geoeffnet');
+
   for (const d of ['2026-12-24','2026-12-25','2026-12-31','2027-01-01','2027-01-02',
     '2027-03-26','2027-03-29','2027-05-06','2027-05-07','2027-05-27','2027-05-28']) {
     assert.equal(F.istArbeitsfreierTag(day(d)),true,d);

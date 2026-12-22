@@ -253,3 +253,7 @@ body {
     .sp-titel { flex-basis: 0; font-size: .95rem; }
     .sp-bild-link { margin: 0; font-size: .9rem; padding: 5px 10px; }
 }
+
+/* A14: Hinweis außerhalb der PDF-Zeichenfläche und Bedienelemente. */
+.sp-schliessungen { flex: 0 0 auto; padding: 6px 12px; background: #fff3cd; color: #473600; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; max-height: 24vh; overflow-y: auto; }
+.sp-schliessungen[hidden] { display: none; }

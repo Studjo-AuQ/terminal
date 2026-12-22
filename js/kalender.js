@@ -33,6 +33,7 @@
     let termineKarte = new Map();
     let schulferienListe = [];
     let datenGeladen = false;
+    let betriebsdaten = null;
     let ladePromise = null;
 
     const ziele = [];
@@ -191,6 +192,7 @@
       schliessungstageKarte = neueSchliessungen;
       termineKarte = neueTermine;
       datenGeladen = true;
+      betriebsdaten = daten;
     }
 
     async function ladeDaten(force = false) {
@@ -273,7 +275,7 @@
       return {
         primaer: besondereTage.length ? besondereTage[0] : null,
         // Ohne gültige Termindaten keinen offenen Betrieb unterstellen.
-        betriebOffen: datenGeladen && !F.istArbeitsfreierTag(datum) && schliessungen.length === 0,
+        betriebOffen: window.StudjoBetriebsstatus?.bewerte(datum,betriebsdaten).status === 'geoeffnet',
         besondereTage,
         ferien,
         termine
