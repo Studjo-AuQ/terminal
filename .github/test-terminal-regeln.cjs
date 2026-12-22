@@ -220,6 +220,25 @@ const iso = d => F.datumSchluessel(d);
   assert(!zeitKachel.includes('zk-mini-bald'));
   assert(/\.zk-datum-klein, \.zk-uhr-klein, \.zk-mini-heading, \.zk-mini-countdown\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;[^}]*hyphens: none;/.test(zeitKachel));
   console.log('PASS: A18.1 – adaptives Phasenraster und Schutz vor Worttrennung');
+  // A19: exakte Signale aus dem gemeinsamen Arbeitsphasen-Zeitplan.
+  for(const [h,m,name,anzahl] of [[8,0,'arbeitsbeginn',1],[10,0,'pause1-beginn',1],
+      [10,20,'pause1-ende',2],[12,0,'mittag-beginn',1],[13,0,'mittag-ende',2],[15,15,'feierabend',2]]){
+    const signal=B.gongSignal(day('2027-01-06',h,m),frei);
+    assert.equal(signal.name,name);assert.equal(signal.anzahl,anzahl);assert.equal(signal.datum,'2027-01-06');
+    for(const d of ['2026-12-23','2026-12-24','2027-01-05','2027-01-09','2027-05-06','2027-05-07']){
+      assert.equal(B.gongSignal(day(d,h,m),betriebsferien),null,d+' '+h+':'+m);
+    }
+    assert.equal(B.gongSignal(day('2027-01-06',h,m),null),null,'fehlende Termine');
+  }
+  assert.equal(B.gongSignal(day('2027-01-04',8),frei).name,'arbeitsbeginn','Schulferien ignorieren');
+  assert.equal(B.gongSignal(day('2027-01-06',8,1),frei),null,'nicht nachholen');
+  for(const d of ['2027-01-05','2027-01-08']){
+    assert.equal(B.gongSignal(day(d,14,45),frei).anzahl,2);
+    assert.equal(B.gongSignal(day(d,15,15),frei),null);
+  }
+  assert.equal(B.gongSignal(day('2027-01-12',14,45),frei),null);
+  assert.equal(B.gongSignal(day('2027-01-12',15,15),frei).anzahl,2);
+  await require('./test-gong.cjs')();
   for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
     assert.equal(B.bewerte(day(d),betriebsferien).status,'geschlossen',d);
     assert.equal(B.essen(day(d,13,16),betriebsferien).label,'Heute',d);
