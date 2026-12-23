@@ -486,9 +486,29 @@
         'tageskarte'
       ).forEach(autoMerken);
 
-      const plaetze = Array.isArray(vorgabe?.plaetze) ? vorgabe.plaetze.slice(0,anzahl-auswahl.length) : null;
+      const plaetze = Array.isArray(vorgabe?.plaetze) ? vorgabe.plaetze.slice(0,anzahl) : null;
+      if(termindaten.besonderes && vorgabe) {
+        diagnose.push('Der geschützte Hinweis belegt Platz 1.');
+        // Zuerst Automatikplätze verdrängen, nicht pauschal den letzten Platz.
+        // Sind alle Plätze festgelegt, hat der frühere gültige Wunsch Vorrang.
+        while(plaetze && plaetze.length > anzahl-auswahl.length) {
+          let i=plaetze.findIndex(p=>!p?.modus||p.modus==='auto');
+          if(i<0) {
+            const gesehen=new Set();
+            i=plaetze.findIndex(p=>{
+              const k=p.modus==='nachricht'?kandidatAdminNachricht(p):map.get(p.modus);
+              if(!k||k.id===termindaten.besonderes.id||gesehen.has(k.id))return true;
+              gesehen.add(k.id);
+              return false;
+            });
+          }
+          if(i<0)i=plaetze.length-1;
+          const entfernt=plaetze.splice(i,1)[0];
+          if(entfernt?.modus&&entfernt.modus!=='auto')
+            diagnose.push('Ein festgelegter Inhalt ('+entfernt.modus+') passt wegen des geschützten Hinweises nicht auf die Tageskarte.');
+        }
+      }
       const reserviert = new Set((plaetze||[]).filter(p=>p?.modus!=='auto'&&p?.modus!=='nachricht').map(p=>map.get(p?.modus)?.id).filter(Boolean));
-      if(termindaten.besonderes && vorgabe)diagnose.push('Der geschützte Hinweis belegt einen Platz.');
 
 
       function naechsterAutoKandidat() {
