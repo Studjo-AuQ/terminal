@@ -65,16 +65,14 @@
 }
 .zk-kopf {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 12px;
+  flex-direction: column;
+  gap: 2px;
   padding: 0 2px;
+  min-width: 0;
 }
 .zk-zeit-block {
   display: flex;
   flex-direction: column;
-  flex: 1 1 min-content;
   min-width: 0;
   line-height: 1.2;
 }
@@ -90,14 +88,25 @@
 .zk-uhr-zeile {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 4px 8px;
+  gap: 4px;
 }
-.zk-kalender-btn {
+/* Gemeinsame, automatisch umbrechende Gruppe: auch ein vierter
+   Rundbutton passt bei Platz, ohne Uhr oder Touchflächen zu quetschen. */
+.zk-bedienelemente {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 100%;
+  margin-left: auto;
+}
+.zk-kalender-btn,.zk-tagesablauf-btn {
   flex-shrink: 0;
   background: rgba(255,255,255,0.20);
   border: none;
-  border-radius: 9px;
+  border-radius: 50%;
   width: 44px;
   height: 44px;
   font-size: 1.1rem;
@@ -109,7 +118,9 @@
   justify-content: center;
   padding: 0;
 }
-.zk-kalender-btn:active { background: rgba(255,255,255,0.34); }
+.zk-kalender-btn:active,.zk-tagesablauf-btn:active { background: rgba(255,255,255,0.34); }
+.zk-tagesablauf-btn[aria-expanded="true"] { background: #fff; color:#b61f29; box-shadow: inset 0 0 0 2px #b61f29; }
+.zk-bedienelemente button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Keine starre Viewport-Grenze: mindestens 19rem pro Spalte.
    Bei vergrößerter Schrift wächst auch die erforderliche Spaltenbreite. */
@@ -198,6 +209,59 @@
 }
 /* Beide Phasen sind gleich kontrastreich. Die Beschriftungen Jetzt/Danach
    und die Symbole unterscheiden die Phasen auch ohne Farbe. */
+
+/* A21: Tagesstruktur bleibt Bestandteil der Zeitkachel, kein Dialog.
+   Kompakte Zeilen, natürliche Wortumbrüche und klare Zustandsbezeichnungen. */
+.zk-tagesablauf {
+  background: #fff;
+  color: #0f2f37;
+  border-radius: 12px;
+  padding: 8px 6px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.zk-tagesablauf[hidden],.zk-ablauf-meldung[hidden],.zk-ablauf-liste[hidden] {display:none;}
+.zk-ablauf-titel {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #b61f29;
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+.zk-ablauf-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.zk-ablauf-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 4px;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-x: auto;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+}
+.zk-ablauf-zeile.zk-ablauf-vorbei { background: #f1f5f9; color: #475569; }
+.zk-ablauf-zeile[aria-current="step"] { border-left-color: currentColor; }
+.zk-ablauf-symbol {font-size:1.35rem;line-height:1;flex:0 0 auto;}
+.zk-ablauf-text {flex:1 1 min-content;min-width:0;}
+.zk-ablauf-kopf,.zk-ablauf-namezeile {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;}
+.zk-ablauf-zeit {font-size:.85rem;font-weight:700;line-height:1.25;}
+.zk-ablauf-name {font-size:1rem;font-weight:800;line-height:1.25;}
+.zk-ablauf-marker {font-size:.85rem;font-weight:800;line-height:1.25;}
+.zk-ablauf-titel,.zk-ablauf-zeit,.zk-ablauf-name,.zk-ablauf-marker,.zk-ablauf-meldung {
+  white-space: normal;overflow-wrap: normal;word-break: normal;hyphens: none;
+}
+.zk-ablauf-meldung {font-size:.9rem;line-height:1.35;overflow-x:auto;padding:6px 4px;}
+.zk-ablauf-meldung strong,.zk-ablauf-meldung span {display:block;}
+.zk-ablauf-meldung span+span {margin-top:4px;}
 
 /* Hinweise außerhalb der Phasenkarten – keine Überlagerung bei wenig Platz. */
 .zk-weihnachtsgruss,.zk-betriebs-hinweis {
@@ -581,15 +645,19 @@
         <div id="zk-datum" class="zk-datum-klein">…</div>
         <div class="zk-uhr-zeile">
           <span id="zk-uhr" class="zk-uhr-klein">…</span>
-          <button id="zk-kalender-btn" class="zk-kalender-btn" type="button"
-                  data-kalender-oeffnen
-                  aria-label="Klick für Termin-Übersicht / Kalender"
-                  title="Klick für Termin-Übersicht / Kalender">📅</button>
+          <div class="zk-bedienelemente">
+            <button id="zk-kalender-btn" class="zk-kalender-btn" type="button"
+                    data-kalender-oeffnen
+                    aria-label="Klick für Termin-Übersicht / Kalender"
+                    title="Klick für Termin-Übersicht / Kalender">📅</button>
+            <button id="zk-tagesablauf-btn" class="zk-tagesablauf-btn" type="button"
+                    aria-expanded="false" aria-controls="zk-tagesablauf"
+                    aria-label="Tagesablauf anzeigen" title="Tagesablauf anzeigen">📋</button>
+            <button id="zk-gong-btn" class="zk-gong-btn" type="button"
+                    aria-pressed="true" aria-label="Klingelzeichen ein-/ausschalten">🔔</button>
+          </div>
         </div>
       </div>
-
-      <button id="zk-gong-btn" class="zk-gong-btn" type="button"
-              aria-pressed="true" aria-label="Klingelzeichen ein-/ausschalten">🔔</button>
       </div>
 
       <div id="gong-aktiv-popup"
@@ -650,6 +718,16 @@
         </div>
       </div>
       </div><!-- /.zk-phasen -->
+
+      <section id="zk-tagesablauf" class="zk-tagesablauf" aria-labelledby="zk-ablauf-titel" hidden>
+        <h2 id="zk-ablauf-titel" class="zk-ablauf-titel">Mein Tagesablauf</h2>
+        <ol id="zk-ablauf-liste" class="zk-ablauf-liste" hidden></ol>
+        <div id="zk-ablauf-meldung" class="zk-ablauf-meldung" hidden>
+          <strong id="zk-ablauf-meldung-titel"></strong>
+          <span id="zk-ablauf-meldung-grund"></span>
+          <span id="zk-ablauf-meldung-weiter"></span>
+        </div>
+      </section>
     </div>
       <div id="zk-weihnachtsgruss" class="zk-weihnachtsgruss" aria-live="polite" hidden>
         🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr
@@ -820,6 +898,54 @@
       }
     }
 
+    // A21: native Schaltfläche, Focus bleibt beim Schalter. Nicht als
+    // Dialog behandeln; Inhalt verschwindet vollständig beim Einklappen.
+    function initTagesablauf(beiOeffnen){
+      const btn=document.getElementById('zk-tagesablauf-btn'),panel=document.getElementById('zk-tagesablauf');
+      btn.addEventListener('click',()=>{
+        const offen=panel.hidden;
+        panel.hidden=!offen;
+        btn.setAttribute('aria-expanded',String(offen));
+        btn.setAttribute('aria-label',offen?'Tagesablauf ausblenden':'Tagesablauf anzeigen');
+        btn.title=offen?'Tagesablauf ausblenden':'Tagesablauf anzeigen';
+        if(offen)beiOeffnen();
+      });
+    }
+
+    function setTagesablauf(ablauf){
+      const panel=document.getElementById('zk-tagesablauf');
+      if(panel.hidden)return;
+      // Nicht bei jeder Minute den Zeitstrahl neu aufbauen. Nur bei
+      // tatsächlich geändertem Plan oder Phasenwechsel aktualisieren.
+      const key=JSON.stringify(ablauf);
+      if(panel.dataset.ablaufKey===key)return;
+      panel.dataset.ablaufKey=key;
+      const liste=document.getElementById('zk-ablauf-liste'),meldung=document.getElementById('zk-ablauf-meldung');
+      liste.replaceChildren();
+      liste.hidden=!ablauf.zeilen.length;
+      meldung.hidden=!ablauf.meldung;
+      for(const feld of ['titel','grund','weiter']){
+        document.getElementById('zk-ablauf-meldung-'+feld).textContent=ablauf.meldung?.[feld]||'';
+      }
+      const element=(tag,klasse,text)=>{
+        const el=document.createElement(tag);el.className=klasse;
+        if(text!==undefined)el.textContent=text;
+        return el;
+      };
+      for(const z of ablauf.zeilen){
+        const hervorgehoben=z.zustand==='jetzt'||z.zustand==='danach';
+        const li=element('li','zk-ablauf-zeile zk-ablauf-'+z.zustand+(hervorgehoben?' '+z.css:''));
+        if(z.zustand==='jetzt')li.setAttribute('aria-current','step');
+        const symbol=element('span','zk-ablauf-symbol',z.icon);symbol.setAttribute('aria-hidden','true');
+        const text=element('div','zk-ablauf-text'),kopf=element('div','zk-ablauf-kopf');
+        kopf.append(element('span','zk-ablauf-zeit',z.zeit));
+        const marker={vorbei:'Vorbei',jetzt:'Jetzt',danach:'Danach'}[z.zustand];
+        if(marker)kopf.append(element('span','zk-ablauf-marker',marker));
+        text.append(kopf,element('div','zk-ablauf-name',z.status));
+        li.append(symbol,text);liste.append(li);
+      }
+    }
+
     function update(){
       const jetzt=B?.jetzt()||new Date();
       const tag=jetzt.getDay(),std=jetzt.getHours(),min=jetzt.getMinutes();
@@ -835,6 +961,11 @@
       if(!geladen&&!betriebsdaten&&phase.jetzt.status==='Betriebsstatus unklar')phase.jetzt.info='Termine werden geprüft …';
       setPhase('zk-a','zk-arbeit',phase.jetzt);
       setPhase('zk-p','zk-pause',phase.danach);
+      if(!document.getElementById('zk-tagesablauf').hidden){
+        const ablauf=B?.tagesablauf?B.tagesablauf(jetzt,betriebsdaten,phase):{
+          zeilen:[],meldung:{titel:'Tagesablauf nicht verfügbar',grund:'Termine prüfen',weiter:''}};
+        setTagesablauf(ablauf);
+      }
       const hinweis=document.getElementById('zk-betriebs-hinweis');
       hinweis.hidden=!(B?.gespeicherterStand()&&betriebsdaten);
     }
@@ -845,6 +976,7 @@
       catch(e){console.warn('[Studjo Zeitkachel] Termindaten nicht verfügbar:',e);}
       finally{aktualisierung=null;geladen=true;letzterAnzeigeKey='';update();}
     }
+    initTagesablauf(()=>{letzterAnzeigeKey='';update();});
     update();aktualisiereBetrieb();
     setInterval(update,1000);
     setInterval(()=>aktualisiereBetrieb(),5*60*1000);

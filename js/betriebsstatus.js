@@ -72,6 +72,22 @@
   const ARBEIT = {start:480,pause1:600,pause1Ende:620,pause2:720,pause2Ende:780,ende:915,kurz:885};
   function arbeitsende(tag){return tag.getDay()===5||(tag.getDay()===2&&tag.getDate()<=7)?ARBEIT.kurz:ARBEIT.ende;}
 
+  // A21: dieselben Phasen, Zeiten und Symbole für Jetzt/Danach und die
+  // ausklappbare Tagesstruktur. Kein zweiter Zeitplan.
+  function arbeitsfolge(zeit){
+    const arbeit=(von,bis,hinweis)=>({von,bis,css:'zk-gruen',icon:'🛠️',status:'Arbeitszeit',hinweis});
+    const weiter='Gleich geht die Arbeit weiter.';
+    const ende=arbeitsende(zeit);
+    return [
+      arbeit(ARBEIT.start,ARBEIT.pause1,'Gleich ist Pause.'),
+      {von:ARBEIT.pause1,bis:ARBEIT.pause1Ende,css:'zk-orange',icon:'☕',status:'Pause',hinweis:weiter},
+      arbeit(ARBEIT.pause1Ende,ARBEIT.pause2,'Gleich ist Mittagspause.'),
+      {von:ARBEIT.pause2,bis:ARBEIT.pause2Ende,css:'zk-orange',icon:'🍽️',status:'Mittagspause',hinweis:weiter},
+      arbeit(ARBEIT.pause2Ende,ende,'Gleich ist Feierabend.'),
+      {von:ende,bis:null,css:'zk-rot',icon:'🏠',status:'Feierabend'}
+    ];
+  }
+
   // A19: Aus demselben Zeitplan wie arbeitsphase. Signale ausschließlich
   // in der vorgesehenen Minute und an einem bestätigten Arbeitstag.
   // Ohne expliziten Bestand wird der zuletzt erfolgreich geladene verwendet.
@@ -134,26 +150,38 @@
     }
     if(tm<ARBEIT.start)return {jetzt:phase('zk-blau','🌅','Vor der Arbeit','noch '+minutenText(ARBEIT.start-tm)),danach:weiter()};
     if(tm>=ende)return {jetzt:phase('zk-rot','🏠','Freizeit','seit '+uhrText(ende)),danach:weiter()};
-    // A20: Nur tatsächliche Arbeits-/Pausenphasen haben eine definierte
-    // Dauer. Sechs gleich große Zeitanteile, aufgerundet: bis zum Wechsel
-    // bleibt mindestens ein Segment sichtbar. Minutenangabe bleibt exakt.
-    const aktiv=(start,ziel,css,icon,status,danach,hinweis)=>{
-      const minuten=ziel-tm,dauer=ziel-start;
-      const jetzt=phase(css,icon,status,'noch '+minutenText(minuten));
-      jetzt.restzeit={minuten,dauer,segmente:Math.ceil(6*minuten/dauer),
-        hinweis:minuten<=5?{text:hinweis,icon:danach.icon,css:danach.css}:null};
-      return {jetzt,danach};
-    };
-    if(tm<ARBEIT.pause1)return aktiv(ARBEIT.start,ARBEIT.pause1,'zk-gruen','✅','Arbeitszeit',
-      phase('zk-orange','☕','Pause',uhrText(ARBEIT.pause1)),'Gleich ist Pause.');
-    if(tm<ARBEIT.pause1Ende)return aktiv(ARBEIT.pause1,ARBEIT.pause1Ende,'zk-orange','☕','Pause',
-      phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause1Ende)),'Gleich geht die Arbeit weiter.');
-    if(tm<ARBEIT.pause2)return aktiv(ARBEIT.pause1Ende,ARBEIT.pause2,'zk-gruen','✅','Arbeitszeit',
-      phase('zk-orange','🍽️','Mittagspause',uhrText(ARBEIT.pause2)),'Gleich ist Mittagspause.');
-    if(tm<ARBEIT.pause2Ende)return aktiv(ARBEIT.pause2,ARBEIT.pause2Ende,'zk-orange','🍽️','Mittagspause',
-      phase('zk-gruen','✅','Arbeitszeit',uhrText(ARBEIT.pause2Ende)),'Gleich geht die Arbeit weiter.');
-    return aktiv(ARBEIT.pause2Ende,ende,'zk-gruen','✅','Arbeitszeit',
-      phase('zk-rot','🏠','Feierabend',uhrText(ende)),'Gleich ist Feierabend.');
+    // A20/A21: Der aktuelle Abschnitt und sein Nachfolger stammen aus
+    // der gemeinsamen Folge. Restzeit bleibt wie bisher auf sechs Segmente
+    // aufgerundet und der Wechselhinweis erscheint nur in den letzten 5 Min.
+    const folge=arbeitsfolge(zeit);
+    const i=folge.findIndex(p=>p.bis!==null&&tm>=p.von&&tm<p.bis);
+    const p=folge[i],n=folge[i+1];
+    const danach=phase(n.css,n.icon,n.status,uhrText(n.von));
+    const minuten=p.bis-tm,dauer=p.bis-p.von;
+    const jetzt=phase(p.css,p.icon,p.status,'noch '+minutenText(minuten));
+    jetzt.restzeit={minuten,dauer,segmente:Math.ceil(6*minuten/dauer),
+      hinweis:minuten<=5?{text:p.hinweis,icon:n.icon,css:n.css}:null};
+    return {jetzt,danach};
+  }
+
+  // Auf Schließungstagen niemals einen fiktiven Arbeitsablauf erzeugen.
+  // Optional bereits berechnete Phase übergeben, um die Suche nach dem
+  // nächsten Arbeitsbeginn bei langen Schließungen nicht zu wiederholen.
+  function tagesablauf(zeit,bestand,phasen){
+    const betrieb=bewerte(zeit,bestand);
+    if(betrieb.status!=='geoeffnet'){
+      const p=phasen||arbeitsphase(zeit,bestand);
+      return {status:betrieb.status,zeilen:[],meldung:{
+        titel:p.jetzt.status,grund:p.jetzt.info,weiter:p.danach.status+': '+p.danach.info}};
+    }
+    const tm=zeit.getHours()*60+zeit.getMinutes(),folge=arbeitsfolge(zeit);
+    const aktuell=folge.findIndex(p=>tm>=p.von&&(p.bis===null||tm<p.bis));
+    const zeitText=m=>uhrText(m).replace(/^\d:/,'0$&');
+    return {status:'geoeffnet',zeilen:folge.map((p,i)=>({
+      status:p.status,icon:p.icon,css:p.css,
+      zeit:p.bis===null?'Ab '+zeitText(p.von):zeitText(p.von).replace(' Uhr','')+' – '+zeitText(p.bis),
+      zustand:i<aktuell?'vorbei':i===aktuell?'jetzt':i===aktuell+1?'danach':'spaeter'
+    }))};
   }
 
   function laden(force=false) {
@@ -172,6 +200,6 @@
     return anfrage;
   }
 
-  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,naechsterArbeitsbeginn,arbeitsphase,gongSignal,
+  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,naechsterArbeitsbeginn,arbeitsphase,gongSignal,tagesablauf,
     gespeicherterStand:()=>gespeichert || (typeof navigator!=='undefined' && navigator.onLine===false)};
 })();
