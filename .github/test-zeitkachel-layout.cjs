@@ -230,9 +230,9 @@ async function pruefeLayout() {
   q('#test-viewport').style.width='393px';
   document.documentElement.style.fontSize='16px';
   const d=new Date('2027-01-06T11:35:00'),p=B.arbeitsphase(d,frei);
-  let aktuell=null;
+  let aktuell=null,ansageDatum=d,ansageDaten=frei;
   const sprache={getVoices:()=>[],speak(a){aktuell=a;a.onstart();},cancel(){aktuell=null;}};
-  const ctl=window.StudjoZeitVorlesen.einrichten(()=>B.zeitAnsage(d,frei),{sprache,Aussage:class{constructor(t){this.text=t;}},gong:null});
+  const ctl=window.StudjoZeitVorlesen.einrichten(()=>B.zeitAnsage(ansageDatum,ansageDaten),{sprache,Aussage:class{constructor(t){this.text=t;}},gong:null});
   const ohr=q('#zk-vorlesen-btn'),schalter=q('#zk-tagesablauf-btn');
   await ohr.querySelector('img').decode();
   if(!ohr.querySelector('img').naturalWidth)fehler.push('Ohrbild nicht geladen');
@@ -249,6 +249,17 @@ async function pruefeLayout() {
   if(!q('.zk-phasen #zk-pause')?.hasAttribute('data-zk-vorlesen'))fehler.push('Markierung beim Einklappen verloren');
   ohr.click();
   if(ohr.getAttribute('aria-pressed')!=='false'||q('[data-zk-vorlesen]')||aktuell)fehler.push('Abbruch beseitigt Markierung nicht');
+  // A22.1: der tatsächliche geschlossene Tag aus der Zeitlogik;
+  // Browser erhält die Aussprache, die Originalkarte behält die Marke.
+  ansageDatum=new Date('2026-12-23T09:00:00');ansageDaten=winter;
+  const geschlossen=B.arbeitsphase(ansageDatum,ansageDaten);
+  setPhase('zk-a','zk-arbeit',geschlossen.jetzt);setPhase('zk-p','zk-pause',geschlossen.danach);
+  ohr.click();
+  if(aktuell?.text!=='Studio ist heute geschlossen. Es sind Winterferien.'||q('#zk-a-status').textContent!=='Studjo geschlossen')fehler.push('Aussprachekorrektur nicht auf Sprachtext beschränkt');
+  aktuell.onend();
+  if(aktuell?.text!=='Die Arbeit beginnt wieder am Mittwoch, dem sechsten Januar 2027, um acht Uhr.')fehler.push('Datumsansage falsch');
+  aktuell.onend();
+  if(ohr.getAttribute('aria-pressed')!=='false'||q('[data-zk-vorlesen]'))fehler.push('Ansageende setzt Zustand nicht zurück');
   ctl.stoppen();
   if(!einspaltig||!zweispaltig)fehler.push('Beide Layoutmodi müssen geprüft werden');
   return {anzahl,einspaltig,zweispaltig,scrollFaelle:scrollFaelle.length,fehler};
@@ -276,7 +287,7 @@ try {
   assert(result,'Browser hat kein Layoutergebnis geliefert');
   const r=JSON.parse(decodeURIComponent(result));
   assert.equal(r.fehler.length,0,r.fehler.slice(0,30).join('\n'));
-  console.log('PASS: A18.1/A20/A21.1/A22 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
+  console.log('PASS: A18.1/A20/A21.1/A22/A22.1 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
     ' zweispaltig); keine Worttrennung; '+r.scrollFaelle+' scrollbar dargestellte Extrembegriffe.');
 } finally {
   fs.rmSync(dir,{recursive:true,force:true});

@@ -181,6 +181,22 @@
     return 'Noch '+teile.join(' und ')+'. '+einordnung;
   }
 
+  // A22.1: Dativ-Ordnungszahlen nach "am ..., dem ..." explizit
+  // formulieren, da Geräte etwa "6." teils als "sechs" vorlesen.
+  const TAGWORTE=[
+    'ersten','zweiten','dritten','vierten','fünften','sechsten','siebten','achten',
+    'neunten','zehnten','elften','zwölften','dreizehnten','vierzehnten','fünfzehnten',
+    'sechzehnten','siebzehnten','achtzehnten','neunzehnten','zwanzigsten',
+    'einundzwanzigsten','zweiundzwanzigsten','dreiundzwanzigsten','vierundzwanzigsten',
+    'fünfundzwanzigsten','sechsundzwanzigsten','siebenundzwanzigsten','achtundzwanzigsten',
+    'neunundzwanzigsten','dreißigsten','einunddreißigsten'
+  ];
+  const UHRSTUNDEN=[
+    'null','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf',
+    'zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn',
+    'neunzehn','zwanzig','einundzwanzig','zweiundzwanzig','dreiundzwanzig'
+  ];
+
   function arbeitsbeginnGesprochen(ziel,zeit){
     if(!ziel)return 'Wann die Arbeit beginnt, ist noch unklar.';
     const morgen=new Date(zeit);morgen.setDate(morgen.getDate()+1);
@@ -190,10 +206,10 @@
     else {
       const wt=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
       const monate=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-      tag='am '+wt[ziel.getDay()]+', dem '+ziel.getDate()+'. '+monate[ziel.getMonth()]+
+      tag='am '+wt[ziel.getDay()]+', dem '+TAGWORTE[ziel.getDate()-1]+' '+monate[ziel.getMonth()]+
         (ziel.getFullYear()!==zeit.getFullYear()?' '+ziel.getFullYear():'')+',';
     }
-    return 'Die Arbeit beginnt wieder '+tag+' um '+ziel.getHours()+' Uhr.';
+    return 'Die Arbeit beginnt wieder '+tag+' um '+UHRSTUNDEN[ziel.getHours()]+' Uhr.';
   }
 
   function zeitAnsage(zeit,bestand,gespeicherterStand=false){

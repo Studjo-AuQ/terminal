@@ -345,9 +345,33 @@ const iso = d => F.datumSchluessel(d);
     assert.deepEqual(texte(d,14,44),['Jetzt ist Arbeitszeit. Noch eine Minute. Das dauert nur noch ganz kurz.','Danach ist Feierabend.']);
     assert.equal(texte(d,14,45)[0],'Jetzt hast du Freizeit.');
   }
-  assert.equal(texte(normal,15,15)[1],'Die Arbeit beginnt wieder morgen um 8 Uhr.');
+  assert.equal(texte(normal,15,15)[1],'Die Arbeit beginnt wieder morgen um acht Uhr.');
   const winter={termine:[{kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05',ort:'Winterferien'}]};
-  assert.deepEqual(texte('2026-12-23',8,0,winter),['Studjo ist heute geschlossen. Es sind Winterferien.','Die Arbeit beginnt wieder am Mittwoch, dem 6. Januar 2027, um 8 Uhr.']);
+  assert.deepEqual(texte('2026-12-23',8,0,winter),['Studjo ist heute geschlossen. Es sind Winterferien.','Die Arbeit beginnt wieder am Mittwoch, dem sechsten Januar 2027, um acht Uhr.']);
+  // A22.1: alle Ordnungszahlen über die vollständige Betriebslogik
+  // simulieren, nicht nur den Formatierer isoliert testen. Je Datum
+  // einen tatsächlich geöffneten Zieltag wählen und die Vortage schließen.
+  const ordinale='ersten zweiten dritten vierten fünften sechsten siebten achten neunten zehnten elften zwölften dreizehnten vierzehnten fünfzehnten sechzehnten siebzehnten achtzehnten neunzehnten zwanzigsten einundzwanzigsten zweiundzwanzigsten dreiundzwanzigsten vierundzwanzigsten fünfundzwanzigsten sechsundzwanzigsten siebenundzwanzigsten achtundzwanzigsten neunundzwanzigsten dreißigsten einunddreißigsten'.split(' ');
+  for(let nummer=1;nummer<=31;nummer++){
+    let ziel;
+    for(let monat=0;monat<12;monat++){
+      const kandidat=new Date(2027,monat,nummer,8);
+      if(kandidat.getMonth()===monat&&B.bewerte(kandidat,frei).status==='geoeffnet'){ziel=kandidat;break;}
+    }
+    assert(ziel,'kein gültiger Arbeitstag für '+nummer);
+    const von=new Date(ziel),bis=new Date(ziel);von.setDate(von.getDate()-3);bis.setDate(bis.getDate()-1);
+    const geschlossen={termine:[{kategorie:'schliessungstage',von:F.datumSchluessel(von),bis:F.datumSchluessel(bis),ort:'Testschließung'}]};
+    const ansage=B.zeitAnsage(von,geschlossen).abschnitte[1].text;
+    assert(ansage.includes(', dem '+ordinale[nummer-1]+' '),ansage);
+    assert(ansage.endsWith(' um acht Uhr.'),ansage);
+    const p=B.arbeitsphase(von,geschlossen);
+    assert.equal(p.jetzt.status,'Studjo geschlossen');
+    assert(p.danach.info.includes(String(nummer).padStart(2,'0')+'.'),'sichtbares Datum blieb numerisch');
+    assert(p.danach.info.includes('8:00 Uhr'),'sichtbare Uhrzeit unverändert');
+  }
+  const schaltjahr={termine:[{kategorie:'schliessungstage',von:'2028-02-25',bis:'2028-02-28',ort:'Testschließung'}]};
+  assert.equal(texte('2028-02-25',9,0,schaltjahr)[1],'Die Arbeit beginnt wieder am Dienstag, dem neunundzwanzigsten Februar, um acht Uhr.');
+  console.log('PASS: A22.1 – alle 31 Ordnungszahlen über den tatsächlichen Arbeitsbeginn; sichtbare Daten unverändert');
   assert(texte('2026-12-25',12,0,null)[0].includes('geschlossen'));
   assert(texte('2026-12-25',12,0,null)[1].includes('unklar'));
   assert(texte(normal,9,0,null)[0].includes('nicht verfügbar'));
