@@ -14,30 +14,10 @@
   ],
   "vorgaben": [
     {
-      "id": "tages-mvj2j1ne",
-      "name": "",
-      "von": "2026-10-26T00:00",
-      "bis": "2026-10-26T23:59",
-      "aktiv": true,
-      "plaetze": [
-        {
-          "modus": "essen"
-        },
-        {
-          "modus": "motto"
-        },
-        {
-          "modus": "aba"
-        }
-      ],
-      "ausblenden": [],
-      "hinweis": ""
-    },
-    {
       "id": "gruss-jahreswechsel",
-      "name": "Neujahrswünsche",
       "art": "gruss",
       "jaehrlich": true,
+      "name": "Neujahrswünsche",
       "von": "2026-12-23T00:00",
       "bis": "2026-12-30T23:59",
       "aktiv": true,
