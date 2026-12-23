@@ -218,7 +218,7 @@ const iso = d => F.datumSchluessel(d);
   assert(zeitKachel.includes('class="zk-mini-label">Danach:</span>'));
   assert(!zeitKachel.includes('zk-pfeil-phase'));
   assert(!zeitKachel.includes('zk-mini-bald'));
-  assert(/\.zk-datum-klein, \.zk-uhr-klein, \.zk-mini-heading, \.zk-mini-countdown\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;[^}]*hyphens: none;/.test(zeitKachel));
+  assert(/\.zk-datum-klein, \.zk-mini-heading, \.zk-mini-countdown, \.zk-mini-zeit\s*\{[^}]*overflow-wrap: normal;[^}]*word-break: normal;[^}]*hyphens: none;/.test(zeitKachel));
   console.log('PASS: A18.1 – adaptives Phasenraster und Schutz vor Worttrennung');
   // A19: exakte Signale aus dem gemeinsamen Arbeitsphasen-Zeitplan.
   for(const [h,m,name,anzahl] of [[8,0,'arbeitsbeginn',1],[10,0,'pause1-beginn',1],

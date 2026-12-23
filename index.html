@@ -47,7 +47,10 @@
   border-radius: 18px;
   box-shadow: 0 4px 18px rgba(0,0,0,0.10);
   overflow: hidden;
-  width: 100%;
+  /* Auf sehr schmalen Handys bei Bedarf etwas vom Hauptseiten-Innenrand
+     nutzen, damit Uhr und vier Touchflächen nicht unnötig umbrechen. */
+  width: max(100%, min(280px, calc(100vw - 20px)));
+  margin-inline: min(0px, calc((100% - min(280px, calc(100vw - 20px))) / 2));
   margin-bottom: 24px;
   box-sizing: border-box;
 }
@@ -64,6 +67,7 @@
   box-sizing: border-box;
 }
 .zk-kopf {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -84,6 +88,7 @@
   font-size: 1.4rem;
   font-weight: 800;
   letter-spacing: .01em;
+  flex-shrink: 0;
 }
 .zk-uhr-zeile {
   display: flex;
@@ -92,8 +97,13 @@
   flex-wrap: wrap;
   gap: 4px;
 }
-/* Gemeinsame, automatisch umbrechende Gruppe: auch ein vierter
-   Rundbutton passt bei Platz, ohne Uhr oder Touchflächen zu quetschen. */
+/* A21.1: nur bei schmaler Kachel die Uhr leicht verkleinern, nicht
+   die 44px-Touchflächen. Bei sehr schmaler Ansicht oder Textzoom
+   darf die Gruppe weiterhin sicher umbrechen. */
+@container (max-width: 310px) {
+  .zk-uhr-zeile:has(.zk-bedienelemente > button:nth-child(4)) .zk-uhr-klein { font-size: clamp(1rem, 6.25cqi, 1.4rem); }
+  .zk-bedienelemente { gap: 3px; }
+}
 .zk-bedienelemente {
   display: flex;
   flex-wrap: wrap;
@@ -201,12 +211,15 @@
 }
 
 /* Umbrüche ausschließlich an Wortgrenzen; keine Trennstriche oder Ellipsen. */
-.zk-datum-klein, .zk-uhr-klein, .zk-mini-heading, .zk-mini-countdown {
+.zk-datum-klein, .zk-mini-heading, .zk-mini-countdown, .zk-mini-zeit {
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
 }
+.zk-uhr-klein { white-space: nowrap; }
+.zk-phasen[hidden],.zk-mini-zeit[hidden],.zk-mini-countdown[hidden] {display:none;}
+.zk-mini-zeit {font-size:.85rem;font-weight:700;line-height:1.25;margin-bottom:2px;}
 /* Beide Phasen sind gleich kontrastreich. Die Beschriftungen Jetzt/Danach
    und die Symbole unterscheiden die Phasen auch ohne Farbe. */
 
@@ -220,7 +233,7 @@
   min-width: 0;
   box-sizing: border-box;
 }
-.zk-tagesablauf[hidden],.zk-ablauf-meldung[hidden],.zk-ablauf-liste[hidden] {display:none;}
+.zk-tagesablauf[hidden] {display:none;}
 .zk-ablauf-titel {
   font-size: 1.05rem;
   font-weight: 800;
@@ -248,21 +261,22 @@
   overflow-x: auto;
   box-shadow: inset 0 0 0 1px #e2e8f0;
 }
-.zk-ablauf-zeile.zk-ablauf-vorbei { background: #f1f5f9; color: #475569; }
-.zk-ablauf-zeile[aria-current="step"] { border-left-color: currentColor; }
+/* Vergangene Phasen dezent, aber mit gut lesbarer Schrift.
+   Nur das Symbol bekommt einen leichten Nebel. */
+.zk-ablauf-zeile.zk-ablauf-vorbei { background: #f4f5f6; color: #596472; }
+.zk-ablauf-vorbei .zk-ablauf-symbol { opacity: .58; filter: grayscale(.7); }
+.zk-ablauf-integriert { min-width:0; border-radius:12px; }
+.zk-ablauf-integriert[aria-current="step"] .zk-mini { box-shadow:inset 4px 0 currentColor; padding-left:10px; }
+.zk-ablauf-integriert .zk-mini { width:100%; }
 .zk-ablauf-symbol {font-size:1.35rem;line-height:1;flex:0 0 auto;}
 .zk-ablauf-text {flex:1 1 min-content;min-width:0;}
-.zk-ablauf-kopf,.zk-ablauf-namezeile {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;}
+.zk-ablauf-kopf {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;}
 .zk-ablauf-zeit {font-size:.85rem;font-weight:700;line-height:1.25;}
 .zk-ablauf-name {font-size:1rem;font-weight:800;line-height:1.25;}
 .zk-ablauf-marker {font-size:.85rem;font-weight:800;line-height:1.25;}
-.zk-ablauf-titel,.zk-ablauf-zeit,.zk-ablauf-name,.zk-ablauf-marker,.zk-ablauf-meldung {
+.zk-ablauf-titel,.zk-ablauf-zeit,.zk-ablauf-name,.zk-ablauf-marker {
   white-space: normal;overflow-wrap: normal;word-break: normal;hyphens: none;
 }
-.zk-ablauf-meldung {font-size:.9rem;line-height:1.35;overflow-x:auto;padding:6px 4px;}
-.zk-ablauf-meldung strong,.zk-ablauf-meldung span {display:block;}
-.zk-ablauf-meldung span+span {margin-top:4px;}
-
 /* Hinweise außerhalb der Phasenkarten – keine Überlagerung bei wenig Platz. */
 .zk-weihnachtsgruss,.zk-betriebs-hinweis {
   padding: 5px 12px;
@@ -699,6 +713,7 @@
       <div class="zk-mini" id="zk-arbeit" aria-live="polite">
         <div class="zk-mini-icon" id="zk-a-icon">⏳</div>
         <div class="zk-mini-text">
+          <div class="zk-mini-zeit" id="zk-a-zeit" hidden></div>
           <div class="zk-mini-heading"><span class="zk-mini-label">Jetzt:</span> <span class="zk-mini-status" id="zk-a-status">…</span></div>
           <div class="zk-mini-countdown" id="zk-a-countdown"></div>
           <div class="zk-mini-restzeit" id="zk-a-restzeit" aria-hidden="true" hidden>
@@ -713,6 +728,7 @@
       <div class="zk-mini" id="zk-pause" aria-live="polite">
         <div class="zk-mini-icon" id="zk-p-icon">☕</div>
         <div class="zk-mini-text">
+          <div class="zk-mini-zeit" id="zk-p-zeit" hidden></div>
           <div class="zk-mini-heading"><span class="zk-mini-label">Danach:</span> <span class="zk-mini-status" id="zk-p-status">…</span></div>
           <div class="zk-mini-countdown" id="zk-p-countdown"></div>
         </div>
@@ -721,12 +737,7 @@
 
       <section id="zk-tagesablauf" class="zk-tagesablauf" aria-labelledby="zk-ablauf-titel" hidden>
         <h2 id="zk-ablauf-titel" class="zk-ablauf-titel">Mein Tagesablauf</h2>
-        <ol id="zk-ablauf-liste" class="zk-ablauf-liste" hidden></ol>
-        <div id="zk-ablauf-meldung" class="zk-ablauf-meldung" hidden>
-          <strong id="zk-ablauf-meldung-titel"></strong>
-          <span id="zk-ablauf-meldung-grund"></span>
-          <span id="zk-ablauf-meldung-weiter"></span>
-        </div>
+        <ol id="zk-ablauf-liste" class="zk-ablauf-liste"></ol>
       </section>
     </div>
       <div id="zk-weihnachtsgruss" class="zk-weihnachtsgruss" aria-live="polite" hidden>
@@ -898,12 +909,29 @@
       }
     }
 
-    // A21: native Schaltfläche, Focus bleibt beim Schalter. Nicht als
-    // Dialog behandeln; Inhalt verschwindet vollständig beim Einklappen.
+    // A21.1: Dieselben Live-Karten stehen entweder in der kompakten
+    // Ansicht oder an ihrer chronologischen Position im Tagesablauf.
+    // Kein zweiter Countdown, keine doppelte Ansage, kein zweiter Zeitplan.
+    function phasenkartenZurueck(){
+      const gruppe=document.querySelector('.zk-phasen');
+      for(const [id,prefix] of [['zk-arbeit','zk-a'],['zk-pause','zk-p']]){
+        gruppe.append(document.getElementById(id));
+        const zeit=document.getElementById(prefix+'-zeit');
+        zeit.hidden=true;zeit.textContent='';
+        document.getElementById(prefix+'-countdown').hidden=false;
+      }
+      gruppe.hidden=false;
+    }
+
     function initTagesablauf(beiOeffnen){
       const btn=document.getElementById('zk-tagesablauf-btn'),panel=document.getElementById('zk-tagesablauf');
       btn.addEventListener('click',()=>{
         const offen=panel.hidden;
+        if(!offen){
+          phasenkartenZurueck();
+          document.getElementById('zk-ablauf-liste').replaceChildren();
+          delete panel.dataset.ablaufKey;
+        }
         panel.hidden=!offen;
         btn.setAttribute('aria-expanded',String(offen));
         btn.setAttribute('aria-label',offen?'Tagesablauf ausblenden':'Tagesablauf anzeigen');
@@ -915,35 +943,51 @@
     function setTagesablauf(ablauf){
       const panel=document.getElementById('zk-tagesablauf');
       if(panel.hidden)return;
-      // Nicht bei jeder Minute den Zeitstrahl neu aufbauen. Nur bei
-      // tatsächlich geändertem Plan oder Phasenwechsel aktualisieren.
       const key=JSON.stringify(ablauf);
       if(panel.dataset.ablaufKey===key)return;
       panel.dataset.ablaufKey=key;
-      const liste=document.getElementById('zk-ablauf-liste'),meldung=document.getElementById('zk-ablauf-meldung');
+      phasenkartenZurueck();
+      const liste=document.getElementById('zk-ablauf-liste');
       liste.replaceChildren();
-      liste.hidden=!ablauf.zeilen.length;
-      meldung.hidden=!ablauf.meldung;
-      for(const feld of ['titel','grund','weiter']){
-        document.getElementById('zk-ablauf-meldung-'+feld).textContent=ablauf.meldung?.[feld]||'';
-      }
       const element=(tag,klasse,text)=>{
         const el=document.createElement(tag);el.className=klasse;
         if(text!==undefined)el.textContent=text;
         return el;
       };
+      const karte=(zustand,z)=>{
+        const jetzt=zustand==='jetzt',prefix=jetzt?'zk-a':'zk-p';
+        const li=element('li','zk-ablauf-integriert zk-ablauf-'+zustand);
+        if(jetzt)li.setAttribute('aria-current','step');
+        // Vor Arbeitsbeginn und nach Feierabend bleiben die verständlichen
+        // Originalangaben erhalten. Bei einer heutigen Folgephase ersetzt
+        // der vollständige Zeitraum die einzelne Startzeit.
+        if(z && !(jetzt&&z.status==='Feierabend')){
+          const zeit=document.getElementById(prefix+'-zeit');
+          zeit.textContent=z.zeit;zeit.hidden=false;
+          if(!jetzt)document.getElementById(prefix+'-countdown').hidden=true;
+        }
+        li.append(document.getElementById(jetzt?'zk-arbeit':'zk-pause'));liste.append(li);
+      };
+      // Vor 8 Uhr sowie bei Schließung/fehlenden Daten gehört die
+      // aktuelle Karte nicht zu den sechs regulären Zeitabschnitten.
+      if(!ablauf.zeilen.some(z=>z.zustand==='jetzt'))karte('jetzt');
       for(const z of ablauf.zeilen){
-        const hervorgehoben=z.zustand==='jetzt'||z.zustand==='danach';
-        const li=element('li','zk-ablauf-zeile zk-ablauf-'+z.zustand+(hervorgehoben?' '+z.css:''));
-        if(z.zustand==='jetzt')li.setAttribute('aria-current','step');
+        if(z.zustand==='jetzt'||z.zustand==='danach'){
+          karte(z.zustand,z);
+          continue;
+        }
+        const li=element('li','zk-ablauf-zeile zk-ablauf-'+z.zustand);
         const symbol=element('span','zk-ablauf-symbol',z.icon);symbol.setAttribute('aria-hidden','true');
         const text=element('div','zk-ablauf-text'),kopf=element('div','zk-ablauf-kopf');
         kopf.append(element('span','zk-ablauf-zeit',z.zeit));
-        const marker={vorbei:'Vorbei',jetzt:'Jetzt',danach:'Danach'}[z.zustand];
-        if(marker)kopf.append(element('span','zk-ablauf-marker',marker));
+        if(z.zustand==='vorbei')kopf.append(element('span','zk-ablauf-marker','Vorbei'));
         text.append(kopf,element('div','zk-ablauf-name',z.status));
         li.append(symbol,text);liste.append(li);
       }
+      // Nach Feierabend oder wenn heute geschlossen ist, liegt der
+      // nächste Arbeitsbeginn außerhalb der heutigen Tagesfolge.
+      if(!ablauf.zeilen.some(z=>z.zustand==='danach'))karte('danach');
+      document.querySelector('.zk-phasen').hidden=true;
     }
 
     function update(){
