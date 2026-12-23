@@ -120,7 +120,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 .tages-preview-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid #e0e3e4;border-radius:12px;overflow:hidden}
 .tages-preview-item{display:grid;grid-template-columns:42px minmax(0,1fr);gap:9px;align-items:center;padding:12px;min-width:0}
 .tages-preview-item+.tages-preview-item{border-left:1px solid #e2e5e6}.tages-preview-emoji{width:38px;height:38px;border-radius:10px;background:#f3f4f5;display:flex;align-items:center;justify-content:center;font-size:1.45rem}.tages-preview-rubrik{display:block;color:#6f7478;font-size:.64rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em}.tages-preview-text{display:block;color:#a71923;font-size:.96rem;font-weight:800;line-height:1.25;white-space:pre-line;overflow-wrap:anywhere}.tages-preview-note{margin-top:8px;color:#68767b;font-size:.8rem}
-.tages-feed-toolbar{display:grid;grid-template-columns:220px minmax(220px,1fr) auto;gap:10px;align-items:end}.tages-feed-list{display:grid;gap:9px;margin-top:12px;max-height:560px;overflow:auto}.tages-feed-item{border:1px solid var(--linie);border-radius:11px;background:#fff;padding:11px}.tages-feed-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}.tages-feed-title{font-weight:900}.tages-feed-desc{font-size:.86rem;color:#5f6c71;margin-top:5px;line-height:1.45}.tages-feed-meta{font-size:.76rem;color:#768187;margin-top:5px}.tages-feed-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.tages-feed-source{display:inline-block;border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:900;background:#edf1f2}.tages-feed-source.kobinet{background:#e5f4ea;color:#23633b}.tages-feed-source.tagesschau{background:#eaf2fa;color:#285c88}.tages-feed-source.leicht{background:#fff3dc;color:#76510b}
+.tages-preview-greeting,.tages-preview-public{padding:10px 12px;background:#fff;color:var(--rot);font-weight:800;text-align:center;border-radius:10px;margin-bottom:10px;overflow-wrap:anywhere}.tages-preview-greeting small{display:block;color:#43575d;font-weight:600}.tages-preview-public{margin:8px 0 0}.tages-preview-head{flex-wrap:wrap}.tages-preview-text{white-space:pre-line}.tages-feed-toolbar{display:grid;grid-template-columns:220px minmax(220px,1fr) auto;gap:10px;align-items:end}.tages-feed-list{display:grid;gap:9px;margin-top:12px;max-height:560px;overflow:auto}.tages-feed-item{border:1px solid var(--linie);border-radius:11px;background:#fff;padding:11px}.tages-feed-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}.tages-feed-title{font-weight:900}.tages-feed-desc{font-size:.86rem;color:#5f6c71;margin-top:5px;line-height:1.45}.tages-feed-meta{font-size:.76rem;color:#768187;margin-top:5px}.tages-feed-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.tages-feed-source{display:inline-block;border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:900;background:#edf1f2}.tages-feed-source.kobinet{background:#e5f4ea;color:#23633b}.tages-feed-source.tagesschau{background:#eaf2fa;color:#285c88}.tages-feed-source.leicht{background:#fff3dc;color:#76510b}
 .tages-rule-list{display:grid;gap:10px}.tages-rule{border:1px solid var(--linie);border-radius:11px;padding:12px;background:#fff}.tages-rule.inaktiv{opacity:.6}.tages-rule-slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.tages-rule-slots .badge{white-space:normal}
 @media(max-width:900px){.tages-rule-grid,.tages-slot-grid{grid-template-columns:1fr}.tages-hide-grid{grid-template-columns:1fr 1fr}.tages-feed-toolbar{grid-template-columns:1fr 1fr}.tages-feed-toolbar .btn{grid-column:1/-1}.tages-preview-list{grid-template-columns:1fr}.tages-preview-item+.tages-preview-item{border-left:0;border-top:1px solid #e2e5e6}}
 @media(max-width:650px){.tages-hide-grid,.tages-feed-toolbar{grid-template-columns:1fr}.tages-feed-head{grid-template-columns:1fr}.tages-feed-actions{justify-content:flex-start}.tages-preview-item{grid-template-columns:40px minmax(0,1fr)}}
@@ -175,17 +175,38 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
     <p class="hint">Ohne manuelle Vorgabe arbeitet die Startseite vollständig automatisch. Hier greifst du nur ein, wenn ein Thema an einem bestimmten Tag wichtiger ist.</p>
     <div class="tages-protected"><b>Geschützte Information:</b> Schließungstage, gesetzliche Feiertage und Studjo-Brückentage haben im Terminal immer Vorrang. Sie können hier nicht versehentlich verdrängt oder ausgeblendet werden.</div>
     <div class="toolbar">
-      <button class="btn btn-primary" type="button" id="tages-repo">🌐 Aktuelle Tageskarten-Daten aus Repo laden</button>
+      <button class="btn btn-primary" type="button" id="tages-repo">🌐 Aktuellen Repo-Stand laden</button>
       <label class="filebtn">📂 data/tagesinfo.json öffnen<input id="tages-import" type="file" accept=".json,application/json"></label>
-      <button class="btn btn-secondary" id="tages-new">➕ Neue Zeitsteuerung</button>
+      <button class="btn btn-secondary" type="button" id="tages-preview-refresh">Nur Vorschau aktualisieren</button>
     </div>
     <div id="tages-status" class="status" role="status">Bereit. Die automatische Tageskarte bleibt aktiv, solange keine passende Zeitsteuerung greift.</div>
   </div>
 
   <div class="card">
-    <h2>1. Zeitraum und drei Plätze festlegen</h2>
+    <h2>Vorschau der Startseite</h2>
+    <div class="toolbar" role="group" aria-label="Vorschau-Modus"><button class="btn btn-secondary" type="button" id="tages-mode-repo" aria-pressed="false">Repo-Stand</button><button class="btn btn-primary" type="button" id="tages-mode-draft" aria-pressed="true">Mein Entwurf</button><button class="btn btn-secondary" type="button" id="tages-preview-now">🕒 Jetzt</button></div>
+    <div class="grid">
+      <div class="field"><label for="tages-preview-date">Vorschau für</label><input id="tages-preview-date" type="datetime-local"></div>
+      <div class="field"><label>Zeitzone</label><span>Studjo · Europe/Berlin</span></div>
+    </div>
+    <label class="check" id="tages-local-inputs-label"><input type="checkbox" id="tages-local-inputs"> Auch lokale Entwürfe aus Termine, AbA, Mottos und Losungen verwenden</label>
+    <div id="tages-preview-status" class="status" role="status">Noch kein vollständiger Repo-Stand geladen.</div>
+    <div id="tages-food-status" class="status" style="margin-top:8px">🍽️ Essensdaten noch nicht geprüft.</div>
+    <div id="tages-preview" class="tages-preview-shell" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Gespeicherte Zeitsteuerungen und Grüße</h2>
+    <p class="hint">Jeweils eine Zeitsteuerung und ein Gruß können gleichzeitig gelten. Bei Überschneidungen innerhalb einer Art gewinnt der spätere Beginn; bei Gleichstand der erste gespeicherte Eintrag.</p>
+    <div id="tages-rule-list" class="tages-rule-list"></div>
+    <div class="toolbar"><button class="btn btn-primary" type="button" id="tages-new">➕ Zeitsteuerung erstellen</button><button class="btn btn-secondary" type="button" id="tages-new-gruss">➕ Gruß erstellen</button></div>
+    <details id="tages-expired"><summary id="tages-expired-title">Abgelaufene Einträge (0)</summary><div id="tages-expired-list" class="tages-rule-list" style="margin-top:10px"></div><button class="btn btn-danger btn-small" type="button" id="tages-prune" style="margin-top:10px">Abgelaufene Einträge löschen</button></details>
+  </div>
+
+  <div class="card hidden" id="tages-editor">
+    <h2 id="tages-editor-title">Zeitsteuerung bearbeiten</h2>
     <form id="tages-form">
-      <input type="hidden" id="tages-edit-id">
+      <input type="hidden" id="tages-edit-id"><input type="hidden" id="tages-kind" value="auswahl">
       <div class="tages-rule-grid">
         <div class="field"><label for="tages-name">Bezeichnung</label><input id="tages-name" maxlength="100" placeholder="z. B. Wichtiges Werkstatt-Thema"></div>
         <div class="field"><label for="tages-from">Gültig ab *</label><input id="tages-from" type="datetime-local" required></div>
@@ -196,10 +217,10 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
         <button class="btn btn-secondary btn-small" type="button" id="tages-now">Ab jetzt bis Tagesende</button>
         <button class="btn btn-secondary btn-small" type="button" id="tages-tomorrow">Morgen ganztägig</button>
         <label class="check"><input id="tages-active" type="checkbox" checked> Zeitsteuerung aktiv</label>
-        <span id="tages-active-hint" class="badge green">aktiv – wird nach dem Export angewendet</span>
+        <span id="tages-active-hint" class="badge green">aktiv – gilt nach Veröffentlichung im gewählten Zeitraum</span>
       </div>
 
-      <div class="tages-slot-grid">
+      <div id="tages-content-fields"><div class="tages-slot-grid">
         <div class="tages-slot"><h3>Platz 1 – höchste Priorität</h3><div class="field"><label for="tages-slot-1">Inhalt</label><select id="tages-slot-1"></select></div><div class="slot-news" id="tages-slot-news-1">Keine Nachricht gewählt.</div></div>
         <div class="tages-slot"><h3>Platz 2</h3><div class="field"><label for="tages-slot-2">Inhalt</label><select id="tages-slot-2"></select></div><div class="slot-news" id="tages-slot-news-2">Keine Nachricht gewählt.</div></div>
         <div class="tages-slot"><h3>Platz 3</h3><div class="field"><label for="tages-slot-3">Inhalt</label><select id="tages-slot-3"></select></div><div class="slot-news" id="tages-slot-news-3">Keine Nachricht gewählt.</div></div>
@@ -209,27 +230,18 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
       <p class="hint">Nur für die automatische Auswahl. Ein Inhalt, den du oben ausdrücklich auf einen Platz setzt, wird trotzdem verwendet.</p>
       <div class="tages-hide-grid" id="tages-hide-grid"></div>
 
-      <div class="field" style="margin-top:14px"><label for="tages-hint">Optionaler interner Hinweis unter der Tageskarte</label><input id="tages-hint" maxlength="160" placeholder="z. B. Schwerpunkt zum Werkstatt-Thema"></div>
+      </div>
+      <div id="tages-repeat-field" class="field hidden" style="margin-top:14px"><label class="check"><input id="tages-repeat" type="checkbox"> Jedes Jahr im gleichen Zeitraum wiederholen</label><small>Nur für Grüße. Ohne Haken einmaliger Zeitraum.</small></div>
+      <div class="field" style="margin-top:14px"><label for="tages-hint" id="tages-hint-label">Öffentlicher Zusatzhinweis unter der Tageskarte (optional)</label><input id="tages-hint" maxlength="160" placeholder="z. B. Wir wünschen Dir einen schönen Tag!"></div>
       <div class="toolbar">
-        <button class="btn btn-primary" type="submit" id="tages-save">💾 Zeitsteuerung speichern</button>
-        <button class="btn btn-secondary hidden" type="button" id="tages-cancel">Bearbeiten abbrechen</button>
+        <span id="tages-editor-status" role="status" class="status hidden"></span><button class="btn btn-primary" type="submit" id="tages-save">💾 Zeitsteuerung speichern</button>
+        <button class="btn btn-secondary" type="button" id="tages-cancel">Bearbeiten abbrechen</button>
       </div>
     </form>
   </div>
 
-  <div class="card">
-    <h2>2. Vorschau der drei Plätze</h2>
-    <div class="grid">
-      <div class="field"><label for="tages-preview-date">Vorschau für</label><input id="tages-preview-date" type="datetime-local"></div>
-      <div class="field"><label>&nbsp;</label><button class="btn btn-secondary" type="button" id="tages-preview-refresh">↻ Wetter und Speiseplan aus Repo aktualisieren</button></div>
-    </div>
-    <div id="tages-preview-status" class="status">Die Vorschau verwendet deine aktuellen Pflege-Daten und – soweit geladen – Wetter/Speiseplan aus dem Repo.</div>
-    <div id="tages-food-status" class="status" style="margin-top:8px">🍽️ Essensdaten noch nicht geprüft.</div>
-    <div id="tages-preview" class="tages-preview-shell" style="margin-top:12px"></div>
-  </div>
-
-  <div class="card">
-    <h2>3. Aktuelle Nachricht besonders hervorheben</h2>
+  <div class="card hidden" id="tages-feed-card">
+    <h2>Aktuelle Nachricht besonders hervorheben</h2>
     <p class="hint">Die drei öffentlichen Feeds werden nur gelesen. Mit „Platz 1/2/3“ kopierst du die ausgewählte Meldung in deine Zeitsteuerung. Dadurch bleibt der Titel dort stabil, auch wenn die Meldung später aus dem RSS-Feed herausfällt.</p>
     <div class="tages-feed-toolbar">
       <div class="field"><label for="tages-feed-source">Quelle</label><select id="tages-feed-source"><option value="">Alle drei Quellen</option><option value="leicht">Deutschlandfunk / Nachrichtenleicht</option><option value="tagesschau">Tagesschau</option><option value="kobinet">Kobinet</option></select></div>
@@ -241,14 +253,8 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
   </div>
 
   <div class="card">
-    <h2>4. Gespeicherte Zeitsteuerungen</h2>
-    <p class="hint">Wenn Zeiträume sich überschneiden, gilt die Steuerung, die später beginnt. So kannst du z. B. für zwei Stunden einen besonders wichtigen Hinweis über eine ganztägige Vorgabe legen.</p>
-    <div id="tages-rule-list" class="tages-rule-list"></div>
-  </div>
-
-  <div class="card">
-    <h2>5. Datei erzeugen</h2>
-    <p class="hint">Lade die erzeugte Datei anschließend in GitHub nach <b>data/tagesinfo.json</b>. Danach greift die Startseite automatisch darauf zu.</p>
+    <h2>Datei erzeugen</h2>
+    <p class="hint">Lade die erzeugte Datei anschließend in GitHub nach <b>data/tagesinfo.json</b>. Sie enthält Zeitsteuerungen und Grüße gemeinsam. Erst nach der Veröffentlichung greift die Startseite darauf zu.</p>
     <div class="toolbar"><button class="btn btn-green" id="download-tagesinfo">⬇️ tagesinfo.json → data/</button><button class="btn btn-secondary" id="tages-preview-json-toggle">JSON-Vorschau</button></div>
     <textarea id="tages-json-preview" class="json-preview hidden" readonly></textarea>
   </div>
@@ -504,6 +510,7 @@ footer{text-align:center;padding:20px;color:#66747a;font-size:.85rem}.selftest{f
 
 <script src="js/feiertage.js"></script>
 <script src="js/betriebsstatus.js"></script>
+<script src="js/tageskarte.js"></script>
 <script>
 'use strict';
 const REPO_RAW='https://raw.githubusercontent.com/Studjo-AuQ/terminal/main/';
@@ -525,7 +532,7 @@ function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function validRange(a,b){return !!a&&(!b||b>=a)}function parseDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?new Date(s+'T00:00:00'):null}function fmtDate(iso){const d=parseDate(iso);return d?d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):iso}
 function download(name,text,type='application/json;charset=utf-8'){const blob=new Blob([text],{type});downloadBlob(name,blob)}
 function downloadBlob(name,blob){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1800)}
-function status(id,text,kind=''){const el=$(id);if(!el)return;el.className='status'+(kind?' '+kind:'');el.textContent=text}
+function status(id,text,kind=''){const el=$(id);if(!el)return;el.className='status'+(kind?' '+kind:'');el.textContent=text;if(id==='tages-status'){const m=$('tages-editor-status');if(m){m.textContent=text;m.className='status'+(kind?' '+kind:'');}}}
 function saveState(){state.lastSaved=new Date().toISOString();hadStored=true;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){console.error('Autosave failed',e);status('global-status','Lokales Speichern fehlgeschlagen. Bitte zuerst eine Gesamtsicherung oder das GitHub-Paket herunterladen. Ursache: '+(e?.message||e),'err')}renderHealth()}
 
 /* ── Repo-Konfliktschutz ─────────────────────────────────────
@@ -684,9 +691,9 @@ function normalizeAba(o){
     bildkatalog:[...new Set(catalog.map(abaBildName).filter(Boolean))],
     angebote:(Array.isArray(x.angebote)?x.angebote:base.angebote).map(a=>({...a,bild:abaBildName(a.bild),...(abaAusfall(a)?{ausfall:true}:{})}))};
 }
-function normalizeTagesDateTime(v,end=false){v=String(v||'').trim();if(!v)return '';if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v+(end?'T23:59':'T00:00');return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v)?v.slice(0,16):''}
+function normalizeTagesDateTime(v,end=false){v=String(v||'').trim();if(!v)return '';if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v+(end?'T23:59':'T00:00');return v}
 function normalizeTagesSlot(x){if(typeof x==='string')return {modus:x||'auto'};const y=x&&typeof x==='object'?x:{};const modus=String(y.modus||y.typ||'auto');const out={modus};if(modus==='nachricht'&&y.nachricht){const n=y.nachricht;out.nachricht={id:String(n.id||''),quelleKey:String(n.quelleKey||''),quelle:String(n.quelle||''),titel:String(n.titel||n.title||''),text:String(n.text||n.description||''),pubDate:String(n.pubDate||''),link:String(n.link||''),emoji:String(n.emoji||'📰')}}return out}
-function normalizeTagesinfo(o){const x=o&&typeof o==='object'?o:{};const vorgaben=(Array.isArray(x.vorgaben)?x.vorgaben:[]).map((v,i)=>{let plaetze=Array.isArray(v.plaetze)?v.plaetze.map(normalizeTagesSlot):[];if(!plaetze.length&&Array.isArray(v.fixieren))plaetze=v.fixieren.slice(0,3).map(t=>({modus:String(t||'auto')}));while(plaetze.length<3)plaetze.push({modus:'auto'});return {id:String(v.id||('tages-'+Date.now().toString(36)+'-'+i)),name:String(v.name||v.titel||''),von:normalizeTagesDateTime(v.von||v.datum,false),bis:normalizeTagesDateTime(v.bis||v.von||v.datum,true),aktiv:v.aktiv!==false,plaetze:plaetze.slice(0,3),ausblenden:Array.isArray(v.ausblenden)?[...new Set(v.ausblenden.map(String))]:[],hinweis:String(v.hinweis||'')}});return {schemaVersion:3,stand:String(x.stand||todayIso()),hinweis:String(x.hinweis||DEFAULT_TAGESINFO.hinweis),anzahl:Math.max(1,Math.min(3,Number(x.anzahl)||3)),rubriken:[...DEFAULT_TAGESINFO.rubriken],vorgaben}}
+function normalizeTagesinfo(o){const x=o&&typeof o==='object'?o:{};const vorgaben=(Array.isArray(x.vorgaben)?x.vorgaben:[]).map((v,i)=>{let plaetze=Array.isArray(v.plaetze)?v.plaetze.map(normalizeTagesSlot):[];if(!plaetze.length&&Array.isArray(v.fixieren))plaetze=v.fixieren.slice(0,3).map(t=>({modus:String(t||'auto')}));while(plaetze.length<3)plaetze.push({modus:'auto'});return {id:String(v.id||('tages-'+Date.now().toString(36)+'-'+i)),...(v.art==='gruss'?{art:'gruss',jaehrlich:v.jaehrlich===true}:{}),name:String(v.name||v.titel||''),von:normalizeTagesDateTime(v.von||v.datum,false),bis:normalizeTagesDateTime(v.bis||v.von||v.datum,true),aktiv:v.aktiv!==false,plaetze:plaetze.slice(0,3),ausblenden:Array.isArray(v.ausblenden)?[...new Set(v.ausblenden.map(String))]:[],hinweis:String(v.hinweis||'')}});return {schemaVersion:3,stand:String(x.stand||todayIso()),hinweis:String(x.hinweis||DEFAULT_TAGESINFO.hinweis),anzahl:Math.max(1,Math.min(3,Number(x.anzahl)||3)),rubriken:[...DEFAULT_TAGESINFO.rubriken],vorgaben}}
 
 function abaIssues(){const a=normalizeAba(state.aba),ids=a.angebote.map(x=>x.id).filter(Boolean),dup=ids.filter((x,i)=>ids.indexOf(x)!==i),sites=new Set(a.standorte.map(x=>x.id)),imgs=new Set([...(a.bildkatalog||[]),...abaNeueBilder.keys()]),missingImages=a.angebote.filter(x=>x.bild&&!imgs.has(x.bild)),badSites=a.angebote.filter(x=>!sites.has(x.standort)),badDates=a.angebote.filter(x=>(x.aktivAb&&x.aktivBis&&x.aktivBis<x.aktivAb)||(x.von&&x.bis&&x.bis<x.von)),incomplete=a.angebote.filter(x=>!x.name||!x.standort||!x.typ);return {count:a.angebote.length,regular:a.angebote.filter(x=>x.typ==='regelmaessig').length,special:a.angebote.filter(x=>x.typ==='sonder').length,sites:a.standorte.length,images:a.bildkatalog.length,missingImages,badSites,badDates,incomplete,duplicates:[...new Set(dup)],ok:a.standorte.length===7&&!missingImages.length&&!badSites.length&&!badDates.length&&!incomplete.length&&!dup.length}}
 function showTab(name){
@@ -767,10 +774,10 @@ function losungEntfernungVorbereiten(data,year,repoText,meta,today=todayIso()){
   if(err)throw new Error(err);
   return {result,meta:nextMeta};
 }
-function renderHealth(){const n=state.news?.nachrichten?.length||0,t=state.termine?.termine?.length||0,h=state.termine?.schulferien?.length||0,m=mottoIssues(),l=losungMeta(),a=abaIssues(),ti=normalizeTagesinfo(state.tagesinfo);const activeRules=ti.vorgaben.filter(v=>v.aktiv!==false).length;const cards=[{icon:'📰',name:'Neuigkeiten',val:n+' Nachrichten',sub:(state.news?.tickerNur?.length||0)+' reine Laufband-Hinweise',cls:healthClass(n>0,true)},{icon:'⭐',name:'Tageskarte',val:activeRules+' Zeitsteuerungen',sub:activeRules?'Automatik wird zeitweise ergänzt':'vollautomatisch',cls:healthClass(true)},{icon:'📅',name:'Termine',val:t+' Termine',sub:h+' NRW-Ferienblöcke',cls:healthClass(t>0,true)},{icon:'🌟',name:'Wochenmottos',val:m.count+' / 100',sub:m.count===100&&m.missing.length===0&&!m.incomplete.length?'vollständig':'Repo laden oder Datei öffnen',cls:healthClass(m.count===100&&m.unique===100&&!m.incomplete.length,m.count>0)},{icon:'📖',name:'Losungen',val:l.count?l.count+' Tage':'nicht geladen',sub:l.ok?l.years.join(', ')+' vollständig':!l.todayPresent?'Heute fehlt – Losungen prüfen':'Jahresdaten prüfen',cls:healthClass(l.ok,!state.losungen)},{icon:'🎯',name:'AbA',val:a.count+' Angebote',sub:a.ok?a.sites+' Standorte · Bilder geprüft':a.missingImages.length+' Bild-Verweise prüfen',cls:healthClass(a.ok,a.count>0)}];$('health').innerHTML=cards.map(c=>`<div class="health-card ${c.cls}"><div class="icon">${c.icon}</div><b>${esc(c.name)}</b><div>${esc(c.val)}</div><small>${esc(c.sub)}</small></div>`).join('');}
+function renderHealth(){const n=state.news?.nachrichten?.length||0,t=state.termine?.termine?.length||0,h=state.termine?.schulferien?.length||0,m=mottoIssues(),l=losungMeta(),a=abaIssues(),ti=normalizeTagesinfo(state.tagesinfo);const activeRules=ti.vorgaben.filter(v=>['Geplant','Läuft gerade'].includes(window.StudjoTageskarte.regelStatus(v,window.StudjoBetriebsstatus.jetzt()))).length;const cards=[{icon:'📰',name:'Neuigkeiten',val:n+' Nachrichten',sub:(state.news?.tickerNur?.length||0)+' reine Laufband-Hinweise',cls:healthClass(n>0,true)},{icon:'⭐',name:'Tageskarte',val:activeRules+' Zeitsteuerungen',sub:activeRules?'Automatik wird zeitweise ergänzt':'vollautomatisch',cls:healthClass(true)},{icon:'📅',name:'Termine',val:t+' Termine',sub:h+' NRW-Ferienblöcke',cls:healthClass(t>0,true)},{icon:'🌟',name:'Wochenmottos',val:m.count+' / 100',sub:m.count===100&&m.missing.length===0&&!m.incomplete.length?'vollständig':'Repo laden oder Datei öffnen',cls:healthClass(m.count===100&&m.unique===100&&!m.incomplete.length,m.count>0)},{icon:'📖',name:'Losungen',val:l.count?l.count+' Tage':'nicht geladen',sub:l.ok?l.years.join(', ')+' vollständig':!l.todayPresent?'Heute fehlt – Losungen prüfen':'Jahresdaten prüfen',cls:healthClass(l.ok,!state.losungen)},{icon:'🎯',name:'AbA',val:a.count+' Angebote',sub:a.ok?a.sites+' Standorte · Bilder geprüft':a.missingImages.length+' Bild-Verweise prüfen',cls:healthClass(a.ok,a.count>0)}];$('health').innerHTML=cards.map(c=>`<div class="health-card ${c.cls}"><div class="icon">${c.icon}</div><b>${esc(c.name)}</b><div>${esc(c.val)}</div><small>${esc(c.sub)}</small></div>`).join('');}
 async function fetchText(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),6000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status+' bei '+url);return await r.text()}finally{clearTimeout(timer)}}async function fetchJson(url){return JSON.parse(await fetchText(url))}async function fetchRepoJson(name){try{return await fetchJson(REPO_RAW+'data/'+name)}catch(ersterFehler){try{return await fetchJson(REPO_RAW+name)}catch(zweiterFehler){throw ersterFehler}}}
 function parseNewsHtml(text){const doc=new DOMParser().parseFromString(text,'text/html'),el=doc.getElementById('neuigkeiten-daten');if(!el)throw new Error('In neuigkeiten.html fehlt #neuigkeiten-daten.');return normalizeNews(JSON.parse(el.textContent))}
-async function loadRepo(force=false){if(hadStored&&!force){status('repo-status','Lokale Daten sind vorhanden. Sie wurden nicht überschrieben. Nutze „Lokale Daten durch Repo-Stand ersetzen“, wenn du das wirklich möchtest.','warn');return}status('repo-status','Repo-Dateien werden geladen …');try{const [n,t,m,l,a,ti]=await Promise.all([fetchRepoJson('neuigkeiten.json'),fetchRepoJson('termine.json'),fetchRepoJson('wochenmottos.json'),fetchJson(REPO_RAW+'data/losungen.json'),fetchRepoJson('aba.json'),fetchRepoJson('tagesinfo.json').catch(()=>clone(DEFAULT_TAGESINFO))]);state.news=normalizeNews(n);state.termine=normalizeTermine(t);state.mottos={wochenmottos:Array.isArray(m?.wochenmottos)?m.wochenmottos:[]};state.losungen=l;state.losungenMeta={sourceName:'data/losungen.json (Repo)',duplicates:0,loadedAt:new Date().toISOString()};state.aba=normalizeAba(a);state.tagesinfo=normalizeTagesinfo(ti);hadStored=true;saveState();renderAll();await repoBaselinesAktualisieren();status('repo-status',`Aktueller Repo-Stand geladen: ${state.news.nachrichten.length} Nachrichten, ${state.tagesinfo.vorgaben.length} Tageskarten-Steuerungen, ${state.termine.termine.length} Termine, ${state.mottos.wochenmottos.length} Mottos, ${Object.keys(state.losungen||{}).length} Losungstage und ${state.aba.angebote.length} AbA.`, 'ok')}catch(e){status('repo-status','Repo konnte nicht automatisch vollständig geladen werden: '+e.message+' Du kannst die Dateien in den jeweiligen Tabs manuell öffnen.','warn')}}
+async function loadRepo(force=false){if(hadStored&&!force){status('repo-status','Lokale Daten sind vorhanden. Sie wurden nicht überschrieben. Nutze „Lokale Daten durch Repo-Stand ersetzen“, wenn du das wirklich möchtest.','warn');return}status('repo-status','Repo-Dateien werden geladen …');try{const [n,t,m,l,a,ti,w,e]=await Promise.all([fetchRepoJson('neuigkeiten.json'),fetchRepoJson('termine.json'),fetchRepoJson('wochenmottos.json'),fetchJson(REPO_RAW+'data/losungen.json'),fetchRepoJson('aba.json'),fetchRepoJson('tagesinfo.json'),fetchRepoJson('wetter.json').catch(()=>null),fetchRepoJson('speiseplan-kurz.json').catch(()=>null)]);tagesDatenPruefen(ti);if(w&&e){const preview={admin:ti,termine:t,mottos:m,losungen:l,aba:a,wetter:w,essen:e};tagesQuellenPruefen(preview);tagesRepoSnapshot=preview;tagesRepoZeit=new Date().toLocaleString('de-DE',{timeZone:'Europe/Berlin'});tagesRepoFehler='';tagesPreviewMode='repo';tagesPreviewJetzt=true;}else{tagesRepoFehler='Wetter- oder Speiseplandaten konnten nicht geladen werden.';}state.news=normalizeNews(n);state.termine=normalizeTermine(t);state.mottos={wochenmottos:Array.isArray(m?.wochenmottos)?m.wochenmottos:[]};state.losungen=l;state.losungenMeta={sourceName:'data/losungen.json (Repo)',duplicates:0,loadedAt:new Date().toISOString()};state.aba=normalizeAba(a);state.tagesinfo=normalizeTagesinfo(ti);hadStored=true;saveState();resetTagesForm();renderAll();await repoBaselinesAktualisieren();status('repo-status',`Aktueller Repo-Stand geladen: ${state.news.nachrichten.length} Nachrichten, ${state.tagesinfo.vorgaben.length} Tageskarten-Steuerungen, ${state.termine.termine.length} Termine, ${state.mottos.wochenmottos.length} Mottos, ${Object.keys(state.losungen||{}).length} Losungstage und ${state.aba.angebote.length} AbA.`, 'ok')}catch(e){status('repo-status','Repo konnte nicht automatisch vollständig geladen werden: '+e.message+' Du kannst die Dateien in den jeweiligen Tabs manuell öffnen.','warn')}}
 $('repo-load').addEventListener('click',()=>loadRepo(false));$('repo-load-force').addEventListener('click',()=>{if(confirm('Lokale Änderungen wirklich durch den aktuellen Repo-Stand ersetzen?'))loadRepo(true)});
 $('repo-baseline-refresh').addEventListener('click',()=>repoBaselinesAktualisieren());$('motto-repo').addEventListener('click',async()=>{try{const m=await fetchRepoJson('wochenmottos.json');state.mottos={wochenmottos:m.wochenmottos||[]};await merkeRepoBaselineAusRepo('wochenmottos.json');saveState();renderMottos();status('motto-status',state.mottos.wochenmottos.length+' Mottos aus dem Repo geladen.','ok')}catch(e){status('motto-status','Laden fehlgeschlagen: '+e.message,'err')}});
 function readFile(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=()=>rej(r.error||new Error('Datei konnte nicht gelesen werden'));r.readAsText(file,'utf-8')})}
@@ -801,69 +808,116 @@ $('download-news-json').addEventListener('click',()=>sicherExportieren('neuigkei
 // TAGESKARTE / MANUELLE PRIORISIERUNG
 const TAGES_TYPEN={auto:{label:'Automatisch',emoji:'✨'},termine:{label:'Termin',emoji:'📅'},aba:{label:'AbA-Tipp',emoji:'🧩'},motto:{label:'Wochenmotto',emoji:'📖'},losung:{label:'Losung',emoji:'⛪'},wetter:{label:'Wetter',emoji:'☀️'},essen:{label:'Mittagessen',emoji:'🍽️'},nachricht:{label:'Wichtige Nachricht',emoji:'📰'}};
 const TAGES_FEED_CONFIG={leicht:{label:'Deutschlandfunk / Nachrichtenleicht',short:'Deutschlandfunk',emoji:'🟢',file:'nachrichten.json'},tagesschau:{label:'Tagesschau',short:'Tagesschau',emoji:'📺',file:'tagesschau.json'},kobinet:{label:'Kobinet',short:'Kobinet',emoji:'♿',file:'kobinet.json'}};
-let tagesFormSlots=[{modus:'auto'},{modus:'auto'},{modus:'auto'}],tagesFormDirty=false,tagesFeeds=[],tagesFeedsLoaded=false,tagesExtra={wetter:null,essen:null};
+let tagesFormSlots=[{modus:'auto'},{modus:'auto'},{modus:'auto'}],tagesFormDirty=false,tagesFeeds=[],tagesFeedsLoaded=false,tagesRepoSnapshot=null,tagesRepoZeit='',tagesRepoFehler='',tagesPreviewMode='draft',tagesPreviewJetzt=true,tagesNeueId='';
+const TK=window.StudjoTageskarte;
+const tagesJetzt=()=>window.StudjoBetriebsstatus.jetzt();
 function tagesPad(n){return String(n).padStart(2,'0')}
 function tagesLocalValue(d){return d.getFullYear()+'-'+tagesPad(d.getMonth()+1)+'-'+tagesPad(d.getDate())+'T'+tagesPad(d.getHours())+':'+tagesPad(d.getMinutes())}
-function tagesDateValue(v){if(!v)return null;const d=new Date(v);return isNaN(d)?null:d}
-function tagesSetWholeDay(d){const a=new Date(d),b=new Date(d);a.setHours(0,0,0,0);b.setHours(23,59,0,0);$('tages-from').value=tagesLocalValue(a);$('tages-to').value=tagesLocalValue(b);$('tages-preview-date').value=tagesLocalValue(new Date(a.getFullYear(),a.getMonth(),a.getDate(),12,0));renderTagesPreview()}
-function tagesHash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function tagesStable(list,date,key=''){const tag=date.getFullYear()+'-'+tagesPad(date.getMonth()+1)+'-'+tagesPad(date.getDate());return [...list].sort((a,b)=>tagesHash(tag+'|'+key+'|'+(a.id||a.typ||a.text||''))-tagesHash(tag+'|'+key+'|'+(b.id||b.typ||b.text||'')))}
+function tagesDateValue(v){return TK.zeitwert(v)}
+function tagesSetWholeDay(d){const a=new Date(d),b=new Date(d);a.setHours(0,0,0,0);b.setHours(23,59,0,0);$('tages-from').value=tagesLocalValue(a);$('tages-to').value=tagesLocalValue(b);if(!tagesFormDirty)return;const now=tagesJetzt();tagesPreviewJetzt=tagesLocalValue(a).slice(0,10)===tagesLocalValue(now).slice(0,10);$('tages-preview-date').value=tagesLocalValue(tagesPreviewJetzt?now:a);renderTagesPreview()}
 function tagesDecode(s){const t=document.createElement('textarea');t.innerHTML=String(s||'');return t.value.replace(/\s+/g,' ').trim()}
-function tagesCut(s,max=118){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<=max)return s;const p=s.slice(0,max),i=p.lastIndexOf(' ');return (i>60?p.slice(0,i):p).trim()+'…'}
-function tagesZeitwert(text,ende=false){
-  let roh=String(text||'').trim();
-  if(!roh)return null;
-  if(/^\d{4}-\d{2}-\d{2}$/.test(roh))roh+=ende?'T23:59:59':'T00:00:00';
-  else if(ende&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(roh))roh+=':59';
-  const d=new Date(roh);return Number.isNaN(d.getTime())?null:d;
-}
-function tagesRuleActive(v,d){
-  if(v?.aktiv===false)return false;
-  const a=tagesZeitwert(v?.von||v?.datum),b=tagesZeitwert(v?.bis||v?.von||v?.datum,true);
-  return !!a&&!!b&&d>=a&&d<=b;
-}
-function tagesActiveRule(d,draft=null){
-  const rules=normalizeTagesinfo(state.tagesinfo).vorgaben.filter(v=>!draft||v.id!==draft.id);
-  if(draft)rules.push(draft);
-  return rules.filter(v=>tagesRuleActive(v,d)).sort((a,b)=>String(b.von).localeCompare(String(a.von)))[0]||null;
-}
 function tagesTypOptionen(){return Object.entries(TAGES_TYPEN).map(([k,v])=>`<option value="${k}">${v.emoji} ${esc(v.label)}</option>`).join('')}
 function tagesHideHtml(){return ['termine','aba','motto','losung','wetter','essen'].map(k=>`<label class="check"><input type="checkbox" data-tages-hide="${k}"> ${TAGES_TYPEN[k].emoji} ${esc(TAGES_TYPEN[k].label)}</label>`).join('')}
-function resetTagesForm(){tagesFormDirty=false;state.tagesinfo=normalizeTagesinfo(state.tagesinfo);$('tages-form').reset();$('tages-edit-id').value='';$('tages-name').value='';$('tages-active').checked=true;updateTagesActiveHint();tagesFormSlots=[{modus:'auto'},{modus:'auto'},{modus:'auto'}];for(let i=1;i<=3;i++){$('tages-slot-'+i).innerHTML=tagesTypOptionen();$('tages-slot-'+i).value='auto'}$('tages-hide-grid').innerHTML=tagesHideHtml();const now=new Date();tagesSetWholeDay(now);$('tages-hint').value='';$('tages-save').textContent='💾 Zeitsteuerung speichern';$('tages-cancel').classList.add('hidden');renderTagesSlotNotes();renderTagesPreview()}
-function renderTagesSlotNotes(){for(let i=0;i<3;i++){const slot=tagesFormSlots[i]||{modus:'auto'},box=$('tages-slot-news-'+(i+1)),sel=$('tages-slot-'+(i+1));if(sel&&sel.value!==slot.modus)sel.value=slot.modus||'auto';if(slot.modus==='nachricht'&&slot.nachricht?.titel){box.classList.remove('hidden');box.innerHTML='<b>'+esc(slot.nachricht.quelle||'Nachricht')+':</b> '+esc(slot.nachricht.titel)+'<div style="margin-top:5px"><button type="button" class="btn btn-small btn-danger" data-clear-news="'+i+'">Nachricht entfernen</button></div>'}else{box.classList.toggle('hidden',slot.modus!=='nachricht');box.textContent=slot.modus==='nachricht'?'Bitte unten eine Nachricht für diesen Platz auswählen.':'Keine Nachricht gewählt.'}}qa('[data-clear-news]',$('tages-form')).forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.clearNews);tagesFormSlots[i]={modus:'auto'};$('tages-slot-'+(i+1)).value='auto';renderTagesSlotNotes();renderTagesPreview()}))}
+function resetTagesForm(){tagesFormDirty=false;state.tagesinfo=normalizeTagesinfo(state.tagesinfo);$('tages-form').reset();$('tages-edit-id').value='';$('tages-name').value='';$('tages-active').checked=true;updateTagesActiveHint();tagesFormSlots=[{modus:'auto'},{modus:'auto'},{modus:'auto'}];for(let i=1;i<=3;i++){$('tages-slot-'+i).innerHTML=tagesTypOptionen();$('tages-slot-'+i).value='auto'}$('tages-hide-grid').innerHTML=tagesHideHtml();const now=tagesJetzt();tagesNeueId='tages-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);tagesSetWholeDay(now);$('tages-hint').value='';$('tages-save').textContent='💾 Zeitsteuerung speichern';$('tages-repeat').checked=false;showTagesEditor(false);renderTagesSlotNotes();renderTagesPreview()}
+function renderTagesSlotNotes(){for(let i=0;i<3;i++){const slot=tagesFormSlots[i]||{modus:'auto'},box=$('tages-slot-news-'+(i+1)),sel=$('tages-slot-'+(i+1));if(sel&&sel.value!==slot.modus)sel.value=slot.modus||'auto';if(slot.modus==='nachricht'&&slot.nachricht?.titel){box.classList.remove('hidden');box.innerHTML='<b>'+esc(slot.nachricht.quelle||'Nachricht')+':</b> '+esc(slot.nachricht.titel)+'<div style="margin-top:5px"><button type="button" class="btn btn-small btn-danger" data-clear-news="'+i+'">Nachricht entfernen</button></div>'}else{box.classList.toggle('hidden',slot.modus!=='nachricht');box.textContent=slot.modus==='nachricht'?'Bitte unten eine Nachricht für diesen Platz auswählen.':'Keine Nachricht gewählt.'}}qa('[data-clear-news]',$('tages-form')).forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.clearNews);tagesFormDirty=true;tagesPreviewMode='draft';tagesFormSlots[i]={modus:'auto'};$('tages-slot-'+(i+1)).value='auto';renderTagesSlotNotes();renderTagesPreview()}))}
 function updateTagesActiveHint(){
   const aktiv=$('tages-active')?.checked!==false;
   const h=$('tages-active-hint');
   if(!h)return;
   h.className='badge '+(aktiv?'green':'red');
   h.textContent=aktiv
-    ? 'aktiv – wird nach dem Export angewendet'
-    : 'INAKTIV – erscheint nicht auf der Tageskarte';
+    ? 'aktiv – gilt nach Veröffentlichung im gewählten Zeitraum'
+    : 'Deaktiviert – wird nicht angezeigt';
 }
 
-function tagesReadForm(){const slots=[];for(let i=0;i<3;i++){const modus=$('tages-slot-'+(i+1)).value||'auto',old=tagesFormSlots[i]||{};slots.push(modus==='nachricht'&&old.nachricht?{modus:'nachricht',nachricht:clone(old.nachricht)}:{modus})}tagesFormSlots=slots;return {id:$('tages-edit-id').value||('tages-'+Date.now().toString(36)),name:$('tages-name').value.trim(),von:$('tages-from').value,bis:$('tages-to').value,aktiv:$('tages-active').checked,plaetze:clone(slots),ausblenden:qa('[data-tages-hide]',$('tages-form')).filter(x=>x.checked).map(x=>x.dataset.tagesHide),hinweis:$('tages-hint').value.trim()}}
+function tagesReadForm(){const slots=[];for(let i=0;i<3;i++){const modus=$('tages-slot-'+(i+1)).value||'auto',old=tagesFormSlots[i]||{};slots.push(modus==='nachricht'&&old.nachricht?{modus:'nachricht',nachricht:clone(old.nachricht)}:{modus})}const gruss=$('tages-kind').value==='gruss';return {id:$('tages-edit-id').value||tagesNeueId,...(gruss?{art:'gruss',jaehrlich:$('tages-repeat').checked}:{}),name:$('tages-name').value.trim(),von:$('tages-from').value,bis:$('tages-to').value,aktiv:$('tages-active').checked,plaetze:gruss?[{modus:'auto'},{modus:'auto'},{modus:'auto'}]:clone(slots),ausblenden:gruss?[]:qa('[data-tages-hide]',$('tages-form')).filter(x=>x.checked).map(x=>x.dataset.tagesHide),hinweis:$('tages-hint').value.trim()}}
 function tagesRuleLabelSlot(slot){if(!slot)return'Automatisch';if(slot.modus==='nachricht')return '📰 '+(slot.nachricht?.titel||'Nachricht');return (TAGES_TYPEN[slot.modus]?.emoji||'✨')+' '+(TAGES_TYPEN[slot.modus]?.label||slot.modus)}
-function renderTagesRules(){state.tagesinfo=normalizeTagesinfo(state.tagesinfo);const list=[...state.tagesinfo.vorgaben].sort((a,b)=>String(a.von).localeCompare(String(b.von)));$('tages-rule-list').innerHTML=list.length?list.map(v=>`<div class="tages-rule ${v.aktiv===false?'inaktiv':''}"><div class="item-head"><div class="item-main"><div>${v.aktiv===false?'<span class="badge">inaktiv</span>':'<span class="badge green">aktiv</span>'}</div><div class="item-title">${esc(v.name||'Zeitsteuerung')}</div><div class="item-meta">${esc(v.von.replace('T',' '))} bis ${esc(v.bis.replace('T',' '))}</div><div class="tages-rule-slots">${v.plaetze.map((p,i)=>`<span class="badge ${p.modus==='nachricht'?'red':''}">P${i+1}: ${esc(tagesRuleLabelSlot(p))}</span>`).join('')}</div>${v.ausblenden.length?'<div class="item-meta">Automatisch ausgeblendet: '+esc(v.ausblenden.map(k=>TAGES_TYPEN[k]?.label||k).join(', '))+'</div>':''}${v.hinweis?'<div class="item-text">'+esc(v.hinweis)+'</div>':''}</div><div class="item-actions"><button class="btn btn-secondary btn-small" data-tages-edit="${esc(v.id)}">Bearbeiten</button><button class="btn btn-danger btn-small" data-tages-delete="${esc(v.id)}">Löschen</button></div></div></div>`).join(''):'<div class="status ok">Keine manuelle Zeitsteuerung. Die Tageskarte arbeitet vollständig automatisch.</div>';qa('[data-tages-edit]',$('tages-rule-list')).forEach(b=>b.addEventListener('click',()=>editTagesRule(b.dataset.tagesEdit)));qa('[data-tages-delete]',$('tages-rule-list')).forEach(b=>b.addEventListener('click',()=>deleteTagesRule(b.dataset.tagesDelete)));$('tages-json-preview').value=JSON.stringify(tagesExportObject(),null,2)}
-function editTagesRule(id){const v=normalizeTagesinfo(state.tagesinfo).vorgaben.find(x=>x.id===id);if(!v)return;tagesFormDirty=true;$('tages-edit-id').value=v.id;$('tages-name').value=v.name;$('tages-from').value=v.von;$('tages-to').value=v.bis;$('tages-active').checked=v.aktiv!==false;updateTagesActiveHint();tagesFormSlots=v.plaetze.map(normalizeTagesSlot);for(let i=0;i<3;i++)$('tages-slot-'+(i+1)).value=tagesFormSlots[i]?.modus||'auto';qa('[data-tages-hide]',$('tages-form')).forEach(c=>c.checked=v.ausblenden.includes(c.dataset.tagesHide));$('tages-hint').value=v.hinweis||'';$('tages-save').textContent='💾 Änderung speichern';$('tages-cancel').classList.remove('hidden');renderTagesSlotNotes();renderTagesPreview();$('tages-form').scrollIntoView({behavior:'smooth',block:'start'})}
-function deleteTagesRule(id){const v=state.tagesinfo.vorgaben.find(x=>x.id===id);if(v&&confirm('Zeitsteuerung „'+(v.name||'ohne Namen')+'“ wirklich löschen?')){state.tagesinfo.vorgaben=state.tagesinfo.vorgaben.filter(x=>x.id!==id);state.tagesinfo.stand=todayIso();saveState();renderTageskarte()}}
+function showTagesEditor(open,kind='auswahl'){
+  $('tages-editor').classList.toggle('hidden',!open);
+  $('tages-kind').value=kind;
+  const gruss=kind==='gruss';
+  $('tages-editor-title').textContent=gruss?'Gruß unter der Zeitkachel':'Zeitsteuerung der Tageskarte';
+  $('tages-content-fields').classList.toggle('hidden',gruss);
+  $('tages-feed-card').classList.toggle('hidden',!open||gruss);
+  $('tages-repeat-field').classList.toggle('hidden',!gruss);
+  $('tages-hint-label').textContent=gruss?'Öffentlicher Gruß unter der Zeitkachel *':'Öffentlicher Zusatzhinweis unter der Tageskarte (optional)';
+  $('tages-hint').required=gruss;
+}
+function renderTagesRules(){
+  const rules=state.tagesinfo.vorgaben,now=tagesJetzt();
+  const statusOf=v=>{
+    const label=TK.regelStatus(v,now),winner=TK.aktiveRegel(state.tagesinfo,now,v.art==='gruss');
+    return label==='Läuft gerade'&&winner!==v?'Überlagert':label;
+  };
+  const old=rules.filter(v=>statusOf(v)==='Abgelaufen'),current=rules.filter(v=>statusOf(v)!=='Abgelaufen');
+  const html=list=>[...list].sort((a,b)=>a.von.localeCompare(b.von)).map(v=>{
+    const label=statusOf(v),gruss=v.art==='gruss';
+    return `<div class="tages-rule"><div class="item-head"><div class="item-main">
+      <span class="badge ${label==='Läuft gerade'?'green':label==='Ungültig'||label==='Überlagert'?'red':''}">${esc(label)}</span>
+      <span class="badge">${gruss?'Gruß':'Tageskarte'}</span>${v.jaehrlich?'<span class="badge">Jährlich</span>':''}
+      <div class="item-title">${esc(v.name||(gruss?'Gruß':'Zeitsteuerung'))}</div>
+      <div class="item-meta">${esc(v.von.replace('T',' '))} bis ${esc(v.bis.replace('T',' '))}</div>
+      ${gruss?'':'<div class="tages-rule-slots">'+v.plaetze.map((p,i)=>'<span class="badge">P'+(i+1)+': '+esc(tagesRuleLabelSlot(p))+'</span>').join('')+'</div>'}
+      ${v.ausblenden.length?'<div class="item-meta">Automatisch ausgeblendet: '+esc(v.ausblenden.map(k=>TAGES_TYPEN[k]?.label||k).join(', '))+'</div>':''}
+      ${v.hinweis?'<div class="item-text">'+esc(v.hinweis)+'</div>':''}</div>
+      <div class="item-actions"><button class="btn btn-secondary btn-small" data-tages-edit="${esc(v.id)}">Bearbeiten</button><button class="btn btn-danger btn-small" data-tages-delete="${esc(v.id)}">Löschen</button></div></div></div>`;
+  }).join('');
+  $('tages-rule-list').innerHTML=html(current)||'<div class="status ok">Keine laufende oder geplante Zeitsteuerung. Die Tageskarte arbeitet automatisch.</div>';
+  $('tages-expired-list').innerHTML=html(old);
+  $('tages-expired-title').textContent='Abgelaufene Einträge ('+old.length+')';
+  $('tages-expired').classList.toggle('hidden',!old.length);
+  $('tages-prune').textContent='Abgelaufene Einträge löschen ('+old.length+')';
+  for(const id of ['tages-rule-list','tages-expired-list']){
+    qa('[data-tages-edit]',$(id)).forEach(b=>b.addEventListener('click',()=>editTagesRule(b.dataset.tagesEdit)));
+    qa('[data-tages-delete]',$(id)).forEach(b=>b.addEventListener('click',()=>deleteTagesRule(b.dataset.tagesDelete)));
+  }
+}
+function starteTagesEditor(kind){
+  if(tagesFormDirty&&!confirm('Offene Eingaben verwerfen?'))return;
+  resetTagesForm();showTagesEditor(true,kind);$('tages-editor-status').classList.add('hidden');
+  tagesPreviewMode='draft';renderTagesPreview();
+  $('tages-editor').scrollIntoView({behavior:'smooth',block:'start'});$('tages-name').focus();
+}
+function editTagesRule(id){
+  if(tagesFormDirty&&!confirm('Offene Eingaben verwerfen?'))return;
+  const v=state.tagesinfo.vorgaben.find(x=>x.id===id);if(!v)return;
+  showTagesEditor(true,v.art==='gruss'?'gruss':'auswahl');
+  tagesFormDirty=true;tagesPreviewMode='draft';
+  $('tages-edit-id').value=v.id;$('tages-name').value=v.name;$('tages-from').value=v.von;$('tages-to').value=v.bis;
+  $('tages-active').checked=v.aktiv!==false;$('tages-repeat').checked=v.jaehrlich===true;updateTagesActiveHint();
+  tagesFormSlots=v.plaetze.map(normalizeTagesSlot);
+  for(let i=0;i<3;i++)$('tages-slot-'+(i+1)).value=tagesFormSlots[i]?.modus||'auto';
+  qa('[data-tages-hide]',$('tages-form')).forEach(c=>c.checked=v.ausblenden.includes(c.dataset.tagesHide));
+  $('tages-hint').value=v.hinweis||'';$('tages-save').textContent='💾 Änderung speichern';
+  const date=TK.zeitwert(v.von);if(date&&TK.regelStatus(v,tagesJetzt())!=='Läuft gerade'){tagesPreviewJetzt=false;const next=TK.zeitraeume(v,tagesJetzt()).find(z=>z.von>=tagesJetzt());$('tages-preview-date').value=tagesLocalValue(next?.von||date);}
+  renderTagesSlotNotes();renderTagesPreview();$('tages-editor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('tages-prune').addEventListener('click',()=>{
+  if(tagesFormDirty){status('tages-status','Bitte die offene Bearbeitung zuerst speichern oder abbrechen.','warn');return;}
+  const now=tagesJetzt(),alt=state.tagesinfo.vorgaben.filter(v=>TK.regelStatus(v,now)==='Abgelaufen');
+  if(!alt.length||!confirm(alt.length+' abgelaufene Einträge lokal löschen? Laufende, geplante und jährlich wiederkehrende Einträge bleiben erhalten.'))return;
+  state.tagesinfo.vorgaben=state.tagesinfo.vorgaben.filter(v=>!alt.includes(v));state.tagesinfo.stand=todayIso();tagesPreviewMode='draft';saveState();renderTageskarte();
+  status('tages-status',alt.length+' alte Einträge lokal entfernt. Zum Veröffentlichen exportieren.','ok');
+});
+function deleteTagesRule(id){if(tagesFormDirty){status('tages-status','Bitte zuerst die offene Bearbeitung speichern oder abbrechen.','warn');return;}const v=state.tagesinfo.vorgaben.find(x=>x.id===id);if(v&&confirm('Zeitsteuerung „'+(v.name||'ohne Namen')+'“ wirklich löschen?')){state.tagesinfo.vorgaben=state.tagesinfo.vorgaben.filter(x=>x.id!==id);state.tagesinfo.stand=todayIso();saveState();renderTageskarte()}}
 function tagesExportObject(){const o=normalizeTagesinfo(state.tagesinfo);o.stand=todayIso();o.vorgaben=o.vorgaben.map(v=>({...v,plaetze:v.plaetze.map(p=>normalizeTagesSlot(p))}));return o}
-function tagesOverlaps(rule){const a=tagesDateValue(rule.von),b=tagesDateValue(rule.bis);return normalizeTagesinfo(state.tagesinfo).vorgaben.filter(v=>v.id!==rule.id&&v.aktiv!==false).filter(v=>{const x=tagesDateValue(v.von),y=tagesDateValue(v.bis);return x&&y&&a&&b&&a<=y&&b>=x})}
-$('tages-form').addEventListener('submit',e=>{e.preventDefault();const obj=tagesReadForm(),a=tagesDateValue(obj.von),b=tagesDateValue(obj.bis);if(!a||!b||b<a){status('tages-status','Bitte einen gültigen Zeitraum angeben.','err');return}if(!obj.aktiv){status('tages-status','Achtung: „Zeitsteuerung aktiv“ ist nicht angehakt. Diese Regel würde nicht auf der Tageskarte erscheinen.','warn');if(!confirm('Diese Zeitsteuerung ist INAKTIV.\n\nSie wird nach dem Export NICHT auf der Tageskarte angewendet.\n\nTrotzdem inaktiv speichern?'))return;}for(let i=0;i<3;i++){if(obj.plaetze[i].modus==='nachricht'&&!obj.plaetze[i].nachricht){status('tages-status','Für Platz '+(i+1)+' ist „Wichtige Nachricht“ gewählt, aber noch keine Meldung ausgewählt.','err');return}}const overlaps=tagesOverlaps(obj);const i=state.tagesinfo.vorgaben.findIndex(v=>v.id===obj.id);if(i>=0)state.tagesinfo.vorgaben[i]=obj;else state.tagesinfo.vorgaben.push(obj);state.tagesinfo.stand=todayIso();saveState();renderTageskarte();resetTagesForm();status('tages-status','Zeitsteuerung gespeichert.'+(overlaps.length?' Hinweis: Sie überschneidet sich mit '+overlaps.length+' anderer Zeitsteuerung(en); die später beginnende gilt zuerst.':''),overlaps.length?'warn':'ok')});
-$('tages-cancel').addEventListener('click',resetTagesForm);$('tages-new').addEventListener('click',()=>{resetTagesForm();$('tages-form').scrollIntoView({behavior:'smooth',block:'start'})});
+function tagesOverlaps(rule){const a=TK.zeitraum(rule);if(!a||rule.aktiv===false)return [];return state.tagesinfo.vorgaben.filter(v=>v.id!==rule.id&&v.aktiv!==false&&(v.art==='gruss')===(rule.art==='gruss')).filter(v=>TK.zeitraeume(v,a.von).some(z=>a.von<=z.bis&&a.bis>=z.von)||rule.jaehrlich||v.jaehrlich)}
+$('tages-form').addEventListener('submit',e=>{e.preventDefault();const obj=tagesReadForm();if(!TK.zeitraum(obj)||(obj.art==='gruss'&&!obj.hinweis)){status('tages-status','Bitte einen gültigen Zeitraum angeben.','err');return}if(!obj.aktiv){status('tages-status','Achtung: „Zeitsteuerung aktiv“ ist nicht angehakt. Diese Regel würde nicht auf der Tageskarte erscheinen.','warn');if(!confirm('Diese Zeitsteuerung ist INAKTIV.\n\nSie wird nach dem Export NICHT auf der Tageskarte angewendet.\n\nTrotzdem inaktiv speichern?'))return;}for(let i=0;i<3;i++){if(obj.plaetze[i].modus==='nachricht'&&!obj.plaetze[i].nachricht){status('tages-status','Für Platz '+(i+1)+' ist „Wichtige Nachricht“ gewählt, aber noch keine Meldung ausgewählt.','err');return}}const overlaps=tagesOverlaps(obj);if(overlaps.some(v=>v.von===obj.von)&&!confirm('Gleicher Beginn wie eine andere Steuerung. Bei Gleichstand gilt die zuerst gespeicherte. Trotzdem speichern?'))return;const i=state.tagesinfo.vorgaben.findIndex(v=>v.id===obj.id);if(i>=0)state.tagesinfo.vorgaben[i]=obj;else state.tagesinfo.vorgaben.push(obj);state.tagesinfo.stand=todayIso();saveState();resetTagesForm();renderTageskarte();$('tages-rule-list').scrollIntoView({behavior:'smooth',block:'center'});status('tages-status','Eintrag lokal gespeichert.'+(overlaps.length?' Hinweis: Sie überschneidet sich mit '+overlaps.length+' anderer Zeitsteuerung(en); die später beginnende gilt zuerst.':''),overlaps.length?'warn':'ok')});
+$('tages-cancel').addEventListener('click',()=>{if(!tagesFormDirty||confirm('Offene Eingaben verwerfen?'))resetTagesForm()});$('tages-new').addEventListener('click',()=>starteTagesEditor('auswahl'));$('tages-new-gruss').addEventListener('click',()=>starteTagesEditor('gruss'));
 function aktiviereTagesSchnellwahl(){
   $('tages-active').checked=true;
   updateTagesActiveHint();
 }
-$('tages-active').addEventListener('change',()=>{tagesFormDirty=true;updateTagesActiveHint();renderTagesPreview()});
-$('tages-today').addEventListener('click',()=>{tagesFormDirty=true;aktiviereTagesSchnellwahl();tagesSetWholeDay(new Date())});
-$('tages-tomorrow').addEventListener('click',()=>{tagesFormDirty=true;aktiviereTagesSchnellwahl();const d=new Date();d.setDate(d.getDate()+1);tagesSetWholeDay(d)});
-$('tages-now').addEventListener('click',()=>{tagesFormDirty=true;aktiviereTagesSchnellwahl();const a=new Date(),b=new Date();b.setHours(23,59,0,0);$('tages-from').value=tagesLocalValue(a);$('tages-to').value=tagesLocalValue(b);$('tages-preview-date').value=tagesLocalValue(a);renderTagesPreview()});
-for(let i=1;i<=3;i++)$('tages-slot-'+i).addEventListener('change',()=>{tagesFormDirty=true;const old=tagesFormSlots[i-1]||{};const modus=$('tages-slot-'+i).value;tagesFormSlots[i-1]=modus==='nachricht'&&old.nachricht?{modus,nachricht:old.nachricht}:{modus};renderTagesSlotNotes();renderTagesPreview()});
-$('tages-hide-grid').addEventListener('change',e=>{if(e.target.matches('[data-tages-hide]')){tagesFormDirty=true;renderTagesPreview()}});['tages-from','tages-to','tages-active','tages-hint'].forEach(id=>$(id).addEventListener('change',()=>{tagesFormDirty=true;renderTagesPreview()}));
+$('tages-active').addEventListener('change',()=>{tagesFormDirty=true;tagesPreviewMode='draft';updateTagesActiveHint();renderTagesPreview()});
+$('tages-today').addEventListener('click',()=>{tagesFormDirty=true;tagesPreviewMode='draft';aktiviereTagesSchnellwahl();tagesSetWholeDay(tagesJetzt())});
+$('tages-tomorrow').addEventListener('click',()=>{tagesFormDirty=true;tagesPreviewMode='draft';aktiviereTagesSchnellwahl();const d=tagesJetzt();d.setDate(d.getDate()+1);tagesSetWholeDay(d)});
+$('tages-now').addEventListener('click',()=>{tagesFormDirty=true;tagesPreviewMode='draft';aktiviereTagesSchnellwahl();const a=tagesJetzt(),b=new Date(a);b.setHours(23,59,0,0);$('tages-from').value=tagesLocalValue(a);$('tages-to').value=tagesLocalValue(b);tagesPreviewJetzt=true;$('tages-preview-date').value=tagesLocalValue(a);renderTagesPreview()});
+for(let i=1;i<=3;i++)$('tages-slot-'+i).addEventListener('change',()=>{tagesFormDirty=true;tagesPreviewMode='draft';const old=tagesFormSlots[i-1]||{};const modus=$('tages-slot-'+i).value;tagesFormSlots[i-1]=modus==='nachricht'&&old.nachricht?{modus,nachricht:old.nachricht}:{modus};renderTagesSlotNotes();renderTagesPreview()});
+$('tages-hide-grid').addEventListener('change',e=>{if(e.target.matches('[data-tages-hide]')){tagesFormDirty=true;tagesPreviewMode='draft';renderTagesPreview()}});['tages-from','tages-to','tages-active','tages-repeat'].forEach(id=>$(id).addEventListener('change',()=>{tagesFormDirty=true;tagesPreviewMode='draft';if(id==='tages-from'){const start=tagesDateValue($(id).value);if(start){tagesPreviewJetzt=false;$('tages-preview-date').value=tagesLocalValue(start);}}renderTagesPreview()}));['tages-name','tages-hint'].forEach(id=>$(id).addEventListener('input',()=>{tagesFormDirty=true;tagesPreviewMode='draft';renderTagesPreview()}));
 
 function tagesFeedId(key,m){return String(m.id||key+'-'+slug((m.title||'')+'-'+(m.pubDate||''))).slice(0,180)}
 async function loadTagesFeeds(showStatus=true){if(showStatus)status('tages-feed-status','Aktuelle Meldungen werden geladen …');try{const rows=await Promise.all(Object.entries(TAGES_FEED_CONFIG).map(async([key,cfg])=>{const d=await fetchRepoJson(cfg.file);return (d.meldungen||[]).map(m=>({id:tagesFeedId(key,m),quelleKey:key,quelle:cfg.short,titel:tagesDecode(m.title),text:tagesDecode(m.description),pubDate:String(m.pubDate||''),link:String(m.link||''),emoji:cfg.emoji}))}));tagesFeeds=rows.flat();tagesFeedsLoaded=true;renderTagesFeeds();status('tages-feed-status',tagesFeeds.length+' aktuelle Meldungen aus drei Quellen geladen.','ok')}catch(e){status('tages-feed-status','Meldungen konnten nicht vollständig geladen werden: '+e.message,'warn');renderTagesFeeds()}}
-function renderTagesFeeds(){const q=($('tages-feed-search').value||'').trim().toLocaleLowerCase('de-DE'),src=$('tages-feed-source').value;const arr=tagesFeeds.filter(n=>(!src||n.quelleKey===src)&&(!q||[n.titel,n.text,n.quelle].join(' ').toLocaleLowerCase('de-DE').includes(q))).sort((a,b)=>String(b.pubDate).localeCompare(String(a.pubDate)));$('tages-feed-list').innerHTML=arr.length?arr.map(n=>`<div class="tages-feed-item"><div class="tages-feed-head"><div><div><span class="tages-feed-source ${esc(n.quelleKey)}">${esc(n.quelle)}</span></div><div class="tages-feed-title">${esc(n.titel)}</div><div class="tages-feed-desc">${esc(tagesCut(n.text,190))}</div><div class="tages-feed-meta">${esc(n.pubDate?new Date(n.pubDate).toLocaleString('de-DE'):'ohne Datum')}${n.link?' · Original-Link vorhanden':' · noch ohne Original-Link'}</div></div><div class="tages-feed-actions"><button class="btn btn-small btn-primary" data-news-slot="0" data-news-id="${esc(n.id)}">⭐ Platz 1</button><button class="btn btn-small btn-secondary" data-news-slot="1" data-news-id="${esc(n.id)}">Platz 2</button><button class="btn btn-small btn-secondary" data-news-slot="2" data-news-id="${esc(n.id)}">Platz 3</button></div></div></div>`).join(''):'<div class="status warn">Keine passenden Meldungen.</div>';qa('[data-news-slot]',$('tages-feed-list')).forEach(b=>b.addEventListener('click',()=>{const n=tagesFeeds.find(x=>x.id===b.dataset.newsId);const i=Number(b.dataset.newsSlot);if(!n)return;tagesFormDirty=true;tagesFormSlots[i]={modus:'nachricht',nachricht:clone(n)};$('tages-slot-'+(i+1)).value='nachricht';renderTagesSlotNotes();renderTagesPreview();status('tages-status','Meldung für Platz '+(i+1)+' vorgemerkt. Zeitraum prüfen und Zeitsteuerung speichern.','ok');$('tages-slot-'+(i+1)).scrollIntoView({behavior:'smooth',block:'center'})}))}
+function renderTagesFeeds(){const q=($('tages-feed-search').value||'').trim().toLocaleLowerCase('de-DE'),src=$('tages-feed-source').value;const arr=tagesFeeds.filter(n=>(!src||n.quelleKey===src)&&(!q||[n.titel,n.text,n.quelle].join(' ').toLocaleLowerCase('de-DE').includes(q))).sort((a,b)=>String(b.pubDate).localeCompare(String(a.pubDate)));$('tages-feed-list').innerHTML=arr.length?arr.map(n=>`<div class="tages-feed-item"><div class="tages-feed-head"><div><div><span class="tages-feed-source ${esc(n.quelleKey)}">${esc(n.quelle)}</span></div><div class="tages-feed-title">${esc(n.titel)}</div><div class="tages-feed-desc">${esc(TK.kuerzen(n.text,190))}</div><div class="tages-feed-meta">${esc(n.pubDate?new Date(n.pubDate).toLocaleString('de-DE'):'ohne Datum')}${n.link?' · Original-Link vorhanden':' · noch ohne Original-Link'}</div></div><div class="tages-feed-actions"><button class="btn btn-small btn-primary" data-news-slot="0" data-news-id="${esc(n.id)}">⭐ Platz 1</button><button class="btn btn-small btn-secondary" data-news-slot="1" data-news-id="${esc(n.id)}">Platz 2</button><button class="btn btn-small btn-secondary" data-news-slot="2" data-news-id="${esc(n.id)}">Platz 3</button></div></div></div>`).join(''):'<div class="status warn">Keine passenden Meldungen.</div>';qa('[data-news-slot]',$('tages-feed-list')).forEach(b=>b.addEventListener('click',()=>{const n=tagesFeeds.find(x=>x.id===b.dataset.newsId);const i=Number(b.dataset.newsSlot);if(!n)return;tagesFormDirty=true;tagesPreviewMode='draft';tagesFormSlots[i]={modus:'nachricht',nachricht:clone(n)};$('tages-slot-'+(i+1)).value='nachricht';renderTagesSlotNotes();renderTagesPreview();status('tages-status','Meldung für Platz '+(i+1)+' vorgemerkt. Zeitraum prüfen und Zeitsteuerung speichern.','ok');$('tages-slot-'+(i+1)).scrollIntoView({behavior:'smooth',block:'center'})}))}
 $('tages-feed-load').addEventListener('click',()=>loadTagesFeeds(true));$('tages-feed-search').addEventListener('input',renderTagesFeeds);$('tages-feed-source').addEventListener('change',renderTagesFeeds);
 // A16: gezieltes Laden; alle Dateien vor der Übernahme prüfen, nur einmal abrufen.
 const PFLEGE_REPO_BEREICHE={
@@ -873,6 +927,17 @@ const PFLEGE_REPO_BEREICHE={
 };
 function pflegeRepoListe(x,pruefen){return Array.isArray(x)&&x.every(e=>e&&typeof e==='object'&&!Array.isArray(e)&&pruefen(e))}
 function pflegeRepoTextwert(v){return typeof v==='string'&&v.trim().length>0}
+function tagesDatenPruefen(daten){
+    if(daten?.schemaVersion!==3||!Number.isInteger(daten.anzahl)||daten.anzahl<1||daten.anzahl>3||
+       !pflegeRepoListe(daten.vorgaben,v=>pflegeRepoTextwert(v.id)&&pflegeRepoTextwert(v.von)&&pflegeRepoTextwert(v.bis)&&
+       TK.zeitraum(v)&&(!v.art||v.art==='gruss')&&(v.jaehrlich===undefined||typeof v.jaehrlich==='boolean')&&(!v.jaehrlich||v.art==='gruss')&&
+       (v.aktiv===undefined||typeof v.aktiv==='boolean')&&
+       (v.art!=='gruss'||(typeof v.hinweis==='string'&&v.hinweis.trim()&&v.hinweis.length<=160))&&
+       (v.hinweis===undefined||(typeof v.hinweis==='string'&&v.hinweis.length<=160))&&
+       Array.isArray(v.plaetze)&&v.plaetze.length===3&&v.plaetze.every(p=>p&&Object.hasOwn(TAGES_TYPEN,p.modus)&&(p.modus!=='nachricht'||pflegeRepoTextwert(p.nachricht?.titel)))&&
+       Array.isArray(v.ausblenden))||new Set(daten.vorgaben.map(v=>v.id)).size!==daten.vorgaben.length)
+      throw new Error('tagesinfo.json: unerwartete Datenstruktur oder ungültige Zeitsteuerung.');
+}
 async function pflegeRepoVorbereiten(bereich,abruf){
   const cfg=PFLEGE_REPO_BEREICHE[bereich];
   if(!cfg)throw new Error('Unbekannter Pflegebereich.');
@@ -903,24 +968,21 @@ async function pflegeRepoVorbereiten(bereich,abruf){
       throw new Error('termine.json: unerwartete Datenstruktur oder ungültiger Zeitraum.');
     wert=normalizeTermine(daten);
   }else{
-    if(daten?.schemaVersion!==3||!pflegeRepoListe(daten.vorgaben,v=>pflegeRepoTextwert(v.id)&&pflegeRepoTextwert(v.von)&&pflegeRepoTextwert(v.bis)&&
-       Number.isFinite(new Date(v.von).getTime())&&Number.isFinite(new Date(v.bis).getTime())&&v.von<=v.bis&&
-       Array.isArray(v.plaetze)&&v.plaetze.length===3&&v.plaetze.every(p=>p&&Object.hasOwn(TAGES_TYPEN,p.modus))&&Array.isArray(v.ausblenden)))
-      throw new Error('tagesinfo.json: unerwartete Datenstruktur oder ungültige Zeitsteuerung.');
+    tagesDatenPruefen(daten);
     wert=normalizeTagesinfo(daten);
   }
   const basis=Object.fromEntries(quellen.map(q=>[q.name,{hash:textHash(q.text),stand:standAusJsonText(q.text),geladenAm:new Date().toISOString()}]));
   return {wert,basis};
 }
 // Ende A16-Vorbereitung
-async function pflegeRepoLaden(bereich){
+async function pflegeRepoLaden(bereich,vorbereitet=null){
   const cfg=PFLEGE_REPO_BEREICHE[bereich],btn=$(bereich+'-repo'),statusId=bereich+'-status';
   if(btn.disabled)return;
   btn.disabled=true;
   let uebernommen=false;
   try{
     status(statusId,'Aktueller Repo-Stand wird geladen und geprüft …');
-    const {wert,basis}=await pflegeRepoVorbereiten(bereich,name=>fetchText(REPO_RAW+'data/'+name));
+    const {wert,basis}=vorbereitet||await pflegeRepoVorbereiten(bereich,name=>fetchText(REPO_RAW+'data/'+name));
     // Erst nach vollständigem Abruf fragen: auch während des Abrufs erstellte Entwürfe sind geschützt.
     if(!confirm('Den lokalen Arbeitsstand für „'+cfg.label+'“ durch den aktuellen Repo-Stand ersetzen? Nicht exportierte Änderungen und offene Eingaben in dieser Rubrik gehen verloren. Andere Rubriken bleiben erhalten.')){
       status(statusId,'Abgebrochen. Lokale Daten bleiben unverändert.','warn');return;
@@ -949,172 +1011,87 @@ async function pflegeRepoLaden(bereich){
     status(statusId,(uebernommen?'Repo-Daten wurden übernommen; Nachbereitung fehlgeschlagen: ':'Repo-Stand nicht übernommen. Lokale Daten bleiben unverändert. ')+e.message,'err');
   }finally{btn.disabled=false;}
 }
-for(const bereich of Object.keys(PFLEGE_REPO_BEREICHE))$(bereich+'-repo').addEventListener('click',()=>pflegeRepoLaden(bereich));
+for(const bereich of ['news','term'])$(bereich+'-repo').addEventListener('click',()=>pflegeRepoLaden(bereich));
 
-$('tages-import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{state.tagesinfo=normalizeTagesinfo(JSON.parse(await readFile(f)));baselineVergessen('tagesinfo.json');saveState();renderTageskarte();resetTagesForm();status('tages-status',f.name+' geladen.','ok')}catch(err){status('tages-status','Datei konnte nicht geladen werden: '+err.message,'err')}e.target.value=''});
-$('download-tagesinfo').addEventListener('click',()=>sicherExportieren('tagesinfo.json',JSON.stringify(tagesExportObject(),null,2),'tages-status'));$('tages-preview-json-toggle').addEventListener('click',()=>{$('tages-json-preview').classList.toggle('hidden');$('tages-json-preview').value=JSON.stringify(tagesExportObject(),null,2)});
+$('tages-import').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const vorbereitet=await pflegeRepoVorbereiten('tages',()=>readFile(f));if(!confirm('Lokale Zeitsteuerungen und Grüße durch die Datei ersetzen?')){e.target.value='';return;}state.tagesinfo=vorbereitet.wert;baselineVergessen('tagesinfo.json');saveState();renderTageskarte();resetTagesForm();status('tages-status',f.name+' geladen.','ok')}catch(err){status('tages-status','Datei konnte nicht geladen werden: '+err.message,'err')}e.target.value=''});
+$('download-tagesinfo').addEventListener('click',()=>{if(tagesFormDirty){status('tages-status','Bitte offene Eingaben zuerst speichern oder abbrechen.','warn');return;}try{const obj=tagesExportObject();tagesDatenPruefen(obj);sicherExportieren('tagesinfo.json',JSON.stringify(obj,null,2),'tages-status')}catch(e){status('tages-status',e.message,'err')}});$('tages-preview-json-toggle').addEventListener('click',()=>{$('tages-json-preview').classList.toggle('hidden');$('tages-json-preview').value=JSON.stringify(tagesExportObject(),null,2)});
 
-// Vorschau: dieselben Quellen und Grundregeln wie auf der Startseite.
-function tagesIso(d){return d.getFullYear()+'-'+tagesPad(d.getMonth()+1)+'-'+tagesPad(d.getDate())}
-function tagesTerminOrt(t){
-  return String(t.ort||t.titel||'').trim().replace(/^\s*(?:Betriebsstätte|BST)\s+/i,'').trim();
+// A23: getrennte Datenstände, gemeinsame Berechnung mit dem Terminal.
+const TAGES_QUELLEN={admin:'tagesinfo.json',termine:'termine.json',aba:'aba.json',mottos:'wochenmottos.json',losungen:'losungen.json',wetter:'wetter.json',essen:'speiseplan-kurz.json'};
+function tagesQuellenPruefen(d){
+  if(!pflegeRepoListe(d.aba?.angebote,a=>pflegeRepoTextwert(a.id)&&pflegeRepoTextwert(a.name))||
+       !pflegeRepoListe(d.aba?.standorte,a=>pflegeRepoTextwert(a.id))||
+       !pflegeGueltigesDatum(d.aba.programm?.gueltigVon)||!pflegeGueltigesDatum(d.aba.programm?.gueltigBis)||
+       d.aba.programm.gueltigVon>d.aba.programm.gueltigBis||
+       !pflegeRepoListe(d.mottos?.wochenmottos,m=>Number.isInteger(m.woche)&&pflegeRepoTextwert(m.motto))||!d.mottos.wochenmottos.length||
+       !d.losungen||Array.isArray(d.losungen)||typeof d.losungen!=='object'||!Object.keys(d.losungen).length||
+       !Object.entries(d.losungen).every(([day,x])=>pflegeGueltigesDatum(day)&&x&&typeof x.losung==='string')||
+       !pflegeRepoListe(d.wetter?.staedte,x=>pflegeRepoTextwert(x.stadt)&&Array.isArray(x.tage))||
+       !d.essen?.tage||typeof d.essen.tage!=='object'||Array.isArray(d.essen.tage))
+      throw new Error('Mindestens eine Datenquelle hat eine ungültige Struktur.');
 }
-function tagesSpecial(d){
-  const b=window.StudjoBetriebsstatus?.bewerte(d,state.termine);
-  if(!b||b.status!=='geschlossen'||b.art==='wochenende')return null;
-  return {id:'besonderes',typ:'besonderes',rubrik:b.art==='feiertag'?'Feiertag':'Heute wichtig',
-    emoji:b.art==='schliessung'?'🔒':b.art==='brueckentag'?'🌉':'🎉',
-    text:b.grund+(b.art==='schliessung'?' · Studjo ist ganztägig geschlossen.':b.istWochenende?'':' · Studjo ist an diesem Tag geschlossen.'),
-    href:'termine.html'};
+async function loadTagesPreviewData(uebernehmen=false){
+  const btn=$('tages-repo'),refresh=$('tages-preview-refresh');
+  if(btn.disabled||refresh.disabled)return;
+  btn.disabled=refresh.disabled=true;
+  let vorbereitet=null;
+  try{
+    status('tages-preview-status','Alle sieben Datenquellen werden geladen und geprüft …');
+    const quellen=await Promise.all(Object.entries(TAGES_QUELLEN).map(async([key,name])=>[key,await fetchText(REPO_RAW+'data/'+name)]));
+    const raw=Object.fromEntries(quellen),d=Object.fromEntries(quellen.map(([key,text])=>[key,JSON.parse(text)]));
+    vorbereitet=await pflegeRepoVorbereiten('tages',()=>Promise.resolve(raw.admin));
+    await pflegeRepoVorbereiten('term',()=>Promise.resolve(raw.termine));
+    tagesQuellenPruefen(d);
+    tagesRepoSnapshot=d;tagesRepoZeit=new Date().toLocaleString('de-DE',{timeZone:'Europe/Berlin'});tagesRepoFehler='';
+    tagesPreviewMode='repo';tagesPreviewJetzt=true;renderTagesPreview();
+  }catch(e){
+    tagesRepoFehler=e.message;vorbereitet=null;renderTagesPreview();
+    status('tages-status','Repo-Abgleich abgebrochen. Lokale Daten bleiben unverändert. '+e.message,'err');
+  }finally{btn.disabled=refresh.disabled=false;}
+  if(uebernehmen&&vorbereitet)await pflegeRepoLaden('tages',vorbereitet);
 }
-function tagesTermin(d){
-  const iso=tagesIso(d),kategorien={andachten:['Andachten','⛪'],werkstattfeste:['Werkstattfeste','🎉'],weitere:['Weitere Termine','📌']};
-  const list=(state.termine?.termine||[]).filter(t=>Object.prototype.hasOwnProperty.call(kategorien,t.kategorie)&&iso>=t.von&&iso<=(t.bis||t.von));
-  if(!list.length)return null;
-  const x=list[0],details=[x.uhrzeit,x.ansprechpartner?'Ansprechpartner: '+x.ansprechpartner:'',x.hinweis].filter(Boolean);
-  const zeit=details.find(t=>/\d{1,2}:\d{2}/.test(t))||'',hinweis=details.find(t=>t!==zeit&&!/^Ansprechpartner:/i.test(t))||'';
-  return{id:'termine',typ:'termine',rubrik:'Termin',emoji:kategorien[x.kategorie][1],text:(list.length>1?list.length+' Termine heute · ':'')+[tagesTerminOrt(x)||kategorien[x.kategorie][0],zeit,hinweis].filter(Boolean).join(' · '),href:'termine.html'};
-}
-function tagesBetriebOffen(d){return window.StudjoBetriebsstatus?.bewerte(d,state.termine).status==='geoeffnet'}
-function tagesAbaDatumGueltig(s){const d=parseDate(s);return !!d&&!Number.isNaN(d.getTime())&&tagesIso(d)===s}
-function tagesAbaOccurs(data,a,d){if(abaAusfall(a)||a.sichtbar===false||a.typ!=='regelmaessig'||Number(a.wochentag)!==d.getDay())return false;const iso=tagesIso(d);if(a.aktivAb&&(!tagesAbaDatumGueltig(a.aktivAb)||iso<a.aktivAb))return false;if(a.aktivBis&&(!tagesAbaDatumGueltig(a.aktivBis)||iso>a.aktivBis))return false;const p=data.programm||{};if(!tagesAbaDatumGueltig(p.gueltigVon)||!tagesAbaDatumGueltig(p.gueltigBis)||iso<p.gueltigVon||iso>p.gueltigBis)return false;if(a.rhythmus==='woechentlich'||!a.rhythmus)return true;if(a.rhythmus==='14taegig'){const ref=tagesAbaDatumGueltig(p.referenzDatum)?parseDate(p.referenzDatum):parseDate(p.gueltigVon),m=new Date(d);m.setDate(m.getDate()-(m.getDay()===0?6:m.getDay()-1));m.setHours(0,0,0,0);const r=new Date(ref);r.setDate(r.getDate()-(r.getDay()===0?6:r.getDay()-1));r.setHours(0,0,0,0);const even=Math.round((m-r)/604800000)%2===0;return a.referenzFindet===false?!even:even}if(a.rhythmus==='monatlich'){const n=Number(a.monatlichWoche||1);if(!Number.isInteger(n)||n<1||n>5)return false;let count=0;for(let day=1;day<=d.getDate();day++){const x=new Date(d.getFullYear(),d.getMonth(),day);if(x.getDay()===d.getDay())count++}return count===n}return false}
-function tagesAba(d){if(!tagesBetriebOffen(d))return null;const data=normalizeAba(state.aba),arr=data.angebote.filter(a=>tagesAbaOccurs(data,a,d));if(!arr.length)return null;const a=tagesStable(arr,d,'aba')[0],site=data.standorte.find(x=>x.id===a.standort);return{id:'aba',typ:'aba',rubrik:'AbA-Tipp',emoji:'🧩',text:[a.name,site?.kurzname||site?.name,String(a.zeit||'').trim()].filter(Boolean).join(' · '),href:site?.id?'bildungsangebote.html?aba='+encodeURIComponent(site.id)+'&tag=heute':'bildungsangebote.html?bereich=aba'}}
-function tagesMotto(d){const list=state.mottos?.wochenmottos||[];if(!list.length)return null;const nr=mottoNumberForDate(d,list.length),m=list.find(x=>Number(x.woche)===nr);return m?{id:'motto',typ:'motto',rubrik:'Wochenmotto',emoji:m.emoji||'📖',text:tagesCut(m.motto,105),href:'wochenmotto.html'}:null}
-function tagesLosung(d){const x=state.losungen?.[tagesIso(d)];return x?.losung?{id:'losung',typ:'losung',rubrik:'Losung',emoji:'⛪',text:tagesCut(x.losung,100)+(String(x.losung_stelle||'').trim()?' · '+String(x.losung_stelle).trim():''),href:'losung.html'}:null}
-// Wetterdaten: Stand und Prognosetag getrennt prüfen (auch am Jahreswechsel).
-function wetterStandDatum(text) {
-  const m = /^(\d{2})\.(\d{2})\.(\d{4})(?:,|\s|$)/.exec(String(text || '').trim());
-  if (!m) return null;
-  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12);
-  return d.getFullYear() === Number(m[3]) && d.getMonth() === Number(m[2]) - 1 &&
-    d.getDate() === Number(m[1]) ? d : null;
-}
-function wetterGleicherTag(a, b) {
-  return !!a && !!b && a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-}
-function wetterStadtStand(daten, stadt) {
-  return wetterStandDatum(stadt?.datenstand || (!stadt?.veraltet ? daten?.aktualisiert : ''));
-}
-function wetterPrognoseDatum(tag, stand) {
-  if (!stand || !tag) return null;
-  const m = /^(\d{2})\.(\d{2})\.$/.exec(String(tag.datum || '').trim());
-  if (!m) return null;
-  // Das JSON enthält fünf Tage ab dem Abrufdatum, aber kein Jahr pro Tag.
-  for (let i = 0; i < 5; i++) {
-    const d = new Date(stand);
-    d.setDate(d.getDate() + i);
-    if (d.getDate() === Number(m[1]) && d.getMonth() + 1 === Number(m[2])) return d;
+function tagesPreviewDaten(){
+  if(tagesPreviewMode==='repo')return tagesRepoSnapshot;
+  const admin=normalizeTagesinfo(state.tagesinfo);
+  if(tagesFormDirty){
+    const entwurf=tagesReadForm(),i=admin.vorgaben.findIndex(v=>v.id===entwurf.id);
+    if(i>=0)admin.vorgaben[i]=entwurf;else admin.vorgaben.push(entwurf);
   }
-  return null;
+  if(tagesRepoSnapshot&&!$('tages-local-inputs').checked)return {...tagesRepoSnapshot,admin};
+  return {admin,termine:state.termine,aba:state.aba,mottos:state.mottos,losungen:state.losungen,
+    wetter:tagesRepoSnapshot?.wetter,essen:tagesRepoSnapshot?.essen};
 }
-function wetterHeutigePrognose(daten, stadt, heute) {
-  if (!stadt || stadt.veraltet === true ||
-      !wetterGleicherTag(wetterStandDatum(daten?.aktualisiert), heute)) return null;
-  const stand = wetterStadtStand(daten, stadt);
-  if (!wetterGleicherTag(stand, heute) || !Array.isArray(stadt.tage)) return null;
-  return stadt.tage.find(tag =>
-    wetterGleicherTag(wetterPrognoseDatum(tag, stand), heute) &&
-    Number.isFinite(tag.max) && Number.isFinite(tag.min)) || null;
-}
-function wetterKurztext(daten, heute) {
-  const staedte = Array.isArray(daten?.staedte) ? daten.staedte : [];
-  return ['Lüdenscheid', 'Bochum'].map(name => {
-    const stadt = staedte.find(s => s?.stadt === name);
-    const tag = wetterHeutigePrognose(daten, stadt, heute);
-    return tag ? name + ': ' + (tag.emoji || '') + ' bis ' + tag.max + ' °C' : '';
-  }).filter(Boolean).join('\n');
-}
-function tagesWeather(d){
-  const text=wetterKurztext(tagesExtra.wetter,d);
-  return text?{id:'wetter',typ:'wetter',rubrik:'Wetter',emoji:'☀️',text,href:'wetter.html'}:null;
-}
-function tagesFoodZiel(now){
-  const info=window.StudjoBetriebsstatus?.essen(now,state.termine);
-  return info?.status==='geoeffnet'?info.ziel:null;
-}
-function tagesFood(now){
-  const d=tagesFoodZiel(now);
-  if(!d||!tagesExtra.essen)return null;
-  const x=tagesExtra.essen.tage?.[tagesIso(d)];
-  const a1=String(x?.a1||'').trim(),a2=String(x?.a2||'').trim();
-  return a1&&a2?{id:'essen',typ:'essen',rubrik:'Mittagessen, zum Beispiel…',emoji:'🍽️',text:'A1: '+a1+'\nA2: '+a2,href:'speiseplan.html'}:null;
-}
-function updateTagesFoodStatus(now,rule){
-  const box=$('tages-food-status');
-  if(!box)return;
-
-  const festEssen=Array.isArray(rule?.plaetze)&&rule.plaetze.some(p=>p?.modus==='essen');
-  if(!festEssen){
-    status('tages-food-status','🍽️ Mittagessen ist für diese Vorschau nicht fest auf einen Platz gesetzt.','');
-    return;
+function renderTagesPreview(){
+  const input=$('tages-preview-date');if(!input)return;
+  if(tagesPreviewJetzt)input.value=tagesLocalValue(tagesJetzt());
+  const d=tagesPreviewJetzt?tagesJetzt():tagesDateValue(input.value);
+  const daten=tagesPreviewDaten();
+  for(const mode of ['repo','draft']){
+    const b=$('tages-mode-'+mode),aktiv=mode===tagesPreviewMode;b.setAttribute('aria-pressed',String(aktiv));b.classList.toggle('btn-primary',aktiv);b.classList.toggle('btn-secondary',!aktiv);
   }
-
-  const ziel=tagesFoodZiel(now);
-  if(!ziel){
-    status('tages-food-status','⚠️ Heute oder am Essens-Zieltag ist geschlossen, oder es ist Wochenende bzw. Freitag nach 13:15 Uhr. Terminal fällt auf Automatik zurück.','warn');
-    return;
-  }
-
-  if(!tagesExtra.essen){
-    status('tages-food-status','⚠️ Speiseplan-Kurzdaten noch nicht geladen. Bitte „Wetter und Speiseplan aus Repo aktualisieren“ anklicken.','warn');
-    return;
-  }
-
-  const iso=tagesIso(ziel);
-  const x=tagesExtra.essen.tage?.[iso];
-  const a1=String(x?.a1||'').trim(),a2=String(x?.a2||'').trim();
-
-  if(a1&&a2){
-    status('tages-food-status','✅ Essensdaten vorhanden für '+iso+': A1: '+a1+' · A2: '+a2,'ok');
-  }else{
-    status('tages-food-status','⚠️ Keine vollständigen Essensdaten für '+iso+'. Terminal würde auf Automatik zurückfallen.','warn');
-  }
+  $('tages-local-inputs-label').classList.toggle('hidden',tagesPreviewMode==='repo'||!tagesRepoSnapshot);
+  const stand=tagesRepoZeit?'Repo abgerufen: '+tagesRepoZeit+' (Berliner Zeit). ':'Noch kein vollständiger Repo-Stand geladen. ';
+  status('tages-preview-status',stand+(tagesRepoFehler?'Letzter Abruf fehlgeschlagen: '+tagesRepoFehler+' · Vorschau ggf. veraltet. ':'')+
+    (tagesPreviewMode==='repo'?'Nur Repo-Daten; Pages-Veröffentlichung und Gerätecache können abweichen.':(tagesRepoSnapshot&&!$('tages-local-inputs').checked?'Lokale Zeitsteuerungen und Grüße (auch offene Eingaben), übrige Inhalte aus dem geladenen Repo.':'Lokale Pflege-Daten inklusive offener Änderungen; Wetter und Essen aus dem letzten Repo-Abruf.')),tagesRepoFehler||!tagesRepoSnapshot?'warn':'ok');
+  if(!d||!daten){$('tages-preview').textContent=!d?'Bitte gültiges Datum und Uhrzeit wählen.':'Bitte zuerst den vollständigen Repo-Stand laden.';status('tages-food-status','','');$('tages-food-status').classList.add('hidden');return;}
+  const m=TK.berechne(daten,d),active=m.vorgabe;
+  const fest=active?.plaetze?.some(p=>p.modus==='essen');
+  status('tages-food-status',fest?(m.kandidaten.some(k=>k.typ==='essen')?'🍽️ Essensdaten für den Zieltag vorhanden.':'🍽️ Kein passender Essen-Tipp: Schließung, Zeitgrenze oder fehlende Menüdaten. Automatik ergänzt.'):'',fest&&!m.kandidaten.some(k=>k.typ==='essen')?'warn':'');$('tages-food-status').classList.toggle('hidden',!fest);
+  $('tages-preview').innerHTML=`${m.grussText?'<div class="tages-preview-greeting"><small>Unter der Zeitkachel</small><strong>'+esc(m.grussText)+'</strong></div>':''}
+    <div class="tages-preview-head"><span>Heute bei Studjo …</span><span class="badge ${active?'red':'green'}">${active?'Zeitsteuerung: '+esc(active.name||'ohne Namen'):'automatisch'}</span></div>
+    <div class="tages-preview-list">${m.items.map(x=>`<div class="tages-preview-item"><div class="tages-preview-emoji">${esc(x.emoji)}</div><div><span class="tages-preview-rubrik">${esc(x.rubrik)}</span><span class="tages-preview-text">${esc(x.text)}</span></div></div>`).join('')||'<div class="status warn">Keine Inhalte für dieses Datum.</div>'}</div>
+    ${m.hinweis?'<div class="tages-preview-public">'+esc(m.hinweis)+'</div>':''}
+    <div class="tages-preview-note">${esc(m.diagnose.join(' '))} ${!m.kandidaten.some(k=>k.typ==='wetter')?'Kein aktueller Wetter-Tipp für dieses Datum. ':''} Maximal ${m.anzahl} Inhalte.</div>`;
 }
-function tagesNewsCandidate(slot){
-  const n=slot?.nachricht,titel=String(n?.titel||n?.title||'').trim();
-  if(!titel)return null;
-  const quelle=String(n.quelle||'').trim(),direkt=String(n.quelleKey||'').trim().toLowerCase(),q=quelle.toLowerCase();
-  const key=['leicht','tagesschau','kobinet'].includes(direkt)?direkt:q.includes('kobinet')?'kobinet':q.includes('tagesschau')?'tagesschau':'leicht';
-  const params=new URLSearchParams();params.set('quelle',key);
-  const id=String(n.id||'').trim();if(id)params.set('id',id);params.set('titel',titel);
-  return{id:'nachricht-'+String(n.id||tagesHash(titel)).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80),typ:'nachricht',rubrik:'Wichtige Nachricht'+(quelle?' · '+quelle:''),emoji:String(n.emoji||'📰'),text:tagesCut(titel,118),href:'nachrichten-allgemein.html?'+params.toString()};
-}
-// Auswahlregeln bewusst wie in js/kacheln.js. Vorschau bleibt eigenständig/offline.
-function tagesBuild(d,rule=tagesActiveRule(d)){
-  const special=tagesSpecial(d),termin=tagesTermin(d),aba=tagesAba(d),motto=tagesMotto(d),losung=tagesLosung(d),wetter=tagesWeather(d),essen=tagesFood(d);
-  const anzahl=normalizeTagesinfo(state.tagesinfo).anzahl;
-  const all=[special,termin,aba,motto,losung,wetter,essen].filter(Boolean),map=new Map(all.map(x=>[x.typ,x])),out=[];
-  const hidden=t=>Array.isArray(rule?.ausblenden)&&rule.ausblenden.includes(t);
-  const add=(x,ausdruecklich=false)=>{
-    if(!x||out.length>=anzahl||out.some(y=>y.id===x.id)||(!ausdruecklich&&hidden(x.typ)&&x.typ!=='besonderes'))return false;
-    out.push(x);return true;
-  };
-  add(special,true);
-  const auto=[];
-  const autoMerken=x=>{if(x&&x.typ!=='besonderes'&&!hidden(x.typ)&&!auto.some(y=>y.id===x.id))auto.push(x)};
-  autoMerken(termin);if(d.getDay()===1)autoMerken(motto);
-  tagesStable(all.filter(x=>x.typ!=='besonderes'&&x.typ!=='termine'&&!(d.getDay()===1&&x.typ==='motto')),d,'tageskarte').forEach(autoMerken);
-  let ai=0;
-  const nextAuto=()=>{while(ai<auto.length){const x=auto[ai++];if(!out.some(y=>y.id===x.id))return x}return null};
-  const plaetze=Array.isArray(rule?.plaetze)?rule.plaetze.slice(0,3):null;
-  if(plaetze&&plaetze.length){
-    for(const slot of plaetze){
-      if(out.length>=anzahl)break;
-      const modus=String(slot?.modus||'auto');
-      const x=modus==='auto'?nextAuto():modus==='nachricht'?tagesNewsCandidate(slot):map.get(modus);
-      if(!add(x,modus!=='auto'))add(nextAuto());
-    }
-    while(out.length<anzahl){if(!add(nextAuto()))break}
-  }else{
-    (Array.isArray(rule?.fixieren)?rule.fixieren:[]).forEach(typ=>add(map.get(typ),true));
-    add(termin);if(d.getDay()===1)add(motto);auto.forEach(x=>add(x));
-  }
-  return out;
-}
-async function loadTagesPreviewData(show=true){if(show)status('tages-preview-status','Wetter und Speiseplan werden geladen …');const [w,e]=await Promise.all([fetchRepoJson('wetter.json').catch(()=>null),fetchRepoJson('speiseplan-kurz.json').catch(()=>null)]);tagesExtra={wetter:w,essen:e};renderTagesPreview();status('tages-preview-status',(w?'Wetterdaten geladen. ':'Wetter nicht verfügbar. ')+(e?'Speiseplan geladen.':'Speiseplan nicht verfügbar.'),w||e?'ok':'warn')}
-function renderTagesPreview(){const input=$('tages-preview-date');if(!input)return;const d=tagesDateValue(input.value)||new Date();let draft=null;try{if(tagesFormDirty||$('tages-edit-id').value)draft=tagesReadForm()}catch(e){}const active=tagesActiveRule(d,draft),items=tagesBuild(d,active);updateTagesFoodStatus(d,active);$('tages-preview').innerHTML=`<div class="tages-preview-head"><span>Heute bei Studjo …</span><span class="badge ${active?'red':'green'}">${active?'manuell ergänzt':'automatisch'}</span></div><div class="tages-preview-list">${items.map(x=>`<div class="tages-preview-item"><div class="tages-preview-emoji">${esc(x.emoji)}</div><div><span class="tages-preview-rubrik">${esc(x.rubrik)}</span><span class="tages-preview-text">${esc(x.text)}</span></div></div>`).join('')||'<div class="status warn">Für dieses Datum konnten noch keine Inhalte ermittelt werden.</div>'}</div><div class="tages-preview-note">${active&&active.hinweis?esc(active.hinweis)+' · ':''}Vorschau des lokalen Arbeitsstands (max. ${normalizeTagesinfo(state.tagesinfo).anzahl} Inhalte). ${tagesExtra.wetter&&!tagesWeather(d)?'Kein aktueller Wetter-Tipp für dieses Datum. ':''} Geschützte Feiertage/Schließungen bleiben zuerst. Fehlende oder doppelt belegte Plätze werden automatisch ergänzt.</div>`}
-$('tages-preview-date').addEventListener('change',renderTagesPreview);$('tages-preview-refresh').addEventListener('click',()=>loadTagesPreviewData(true));
+$('tages-local-inputs').addEventListener('change',renderTagesPreview);
+$('tages-preview-date').addEventListener('change',()=>{tagesPreviewJetzt=false;renderTagesPreview()});
+$('tages-preview-now').addEventListener('click',()=>{tagesPreviewJetzt=true;renderTagesPreview()});
+$('tages-mode-repo').addEventListener('click',()=>{tagesPreviewMode='repo';renderTagesPreview()});
+$('tages-mode-draft').addEventListener('click',()=>{tagesPreviewMode='draft';renderTagesPreview()});
+$('tages-preview-refresh').addEventListener('click',()=>loadTagesPreviewData(false));
+$('tages-repo').addEventListener('click',()=>loadTagesPreviewData(true));
+setInterval(()=>{if($('panel-tageskarte').classList.contains('aktiv')&&document.visibilityState==='visible'){if(tagesPreviewJetzt)renderTagesPreview();renderTagesRules();}},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('panel-tageskarte').classList.contains('aktiv'))renderTageskarte();});
 function renderTageskarte(){state.tagesinfo=normalizeTagesinfo(state.tagesinfo);renderTagesRules();renderTagesSlotNotes();renderTagesPreview();renderHealth()}
 
 // TERMINE
@@ -1924,6 +1901,8 @@ async function zipBlob(dateien){
   return new Blob([...localParts,central,end],{type:'application/zip'});
 }
 function exportDateienAktuell(){
+  if(tagesFormDirty)throw new Error('Tageskarte: Bitte offene Eingaben zuerst speichern oder abbrechen.');
+  tagesDatenPruefen(tagesExportObject());
   const dateien={
     'neuigkeiten.json':JSON.stringify(newsExportObject(),null,2)+'\n',
     'ticker.json':JSON.stringify(tickerObject(),null,2)+'\n',
@@ -2055,7 +2034,7 @@ async function init(){
 
     status(
       'tages-preview-status',
-      'Lokale Vorschau bereit. Wetter und Speiseplan werden erst über „Vorschau-Daten neu laden“ online ergänzt.',
+      'Lokaler Entwurf. Für einen vollständigen Abgleich „Aktuellen Repo-Stand laden“ wählen.',
       ''
     );
     status(

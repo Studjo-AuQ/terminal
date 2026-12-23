@@ -660,6 +660,27 @@ jobs:
                       datetime_mode=True
                   )
 
+                  art = rule.get('art')
+                  wieder = rule.get('jaehrlich', False)
+                  if art not in (None, 'gruss') or not isinstance(wieder, bool) or (wieder and art != 'gruss'):
+                      error(tages_path, f'{rid}: ungültige Art oder Jahreswiederholung.')
+                  if art == 'gruss':
+                      public_text = rule.get('hinweis')
+                      if not isinstance(public_text, str) or not public_text.strip() or len(public_text) > 160:
+                          error(tages_path, f'{rid}: Gruß muss 1 bis 160 Zeichen haben.')
+                      if wieder:
+                          try:
+                              start = datetime.fromisoformat(rule['von'])
+                              end = datetime.fromisoformat(rule['bis'])
+                              try:
+                                  anniversary = start.replace(year=start.year + 1)
+                              except ValueError:
+                                  anniversary = start.replace(year=start.year + 1, day=28)
+                              if end >= anniversary:
+                                  error(tages_path, f'{rid}: jährlicher Gruß muss kürzer als ein Jahr sein.')
+                          except (ValueError, TypeError, KeyError):
+                              pass  # date_range meldet ungültige Daten.
+
                   plaetze = rule.get('plaetze') or []
 
                   if not isinstance(plaetze, list):

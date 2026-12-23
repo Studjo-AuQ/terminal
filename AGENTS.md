@@ -90,3 +90,8 @@ Kurz und konkret nennen:
 2. Durchgeführte Tests, nicht geprüfte Bereiche und verbleibende Risiken.
 3. Ggf. Upload-Reihenfolge und Service-Worker-/Cache-Version.
 4. Freigabe- bzw. Veröffentlichungsstatus.
+
+## Tageskartenpflege A23
+- Tageskarte und Pflegevorschau verwenden gemeinsam `js/tageskarte.js` (Berechnung ohne DOM/Netzwerk). Sieben JSON-Quellen für den Repo-Vorschaustand vollständig abrufen; lokale Entwürfe anderer Rubriken nicht überschreiben. Repo- und Entwurfsmodus klar unterscheiden; Entwurf nutzt standardmäßig die aktuellen Repo-Inhalte mit lokalen Zeitsteuerungen/Grüßen, andere lokale Pflege-Entwürfe nur optional; Fehler/Stand und Berliner Datum/Uhrzeit anzeigen.
+- `data/tagesinfo.json` enthält neben Zeitsteuerungen unabhängige Grüße mit `art: "gruss"`, `hinweis` (öffentlich, max. 160 Zeichen) und optional `jaehrlich: true`. Grüße erscheinen unter der Zeitkachel, gewöhnliche Hinweise unter der Tageskarte. Keine fest verdrahteten saisonalen Grüße in index.html. Jährliche Wiederholung frühestens ab dem eingetragenen Jahr; einmalige Grüße enden minutengenau. Pro Art gewinnt der spätere Beginn, bei Gleichstand der erste gespeicherte Eintrag.
+- Abgelaufene einmalige Einträge standardmäßig getrennt; Sammellöschung nur nach Bestätigung. Jährlich wiederkehrende, geplante, laufende und ungültige Einträge schützen. Geschützte Schließungen behalten Vorrang; ausdrücklich gewählte Inhalte nach Möglichkeit für ihren Platz reservieren. Keine ungefragte Veröffentlichung.

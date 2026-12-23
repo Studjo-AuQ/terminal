@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "stand": "2026-12-22",
+  "stand": "2026-12-23",
   "hinweis": "Ohne aktive Zeitsteuerung stellt das Terminal die Tageskarte automatisch zusammen. Schließungen, Feiertage und Brückentage bleiben geschützt.",
   "anzahl": 3,
   "rubriken": [
@@ -32,6 +32,28 @@
       ],
       "ausblenden": [],
       "hinweis": ""
+    },
+    {
+      "id": "gruss-jahreswechsel",
+      "name": "Neujahrswünsche",
+      "art": "gruss",
+      "jaehrlich": true,
+      "von": "2026-12-23T00:00",
+      "bis": "2026-12-30T23:59",
+      "aktiv": true,
+      "plaetze": [
+        {
+          "modus": "auto"
+        },
+        {
+          "modus": "auto"
+        },
+        {
+          "modus": "auto"
+        }
+      ],
+      "ausblenden": [],
+      "hinweis": "🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr"
     }
   ]
 }
