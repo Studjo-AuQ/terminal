@@ -85,6 +85,19 @@ module.exports=async function testZeitVorlesen(){
   h.window.a11yVorlesen();steht();assert.equal(h.speech.current,null,'H stoppt Zeit-Ansage');
   h.window.a11yVorlesen();assert.equal(h.speech.current.text,'Vorhandene Seite');
   h.window.a11yVorlesenStoppen();
+  // Nur der tatsächlich gesprochene Text wird korrigiert, nicht die
+  // Quelldaten, die übrige Sprachausgabe oder Bestandteile anderer Wörter.
+  const original='Studjo ist heute geschlossen. (STUDJO), studjo – Studjo-Terminal. Studjothek, Nichtstudjo, Studio.';
+  const daten={schluessel:'geschlossen',abschnitte:[{phase:'jetzt',text:original},
+    {phase:'danach',text:'Die Arbeit beginnt wieder am Mittwoch, dem sechsten Januar 2027, um acht Uhr.'}]};
+  h.setAnsage(daten);btn.click();
+  assert.equal(h.speech.current.text,'Studio ist heute geschlossen. (Studio), Studio – Studio-Terminal. Studjothek, Nichtstudjo, Studio.');
+  assert.equal(daten.abschnitte[0].text,original,'Originaltext bleibt unverändert');
+  assert.equal(h.speech.current.rate,.88);assert.equal(h.speech.current.voice,h.stimmen[1]);
+  h.start();h.ende();h.start();
+  assert.equal(h.speech.current.text,daten.abschnitte[1].text);
+  h.ende();steht();
+  console.log('PASS: A22.1 – Studjo nur als ganzes Wort in der gezielten Sprachausgabe ersetzt');
   const n=harness({unterstuetzt:false});n.dom['zk-vorlesen-btn'].click();
   assert(n.dom['zk-vorlesen-meldung'].textContent.includes('kann nicht vorlesen'));
   console.log('PASS: A22 – Sprachsteuerung, lokale Stimme, Stop/Fehler/Timeout, H-Koordination, Gong-Vorrang');

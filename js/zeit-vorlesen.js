@@ -2,6 +2,13 @@
    Text und Phasen kommen aus dem zentralen Betriebsstatus. */
 (function(){
   'use strict';
+  // A22.1: kleines Aussprachewörterbuch ausschließlich vor der Übergabe
+  // an die Sprachausgabe. Ganze Wörter (auch neben Bindestrich/Zeichen),
+  // inkl. Groß-/Kleinschreibung, niemals Teilwörter oder sichtbare Texte.
+  const AUSSPRACHE=new Map([['studjo','Studio']]);
+  function gesprochen(text){
+    return text.replace(/[\p{L}\p{M}\p{N}_]+/gu,wort=>AUSSPRACHE.get(wort.toLowerCase())??wort);
+  }
   function einrichten(leseDaten,{vorStart=()=>{},sprache=window.speechSynthesis,
       Aussage=window.SpeechSynthesisUtterance,gong=window.studjoGong}={}){
     const btn=document.getElementById('zk-vorlesen-btn');
@@ -42,7 +49,8 @@
       if(gong?.spieltGerade?.()){beenden(true,'Der Gong ertönt. Tippe danach noch einmal auf das Ohr.');return;}
       const abschnitt=session.abschnitte[index];
       try{
-        const aussage=new Aussage(abschnitt.text);
+        const sprachtext=gesprochen(abschnitt.text);
+        const aussage=new Aussage(sprachtext);
         session.aussage=aussage;
         aussage.lang='de-DE';aussage.rate=.88;
         if(session.stimme)aussage.voice=session.stimme;
@@ -53,7 +61,7 @@
         aussage.onstart=()=>{
           if(lauf!==session||session.aussage!==aussage)return;
           markieren(abschnitt.phase);
-          waechter(Math.max(20000,abschnitt.text.length*180));
+          waechter(Math.max(20000,sprachtext.length*180));
         };
         aussage.onend=()=>{
           if(lauf!==session||session.aussage!==aussage)return;
