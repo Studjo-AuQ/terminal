@@ -34,6 +34,36 @@
       ],
       "ausblenden": [],
       "hinweis": "🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr"
+    },
+    {
+      "id": "tages-mxzwrhqu-s4d39",
+      "name": "Test 23.12.26",
+      "von": "2026-12-23T10:09",
+      "bis": "2026-12-23T23:59",
+      "aktiv": true,
+      "plaetze": [
+        {
+          "modus": "auto"
+        },
+        {
+          "modus": "auto"
+        },
+        {
+          "modus": "nachricht",
+          "nachricht": {
+            "id": "7fcf6fa18e14408eaab1",
+            "quelleKey": "kobinet",
+            "quelle": "Kobinet",
+            "titel": "Keine Kürzungen zu Lasten von Menschen mit Behinderungen",
+            "text": "lebenshilfe Foto: Bundesvereinigung Lebenshilfe e.V. BERLIN (kobinet) Die Bundesvereinigung Lebenshilfe kritisiert den Entwurf des Rechtsvereinfachungsgesetzes (ReVeG). Der Entwurf sehe Kürzungen bei Leistungen für Menschen mit Behinderungen vor, die zugunsten der Kommunen gehen und die Unterstützung der Betroffenen einschränken, erklärte Ulla Schmidt, Bundesvorsitzende der Lebenshilfe und frühere Gesundheitsministerin. Die Lebenshilfe fordert, die Reform des Sozialgesetzbuchs Neun (Eingliederungshilfe) aus dem ReVeG auszukoppeln. Die Änderungen an der Eingliederungshilfe hätten nichts mit den anderen Regelungen des Gesetzes zu tun und seien nicht rechtsvereinfachend, sondern zielten allein darauf ab, die Kosten der Eingliederungshilfe zu senken, so Schmidt. Diese Änderungen müssten zumindest in einem eigenständigen Verfahren beraten werden. Quelle",
+            "pubDate": "2026-12-22T07:01:46+00:00",
+            "link": "https://kbnt.org/szv8qd9",
+            "emoji": "♿"
+          }
+        }
+      ],
+      "ausblenden": [],
+      "hinweis": ""
     }
   ]
 }
