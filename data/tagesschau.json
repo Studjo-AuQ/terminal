@@ -1,7 +1,55 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "23.12.2026, 15:39 Uhr (UTC)",
+  "aktualisiert": "23.12.2026, 21:10 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "d14c50faa75b9f285811",
+      "title": "Starkregen und Überflutungen: Südamerika kämpft mit Auswirkungen von El Niño",
+      "description": "In diesem Jahr ist das Klimaphänomen El Niño außergewöhnlich stark. Mehrere Länder Südamerikas berichten von Starkregen und Überschwemmungen. In Peru kamen zahlreiche Menschen ums Leben. Zehntausende in Paraguay mussten ihre Häuser verlassen.",
+      "pubDate": "2026-12-23T21:53:25+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/el-nino-auswirkungen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "461caadb31f44483f157",
+      "title": "Weniger Kontrollen an deutschen Grenzen ab 1. Januar",
+      "description": "Ab Januar soll es an deutschen Grenzen weniger feste Kontrollen und dafür mehr mobile Fahndungen geben. Der deutsche Kurswechsel kommt beim Nachbarn Polen gut an. Die eigenen Kontrollen hatte Warschau zuletzt verlängert.",
+      "pubDate": "2026-12-23T18:38:26+01:00",
+      "link": "https://www.tagesschau.de/inland/aenderungen-grenzkontrollen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f686cf2b913abd097cb4",
+      "title": "Präsidentschaftswahl in Frankreich vorverlegt",
+      "description": "Ursprünglich sollte die zweite Rund der Präsidentschaftswahl in Frankreich am 2. Mai stattfinden. Doch es gab Bedenken. Am Tag der Arbeit gibt es traditionell große Demonstrationen. Nun wurde ein neuer Termin bekanntgegeben.",
+      "pubDate": "2026-12-23T18:11:52+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/frankreich-praesidentschaftswahl-106.html",
+      "bild": ""
+    },
+    {
+      "id": "76b4cab784bec7c3bec7",
+      "title": "Advent und Weihnachten erleben viele als Zeit großer Einsamkeit",
+      "description": "Weihnachten ist das Fest der Familie - für viele, aber längst nicht alle. Einsamkeit rund um die Feiertage ist weit verbreitet. Bei älteren, aber immer häufiger auch jungen Menschen. Von Katharina Spreier.",
+      "pubDate": "2026-12-23T17:42:35+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/einsamkeit-weihnachten-jahresende-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f9c5c6fbe0c230296355",
+      "title": "Weihnachten in Nazareth - Zwischen Flucht und Hoffnung",
+      "description": "Es sind stille Weihnachten in Nazareth. Drei Jahre Krieg haben Spuren hinterlassen. Doch in den Feiertagen bringen weihnachtliche Klänge die Menschen zusammen - über Sorgen, Religion und Unsicherheit hinweg. Von Bettina Meier.",
+      "pubDate": "2026-12-23T17:33:28+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/weihnachten-nazareth-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ee27d6e61e9aac85efa9",
+      "title": "Christen in Syrien: \"Hindert uns, Weihnachtsfreude zu empfinden\"",
+      "description": "Die Zahl der Christen in Syrien schrumpft, auch in der neuen Regierung sind sie nicht mehr vertreten. Vielen Gläubigen fällt es schwer, die Weihnachtszeit zu genießen - denn sicher fühlen sie sich weiterhin nicht. Von Nina Amin.",
+      "pubDate": "2026-12-23T17:29:02+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/syrien-christen-sorgen-weihnachten-100.html",
+      "bild": ""
+    },
     {
       "id": "2194954a36c1b2fceeca",
       "title": "DAX-Aktionäre können auf Rekord-Dividenden hoffen",
@@ -12,9 +60,9 @@
     },
     {
       "id": "c150a3d9f05f1cedd408",
-      "title": "Finnische Luftwaffe fängt mutmaßliche Drohne ab - Herkunft unklar",
-      "description": "Immer wieder kommt es in den baltischen Staaten, aber auch in Finnland zu Luftraumverletzungen durch Drohnen. Nun hat die finnische Luftwaffe ein unbekanntes Flugobjekt verfolgt und abgewehrt. Woher es kam, ist noch unklar.",
-      "pubDate": "2026-12-23T15:07:48+01:00",
+      "title": "Finnische Luftwaffe schießt Flugobjekt ab",
+      "description": "Immer wieder kommt es in den baltischen Staaten, aber auch in Finnland zu Luftraumverletzungen. Nun hat die finnische Luftwaffe ein unbekanntes Flugobjekt verfolgt und abgewehrt. Offenbar kam es aus Richtung Russland.",
+      "pubDate": "2026-12-23T17:13:14+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/finnland-schiesst-drohne-ab-100.html",
       "bild": ""
     },
@@ -52,7 +100,7 @@
     },
     {
       "id": "658f2d8eb2470f7d73e9",
-      "title": "Marktbericht: Niedrigere Ölpreise - mit Folgen an der Tankstelle",
+      "title": "Niedrigere Ölpreise - mit Folgen an der Tankstelle",
       "description": "Nachdem die Ölpreise auf dem Weltmarkt fünf Tage in Folge gestiegen waren, entspannen sie sich nun leicht. Davon profitieren vor Weihnachten auch Autofahrer. Der Aktienmarkt reagiert ebenfalls positiv.",
       "pubDate": "2026-12-23T14:00:29+01:00",
       "link": "https://www.tagesschau.de/wirtschaft/finanzen/oelpreise-entspannung-tanken-guenstiger-100.html",
@@ -72,54 +120,6 @@
       "description": "Serbien bekommt einen neuen Regierungschef. Vertreter der Studentenbewegung einigten sich auf den früheren Notenbankchef Soskic als künftigen Premier. Doch der 59-Jährige ist unter den Studenten nicht unumstritten. Von Oliver Soos.",
       "pubDate": "2026-12-23T12:58:32+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/soskic-neuer-premier-in-serbien-100.html",
-      "bild": ""
-    },
-    {
-      "id": "9d70b3b88ad75e28a5e1",
-      "title": "Statistisches Bundesamt: Wohnimmobilien verbilligen sich leicht",
-      "description": "Häuser und Wohnungen kosteten im dritten Quartal etwas weniger als noch ein Jahr zuvor. Besonders in den Metropolen sanken die Preise, während sie auf dem Land teilweise stiegen.",
-      "pubDate": "2026-12-23T11:55:17+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/immobilienpreise-deutschland-statistisches-bundesamt-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2c1b1847e8b659663d74",
-      "title": "Tesla-Fahrassistent erhält Zulassung in Deutschland",
-      "description": "E-Autos des Herstellers Tesla dürfen ab sofort auch mit dem Fahr-Assistenz-System TAD auf deutschen Straßen unterwegs sein. Es gilt als Vorstufe zu autonomem Fahren. Deutsche Autobauer sind schon einen Schritt weiter.",
-      "pubDate": "2026-12-23T11:19:38+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/technologie/tesla-vorstufe-autonomes-fahren-assistenzsystem-100.html",
-      "bild": ""
-    },
-    {
-      "id": "53fce88d85e0322bc863",
-      "title": "Trump-Stiftung kauft Rotkreuz-Grundstück nahe dem Weißen Haus",
-      "description": "Beste Lage, Preis unter Marktwert und keine anderen Bieter: Trumps Regierung hat ein Grundstück nahe dem Weißen Haus verkauft. Käuferin ist eine Stiftung des Präsidenten. Die Demokraten sind empört. Von Carsten Kühntopp.",
-      "pubDate": "2026-12-23T11:16:23+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/usa-trump-verkauft-regierungsgebaude-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f976522ec1739eb2d7b6",
-      "title": "\"Barber Angels\" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen",
-      "description": "Die \"Barber Angels\" schneiden Bedürftigen kostenlos die Haare und schenken damit Würde und Selbstwert. Ihr Markenzeichen ist der Rocker-Look. Von Juri Sonnenholzner.",
-      "pubDate": "2026-12-23T11:07:04+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/friseure-kostenlose-haarschnitte-barber-angels-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0d770fb3ee1f187eb572",
-      "title": "Marktbericht: DAX klettert weiter",
-      "description": "Die Weihnachtsrally läuft: Der Leitindex DAX steuert auf den fünften Gewinntag in Folge zu. Bis zum Handelsende sind aber noch einige Hürden zu nehmen - vor allem wichtige Inflationsdaten aus den USA.",
-      "pubDate": "2026-12-23T10:35:55+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-weihnachtsrally-100.html",
-      "bild": ""
-    },
-    {
-      "id": "6d40c718dd74ac2b377a",
-      "title": "Serbien: Studentische Liste nominiert Dejan Soskic als Regierungschef",
-      "description": "Die serbische Studentenbewegung hat den früheren Notenbankchef Soskic als Ministerpräsidenten nominiert. Der Wirtschaftsprofessor soll sich für einen funktionierenden Rechtsstaat und gegen Korruption einsetzen.",
-      "pubDate": "2026-12-23T10:12:13+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/serbien-ministerpraesident-100.html",
       "bild": ""
     }
   ],
