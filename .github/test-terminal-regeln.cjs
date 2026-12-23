@@ -12,7 +12,7 @@ const meals = {tage: Object.fromEntries(['2027-01-04','2027-01-05','2027-01-06',
 const context = vm.createContext({
   window: {addEventListener() {}},
   document: {readyState:'loading', addEventListener() {}},
-  console,
+  console, URLSearchParams,
   fetch: async url => ({
     ok: true, json: async () => {
       if (url.startsWith('data/termine.json?')) return termine;
@@ -491,7 +491,33 @@ const iso = d => F.datumSchluessel(d);
   const manual={id:'test',von:'2026-12-23T09:00',bis:'2026-12-23T10:00',plaetze:[{modus:'auto'},{modus:'wetter'},{modus:'aba'}],hinweis:'Testhinweis'};
   const admin={...real.admin,vorgaben:[...real.admin.vorgaben,manual]};
   const mit=model('2026-12-23',9,0,{admin});
-  assert.deepEqual(types(mit),['besonderes','losung','wetter']);
+  // A23.1: Platz 1 ist geschützt; der explizite Wetterwunsch bleibt auf Platz 2.
+  assert.deepEqual(types(mit),['besonderes','wetter','losung']);
+  const auto={modus:'auto'}, news={modus:'nachricht',nachricht:{id:'kobinet-test',quelleKey:'kobinet',quelle:'Kobinet',titel:'Testmeldung'}};
+  const news2={modus:'nachricht',nachricht:{...news.nachricht,id:'kobinet-test-2',titel:'Zweite Testmeldung'}};
+  const news3={modus:'nachricht',nachricht:{...news.nachricht,id:'kobinet-test-3',titel:'Dritte Testmeldung'}};
+  const mitPlaetzen=(plaetze,override={})=>model('2026-12-23',9,0,{...override,admin:{...admin,vorgaben:[...real.admin.vorgaben,{...manual,plaetze}]}});
+  // Der konkrete Fehlerfall: Platz 3 darf wegen der Schließung nicht entfallen.
+  const kobi=mitPlaetzen([auto,auto,news]);
+  assert.deepEqual(types(kobi),['besonderes','wetter','nachricht']);
+  assert(kobi.items[2].href.startsWith('nachrichten-allgemein.html?quelle=kobinet&id=kobinet-test&'));
+  assert.equal(kobi.grussText,x.grussText);
+  for(const i of [0,1,2]){
+    const slots=[auto,auto,auto];slots[i]=news;
+    const result=mitPlaetzen(slots);
+    assert.equal(result.items.length,3);
+    assert.equal(result.items[0].typ,'besonderes');
+    assert.equal(result.items[Math.max(1,i)].typ,'nachricht');
+  }
+  const itemIds=m=>Array.from(m.items,k=>k.id);
+  const two=['besonderes','nachricht-kobinet-test','nachricht-kobinet-test-2'];
+  assert.deepEqual(itemIds(mitPlaetzen([news,auto,news2])),two);
+  assert.deepEqual(itemIds(mitPlaetzen([news,news2,news3])),two);
+  assert.deepEqual(itemIds(mitPlaetzen([news,news,news2])),two);
+  assert.deepEqual(itemIds(mitPlaetzen([{modus:'aba'},news,news2])),two);
+  const offen=mitPlaetzen([auto,auto,news],{termine:{termine:[],schulferien:[]}});
+  assert.deepEqual(types(offen),['wetter','losung','nachricht']);
+  console.log('PASS: A23.1 – geschützter Platz 1, feste Positionen, Nachricht auf Platz 3, fehlende und doppelte Wünsche');
   assert.equal(mit.hinweis,'Testhinweis');assert(mit.grussText.includes('Neujahr')||mit.grussText.includes('neue Jahr'));
   assert.equal(model('2026-12-23',10,1,{admin}).hinweis,'');
   assert.equal(model('2026-12-23',10,0,{admin}).hinweis,'Testhinweis');
