@@ -285,6 +285,43 @@ const iso = d => F.datumSchluessel(d);
   assert(zeitKachel.includes('id="zk-a-restzeit" aria-hidden="true" hidden'));
   assert(zeitKachel.includes('id="zk-a-hinweis" hidden'));
   console.log('PASS: A20 – Restzeitanteile, alle Phasenminuten, 5-Minuten-Hinweise, Schließungen und fehlende Daten');
+  // A21: dieselbe Arbeitsfolge für Übersicht und Jetzt/Danach-Anzeige.
+  const ablauf=(d,h,m,bestand=frei)=>B.tagesablauf(day(d,h,m),bestand);
+  for(const [d,ende] of [['2027-01-06','15:15'],['2027-01-05','14:45'],['2027-01-08','14:45'],['2027-01-12','15:15']]){
+    const vor=ablauf(d,7,59);
+    assert.equal(vor.zeilen.length,6);
+    assert.equal(vor.zeilen[0].zustand,'danach');
+    assert.equal(vor.zeilen[5].zeit,'Ab '+ende+' Uhr');
+    const grenze=ende==='14:45'?885:915;
+    for(let minute=480;minute<=grenze;minute++){
+      const h=Math.floor(minute/60),m=minute%60;
+      const p=orientierung(d,h,m),z=ablauf(d,h,m).zeilen;
+      const jetzt=z.findIndex(x=>x.zustand==='jetzt');
+      assert(jetzt>=0);
+      assert.equal(z.filter(x=>x.zustand==='jetzt').length,1);
+      assert.equal(z[jetzt].status,minute===grenze?'Feierabend':p.jetzt.status);
+      assert.equal(z[jetzt].icon,p.jetzt.icon);
+      assert(z.slice(0,jetzt).every(x=>x.zustand==='vorbei'));
+      if(minute<grenze){
+        assert.equal(z[jetzt+1].zustand,'danach');
+        assert.equal(z[jetzt+1].status,p.danach.status);
+        assert.equal(z[jetzt+1].icon,p.danach.icon);
+      }
+      assert(z.filter(x=>x.status==='Arbeitszeit').every(x=>x.icon==='🛠️'));
+    }
+  }
+  for(const d of ['2026-12-23','2026-12-24','2027-01-05','2027-01-09','2027-05-06','2027-05-07']){
+    const p=ablauf(d,9,55,betriebsferien);
+    assert.equal(p.status,'geschlossen');
+    assert.equal(p.zeilen.length,0);
+    assert.equal(p.meldung.titel,'Studjo geschlossen');
+  }
+  assert(ablauf('2026-12-23',8,0,betriebsferien).meldung.weiter.includes('06.01.2027'));
+  assert.equal(ablauf('2027-01-06',9,0,null).status,'unbekannt');
+  assert.equal(ablauf('2027-01-06',9,0,null).zeilen.length,0);
+  assert(zeitKachel.includes('aria-expanded="false" aria-controls="zk-tagesablauf"'));
+  assert(zeitKachel.includes('id="zk-tagesablauf" class="zk-tagesablauf" aria-labelledby="zk-ablauf-titel" hidden'));
+  console.log('PASS: A21 – gleicher Zeitplan, Arbeitszeit-Symbol, Tagesablauf, Phasenmarkierung und Schließungen');
   for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
     assert.equal(B.bewerte(day(d),betriebsferien).status,'geschlossen',d);
     assert.equal(B.essen(day(d,13,16),betriebsferien).label,'Heute',d);
