@@ -180,6 +180,7 @@
 
   let isSpeaking      = false;
   let aktuelleAussage = null;
+  let leseLauf = 0, leseTimer = null;
 
   const LESE_SELEKTOREN = [
     'h1', 'h2', 'h3',
@@ -198,17 +199,31 @@
     return text.replace(/\p{Extended_Pictographic}/gu, '').replace(/\s+/g, ' ').trim();
   }
 
+  function vorlesenStoppen() {
+    if (!isSpeaking) return false;
+    isSpeaking = false;
+    leseLauf++;
+    clearTimeout(leseTimer);
+    entferneAlleMarkierungen();
+    document.getElementById('btn-vorlesen').classList.remove('aktiv');
+    window.speechSynthesis.cancel();
+    return true;
+  }
+
   function vorlesenGenerisch() {
-    if (isSpeaking || window.speechSynthesis.speaking) {
+    // Der bestehende Schalter stoppt auch die gezielte Zeitansage.
+    if (window.studjoZeitVorlesen?.stoppen()) return;
+    if (vorlesenStoppen()) return;
+    if (window.speechSynthesis.speaking) {
       window.speechSynthesis.cancel();
       entferneAlleMarkierungen();
-      isSpeaking = false;
       document.getElementById('btn-vorlesen').classList.remove('aktiv');
       return;
     }
 
     window.speechSynthesis.cancel();
     isSpeaking = true;
+    leseLauf++;
     document.getElementById('btn-vorlesen').classList.add('aktiv');
 
     const container = document.querySelector('main') || document.body;
@@ -237,7 +252,8 @@
     spieleSequenz(elemente, 0);
   }
 
-  function spieleSequenz(elemente, index) {
+  function spieleSequenz(elemente, index, lauf=leseLauf) {
+    if (lauf !== leseLauf) return;
     if (index >= elemente.length || !isSpeaking) {
       entferneAlleMarkierungen();
       isSpeaking = false;
@@ -251,15 +267,18 @@
     aktuelleAussage.rate = 0.88;
 
     aktuelleAussage.onstart = () => {
+      if (lauf !== leseLauf || !isSpeaking) return;
       entferneAlleMarkierungen();
       if (abschnitt.element) abschnitt.element.classList.add('is-reading');
     };
 
     aktuelleAussage.onend = () => {
-      setTimeout(() => spieleSequenz(elemente, index + 1), 300);
+      if (lauf !== leseLauf || !isSpeaking) return;
+      leseTimer=setTimeout(() => spieleSequenz(elemente, index + 1, lauf), 300);
     };
 
     aktuelleAussage.onerror = () => {
+      if (lauf !== leseLauf || !isSpeaking) return;
       entferneAlleMarkierungen();
       isSpeaking = false;
       document.getElementById('btn-vorlesen').classList.remove('aktiv');
@@ -274,6 +293,7 @@
   }
 
   window.a11yVorlesen = vorlesenGenerisch;
+  window.a11yVorlesenStoppen = vorlesenStoppen;
   window.a11ySpielSequenz = spieleSequenz;
   window.a11yEntferneMarkierungen = entferneAlleMarkierungen;
 

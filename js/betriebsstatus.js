@@ -138,7 +138,7 @@
     const phase=(css,icon,status,info)=>({css,icon,status,info});
     const weiter=()=>{
       const ziel=naechsterArbeitsbeginn(zeit,bestand);
-      return ziel?phase('zk-gruen','🌅','Arbeitsbeginn',arbeitsbeginnText(ziel,zeit)):
+      return ziel?{...phase('zk-gruen','🌅','Arbeitsbeginn',arbeitsbeginnText(ziel,zeit)),beginn:ziel}:
         phase('zk-grau','❔','Arbeitsbeginn unklar','Termine prüfen');
     };
     if(betrieb.status==='unbekannt')return {
@@ -148,7 +148,10 @@
       const icon=wochenende?'🏠':betrieb.art==='schliessung'?'🔒':betrieb.art==='brueckentag'?'🌉':'🎉';
       return {jetzt:phase(wochenende?'zk-grau':'zk-lila',icon,'Studjo geschlossen',betrieb.grund),danach:weiter()};
     }
-    if(tm<ARBEIT.start)return {jetzt:phase('zk-blau','🌅','Vor der Arbeit','noch '+minutenText(ARBEIT.start-tm)),danach:weiter()};
+    if(tm<ARBEIT.start){
+      const minuten=ARBEIT.start-tm;
+      return {jetzt:{...phase('zk-blau','🌅','Vor der Arbeit','noch '+minutenText(minuten)),restminuten:minuten},danach:weiter()};
+    }
     if(tm>=ende)return {jetzt:phase('zk-rot','🏠','Freizeit','seit '+uhrText(ende)),danach:weiter()};
     // A20/A21: Der aktuelle Abschnitt und sein Nachfolger stammen aus
     // der gemeinsamen Folge. Restzeit bleibt wie bisher auf sechs Segmente
@@ -162,6 +165,63 @@
     jetzt.restzeit={minuten,dauer,segmente:Math.ceil(6*minuten/dauer),
       hinweis:minuten<=5?{text:p.hinweis,icon:n.icon,css:n.css}:null};
     return {jetzt,danach};
+  }
+
+  // A22: Für die Sprachausgabe nur strukturierte Werte desselben
+  // Phasenmodells verwenden, keine Abkürzungen/Datumsstrings parsen.
+  function restzeitGesprochen(minuten){
+    const h=Math.floor(minuten/60),m=minuten%60;
+    const teile=[];
+    if(h)teile.push(h===1?'eine Stunde':h+' Stunden');
+    if(m)teile.push(m===1?'eine Minute':m+' Minuten');
+    const einordnung=minuten<=5?'Das dauert nur noch ganz kurz.':
+      minuten<=15?'Das dauert nur noch kurz.':
+      minuten<=30?'Das dauert noch eine Weile.':
+      minuten<=60?'Das dauert noch länger.':'Das dauert noch recht lange.';
+    return 'Noch '+teile.join(' und ')+'. '+einordnung;
+  }
+
+  function arbeitsbeginnGesprochen(ziel,zeit){
+    if(!ziel)return 'Wann die Arbeit beginnt, ist noch unklar.';
+    const morgen=new Date(zeit);morgen.setDate(morgen.getDate()+1);
+    let tag;
+    if(F.datumSchluessel(ziel)===F.datumSchluessel(zeit))tag='heute';
+    else if(F.datumSchluessel(ziel)===F.datumSchluessel(morgen))tag='morgen';
+    else {
+      const wt=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+      const monate=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+      tag='am '+wt[ziel.getDay()]+', dem '+ziel.getDate()+'. '+monate[ziel.getMonth()]+
+        (ziel.getFullYear()!==zeit.getFullYear()?' '+ziel.getFullYear():'')+',';
+    }
+    return 'Die Arbeit beginnt wieder '+tag+' um '+ziel.getHours()+' Uhr.';
+  }
+
+  function zeitAnsage(zeit,bestand,gespeicherterStand=false){
+    const p=arbeitsphase(zeit,bestand),a=p.jetzt,n=p.danach;
+    const minuten=a.restzeit?.minuten??a.restminuten;
+    let text,danach;
+    if(Number.isInteger(minuten)&&minuten>0){
+      text=(a.status==='Vor der Arbeit'?'Die Arbeit hat noch nicht begonnen.':'Jetzt ist '+a.status+'.')+' '+restzeitGesprochen(minuten);
+      danach=n.status==='Arbeitsbeginn'?'Danach beginnt die Arbeit.':'Danach ist '+n.status+'.';
+    }else if(a.status==='Freizeit'){
+      text='Jetzt hast du Freizeit.';
+      danach=arbeitsbeginnGesprochen(n.beginn,zeit);
+    }else if(a.status==='Studjo geschlossen'){
+      const grund=a.info.replace(/\p{Extended_Pictographic}|[\uFE0E\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
+      text='Studjo ist heute geschlossen.'+(grund?(/^(Winterferien|Sommerferien|Betriebsferien)$/.test(grund)?' Es sind '+grund+'.':' Grund: '+grund+'.'):'');
+      danach=arbeitsbeginnGesprochen(n.beginn,zeit);
+    }else{
+      text='Ich kann gerade nicht sagen, ob Studjo geöffnet ist. Die Termine sind nicht verfügbar.';
+      danach='Wann die Arbeit beginnt, ist noch unklar.';
+    }
+    if(gespeicherterStand&&gueltigeDaten(bestand))text='Ich nutze gespeicherte Termine. '+text;
+    return {
+      // Bei einem echten Phasen- oder Betriebswechsel/Datumswechsel
+      // eine laufende Ansage stoppen, aber nicht bei jeder neuen Restminute.
+      schluessel:JSON.stringify([F.datumSchluessel(zeit),a.status,n.status,n.info,
+        a.status==='Studjo geschlossen'?a.info:'',Boolean(gespeicherterStand)]),
+      abschnitte:[{phase:'jetzt',text},{phase:'danach',text:danach}]
+    };
   }
 
   // Auf Schließungstagen niemals einen fiktiven Arbeitsablauf erzeugen.
@@ -200,6 +260,6 @@
     return anfrage;
   }
 
-  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,naechsterArbeitsbeginn,arbeitsphase,gongSignal,tagesablauf,
+  window.StudjoBetriebsstatus={bewerte,gueltigeDaten,jetzt,essensZiel,essen,laden,naechsterArbeitsbeginn,arbeitsphase,gongSignal,tagesablauf,zeitAnsage,
     gespeicherterStand:()=>gespeichert || (typeof navigator!=='undefined' && navigator.onLine===false)};
 })();

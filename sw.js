@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CACHE_PREFIX  = 'studjo-terminal-';
-const CACHE_VERSION = 'v56';
+const CACHE_VERSION = 'v57';
 const PRECACHE = CACHE_PREFIX + CACHE_VERSION + '-precache';
 const RUNTIME  = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 const SPEISEPLAN_CACHE = CACHE_PREFIX + CACHE_VERSION + '-speiseplaene';
@@ -77,6 +77,7 @@ const OFFLINE_DATEIEN = [
   "js/a11y.js",
   "js/feiertage.js",
   "js/betriebsstatus.js",
+  "js/zeit-vorlesen.js",
   "js/gong.js",
   "js/kacheln.js",
   "js/kalender.js",
