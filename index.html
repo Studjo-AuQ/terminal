@@ -49,8 +49,8 @@
   overflow: hidden;
   /* Auf sehr schmalen Handys bei Bedarf etwas vom Hauptseiten-Innenrand
      nutzen, damit Uhr und vier Touchflächen nicht unnötig umbrechen. */
-  width: max(100%, min(280px, calc(100vw - 20px)));
-  margin-inline: min(0px, calc((100% - min(280px, calc(100vw - 20px))) / 2));
+  width: max(100%, min(292px, calc(100vw - 20px)));
+  margin-inline: min(0px, calc((100% - min(292px, calc(100vw - 20px))) / 2));
   margin-bottom: 24px;
   box-sizing: border-box;
 }
@@ -97,13 +97,6 @@
   flex-wrap: wrap;
   gap: 4px;
 }
-/* A21.1: nur bei schmaler Kachel die Uhr leicht verkleinern, nicht
-   die 44px-Touchflächen. Bei sehr schmaler Ansicht oder Textzoom
-   darf die Gruppe weiterhin sicher umbrechen. */
-@container (max-width: 310px) {
-  .zk-uhr-zeile:has(.zk-bedienelemente > button:nth-child(4)) .zk-uhr-klein { font-size: clamp(1rem, 6.25cqi, 1.4rem); }
-  .zk-bedienelemente { gap: 3px; }
-}
 .zk-bedienelemente {
   display: flex;
   flex-wrap: wrap;
@@ -111,6 +104,13 @@
   gap: 4px;
   max-width: 100%;
   margin-left: auto;
+}
+/* A21.1: nur bei schmaler Kachel die Uhr leicht verkleinern, nicht
+   die 44px-Touchflächen. Bei sehr schmaler Ansicht oder Textzoom
+   darf die Gruppe weiterhin sicher umbrechen. */
+@container (max-width: 310px) {
+  .zk-uhr-zeile:has(.zk-bedienelemente > button:nth-child(4)) .zk-uhr-klein { font-size: clamp(1rem, 6cqi, 1.4rem); }
+  .zk-bedienelemente { gap: 3px; }
 }
 .zk-kalender-btn,.zk-tagesablauf-btn {
   flex-shrink: 0;

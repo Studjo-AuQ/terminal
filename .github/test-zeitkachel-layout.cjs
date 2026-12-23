@@ -219,7 +219,7 @@ async function pruefeLayout() {
           for(const btn of gruppe.children){
             const r=btn.getBoundingClientRect();
             if(r.width<43||r.height<43||r.left<wr.left-1||r.right>wr.right+1)fail('Vierter Rundbutton: Touchfläche/Überlauf');
-            if(schrift===16&&Math.abs((r.top+r.bottom)/2-(u.top+u.bottom)/2)>2)fail('Vierter Rundbutton passt nicht neben die Uhr');
+            if(schrift===16&&Math.abs((r.top+r.bottom)/2-(u.top+u.bottom)/2)>2)fail('Vierter Rundbutton passt nicht neben die Uhr ('+rect('.zk-uhr-zeile').width+'px Zeile, '+u.width+'px Uhr, '+rect('.zk-bedienelemente').width+'px Gruppe, '+getComputedStyle(q('#zk-uhr')).fontSize+')');
           }
           if(schrift===16&&breite>=600&&getComputedStyle(q('#zk-uhr')).fontSize!=='22.4px')fail('Uhr auf großem Bildschirm verkleinert');
           extra.remove();
