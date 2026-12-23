@@ -762,7 +762,6 @@
       <div id="zk-vorlesen-meldung" class="zk-vorlesen-meldung" role="status" aria-live="polite"></div>
     </div>
       <div id="zk-weihnachtsgruss" class="zk-weihnachtsgruss" aria-live="polite" hidden>
-        🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr
       </div>
     <div id="zk-betriebs-hinweis" class="zk-betriebs-hinweis" hidden>Termindaten: gespeicherter Stand</div>
   </div>
@@ -772,6 +771,7 @@
 <script src="js/betriebsstatus.js"></script>
   <script src="js/zeit-vorlesen.js"></script>
   <script src="js/kalender.js"></script>
+  <script src="js/tageskarte.js"></script>
   <script src="js/kacheln.js"></script>
 
   <script>
@@ -782,14 +782,6 @@
     const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
     function pad(n){return String(n).padStart(2,'0');}
     let betriebsdaten=null, letzterAnzeigeKey='', aktualisierung=null, geladen=false;
-    /* Freundliche Jahresendgrüße vom 23. bis 30. Dezember – rein
-       kalendarisch, jedes Jahr automatisch, keine Datenpflege nötig.
-       Tatsächliche Feiertage (z. B. 25./26. Dezember) haben dank des
-       obigen Checks ohnehin Vorrang vor dieser Botschaft. */
-    function istWeihnachtsUebergang(jetzt) {
-      return jetzt.getMonth() === 11 && jetzt.getDate() >= 23 && jetzt.getDate() <= 30;
-    }
-
     /* ══ GONG (Klingelzeichen) ══
        Die eigentliche Gong-Engine (Web Audio API, Zeitplan,
        Freischaltung, Datei laden) läuft zentral in gong.js – dort
@@ -1021,7 +1013,6 @@
       letzterAnzeigeKey=key;
       document.getElementById('zk-uhr').textContent=pad(std)+':'+pad(min)+' Uhr';
       document.getElementById('zk-datum').textContent=WOCHENTAGE[tag]+', '+jetzt.getDate()+'. '+MONATE[jetzt.getMonth()]+' '+jetzt.getFullYear();
-      document.getElementById('zk-weihnachtsgruss').hidden=!istWeihnachtsUebergang(jetzt);
       const fallback={jetzt:{css:'zk-grau',icon:'❔',status:'Betriebsstatus unklar',info:'Termine nicht verfügbar'},danach:{css:'zk-grau',icon:'❔',status:'Arbeitsbeginn unklar',info:'Termine prüfen'}};
       const phase=B?.arbeitsphase?B.arbeitsphase(jetzt,betriebsdaten):fallback;
       if(!geladen&&!betriebsdaten&&phase.jetzt.status==='Betriebsstatus unklar')phase.jetzt.info='Termine werden geprüft …';

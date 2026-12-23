@@ -274,9 +274,6 @@
 (function () {
   'use strict';
 
-  const ANZAHL_STANDARD = 3;
-  const START_MONTAG_UTC = Date.UTC(2025, 11, 29); // ISO-KW 1/2026
-  const WOCHE_MS = 7 * 24 * 60 * 60 * 1000;
   const ADMIN_DATEI = 'data/tagesinfo.json';
 
   let vorlesenAktiv = false;
@@ -287,40 +284,6 @@
 
   function $(id) {
     return document.getElementById(id);
-  }
-
-  function isoDatum(datum) {
-    return [
-      datum.getFullYear(),
-      String(datum.getMonth() + 1).padStart(2, '0'),
-      String(datum.getDate()).padStart(2, '0')
-    ].join('-');
-  }
-
-  function datumSchluesselOhneStriche(datum) {
-    return Number(
-      String(datum.getFullYear()) +
-      String(datum.getMonth() + 1).padStart(2, '0') +
-      String(datum.getDate()).padStart(2, '0')
-    );
-  }
-
-  function hash(text) {
-    let h = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      h ^= text.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return h >>> 0;
-  }
-
-  function stabileSortierung(liste, datum, zusatz = '') {
-    const tag = isoDatum(datum);
-    return [...liste].sort((a, b) => {
-      const ah = hash(tag + '|' + zusatz + '|' + (a.id || a.typ || a.text || 'a'));
-      const bh = hash(tag + '|' + zusatz + '|' + (b.id || b.typ || b.text || 'b'));
-      return ah - bh;
-    });
   }
 
   async function ladeJson(pfad, optional = false) {
@@ -336,102 +299,22 @@
     }
   }
 
-  function zeitwert(text, ende = false) {
-    const roh = String(text || '').trim();
-    if (!roh) return null;
-
-    let normalisiert = roh;
-
-    if (/^\d{4}-\d{2}-\d{2}$/.test(roh)) {
-      normalisiert = roh + (ende ? 'T23:59:59' : 'T00:00:00');
-    } else if (
-      ende &&
-      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(roh)
-    ) {
-      /* Pflegezentrale speichert Minuten. "bis 23:59" soll daher
-         die gesamte Minute bis 23:59:59 einschließen. */
-      normalisiert = roh + ':59';
-    }
-
-    const d = new Date(normalisiert);
-    return Number.isNaN(d.getTime()) ? null : d;
-  }
-
-  function aktiveAdminVorgabe(admin, jetzt) {
-    if (!admin || !Array.isArray(admin.vorgaben)) return null;
-
-    return admin.vorgaben
-      .filter(v => v && v.aktiv !== false)
-      .filter(v => {
-        const von = zeitwert(v.von || v.datum, false);
-        const bis = zeitwert(v.bis || v.von || v.datum, true);
-        return von && bis && jetzt >= von && jetzt <= bis;
-      })
-      /* Bei Überschneidungen gilt die später beginnende Vorgabe. */
-      .sort((a, b) => String(b.von || b.datum || '').localeCompare(String(a.von || a.datum || '')))[0] || null;
-  }
-
-  function naechsteTageskartenGrenze(admin, jetzt) {
-    const kandidaten = [];
-
-    /* Mitternacht: Datum, Termine, Motto und Zufallsauswahl ändern sich. */
-    const mitternacht = new Date(jetzt);
-    mitternacht.setDate(mitternacht.getDate() + 1);
-    mitternacht.setHours(0, 0, 2, 0);
-    kandidaten.push(mitternacht);
-
-    /* 13:15 Uhr: Mittagessen wechselt auf den Folgetag. */
-    const essenGrenze = new Date(jetzt);
-    essenGrenze.setHours(13, 15, 1, 0);
-    if (essenGrenze <= jetzt) essenGrenze.setDate(essenGrenze.getDate() + 1);
-    kandidaten.push(essenGrenze);
-
-    /* Beginn und Ende von Admin-Zeitsteuerungen. */
-    if (Array.isArray(admin?.vorgaben)) {
-      admin.vorgaben
-        .filter(v => v && v.aktiv !== false)
-        .forEach(v => {
-          const von = zeitwert(v.von || v.datum, false);
-          const bis = zeitwert(v.bis || v.von || v.datum, true);
-
-          if (von && von > jetzt) kandidaten.push(von);
-
-          if (bis) {
-            const nachEnde = new Date(bis.getTime() + 1000);
-            if (nachEnde > jetzt) kandidaten.push(nachEnde);
-          }
-        });
-    }
-
-    return kandidaten
-      .filter(d => d instanceof Date && !Number.isNaN(d.getTime()) && d > jetzt)
-      .sort((a, b) => a - b)[0] || null;
-  }
-
   function planeTageskartenAktualisierung(admin, jetzt) {
     clearTimeout(tageskartenTimer);
     tageskartenTimer = null;
 
-    const naechste = naechsteTageskartenGrenze(admin, jetzt);
+    const naechste = window.StudjoTageskarte.naechsteTageskartenGrenze(admin, jetzt);
     if (!naechste) return;
 
     const MAX_TIMEOUT = 2147480000;
     const wartezeit = Math.max(
       250,
-      Math.min(MAX_TIMEOUT, naechste.getTime() - Date.now() + 150)
+      Math.min(MAX_TIMEOUT, naechste.getTime() - jetzt.getTime() + 150)
     );
 
     tageskartenTimer = setTimeout(() => {
       tageskarteAktualisieren();
     }, wartezeit);
-  }
-
-  function kuerzen(text, max = 112) {
-    const sauber = String(text || '').replace(/\s+/g, ' ').trim();
-    if (sauber.length <= max) return sauber;
-    const teil = sauber.slice(0, max);
-    const leer = teil.lastIndexOf(' ');
-    return (leer > 60 ? teil.slice(0, leer) : teil).trim() + '…';
   }
 
   function injiziereStyles() {
@@ -593,6 +476,7 @@
         color:#111 !important;
       }
 
+      .tagesinfo-ohr[hidden],.tagesinfo-status[hidden]{display:none;}
       .tagesinfo-status {
         margin:8px 2px 0;
         color:#74797c;
@@ -742,348 +626,6 @@
     spiele(0);
   }
 
-  function parseIso(text) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text || '').trim());
-    if (!m) return null;
-    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    return isoDatum(d) === m[0] ? d : null;
-  }
-
-  function montag(datum) {
-    const d = new Date(datum);
-    d.setHours(0, 0, 0, 0);
-    const tag = d.getDay();
-    d.setDate(d.getDate() + (tag === 0 ? -6 : 1 - tag));
-    return d;
-  }
-
-  function wochenSeitReferenz(daten, wochenMontag) {
-    const ref = parseIso(daten?.programm?.referenzDatum) ||
-                parseIso(daten?.programm?.gueltigVon) ||
-                new Date(2026, 3, 1);
-    return Math.round((wochenMontag - montag(ref)) / WOCHE_MS);
-  }
-
-  function nterWochentag(jahr, monat, wochentag, n) {
-    const d = new Date(jahr, monat, 1);
-    while (d.getDay() !== wochentag) d.setDate(d.getDate() + 1);
-    d.setDate(d.getDate() + 7 * (Math.max(1, Number(n) || 1) - 1));
-    return d;
-  }
-
-  function abaFindetStatt(daten, angebot, heute) {
-    if (angebot.sichtbar === false || angebot.typ !== 'regelmaessig') return false;
-    // Strukturierter Ausfall; alte Programme mit Anbieter-Kennzeichnung bleiben kompatibel.
-    if (angebot.ausfall === true || /ausfall/i.test(angebot.anbieter || '')) return false;
-    if (Number(angebot.wochentag) !== heute.getDay()) return false;
-
-    const tag = new Date(heute);
-    tag.setHours(0, 0, 0, 0);
-    const ab = parseIso(angebot.aktivAb);
-    const bis = parseIso(angebot.aktivBis);
-    if ((angebot.aktivAb && !ab) || (angebot.aktivBis && !bis)) return false;
-    if (ab && tag < ab) return false;
-    if (bis && tag > bis) return false;
-
-    const wm = montag(heute);
-    const rhythmus = angebot.rhythmus || 'woechentlich';
-
-    if (rhythmus === 'woechentlich') return true;
-
-    if (rhythmus === '14taegig') {
-      const diff = wochenSeitReferenz(daten, wm);
-      const gerade = ((diff % 2) + 2) % 2 === 0;
-      return angebot.referenzFindet === false ? !gerade : gerade;
-    }
-
-    if (rhythmus === 'monatlich') {
-      const woche = Number(angebot.monatlichWoche || 1);
-      if (!Number.isInteger(woche) || woche < 1 || woche > 5) return false;
-      const soll = nterWochentag(
-        heute.getFullYear(),
-        heute.getMonth(),
-        Number(angebot.wochentag) || 1,
-        woche
-      );
-      return heute.getFullYear() === soll.getFullYear() &&
-             heute.getMonth() === soll.getMonth() &&
-             heute.getDate() === soll.getDate();
-    }
-
-    return false;
-  }
-
-  async function kandidatAba(heute, betriebOffen) {
-    if (!betriebOffen || heute.getDay() === 0 || heute.getDay() === 6) return null;
-
-    const daten = await ladeJson('data/aba.json');
-    if (!daten || !Array.isArray(daten.angebote)) return null;
-
-    const gueltigVon = parseIso(daten?.programm?.gueltigVon);
-    const gueltigBis = parseIso(daten?.programm?.gueltigBis);
-    const tag = new Date(heute);
-    tag.setHours(0, 0, 0, 0);
-    if (!gueltigVon || !gueltigBis || tag < gueltigVon || tag > gueltigBis) return null;
-
-    const passend = daten.angebote.filter(a => abaFindetStatt(daten, a, heute));
-    if (!passend.length) return null;
-
-    const angebot = stabileSortierung(passend, heute, 'aba')[0];
-    const standort = (daten.standorte || []).find(s => s.id === angebot.standort);
-    const ort = standort?.kurzname || standort?.name || '';
-    const zeit = String(angebot.zeit || '').trim();
-
-    return {
-      id: 'aba',
-      typ: 'aba',
-      rubrik: 'AbA-Tipp',
-      emoji: '🧩',
-      text: [angebot.name, ort, zeit].filter(Boolean).join(' · '),
-      href: standort?.id ? 'bildungsangebote.html?aba=' + encodeURIComponent(standort.id) + '&tag=heute' : 'bildungsangebote.html?bereich=aba'
-    };
-  }
-
-  function montagDerWocheUTC(datum) {
-    const d = new Date(Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate()));
-    const tag = d.getUTCDay();
-    const bisMontag = tag === 0 ? -6 : 1 - tag;
-    d.setUTCDate(d.getUTCDate() + bisMontag);
-    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  }
-
-  function positiveModulo(zahl, teiler) {
-    return ((zahl % teiler) + teiler) % teiler;
-  }
-
-  async function kandidatMotto(heute) {
-    const daten = await ladeJson('data/wochenmottos.json');
-    const liste = Array.isArray(daten?.wochenmottos) ? daten.wochenmottos : [];
-    if (!liste.length) return null;
-
-    const wochenSeitStart = Math.round((montagDerWocheUTC(heute) - START_MONTAG_UTC) / WOCHE_MS);
-    const nr = positiveModulo(wochenSeitStart, liste.length) + 1;
-    const eintrag = liste.find(m => Number(m.woche) === nr);
-    if (!eintrag) return null;
-
-    return {
-      id: 'motto',
-      typ: 'motto',
-      rubrik: 'Wochenmotto',
-      emoji: eintrag.emoji || '📖',
-      text: kuerzen(eintrag.motto, 105),
-      href: 'wochenmotto.html'
-    };
-  }
-
-  async function kandidatLosung(heute) {
-    const daten = await ladeJson('data/losungen.json');
-    const eintrag = daten?.[isoDatum(heute)];
-    if (!eintrag || !eintrag.losung) return null;
-
-    const stelle = String(eintrag.losung_stelle || '').trim();
-    return {
-      id: 'losung',
-      typ: 'losung',
-      rubrik: 'Losung',
-      emoji: '⛪',
-      text: kuerzen(eintrag.losung, 100) + (stelle ? ' · ' + stelle : ''),
-      href: 'losung.html'
-    };
-  }
-
-
-  function essensZieldatum(jetzt) {
-    return window.StudjoBetriebsstatus?.essensZiel(jetzt) || null;
-  }
-
-  async function kandidatEssen(jetzt, termindaten) {
-    const zielInfo = essensZieldatum(jetzt);
-    // Weder an einem geschlossenen Tag noch für einen geschlossenen Folgetag werben.
-    if (!zielInfo || !termindaten?.betriebOffen || !termindaten?.essenZielOffen) return null;
-
-    const daten = await ladeJson('data/speiseplan-kurz.json', true);
-    const eintrag = daten?.tage?.[isoDatum(zielInfo.ziel)];
-    const a1 = String(eintrag?.a1 || '').trim();
-    const a2 = String(eintrag?.a2 || '').trim();
-
-    /* Nur anzeigen, wenn beide ersten Menüs sicher erkannt wurden. */
-    if (!a1 || !a2) return null;
-
-    return {
-      id: 'essen',
-      typ: 'essen',
-      rubrik: 'Mittagessen, zum Beispiel…',
-      emoji: '🍽️',
-      text: 'A1: ' + a1 + '\nA2: ' + a2,
-      href: 'speiseplan.html'
-    };
-  }
-
-  // Wetterdaten: Stand und Prognosetag getrennt prüfen (auch am Jahreswechsel).
-  function wetterStandDatum(text) {
-    const m = /^(\d{2})\.(\d{2})\.(\d{4})(?:,|\s|$)/.exec(String(text || '').trim());
-    if (!m) return null;
-    const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12);
-    return d.getFullYear() === Number(m[3]) && d.getMonth() === Number(m[2]) - 1 &&
-      d.getDate() === Number(m[1]) ? d : null;
-  }
-  function wetterGleicherTag(a, b) {
-    return !!a && !!b && a.getFullYear() === b.getFullYear() &&
-      a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-  }
-  function wetterStadtStand(daten, stadt) {
-    return wetterStandDatum(stadt?.datenstand || (!stadt?.veraltet ? daten?.aktualisiert : ''));
-  }
-  function wetterPrognoseDatum(tag, stand) {
-    if (!stand || !tag) return null;
-    const m = /^(\d{2})\.(\d{2})\.$/.exec(String(tag.datum || '').trim());
-    if (!m) return null;
-    // Das JSON enthält fünf Tage ab dem Abrufdatum, aber kein Jahr pro Tag.
-    for (let i = 0; i < 5; i++) {
-      const d = new Date(stand);
-      d.setDate(d.getDate() + i);
-      if (d.getDate() === Number(m[1]) && d.getMonth() + 1 === Number(m[2])) return d;
-    }
-    return null;
-  }
-  function wetterHeutigePrognose(daten, stadt, heute) {
-    if (!stadt || stadt.veraltet === true ||
-        !wetterGleicherTag(wetterStandDatum(daten?.aktualisiert), heute)) return null;
-    const stand = wetterStadtStand(daten, stadt);
-    if (!wetterGleicherTag(stand, heute) || !Array.isArray(stadt.tage)) return null;
-    return stadt.tage.find(tag =>
-      wetterGleicherTag(wetterPrognoseDatum(tag, stand), heute) &&
-      Number.isFinite(tag.max) && Number.isFinite(tag.min)) || null;
-  }
-  function wetterKurztext(daten, heute) {
-    const staedte = Array.isArray(daten?.staedte) ? daten.staedte : [];
-    return ['Lüdenscheid', 'Bochum'].map(name => {
-      const stadt = staedte.find(s => s?.stadt === name);
-      const tag = wetterHeutigePrognose(daten, stadt, heute);
-      return tag ? name + ': ' + (tag.emoji || '') + ' bis ' + tag.max + ' °C' : '';
-    }).filter(Boolean).join('\n');
-  }
-
-  async function kandidatWetter(heute) {
-    const daten = await ladeJson('data/wetter.json');
-    const text = wetterKurztext(daten, heute);
-    if (!text) return null;
-
-    return {
-      id: 'wetter',
-      typ: 'wetter',
-      rubrik: 'Wetter',
-      emoji: '☀️',
-      /* Jeder Ort beginnt bewusst in einer eigenen Zeile. */
-      text,
-      href: 'wetter.html'
-    };
-  }
-
-  function nachrichtenQuelleKey(n) {
-    const direkt = String(n?.quelleKey || '').trim().toLowerCase();
-    if (['leicht', 'tagesschau', 'kobinet'].includes(direkt)) return direkt;
-
-    const quelle = String(n?.quelle || '').toLowerCase();
-    if (quelle.includes('kobinet')) return 'kobinet';
-    if (quelle.includes('tagesschau')) return 'tagesschau';
-    return 'leicht';
-  }
-
-  function interneNachrichtenUrl(n, titel) {
-    const params = new URLSearchParams();
-    params.set('quelle', nachrichtenQuelleKey(n));
-
-    const id = String(n?.id || '').trim();
-    if (id) params.set('id', id);
-
-    /* Titel bleibt als Rückwärtskompatibilitäts-Fallback erhalten. */
-    params.set('titel', titel);
-
-    return 'nachrichten-allgemein.html?' + params.toString();
-  }
-
-  function kandidatAdminNachricht(slot) {
-    const n = slot && slot.nachricht;
-    if (!n || !String(n.titel || n.title || '').trim()) return null;
-
-    const titel = String(n.titel || n.title || '').trim();
-    const quelle = String(n.quelle || '').trim();
-
-    /* Manuell hervorgehobene Nachrichten bleiben auf der Studjo-Plattform.
-       Der interne Link öffnet auf nachrichten-allgemein.html automatisch
-       den passenden Anbieter-Tab und klappt genau diese Nachricht auf. */
-    const href = interneNachrichtenUrl(n, titel);
-
-    return {
-      id: 'nachricht-' + String(n.id || hash(titel)).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80),
-      typ: 'nachricht',
-      rubrik: 'Wichtige Nachricht' + (quelle ? ' · ' + quelle : ''),
-      emoji: String(n.emoji || '📰'),
-      text: kuerzen(titel, 118),
-      href,
-      extern: false
-    };
-  }
-
-  async function kandidatTerminUndBesonderes(heute, jetzt) {
-    const leer = { termin: null, besonderes: null, betriebOffen: false, essenZielOffen: false };
-    if (!window.StudjoKalender) return leer;
-
-    try {
-      // Bei Rückkehr und Zeitgrenzen auch geänderte Schließungen neu laden.
-      // Der Service Worker liefert offline den zuletzt gespeicherten Stand.
-      await window.StudjoKalender.datenBereit(true);
-    } catch (e) {}
-
-    const info = window.StudjoKalender.tagesInfo(heute);
-    if (!info) return leer;
-    const ziel = essensZieldatum(jetzt);
-    const zielInfo = ziel ? window.StudjoKalender.tagesInfo(ziel.ziel) : null;
-
-    // WICHTIG: info.ferien wird absichtlich vollständig ignoriert.
-    let besonderes = null;
-    if (info.primaer) {
-      const p = info.primaer;
-      besonderes = {
-        id: 'besonderes',
-        typ: 'besonderes',
-        rubrik: p.art === 'feiertag' ? 'Feiertag' : 'Heute wichtig',
-        emoji: p.art === 'schliessung' ? '🔒' : (p.art === 'brueckentag' ? '🌉' : '🎉'),
-        text: p.titel + (p.details?.[0] ? ' · ' + p.details[0] : ''),
-        href: 'termine.html'
-      };
-    }
-
-    const termine = Array.isArray(info.termine) ? info.termine : [];
-    let termin = null;
-    if (termine.length) {
-      const erster = termine[0];
-      const zeit = (erster.details || []).find(d => /\d{1,2}:\d{2}/.test(d)) || '';
-      const zusatz = termine.length > 1 ? termine.length + ' Termine heute · ' : '';
-      const hinweis = (erster.details || []).find(d => d !== zeit && !/^Ansprechpartner:/i.test(d)) || '';
-
-      termin = {
-        id: 'termine',
-        typ: 'termine',
-        rubrik: 'Termin',
-        emoji: erster.icon || '📅',
-        text: zusatz + [erster.titel, zeit, hinweis].filter(Boolean).join(' · '),
-        href: 'termine.html'
-      };
-    }
-
-    return {
-      termin, besonderes,
-      betriebOffen: info.betriebOffen === true,
-      essenZielOffen: zielInfo?.betriebOffen === true
-    };
-  }
-
-  function istAusgeblendet(typ, vorgabe) {
-    return Array.isArray(vorgabe?.ausblenden) && vorgabe.ausblenden.includes(typ);
-  }
-
   function rendere(kandidaten) {
     const liste = $('tagesinfo-liste');
     if (!liste) return;
@@ -1137,159 +679,23 @@
     try {
       if (vorlesenAktiv) stoppVorlesen();
 
-      const jetzt = new Date();
-      const heute = new Date(jetzt);
-      heute.setHours(12, 0, 0, 0);
-
-      const kalenderDaten = kandidatTerminUndBesonderes(heute, jetzt);
-      const [admin, termindaten, aba, motto, losung, wetter, essen] = await Promise.all([
-        ladeJson(ADMIN_DATEI, true),
-        kalenderDaten,
-        kalenderDaten.then(t => kandidatAba(heute, t.betriebOffen)),
-        kandidatMotto(heute),
-        kandidatLosung(heute),
-        kandidatWetter(heute),
-        kalenderDaten.then(t => kandidatEssen(jetzt, t))
+      const kalenderDaten = window.StudjoKalender?.datenBereit(true);
+      const [admin, , aba, mottos, losungen, wetter, essen] = await Promise.all([
+        ladeJson(ADMIN_DATEI,true), kalenderDaten,
+        ladeJson('data/aba.json'),ladeJson('data/wochenmottos.json'),
+        ladeJson('data/losungen.json'),ladeJson('data/wetter.json'),ladeJson('data/speiseplan-kurz.json',true)
       ]);
-
+      const jetzt=window.StudjoBetriebsstatus.jetzt();
       planeTageskartenAktualisierung(admin, jetzt);
-
-      /* Zeitsteuerung verwendet die echte aktuelle Uhrzeit. Für die inhaltlichen
-         Tagesdaten bleibt "heute" auf 12 Uhr normalisiert. */
-      const vorgabe = aktiveAdminVorgabe(admin, jetzt);
-      const anzahl = Math.max(
-        1,
-        Math.min(3, Number(admin?.anzahl) || ANZAHL_STANDARD)
-      );
-
-      const alle = [
-        termindaten.besonderes,
-        termindaten.termin,
-        aba,
-        motto,
-        losung,
-        wetter,
-        essen
-      ].filter(Boolean);
-
-      const map = new Map(alle.map(k => [k.typ, k]));
-      const auswahl = [];
-
-      function aufnehmen(kandidat, ausdruecklich = false) {
-        if (!kandidat || auswahl.length >= anzahl) return false;
-        if (auswahl.some(k => k.id === kandidat.id)) return false;
-        if (
-          !ausdruecklich &&
-          istAusgeblendet(kandidat.typ, vorgabe) &&
-          kandidat.typ !== 'besonderes'
-        ) return false;
-
-        auswahl.push(kandidat);
-        return true;
-      }
-
-      // 1. Schließung/Feiertag/Brückentag ist unverdrängbar.
-      aufnehmen(termindaten.besonderes, true);
-
-      /* Automatische Reihenfolge für freie Plätze: echter Termin zuerst,
-         montags danach das neue Motto, anschließend stabile Tagesmischung. */
-      const autoReihe = [];
-
-      function autoMerken(kandidat) {
-        if (
-          !kandidat ||
-          kandidat.typ === 'besonderes' ||
-          istAusgeblendet(kandidat.typ, vorgabe)
-        ) return;
-
-        if (!autoReihe.some(x => x.id === kandidat.id)) {
-          autoReihe.push(kandidat);
-        }
-      }
-
-      autoMerken(termindaten.termin);
-      if (heute.getDay() === 1) autoMerken(motto);
-
-      stabileSortierung(
-        alle.filter(kandidat =>
-          kandidat.typ !== 'besonderes' &&
-          kandidat.typ !== 'termine' &&
-          !(heute.getDay() === 1 && kandidat.typ === 'motto')
-        ),
-        heute,
-        'tageskarte'
-      ).forEach(autoMerken);
-
-      let autoIndex = 0;
-
-      function naechsterAutoKandidat() {
-        while (autoIndex < autoReihe.length) {
-          const kandidat = autoReihe[autoIndex++];
-          if (!auswahl.some(x => x.id === kandidat.id)) return kandidat;
-        }
-        return null;
-      }
-
-      const plaetze = Array.isArray(vorgabe?.plaetze)
-        ? vorgabe.plaetze.slice(0, 3)
-        : null;
-
-      if (plaetze && plaetze.length) {
-        for (const slot of plaetze) {
-          if (auswahl.length >= anzahl) break;
-
-          const modus = String(slot?.modus || 'auto');
-          let kandidat = null;
-          let ausdruecklich = false;
-
-          if (modus === 'auto') {
-            kandidat = naechsterAutoKandidat();
-          } else if (modus === 'nachricht') {
-            kandidat = kandidatAdminNachricht(slot);
-            ausdruecklich = true;
-          } else {
-            kandidat = map.get(modus) || null;
-            ausdruecklich = true;
-          }
-
-          if (!aufnehmen(kandidat, ausdruecklich)) {
-            aufnehmen(naechsterAutoKandidat(), false);
-          }
-        }
-
-        while (auswahl.length < anzahl) {
-          if (!aufnehmen(naechsterAutoKandidat(), false)) break;
-        }
-
-      } else {
-        /* Rückwärtskompatibilität für ältere tagesinfo.json-Dateien. */
-        (Array.isArray(vorgabe?.fixieren) ? vorgabe.fixieren : [])
-          .forEach(typ => aufnehmen(map.get(typ), true));
-
-        aufnehmen(termindaten.termin, false);
-        if (heute.getDay() === 1) aufnehmen(motto, false);
-        autoReihe.forEach(kandidat => aufnehmen(kandidat, false));
-      }
-
-      const status = $('tagesinfo-status');
-      if (status) {
-        status.textContent = '';
-        status.hidden = true;
-      }
-
-      if (!auswahl.length) {
-        box.hidden = true;
-        return;
-      }
-
-      box.hidden = false;
-      rendere(auswahl);
-
-      if (vorgabe && status && vorgabe.hinweis) {
-        status.textContent = vorgabe.hinweis;
-        status.hidden = false;
-      }
-
+      const model=window.StudjoTageskarte.berechne({admin,termine:window.StudjoTermineDaten,aba,mottos,losungen,wetter,essen},jetzt);
+      const gruss=$('zk-weihnachtsgruss');
+      if(gruss){gruss.textContent=model.grussText;gruss.hidden=!model.grussText;}
+      const status=$('tagesinfo-status');
+      status.textContent=model.hinweis;
+      status.hidden=!model.hinweis;
+      box.hidden=!model.items.length&&!model.hinweis;
+      $('tagesinfo-ohr').hidden=!model.items.length;
+      rendere(model.items);
     } finally {
       aktualisierungLaeuft = false;
 

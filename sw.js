@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CACHE_PREFIX  = 'studjo-terminal-';
-const CACHE_VERSION = 'v58';
+const CACHE_VERSION = 'v59';
 const PRECACHE = CACHE_PREFIX + CACHE_VERSION + '-precache';
 const RUNTIME  = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 const SPEISEPLAN_CACHE = CACHE_PREFIX + CACHE_VERSION + '-speiseplaene';
@@ -79,6 +79,7 @@ const OFFLINE_DATEIEN = [
   "js/betriebsstatus.js",
   "js/zeit-vorlesen.js",
   "js/gong.js",
+  "js/tageskarte.js",
   "js/kacheln.js",
   "js/kalender.js",
   "js/nachrichten-deeplink.js",
@@ -655,6 +656,7 @@ function istStartseitenKernDatei(url) {
   const basis = scope.pathname;
 
   return [
+    basis + 'js/tageskarte.js',
     basis + 'js/kacheln.js',
     basis + 'js/a11y.js',
     basis + 'js/kalender.js',

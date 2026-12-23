@@ -22,7 +22,7 @@ const context = vm.createContext({
   })
 });
 const read = path => fs.readFileSync(path, 'utf8');
-for (const path of ['js/feiertage.js','js/betriebsstatus.js','js/kalender.js']) {
+for (const path of ['js/feiertage.js','js/betriebsstatus.js','js/kalender.js','js/tageskarte.js']) {
   vm.runInContext(read(path), context, {filename:path});
 }
 // Ausschließlich im Test die privaten Regeln des zweiten IIFE erreichbar machen.
@@ -97,20 +97,20 @@ async function testPflegeRepo(){
     abschnitt('function normalizeNews(','function normalizeTerminBild('),
     abschnitt('function tickerObject(','function newsExportObject('),
     abschnitt('function pflegeGueltigesDatum(','function pflegeAbgelaufen('),
-    abschnitt('const PFLEGE_REPO_BEREICHE=','for(const bereich of Object.keys(PFLEGE_REPO_BEREICHE))')
+    abschnitt('const PFLEGE_REPO_BEREICHE=',"for(const bereich of ['news','term'])")
   ].join('\n');
   const raw=Object.fromEntries(Object.entries({
     'neuigkeiten.json':{schemaVersion:2,stand:'2026-12-22',nachrichten:[{id:'news-test',datum:'2026-12-22',titel:'Test',symbol:'📚',tickerAktiv:true,tickerVon:'2026-12-22',tickerBis:''}],tickerNur:[{id:'ticker-test',symbol:'📢',text:'Hinweis',link:'',von:'',bis:''}]},
     'ticker.json':{schemaVersion:1,stand:'2026-12-22',maxEintraege:5,eintraege:[{id:'news-test',typ:'nachricht',symbol:'📚',text:'Test',link:'neuigkeiten.html#news-test',von:'2026-12-22',bis:''},{id:'ticker-test',typ:'ticker',symbol:'📢',text:'Hinweis',link:'',von:'',bis:''}]},
     'termine.json':{schemaVersion:2,stand:'2026-12-22',termine:[{id:'schluss-test',kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05'}],schulferien:[{name:'Testferien',von:'2026-12-21',bis:'2027-01-05'}]},
-    'tagesinfo.json':{schemaVersion:3,stand:'2026-12-22',vorgaben:[{id:'tages-test',von:'2026-12-22T00:00',bis:'2026-12-22T23:59',plaetze:[{modus:'auto'},{modus:'auto'},{modus:'auto'}],ausblenden:[]}]}
+    'tagesinfo.json':{schemaVersion:3,anzahl:3,stand:'2026-12-22',vorgaben:[{id:'tages-test',von:'2026-12-22T00:00',bis:'2026-12-22T23:59',plaetze:[{modus:'auto'},{modus:'auto'},{modus:'auto'}],ausblenden:[]}]}
   }).map(([n,x])=>[n,JSON.stringify(x)]));
   const buttons={},msgs={},calls=[];
   let erlaubt=true,failStore=false,failName='',baselineSaves=0,localSaves=0,reset=[];
   const old={news:{entwurf:'N'},termine:{entwurf:'T'},tagesinfo:{entwurf:'K'},aba:{entwurf:'A'}};
   const mocks={
     state:{...old},repoBaseline:{'aba.json':{hash:'vorher'},'termine.json':{hash:'alt'}},hadStored:false,
-    TAGES_TYPEN:Object.fromEntries(['auto','termine','aba','motto','losung','wetter','essen','nachricht'].map(k=>[k,{}])),
+    TK:context.window.StudjoTageskarte,TAGES_TYPEN:Object.fromEntries(['auto','termine','aba','motto','losung','wetter','essen','nachricht'].map(k=>[k,{}])),
     REPO_RAW:'https://example.invalid/',STORAGE_KEY:'test',
     todayIso:()=> '2026-12-22', normalizeTermin:x=>x,normalizeTagesinfo:x=>x,
     $:id=>buttons[id]??(buttons[id]={disabled:false,classList:{contains:()=>true,add(){}}}),
@@ -146,19 +146,38 @@ async function testPflegeRepo(){
   calls.length=0;await ctx.pflegeRepoLaden('tages');assert.deepEqual(calls,['tagesinfo.json']);assert.equal(mocks.repoBaseline['tagesinfo.json'].hash,ctx.textHash(raw['tagesinfo.json']));
   assert.equal(mocks.state.termine,saved);assert.equal(mocks.state.aba,oldAba);assert.equal(mocks.repoBaseline['aba.json'].hash,'vorher');
   assert.equal(localSaves,3);assert.equal(baselineSaves,3);assert.deepEqual(reset,['news','ticker','term','holiday','tages']);
+  // A23: every preview source must load/validate before a snapshot or working state is replaced.
+  const sourceLoader=abschnitt('const TAGES_QUELLEN=','function tagesPreviewDaten(');
+  Object.assign(raw,{
+    'aba.json':JSON.stringify({angebote:[{id:'a',name:'Test'}],standorte:[{id:'s'}],programm:{gueltigVon:'2026-04-01',gueltigBis:'2027-03-31'}}),
+    'wochenmottos.json':JSON.stringify({wochenmottos:[{woche:1,motto:'Test'}]}),
+    'losungen.json':JSON.stringify({'2026-12-23':{losung:'Test'}}),
+    'wetter.json':JSON.stringify({staedte:[{stadt:'Lüdenscheid',tage:[]}]}),
+    'speiseplan-kurz.json':JSON.stringify({tage:{}})
+  });
+  vm.runInContext("let tagesRepoSnapshot=null,tagesRepoZeit='',tagesRepoFehler='',tagesPreviewMode='draft',tagesPreviewJetzt=true;"+sourceLoader,ctx);
+  const localOriginal=mocks.state.tagesinfo;
+  calls.length=0;await ctx.loadTagesPreviewData(false);
+  assert.equal(calls.length,7);assert.equal(new Set(calls).size,7);
+  const snapshot=vm.runInContext('tagesRepoSnapshot',ctx);
+  assert(snapshot&&snapshot.admin&&snapshot.wetter);
+  assert.equal(vm.runInContext('tagesPreviewMode',ctx),'repo');assert.equal(mocks.state.tagesinfo,localOriginal);
+  failName='wetter.json';calls.length=0;await ctx.loadTagesPreviewData(true);
+  assert.equal(vm.runInContext('tagesRepoSnapshot',ctx),snapshot);assert.equal(mocks.state.tagesinfo,localOriginal);
+  assert(vm.runInContext('tagesRepoFehler',ctx));
+  failName='';const abaRaw=raw['aba.json'];raw['aba.json']='{"angebote":[]}';
+  await ctx.loadTagesPreviewData(true);assert.equal(vm.runInContext('tagesRepoSnapshot',ctx),snapshot);assert.equal(mocks.state.tagesinfo,localOriginal);
+  raw['aba.json']=abaRaw;calls.length=0;await ctx.loadTagesPreviewData(true);
+  assert.equal(calls.length,7);assert.equal(mocks.repoBaseline['tagesinfo.json'].hash,ctx.textHash(raw['tagesinfo.json']));
+  assert.equal(mocks.state.termine,saved);assert.equal(mocks.state.aba,oldAba);
+  console.log('PASS: A23 – sieben Repo-Quellen, getrennte Vorschau, vollständiger Abruf, Struktur- und Fehlerprüfung, Schutz lokaler Entwürfe');
   console.log('PASS: A16 – gezielter Repo-Abgleich, exakte Hashes, Abbruch, Daten-/Abruf-/Speicherfehler und Rubrikentrennung');
 }
 
-const code = read('js/kacheln.js');
-const end = code.lastIndexOf('})();');
-assert(end > 0);
-vm.runInContext(code.slice(0,end) +
-  'window.testRegeln = {essensZieldatum,kandidatTerminUndBesonderes,kandidatEssen,wetterHeutigePrognose,wetterPrognoseDatum,wetterStandDatum};\n' +
-  code.slice(end), context, {filename:'js/kacheln.js'});
 const F = context.window.StudjoFeiertage;
 const C = context.window.StudjoKalender;
 const B = context.window.StudjoBetriebsstatus;
-const R = context.window.testRegeln;
+const R = context.window.StudjoTageskarte;
 const day = (s, h=12, m=0) => {
   const [y,mo,d] = s.split('-').map(Number);
   return new Date(y,mo-1,d,h,m);
@@ -429,10 +448,10 @@ const iso = d => F.datumSchluessel(d);
     ['2027-01-05',12,0,false], ['2027-01-08',12,0,true], ['2027-01-08',13,15,false]
   ]) {
     const now=day(d,h,m);
-    const info=await R.kandidatTerminUndBesonderes(now,now);
-    assert.equal(Boolean(await R.kandidatEssen(now,info)),wanted,d+' '+h+':'+m);
+    const info=await R.kandidatTerminUndBesonderes(now,now,termine);
+    assert.equal(Boolean(await R.kandidatEssen(now,info,meals)),wanted,d+' '+h+':'+m);
   }
-  assert.equal((await R.kandidatTerminUndBesonderes(day('2027-01-04'),day('2027-01-04'))).besonderes,null);
+  assert.equal((await R.kandidatTerminUndBesonderes(day('2027-01-04'),day('2027-01-04'),termine)).besonderes,null);
 
   const stamp='31.12.2026, 12:00 Uhr', newStamp='01.01.2027, 12:00 Uhr';
   const december={stadt:'Bochum',datenstand:stamp,veraltet:false,
@@ -445,5 +464,47 @@ const iso = d => F.datumSchluessel(d);
   assert(R.wetterHeutigePrognose({aktualisiert:newStamp},january,day('2027-01-01')));
   assert.equal(R.wetterHeutigePrognose({aktualisiert:newStamp},{...january,veraltet:true},day('2027-01-01')),null);
   assert.equal(R.wetterHeutigePrognose({aktualisiert:newStamp},{...january,tage:[{datum:'01.01.',min:0,max:'5'}]},day('2027-01-01')),null);
+  // A23: deterministic fixtures (the live weather, terms and greetings change).
+  const real={
+    admin:{anzahl:3,vorgaben:[
+      {id:'alt',von:'2026-10-26T00:00',bis:'2026-10-26T23:59',aktiv:true},
+      {id:'gruss',art:'gruss',jaehrlich:true,von:'2026-12-23T00:00',bis:'2026-12-30T23:59',hinweis:'🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr'}
+    ]},
+    termine:betriebsferien,aba:{angebote:[]},mottos:{wochenmottos:[{woche:1,motto:'Testmotto'}]},
+    losungen:{'2026-12-23':{losung:'Testlosung'}},essen:meals,
+    wetter:{aktualisiert:'23.12.2026, 05:20 Uhr',staedte:[{stadt:'Lüdenscheid',datenstand:'23.12.2026, 05:20 Uhr',tage:[{datum:'23.12.',min:4,max:5}]}]}
+  };
+  const model=(d,h=12,m=0,override={})=>R.berechne({...real,...override},day(d,h,m));
+  const types=m=>Array.from(m.items,x=>x.typ);
+  const x=model('2026-12-23');
+  assert.deepEqual(types(x),['besonderes','wetter','losung']);
+  assert(x.grussText.includes('Übergang ins neue Jahr'));assert.equal(x.vorgabe,null);
+  assert(!model('2026-12-22').grussText);
+  assert(model('2026-12-30',23,59).grussText);
+  assert(!model('2026-12-31',0,0).grussText);
+  assert(model('2027-12-23').grussText);
+  assert(!model('2025-12-23').grussText);
+  const gruss=real.admin.vorgaben.find(v=>v.art==='gruss');
+  assert.equal(R.regelStatus(gruss,day('2027-01-01')),'Geplant');
+  assert.equal(R.regelStatus(real.admin.vorgaben[0],day('2026-12-23')),'Abgelaufen');
+  assert.equal(R.regelStatus({von:'2026-02-31T12:00',bis:'2026-02-31T13:00'},day('2026-12-23')),'Ungültig');
+  const manual={id:'test',von:'2026-12-23T09:00',bis:'2026-12-23T10:00',plaetze:[{modus:'auto'},{modus:'wetter'},{modus:'aba'}],hinweis:'Testhinweis'};
+  const admin={...real.admin,vorgaben:[...real.admin.vorgaben,manual]};
+  const mit=model('2026-12-23',9,0,{admin});
+  assert.deepEqual(types(mit),['besonderes','losung','wetter']);
+  assert.equal(mit.hinweis,'Testhinweis');assert(mit.grussText.includes('Neujahr')||mit.grussText.includes('neue Jahr'));
+  assert.equal(model('2026-12-23',10,1,{admin}).hinweis,'');
+  assert.equal(model('2026-12-23',10,0,{admin}).hinweis,'Testhinweis');
+  assert.equal(R.naechsteTageskartenGrenze(admin,day('2026-12-23',10,0)).getMinutes(),1);
+  const cross={art:'gruss',id:'cross',jaehrlich:true,von:'2026-12-31T16:00',bis:'2027-01-02T18:00',hinweis:'Frohes neues Jahr!'};
+  assert.equal(R.aktiveRegel({vorgaben:[cross]},day('2028-01-01'),true),cross);
+  assert.equal(R.aktiveRegel({vorgaben:[cross]},day('2026-01-01'),true),null);
+  assert.equal(R.aktiveRegel({vorgaben:[cross]},day('2027-01-02',18,1),true),null);
+  assert.equal(R.zeitraum({...cross,bis:'2028-01-01T00:00'}),null);
+  assert.deepEqual(types(model('2027-01-05')).filter(t=>t==='essen'||t==='aba'),[]);
+  assert.equal(R.berechne({admin:{vorgaben:[manual]},termine:null},day('2026-12-23',9)).hinweis,'Testhinweis');
+  assert(read('index.html').includes('js/tageskarte.js')&&!read('index.html').includes('istWeihnachtsUebergang'));
+  assert(pflegeHtml.includes('js/tageskarte.js')&&read('sw.js').includes('"js/tageskarte.js"'));
+  console.log('PASS: A23 – gemeinsame Auswahl, reservierte Plätze, unabhängige Hinweise, Jahreswechsel und Schutz alter Einträge');
   console.log('PASS: Feiertage, Brückentage, Schließungen, Schulferien, Essenszeiten und Wetter-Jahreswechsel');
 })().catch(err=>{console.error(err);process.exitCode=1;});
