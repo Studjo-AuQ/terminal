@@ -1,7 +1,15 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "22.12.2026, 20:30 Uhr (UTC)",
+  "aktualisiert": "23.12.2026, 01:11 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "f99f6612b62edaf7ed4b",
+      "title": "Zahlreiche Raketeneinschläge in Kiew gemeldet - Tote in Saporischschja",
+      "description": "Russland hat am Dienstagabend die ukrainische Hauptstadt Kiew mit ballistischen Raketen angegriffen. In Saporischschja starben sechs Menschen während eines fast dreistündigen Beschusses.",
+      "pubDate": "2026-12-23T01:44:05+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/kiew-massiv-angegriffen-100.html",
+      "bild": ""
+    },
     {
       "id": "9674d7bf9ff3426d5250",
       "title": "Atemwegs-Virus: Was zu den MERS-Fällen in China bekannt ist",
@@ -112,14 +120,6 @@
       "description": "Israels neuer Premier Eisenkot trifft US-Präsident Trump zu einem ersten persönlichen Gespräch. Nach turbulenten Jahren in den US-israelischen Beziehungen steht eine Neujustierung an. Eisenkot selbst dämpfte die Erwartungen. Von Julio Segador.",
       "pubDate": "2026-12-22T12:47:00+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/eisenkot-antrittsbesuch-bei-trump-100.html",
-      "bild": ""
-    },
-    {
-      "id": "eb8a3fe61c6581d19d8e",
-      "title": "Aus für telefonische Krankschreibung - oder nicht?",
-      "description": "Nach langer Debatte hatte sich Schwarz-Rot auf das Ende der Krankschreibung per Telefon geeinigt - eigentlich. Doch kurz vor dem Jahreswechsel ist unklar, ob sie zum 1. Januar wie geplant wegfällt. Kassenärzte kritisieren das.",
-      "pubDate": "2026-12-22T12:14:52+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/unklarheit-zum-ende-der-telefonischen-krankschreibung-100.html",
       "bild": ""
     }
   ],
