@@ -147,29 +147,53 @@ async function pruefeLayout() {
         if(panel.hidden||getComputedStyle(panel).display==='none'||schalter.getAttribute('aria-expanded')!=='true')fail('Tagesablauf öffnet nicht');
         if(document.activeElement!==schalter)fail('Fokus verloren');
         const panelRect=panel.getBoundingClientRect(),widgetRect=rect('.zk-widget');
-        if(panelRect.top<Math.max(a.bottom,b.bottom)-1||panelRect.right>widgetRect.right+1)fail('Tagesablauf außerhalb/überlappend');
+        if(panelRect.top<rect('.zk-kopf').bottom-1||panelRect.right>widgetRect.right+1)fail('Tagesablauf außerhalb/überlappend');
         const zeilen=[...q('#zk-ablauf-liste').children];
-        if(zeilen.length!==testAblauf.zeilen.length)fail('Falsche Anzahl Tagesphasen');
-        if(q('#zk-ablauf-meldung').hidden===Boolean(testAblauf.meldung))fail('Falscher Schließungshinweis');
-        if(testAblauf.meldung&&q('#zk-ablauf-meldung-weiter').textContent!==testAblauf.meldung.weiter)fail('Falscher nächster Arbeitsbeginn');
-        if(zeilen.filter(z=>z.getAttribute('aria-current')==='step').length!==testAblauf.zeilen.filter(z=>z.zustand==='jetzt').length)fail('Aktuelle Phase nicht markiert');
+        const erwartung=[...testAblauf.zeilen];
+        if(!erwartung.some(z=>z.zustand==='jetzt'))erwartung.unshift({zustand:'jetzt',ausserhalb:true});
+        if(!erwartung.some(z=>z.zustand==='danach'))erwartung.push({zustand:'danach',ausserhalb:true});
+        if(zeilen.length!==erwartung.length)fail('Falsche Anzahl Tagesphasen');
+        if(!q('.zk-phasen').hidden||getComputedStyle(q('.zk-phasen')).display!=='none')fail('Kompaktansicht nicht ausgeblendet');
+        if(zeilen.filter(z=>z.getAttribute('aria-current')==='step').length!==1)fail('Aktuelle Phase nicht eindeutig markiert');
+        if(panel.querySelectorAll('#zk-arbeit').length!==1||panel.querySelectorAll('#zk-pause').length!==1)fail('Jetzt/Danach nicht integriert');
+        if(q('#zk-a-restzeit').hidden!==(segmente===0)||q('#zk-a-restzeit .zk-segment-voll')===null&&segmente>0)fail('Restzeit beim Öffnen verloren');
         zeilen.forEach((z,i)=>{
-          const r=z.getBoundingClientRect();
+          const r=z.getBoundingClientRect(),e=erwartung[i];
+          if(!e){fail('Zusätzliche Zeile');return;}
           if(r.left<panelRect.left-1||r.right>panelRect.right+1||r.bottom>panelRect.bottom+1)fail('Tageszeile außerhalb');
-          if(z.querySelector('.zk-ablauf-name').textContent!==testAblauf.zeilen[i].status)fail('Falsche Tagesphase');
-          if(z.querySelector('.zk-ablauf-symbol').textContent!==testAblauf.zeilen[i].icon)fail('Falsches Symbol');
+          if(e.zustand==='jetzt'||e.zustand==='danach'){
+            const aktuell=e.zustand==='jetzt',prefix=aktuell?'zk-a':'zk-p';
+            const karte=z.querySelector(aktuell?'#zk-arbeit':'#zk-pause');
+            if(!karte||q('#'+prefix+'-status').textContent!==(aktuell?p.jetzt.status:p.danach.status))fail('Falsche integrierte Karte');
+            const zeitraum=q('#'+prefix+'-zeit'),sollZeitraum=!e.ausserhalb&&!(aktuell&&e.status==='Feierabend');
+            if(zeitraum.hidden===sollZeitraum||sollZeitraum&&zeitraum.textContent!==e.zeit)fail('Zeitraum fehlt/falsch');
+            if(q('#'+prefix+'-countdown').hidden!==(!aktuell&&sollZeitraum))fail('Countdown doppelt/fehlt');
+          }else{
+            if(z.querySelector('.zk-ablauf-name')?.textContent!==e.status)fail('Falsche Tagesphase');
+            if(z.querySelector('.zk-ablauf-symbol')?.textContent!==e.icon)fail('Falsches Symbol');
+            const c=getComputedStyle(z);
+            if(e.zustand==='vorbei'){
+              if(z.querySelector('.zk-ablauf-marker')?.textContent!=='Vorbei'||c.opacity!=='1'||Number(getComputedStyle(z.querySelector('.zk-ablauf-symbol')).opacity)>=1)fail('Vergangene Phase nicht dezent, lesbar und textlich markiert');
+              function luminanz(rgb){
+                const a=rgb.match(/\d+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+                return a[0]*.2126+a[1]*.7152+a[2]*.0722;
+              }
+              const l=[luminanz(c.color),luminanz(c.backgroundColor)].sort((a,b)=>a-b);
+              if((l[1]+.05)/(l[0]+.05)<4.5)fail('Vergangene Phase zu kontrastarm');
+            }else if(Number(getComputedStyle(z.querySelector('.zk-ablauf-symbol')).opacity)!==1)fail('Zukünftiges Symbol verblasst');
+          }
         });
         // Auch im aufgeklappten Teil kein Wortumbruch innerhalb normaler Worte.
-        for(const el of panel.querySelectorAll('.zk-ablauf-titel,.zk-ablauf-zeit,.zk-ablauf-name,.zk-ablauf-marker,.zk-ablauf-meldung')){
+        for(const el of panel.querySelectorAll('.zk-ablauf-titel,.zk-ablauf-zeit,.zk-ablauf-name,.zk-ablauf-marker,.zk-mini-heading,.zk-mini-countdown,.zk-mini-zeit,.zk-mini-hinweis')){
           if(el.closest('[hidden]'))continue;
-          const bound=(el.closest('.zk-ablauf-zeile,.zk-ablauf-meldung')||panel).getBoundingClientRect();
+          const bound=(el.closest('.zk-ablauf-zeile,.zk-mini')||panel).getBoundingClientRect();
           const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
           while((n=walker.nextNode()))for(const m of n.textContent.matchAll(/\S+/g)){
             const range=document.createRange();range.setStart(n,m.index);range.setEnd(n,m.index+m[0].length);
             const boxes=[...range.getClientRects()].filter(r=>r.width>0);
             if(boxes.length>1)fail('Wort im Tagesablauf getrennt: '+m[0]);
             for(const r of boxes){
-              const scroll=el.closest('.zk-ablauf-meldung');
+              const scroll=el.closest('.zk-mini');
               const custom=name==='Extremwort'||(name==='Betriebsversammlung'&&schrift>16);
               if(r.left<bound.left-1||r.right>bound.right+1&&!(custom&&scroll&&scroll.scrollWidth>scroll.clientWidth&&r.right<=bound.left+scroll.scrollWidth+1))fail('Tagesablauf Text außerhalb: '+m[0]);
             }
@@ -180,11 +204,13 @@ async function pruefeLayout() {
         const erste=zeilen[0];
         setTagesablauf(testAblauf);
         if(erste&&q('#zk-ablauf-liste').firstElementChild!==erste)fail('Unnötiger Neuaufbau Tagesablauf');
-        const wechsel=B.tagesablauf(new Date('2027-01-06T10:00:00'),frei);
-        setTagesablauf(wechsel);
-        if(q('#zk-ablauf-liste [aria-current="step"] .zk-ablauf-name')?.textContent!=='Pause')fail('Offener Tagesablauf aktualisiert nicht');
+        const wechselDatum=new Date('2027-01-06T10:00:00'),wechselPhase=B.arbeitsphase(wechselDatum,frei);
+        setPhase('zk-a','zk-arbeit',wechselPhase.jetzt);setPhase('zk-p','zk-pause',wechselPhase.danach);
+        setTagesablauf(B.tagesablauf(wechselDatum,frei,wechselPhase));
+        if(q('#zk-ablauf-liste [aria-current="step"] #zk-a-status')?.textContent!=='Pause')fail('Offener Tagesablauf aktualisiert nicht');
         schalter.click();
         if(!panel.hidden||getComputedStyle(panel).display!=='none'||schalter.getAttribute('aria-expanded')!=='false')fail('Tagesablauf schließt nicht');
+        if(q('.zk-phasen').hidden||q('.zk-phasen #zk-arbeit')===null||q('.zk-phasen #zk-pause')===null||!q('#zk-a-zeit').hidden||!q('#zk-p-zeit').hidden||q('#zk-p-countdown').hidden)fail('Kompaktansicht nicht vollständig wiederhergestellt');
         // Ein simulierter vierter Rundbutton darf alle vorhandenen Touchflächen
         // nicht verkleinern; auf üblicher Mobilbreite passt die Gruppe neben die Uhr.
         if(name==='Arbeitszeit morgens'){
@@ -193,8 +219,9 @@ async function pruefeLayout() {
           for(const btn of gruppe.children){
             const r=btn.getBoundingClientRect();
             if(r.width<43||r.height<43||r.left<wr.left-1||r.right>wr.right+1)fail('Vierter Rundbutton: Touchfläche/Überlauf');
-            if(schrift===16&&breite>=412&&Math.abs((r.top+r.bottom)/2-(u.top+u.bottom)/2)>24)fail('Vierter Rundbutton passt nicht neben die Uhr');
+            if(schrift===16&&Math.abs((r.top+r.bottom)/2-(u.top+u.bottom)/2)>2)fail('Vierter Rundbutton passt nicht neben die Uhr ('+rect('.zk-uhr-zeile').width+'px Zeile, '+u.width+'px Uhr, '+rect('.zk-bedienelemente').width+'px Gruppe, '+getComputedStyle(q('#zk-uhr')).fontSize+')');
           }
+          if(schrift===16&&breite>=600&&getComputedStyle(q('#zk-uhr')).fontSize!=='22.4px')fail('Uhr auf großem Bildschirm verkleinert');
           extra.remove();
         }
       }
@@ -226,7 +253,7 @@ try {
   assert(result,'Browser hat kein Layoutergebnis geliefert');
   const r=JSON.parse(decodeURIComponent(result));
   assert.equal(r.fehler.length,0,r.fehler.slice(0,30).join('\n'));
-  console.log('PASS: A18.1/A20/A21 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
+  console.log('PASS: A18.1/A20/A21.1 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
     ' zweispaltig); keine Worttrennung; '+r.scrollFaelle+' scrollbar dargestellte Extrembegriffe.');
 } finally {
   fs.rmSync(dir,{recursive:true,force:true});
