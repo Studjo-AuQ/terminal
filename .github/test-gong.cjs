@@ -89,6 +89,8 @@ function seite({zeit='2027-01-06T07:00:00Z',daten=winter,speicher=new Map(),prel
 module.exports=async function testGong(){
   // Berlin 08:00, unabhängig von der Host-Zeitzone.
   const p=seite({zeit:'2026-12-23T07:00:00Z'});
+  let signaleGemeldet=0;p.gong.aufSignal(()=>{signaleGemeldet++;});
+  p.gong.aufSignal(()=>{throw Error('Vorlese-Callback');});
   await p.tick();assert.equal(p.schlaege,0,'vor Regelmodulen stumm');
   await p.emit('DOMContentLoaded');
   assert.deepEqual(p.geladen,['feiertage.js','betriebsstatus.js'],'Unterseite lädt fehlende Module in Reihenfolge');
@@ -99,6 +101,8 @@ module.exports=async function testGong(){
   p.zeit='2027-01-06T07:00:00Z';await p.emit('pageshow');await p.tick();await p.tick();
   assert.equal(p.schlaege,1,'erster Arbeitstag 08:00, exakt ein Signal');
   assert(p.speicher.get(SIGNAL).includes('arbeitsbeginn'));
+  assert.equal(signaleGemeldet,1);assert(p.gong.spieltGerade());
+  await p.finish();assert(!p.gong.spieltGerade());
   const reload=seite({zeit:p.zeit,speicher:p.speicher,preloaded:true});
   await reload.emit('DOMContentLoaded');await reload.tick();
   assert.equal(reload.geladen.length,0,'bereits vorhandene Module nicht erneut laden');
@@ -106,13 +110,16 @@ module.exports=async function testGong(){
 
   p.zeit='2027-01-06T09:20:00Z';await p.tick();
   assert.equal(p.schlaege,2,'Pausenende erster Schlag');
-  await p.finish();await p.finish();
+  assert(p.gong.spieltGerade());assert.equal(signaleGemeldet,2);
+  await p.finish();assert(p.gong.spieltGerade(),'Doppelschlag weiterhin belegt');
+  await p.finish();assert(!p.gong.spieltGerade());assert.equal(signaleGemeldet,2);
   assert.equal(p.schlaege,3,'Pausenende zweiter Schlag');
   await p.tick();assert.equal(p.schlaege,3,'keine Wiederholung');
   p.zeit='2027-01-06T12:00:00Z';await p.tick();
   assert.equal(p.schlaege,4,'Mittagspausenende erster Schlag');
   p.gong.umschalten();await p.finish();await p.finish();
   assert.equal(p.schlaege,4,'nach Ausschalten kein zweiter Schlag');
+  assert(!p.gong.spieltGerade());
   assert.equal(p.speicher.get(AKTIV),'false');
   await p.emit('storage',{key:AKTIV,newValue:'true'});assert(p.gong.istAktiv());
   p.zeit='2027-01-06T14:15:00Z';await p.tick();await p.finish();await p.finish();

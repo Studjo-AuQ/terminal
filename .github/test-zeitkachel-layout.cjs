@@ -134,14 +134,14 @@ async function pruefeLayout() {
             }
           }
         }
-        for(const id of ['#zk-kalender-btn','#zk-tagesablauf-btn','#zk-gong-btn']) {
+        for(const id of ['#zk-kalender-btn','#zk-tagesablauf-btn','#zk-gong-btn','#zk-vorlesen-btn']) {
           const r=rect(id);
           if(r.width<43||r.height<43||r.left<w.left-1||r.right>w.right+1)fail('Touchfläche: '+id);
         }
         // A21: echte Schaltfläche und echte DOM-Renderfunktion, kein Popup.
         const panel=q('#zk-tagesablauf'),schalter=q('#zk-tagesablauf-btn'),gruppe=q('.zk-bedienelemente');
         if(!panel.hidden||getComputedStyle(panel).display!=='none'||schalter.getAttribute('aria-expanded')!=='false')fail('Tagesablauf nicht eingeklappt');
-        if([...gruppe.children].map(x=>x.id).join(',')!=='zk-kalender-btn,zk-tagesablauf-btn,zk-gong-btn')fail('Reihenfolge der Rundbuttons');
+        if([...gruppe.children].map(x=>x.id).join(',')!=='zk-kalender-btn,zk-tagesablauf-btn,zk-gong-btn,zk-vorlesen-btn')fail('Reihenfolge der Rundbuttons');
         testAblauf=B.tagesablauf(d,daten,p);
         schalter.focus();schalter.click();
         if(panel.hidden||getComputedStyle(panel).display==='none'||schalter.getAttribute('aria-expanded')!=='true')fail('Tagesablauf öffnet nicht');
@@ -211,10 +211,9 @@ async function pruefeLayout() {
         schalter.click();
         if(!panel.hidden||getComputedStyle(panel).display!=='none'||schalter.getAttribute('aria-expanded')!=='false')fail('Tagesablauf schließt nicht');
         if(q('.zk-phasen').hidden||q('.zk-phasen #zk-arbeit')===null||q('.zk-phasen #zk-pause')===null||!q('#zk-a-zeit').hidden||!q('#zk-p-zeit').hidden||q('#zk-p-countdown').hidden)fail('Kompaktansicht nicht vollständig wiederhergestellt');
-        // Ein simulierter vierter Rundbutton darf alle vorhandenen Touchflächen
-        // nicht verkleinern; auf üblicher Mobilbreite passt die Gruppe neben die Uhr.
+        // Der echte vierte Ohr-Button bleibt neben Uhr/Kalender/Plan/Gong
+        // in einer Zeile bei normaler Schrift, auch ab 320 Pixeln.
         if(name==='Arbeitszeit morgens'){
-          const extra=document.createElement('button');extra.className='zk-tagesablauf-btn';extra.textContent='🔊';gruppe.append(extra);
           const wr=rect('.zk-widget'),u=rect('#zk-uhr');
           for(const btn of gruppe.children){
             const r=btn.getBoundingClientRect();
@@ -222,11 +221,35 @@ async function pruefeLayout() {
             if(schrift===16&&Math.abs((r.top+r.bottom)/2-(u.top+u.bottom)/2)>2)fail('Vierter Rundbutton passt nicht neben die Uhr ('+rect('.zk-uhr-zeile').width+'px Zeile, '+u.width+'px Uhr, '+rect('.zk-bedienelemente').width+'px Gruppe, '+getComputedStyle(q('#zk-uhr')).fontSize+')');
           }
           if(schrift===16&&breite>=600&&getComputedStyle(q('#zk-uhr')).fontSize!=='22.4px')fail('Uhr auf großem Bildschirm verkleinert');
-          extra.remove();
         }
       }
     }
   }
+  // A22: reales Click-Verhalten und gelbe Markierung an Originalkarten,
+  // auch beim Ausklappen während der Ansage. Nur Audio wird simuliert.
+  q('#test-viewport').style.width='393px';
+  document.documentElement.style.fontSize='16px';
+  const d=new Date('2027-01-06T11:35:00'),p=B.arbeitsphase(d,frei);
+  let aktuell=null;
+  const sprache={getVoices:()=>[],speak(a){aktuell=a;a.onstart();},cancel(){aktuell=null;}};
+  const ctl=window.StudjoZeitVorlesen.einrichten(()=>B.zeitAnsage(d,frei),{sprache,Aussage:class{constructor(t){this.text=t;}},gong:null});
+  const ohr=q('#zk-vorlesen-btn'),schalter=q('#zk-tagesablauf-btn');
+  await ohr.querySelector('img').decode();
+  if(!ohr.querySelector('img').naturalWidth)fehler.push('Ohrbild nicht geladen');
+  setPhase('zk-a','zk-arbeit',p.jetzt);setPhase('zk-p','zk-pause',p.danach);
+  testAblauf=B.tagesablauf(d,frei,p);
+  ohr.focus();ohr.click();
+  if(ohr.getAttribute('aria-pressed')!=='true'||document.activeElement!==ohr||getComputedStyle(q('#zk-arbeit')).backgroundColor!=='rgb(255, 243, 160)')fehler.push('Aktuelle Phase nicht gelb/Start nicht fokussiert');
+  if(aktuell?.text!=='Jetzt ist Arbeitszeit. Noch 25 Minuten. Das dauert noch eine Weile.')fehler.push('Falscher Ansagetext');
+  schalter.click();
+  if(!q('#zk-tagesablauf #zk-arbeit')?.hasAttribute('data-zk-vorlesen'))fehler.push('Markierung beim Ausklappen verloren');
+  aktuell.onend();
+  if(aktuell?.text!=='Danach ist Mittagspause.'||!q('#zk-pause').hasAttribute('data-zk-vorlesen')||q('#zk-arbeit').hasAttribute('data-zk-vorlesen'))fehler.push('Nächste Phase nicht korrekt hervorgehoben');
+  schalter.click();
+  if(!q('.zk-phasen #zk-pause')?.hasAttribute('data-zk-vorlesen'))fehler.push('Markierung beim Einklappen verloren');
+  ohr.click();
+  if(ohr.getAttribute('aria-pressed')!=='false'||q('[data-zk-vorlesen]')||aktuell)fehler.push('Abbruch beseitigt Markierung nicht');
+  ctl.stoppen();
   if(!einspaltig||!zweispaltig)fehler.push('Beide Layoutmodi müssen geprüft werden');
   return {anzahl,einspaltig,zweispaltig,scrollFaelle:scrollFaelle.length,fehler};
 }
@@ -237,8 +260,8 @@ try {
   fs.writeFileSync(fixture, '<!doctype html><html lang="de"><head><meta charset="utf-8">'+
     '<meta name="viewport" content="width=device-width, initial-scale=1">'+
     '<link rel="stylesheet" href="'+url('css/style-index.css')+'"><style>'+style+'</style></head>'+
-    '<body><div id="test-viewport"><main>'+widget+'</main></div>'+
-    '<script src="'+url('js/feiertage.js')+'"></script><script src="'+url('js/betriebsstatus.js')+'"></script>'+
+    '<body><div id="test-viewport"><main>'+widget.replace('src="img/zuhoeren.jpg"','src="'+url('img/zuhoeren.jpg')+'"')+'</main></div>'+
+    '<script src="'+url('js/feiertage.js')+'"></script><script src="'+url('js/betriebsstatus.js')+'"></script><script src="'+url('js/zeit-vorlesen.js')+'"></script>'+
     '<script>'+setter+';('+pruefeLayout.toString()+')().then(r=>document.body.dataset.result=encodeURIComponent(JSON.stringify(r)))'+
     '.catch(e=>document.body.dataset.result=encodeURIComponent(JSON.stringify({fehler:[String(e)]})));</script></body></html>');
   const kandidaten=[process.env.CHROME_BIN,'google-chrome','google-chrome-stable','chromium','chromium-browser'].filter(Boolean);
@@ -253,7 +276,7 @@ try {
   assert(result,'Browser hat kein Layoutergebnis geliefert');
   const r=JSON.parse(decodeURIComponent(result));
   assert.equal(r.fehler.length,0,r.fehler.slice(0,30).join('\n'));
-  console.log('PASS: A18.1/A20/A21.1 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
+  console.log('PASS: A18.1/A20/A21.1/A22 – '+r.anzahl+' Layoutfälle ('+r.einspaltig+' einspaltig, '+r.zweispaltig+
     ' zweispaltig); keine Worttrennung; '+r.scrollFaelle+' scrollbar dargestellte Extrembegriffe.');
 } finally {
   fs.rmSync(dir,{recursive:true,force:true});

@@ -322,6 +322,53 @@ const iso = d => F.datumSchluessel(d);
   assert(zeitKachel.includes('aria-expanded="false" aria-controls="zk-tagesablauf"'));
   assert(zeitKachel.includes('id="zk-tagesablauf" class="zk-tagesablauf" aria-labelledby="zk-ablauf-titel" hidden'));
   console.log('PASS: A21 – gleicher Zeitplan, Arbeitszeit-Symbol, Tagesablauf, Phasenmarkierung und Schließungen');
+  // A22: natürliche, exakt aus der laufenden Phase abgeleitete Ansage.
+  const sprich=(d,h,m,bestand=frei,cache=false)=>B.zeitAnsage(day(d,h,m),bestand,cache);
+  const texte=(...args)=>Array.from(sprich(...args).abschnitte,x=>x.text);
+  const normal='2027-01-06';
+  for(const [rest,erwartet] of [[1,'ganz kurz'],[5,'ganz kurz'],[6,'kurz'],[15,'kurz'],
+      [16,'eine Weile'],[30,'eine Weile'],[31,'länger'],[60,'länger'],[61,'recht lange'],[120,'recht lange']]){
+    const tm=600-rest, result=texte(normal,Math.floor(tm/60),tm%60);
+    assert(result[0].endsWith('Das dauert '+(rest<=15?'nur noch ':'noch ')+erwartet+'.'),result[0]);
+    assert.equal(result[1],'Danach ist Pause.');
+  }
+  assert.deepEqual(texte(normal,11,35),['Jetzt ist Arbeitszeit. Noch 25 Minuten. Das dauert noch eine Weile.','Danach ist Mittagspause.']);
+  assert(texte(normal,9,59)[0].includes('Noch eine Minute.'));
+  assert(texte(normal,9,0)[0].includes('Noch eine Stunde.'));
+  assert(texte(normal,8,59)[0].includes('Noch eine Stunde und eine Minute.'));
+  assert(texte(normal,8,20)[0].includes('Noch eine Stunde und 40 Minuten.'));
+  assert(texte(normal,8,0)[0].includes('Noch 2 Stunden.'));
+  assert.deepEqual(texte(normal,7,59),['Die Arbeit hat noch nicht begonnen. Noch eine Minute. Das dauert nur noch ganz kurz.','Danach beginnt die Arbeit.']);
+  assert.equal(texte(normal,10,0)[1],'Danach ist Arbeitszeit.');
+  assert.equal(texte(normal,12,0)[1],'Danach ist Arbeitszeit.');
+  for(const d of ['2027-01-05','2027-01-08']){
+    assert.deepEqual(texte(d,14,44),['Jetzt ist Arbeitszeit. Noch eine Minute. Das dauert nur noch ganz kurz.','Danach ist Feierabend.']);
+    assert.equal(texte(d,14,45)[0],'Jetzt hast du Freizeit.');
+  }
+  assert.equal(texte(normal,15,15)[1],'Die Arbeit beginnt wieder morgen um 8 Uhr.');
+  const winter={termine:[{kategorie:'schliessungstage',von:'2026-12-23',bis:'2027-01-05',ort:'Winterferien'}]};
+  assert.deepEqual(texte('2026-12-23',8,0,winter),['Studjo ist heute geschlossen. Es sind Winterferien.','Die Arbeit beginnt wieder am Mittwoch, dem 6. Januar 2027, um 8 Uhr.']);
+  assert(texte('2026-12-25',12,0,null)[0].includes('geschlossen'));
+  assert(texte('2026-12-25',12,0,null)[1].includes('unklar'));
+  assert(texte(normal,9,0,null)[0].includes('nicht verfügbar'));
+  assert(texte(normal,9,0,frei,true)[0].startsWith('Ich nutze gespeicherte Termine.'));
+  assert.equal(sprich(normal,9,0).schluessel,sprich(normal,9,1).schluessel);
+  assert.notEqual(sprich(normal,9,59).schluessel,sprich(normal,10,0).schluessel);
+  // Jede Minute der regulären/verkürzten Folge: Titel und positive
+  // Restzeit stimmen mit der tatsächlich angezeigten Phase überein.
+  for(const d of [normal,'2027-01-05','2027-01-08']){
+    for(let tm=480;tm<915;tm++){
+      const h=Math.floor(tm/60),m=tm%60,p=B.arbeitsphase(day(d,h,m),frei);
+      const ansage=texte(d,h,m);
+      if(p.jetzt.restzeit){
+        assert(ansage[0].startsWith('Jetzt ist '+p.jetzt.status+'.'));
+        assert.equal(ansage[1],'Danach ist '+p.danach.status+'.');
+        assert(!/Noch 0 Minuten|NaN|undefined/.test(ansage[0]));
+      } else assert.equal(ansage[0],'Jetzt hast du Freizeit.');
+    }
+  }
+  await require('./test-zeit-vorlesen.cjs')();
+  console.log('PASS: A22 – Fokusansage, Restzeitstufen, Sondertage und Vorlese-Steuerung');
   for(const d of ['2026-12-23','2026-12-24','2026-12-25','2027-01-01','2027-01-05']){
     assert.equal(B.bewerte(day(d),betriebsferien).status,'geschlossen',d);
     assert.equal(B.essen(day(d,13,16),betriebsferien).label,'Heute',d);

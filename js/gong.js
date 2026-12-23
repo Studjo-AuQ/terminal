@@ -43,6 +43,8 @@
   let gongDokumentBereit = false;
   let gongSignalAnfrage = false;
   const gongStatusListener  = [];
+  const gongSignalListener = [];
+  let gongSpielt = false;
 
   function gongStatus() {
     return { aktiv: gongAktiv, bereit: gongBereit, fehler: gongFehlerArt };
@@ -162,17 +164,25 @@
   function gongSpiele(nochOft) {
     // Auch beim zweiten Schlag Ausschalten bzw. fehlende Audiofreigabe beachten.
     if (nochOft <= 0 || !gongAktiv || !gongBuffer ||
-        !gongAudioContext || gongAudioContext.state !== 'running') return false;
+        !gongAudioContext || gongAudioContext.state !== 'running') {
+      gongSpielt=false;return false;
+    }
     try {
       const quelle = gongAudioContext.createBufferSource();
       quelle.buffer = gongBuffer;
       quelle.connect(gongAudioContext.destination);
-      if (nochOft > 1) {
-        quelle.onended = () => setTimeout(() => gongSpiele(nochOft - 1), 300);
-      }
+      quelle.onended = () => {
+        if (nochOft > 1) setTimeout(() => gongSpiele(nochOft - 1), 300);
+        else gongSpielt=false;
+      };
       quelle.start(0);
+      const warAmSpielen=gongSpielt;
+      gongSpielt=true;
+      if(!warAmSpielen)for(const fn of gongSignalListener){
+        try{fn();}catch{} // Vorlesehinweise dürfen kein Signal verhindern.
+      }
       return true;
-    } catch { return false; }
+    } catch { gongSpielt=false;return false; }
   }
 
   // Auf der Startseite und Kalender-/Speiseplanseiten sind die gemeinsamen
@@ -291,6 +301,8 @@
   window.studjoGong = {
     istAktiv: () => gongAktiv,
     status:   gongStatus,
+    spieltGerade: () => gongSpielt,
+    aufSignal: fn => { if(typeof fn==='function')gongSignalListener.push(fn); },
 
     umschalten: () => {
       /* Wichtig für die Bedienung:

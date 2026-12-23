@@ -112,7 +112,7 @@
   .zk-uhr-zeile:has(.zk-bedienelemente > button:nth-child(4)) .zk-uhr-klein { font-size: clamp(1rem, 6cqi, 1.4rem); }
   .zk-bedienelemente { gap: 3px; }
 }
-.zk-kalender-btn,.zk-tagesablauf-btn {
+.zk-kalender-btn,.zk-tagesablauf-btn,.zk-vorlesen-btn {
   flex-shrink: 0;
   background: rgba(255,255,255,0.20);
   border: none;
@@ -128,9 +128,20 @@
   justify-content: center;
   padding: 0;
 }
-.zk-kalender-btn:active,.zk-tagesablauf-btn:active { background: rgba(255,255,255,0.34); }
+.zk-kalender-btn:active,.zk-tagesablauf-btn:active,.zk-vorlesen-btn:active { background: rgba(255,255,255,0.34); }
 .zk-tagesablauf-btn[aria-expanded="true"] { background: #fff; color:#b61f29; box-shadow: inset 0 0 0 2px #b61f29; }
 .zk-bedienelemente button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* A22: bekanntes Ohr im selben Rundbutton-Raster. Aktive Ansage
+   hat eine deutliche gelbe Markierung, ohne Geometrie zu verändern. */
+.zk-vorlesen-btn img {width:32px;height:32px;object-fit:contain;border-radius:50%;display:block;}
+.zk-vorlesen-btn[aria-pressed="true"] {background:#ffe600;box-shadow:inset 0 0 0 2px #443800;}
+.zk-mini[data-zk-vorlesen] {background:#fff3a0;color:#422c00;}
+.zk-vorlesen-meldung {background:#fff3a0;color:#422c00;border-radius:8px;padding:6px 8px;font-size:.85rem;font-weight:700;line-height:1.3;overflow-wrap:break-word;}
+.zk-vorlesen-meldung:empty {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);}
+@media (forced-colors: active) {
+  .zk-vorlesen-btn[aria-pressed="true"],.zk-mini[data-zk-vorlesen] {outline:2px solid Highlight;outline-offset:-2px;}
+}
 
 /* Keine starre Viewport-Grenze: mindestens 19rem pro Spalte.
    Bei vergrößerter Schrift wächst auch die erforderliche Spaltenbreite. */
@@ -607,17 +618,22 @@
 </div>
 
 <script>
+  function infoOhrZuruecksetzen() {
+      document.querySelectorAll('.info-ohr-aktiv').forEach(b => {
+          b.classList.remove('info-ohr-aktiv', 'aktiv');
+          b.style.background = '#f1f1f1';
+      });
+  }
   function vorleseInfoText(button) {
       if (!('speechSynthesis' in window)) {
           alert('Dein Browser unterstützt leider keine Sprachausgabe.');
           return;
       }
       const warAktiv = button.classList.contains('aktiv');
+      window.studjoZeitVorlesen?.stoppen();
+      window.a11yVorlesenStoppen?.();
       window.speechSynthesis.cancel();
-      document.querySelectorAll('.info-ohr-aktiv').forEach(b => {
-          b.classList.remove('info-ohr-aktiv', 'aktiv');
-          b.style.background = '#f1f1f1';
-      });
+      infoOhrZuruecksetzen();
       if (warAktiv) return;
 
       const popup = document.getElementById('info-popup');
@@ -669,6 +685,10 @@
                     aria-label="Tagesablauf anzeigen" title="Tagesablauf anzeigen">📋</button>
             <button id="zk-gong-btn" class="zk-gong-btn" type="button"
                     aria-pressed="true" aria-label="Klingelzeichen ein-/ausschalten">🔔</button>
+            <button id="zk-vorlesen-btn" class="zk-vorlesen-btn" type="button" aria-pressed="false"
+                    aria-label="Aktuelle Zeit und nächste Phase vorlesen" title="Zeit vorlesen">
+              <img src="img/zuhoeren.jpg" alt="" width="32" height="32">
+            </button>
           </div>
         </div>
       </div>
@@ -739,6 +759,7 @@
         <h2 id="zk-ablauf-titel" class="zk-ablauf-titel">Mein Tagesablauf</h2>
         <ol id="zk-ablauf-liste" class="zk-ablauf-liste"></ol>
       </section>
+      <div id="zk-vorlesen-meldung" class="zk-vorlesen-meldung" role="status" aria-live="polite"></div>
     </div>
       <div id="zk-weihnachtsgruss" class="zk-weihnachtsgruss" aria-live="polite" hidden>
         🎄 Wir wünschen Dir einen guten Übergang ins neue Jahr
@@ -749,6 +770,7 @@
   <script src="js/gong.js"></script>
   <script src="js/feiertage.js"></script>
 <script src="js/betriebsstatus.js"></script>
+  <script src="js/zeit-vorlesen.js"></script>
   <script src="js/kalender.js"></script>
   <script src="js/kacheln.js"></script>
 
@@ -1012,6 +1034,7 @@
       }
       const hinweis=document.getElementById('zk-betriebs-hinweis');
       hinweis.hidden=!(B?.gespeicherterStand()&&betriebsdaten);
+      window.studjoZeitVorlesen?.pruefePhase();
     }
     async function aktualisiereBetrieb(force=false){
       if(!B?.arbeitsphase||aktualisierung)return;
@@ -1021,6 +1044,17 @@
       finally{aktualisierung=null;geladen=true;letzterAnzeigeKey='';update();}
     }
     initTagesablauf(()=>{letzterAnzeigeKey='';update();});
+    // Immer beim Antippen neu ausrechnen, unabhängig vom Dropdown und
+    // der letzten gerenderten Minute. Kein zweiter Zeitplan.
+    window.studjoZeitVorlesen=window.StudjoZeitVorlesen?.einrichten(
+      ()=>B?.zeitAnsage?.(B.jetzt(),betriebsdaten,B.gespeicherterStand()),
+      {vorStart:()=>{window.a11yVorlesenStoppen?.();infoOhrZuruecksetzen();}}
+    );
+    if(!window.studjoZeitVorlesen){
+      document.getElementById('zk-vorlesen-btn').addEventListener('click',()=>{
+        document.getElementById('zk-vorlesen-meldung').textContent='Die Zeit-Ansage ist gerade nicht verfügbar.';
+      });
+    }
     update();aktualisiereBetrieb();
     setInterval(update,1000);
     setInterval(()=>aktualisiereBetrieb(),5*60*1000);
