@@ -1,7 +1,31 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "23.12.2026, 21:10 Uhr (UTC)",
+  "aktualisiert": "24.12.2026, 01:45 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "fcffce81d90ca15b40ae",
+      "title": "USA kündigen weitere Pause im Handelsstreit mit China an",
+      "description": "Die USA verlängern die Pause im Zoll- und Handelsstreit mit China. US-Präsident Trump kündigte an, dass der sogenannte Handelsfrieden nun bis zum 10. Juli kommenden Jahres dauern soll. Das sei mit China vereinbart worden.",
+      "pubDate": "2026-12-24T01:57:06+01:00",
+      "link": "https://www.tagesschau.de/ausland/usa-china-handelsstreit-122.html",
+      "bild": ""
+    },
+    {
+      "id": "be3aa9f851a1b8a03d4c",
+      "title": "\"Gegenmittel zu Hass und Wut\" - Steinmeier ermutigt zur Dankbarkeit",
+      "description": "Bundespräsident Steinmeier betont in seiner letzten Weihnachtsansprache die Bedeutung von Dankbarkeit. Er selbst dankt Menschen, die sich für das Gemeinwohl einsetzen und ruft dazu auf, das weiter zu tun - \"ganz gleich, wer regiert\".",
+      "pubDate": "2026-12-24T00:01:20+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/steinmeier-weihnachtsansprache-126.html",
+      "bild": ""
+    },
+    {
+      "id": "01848e02e2fe9a70dd85",
+      "title": "Kiew und Moskau warnen sich gegenseitig vor Bruch der Waffenruhe",
+      "description": "Die erste von drei zweitägigen Waffenruhen zwischen Russland und der Ukraine ist in Kraft. Beide Seiten warnten sich gegenseitig davor, die Vereinbarung zu brechen. Zuvor hatte es massive russische Angriffe auf ukrainische Städte gegeben.",
+      "pubDate": "2026-12-23T23:45:50+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/russland-ukraine-waffenruhe-114.html",
+      "bild": ""
+    },
     {
       "id": "d14c50faa75b9f285811",
       "title": "Starkregen und Überflutungen: Südamerika kämpft mit Auswirkungen von El Niño",
@@ -96,30 +120,6 @@
       "description": "Die Wetteraussichten für die kommenden Weihnachtsfeiertage laden dazu ein, es sich zuhause gemütlich zu machen: Laut Deutschem Wetterdienst wird es wechselhaft und windig. Nur in den Höhenlagen kann es schneien.",
       "pubDate": "2026-12-23T14:06:54+01:00",
       "link": "https://www.tagesschau.de/inland/nass-und-grau-wetter-ueber-weihnachten-100.html",
-      "bild": ""
-    },
-    {
-      "id": "658f2d8eb2470f7d73e9",
-      "title": "Niedrigere Ölpreise - mit Folgen an der Tankstelle",
-      "description": "Nachdem die Ölpreise auf dem Weltmarkt fünf Tage in Folge gestiegen waren, entspannen sie sich nun leicht. Davon profitieren vor Weihnachten auch Autofahrer. Der Aktienmarkt reagiert ebenfalls positiv.",
-      "pubDate": "2026-12-23T14:00:29+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/oelpreise-entspannung-tanken-guenstiger-100.html",
-      "bild": ""
-    },
-    {
-      "id": "50cd0af603a0c5edcc63",
-      "title": "Zahl an Grippe- und Corona-Fällen nimmt deutlich zu",
-      "description": "Mit dem nassen Wetter und den kälteren Temperaturen nehmen in Deutschland auch die Infektionen mit Grippeviren und die Corona-Fälle zu. Laut Robert Koch-Institut ist die hohe Zahl an Ansteckungen für die Jahreszeit aber üblich.",
-      "pubDate": "2026-12-23T13:31:54+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/rki-grippe-corona-100.html",
-      "bild": ""
-    },
-    {
-      "id": "3db74d18b16848d4849f",
-      "title": "Serbiens Studentenliste nominiert Wirtschaftsprofessor als Premier",
-      "description": "Serbien bekommt einen neuen Regierungschef. Vertreter der Studentenbewegung einigten sich auf den früheren Notenbankchef Soskic als künftigen Premier. Doch der 59-Jährige ist unter den Studenten nicht unumstritten. Von Oliver Soos.",
-      "pubDate": "2026-12-23T12:58:32+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/soskic-neuer-premier-in-serbien-100.html",
       "bild": ""
     }
   ],
