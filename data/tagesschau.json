@@ -1,12 +1,36 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "24.12.2026, 16:17 Uhr (UTC)",
+  "aktualisiert": "24.12.2026, 21:24 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "edabbd4844378c0ac64e",
+      "title": "DR Kongo: Mindestens 115 Tote nach schwerem Regen in Kinshasa",
+      "description": "Mindestens 115 Menschen sind in den vergangenen Tagen in Kinshasa nach heftigen Regenfällen gestorben. Neben Angst vor neuen Unwettern wächst in der Hauptstadt der Demokratischen Republik Kongo die Sorge vor Krankheiten.",
+      "pubDate": "2026-12-24T21:11:33+01:00",
+      "link": "https://www.tagesschau.de/ausland/afrika/kongo-unwetter-regen-tote-100.html",
+      "bild": ""
+    },
+    {
+      "id": "cb86384907f5f0ab5564",
+      "title": "Aus Oleschky evakuiert: \"Der Hund ist mir von meiner Frau geblieben\"",
+      "description": "Die ukrainische Stadt Oleschky war monatelang unter Beschuss und von der Außenwelt abgeschnitten. Iwan Filipows Frau wurde dort beim Einkaufen von einer Drohne getötet. Er ist mittlerweile evakuiert. Geblieben ist ihm nur ihr Hund. Von F. Kellermann.",
+      "pubDate": "2026-12-24T19:00:35+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-oleschky-evakuierung-100.html",
+      "bild": ""
+    },
+    {
+      "id": "d1677c230cd52f35724c",
+      "title": "Folgen von El Niño: Südamerika erwartet weitere Überschwemmungen",
+      "description": "Steigende Pegelstände, überflutete Straßen: In mehreren Ländern Südamerikas kämpfen die Menschen mit den Folgen verheerender Überschwemmungen. Es gibt zahlreiche Tote. In Paraguay wurde der Notstand ausgerufen.",
+      "pubDate": "2026-12-24T17:17:52+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/unwetter-suedamerika-el-nino-100.html",
+      "bild": ""
+    },
     {
       "id": "98e2fc7048e0a3f3e423",
       "title": "Waffenruhe im Ukraine-Krieg scheint weitgehend zu halten",
       "description": "Die Waffenruhe zwischen Russland und der Ukraine wird offenbar weitgehend eingehalten, auch wenn beide Seiten Verstöße melden. Zwei Tage lang sollen die Kämpfe ruhen. Mehrere EU-Regierungschef fordern eine Verlängerung.",
-      "pubDate": "2026-12-24T16:05:39+01:00",
+      "pubDate": "2026-12-24T17:31:03+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
       "bild": ""
     },
@@ -96,30 +120,6 @@
       "description": "In Australien treffen sich jedes Jahr Tausende Rucksacktouristen zu Weihnachten am Strand. Zurück bleiben Müllberge und Exkremente. Derart ausufernde Feiern wollen die Behörden in Sydney in diesem Jahr verhindern. Von Jennifer Johnston.",
       "pubDate": "2026-12-24T10:52:06+01:00",
       "link": "https://www.tagesschau.de/ausland/ozeanien/australien-weihnachtsfeiern-strand-100.html",
-      "bild": ""
-    },
-    {
-      "id": "77566f7ae9a78ae25c10",
-      "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
-      "description": "Sachsen-Anhalts neuer Justizminister Brämer von der AfD hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Für den Richterbund ist das ein Alarmsignal, das notfalls auch Schritte der Bundesregierung erfordere.",
-      "pubDate": "2026-12-24T10:39:57+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e8c58f1159855a3d6f5e",
-      "title": "Gemeinsames Festmahl gegen die Einsamkeit im Alter",
-      "description": "Ein Weihnachtsfest in Hamburg bringt Seniorinnen und Senioren zusammen. Mit festlichem Essen, Musik und Geschenken soll ein Zeichen gegen Einsamkeit und Altersarmut gesetzt werden. Von Andreas Hilmer.",
-      "pubDate": "2026-12-24T10:24:41+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/weihnachten-einsamkeit-festmahl-senioren-100.html",
-      "bild": ""
-    },
-    {
-      "id": "85137fbfd1479919e7c7",
-      "title": "Mehr Angriffe auf Mitarbeiter der Deutschen Bahn",
-      "description": "Der gewaltsame Tod eines Zugbegleiters im Februar hatte bundesweit Entsetzen ausgelöst. Nun zeigen neue Zahlen der deutschen Bahn: Bis Oktober dieses Jahres hat es mehr Angriffe auf Bahn-Beschäftigte gegeben als im Vorjahreszeitraum.",
-      "pubDate": "2026-12-24T09:48:06+01:00",
-      "link": "https://www.tagesschau.de/inland/angriffe-bahn-mitarbeiter-zahlen-100.html",
       "bild": ""
     }
   ],
