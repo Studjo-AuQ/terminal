@@ -1,7 +1,63 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "25.12.2026, 08:50 Uhr (UTC)",
+  "aktualisiert": "25.12.2026, 16:24 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "427728831d3f8642655b",
+      "title": "Kirchen rufen zu mehr Mitgefühl auf",
+      "description": "Mehr Zusammenhalt, weniger Ausgrenzung - dazu haben die Kirchen zu Weihnachten aufgerufen. Der Vorsitzende der Deutschen Bischofskonferenz beklagte gesellschaftliche Kälte und zunehmende sprachliche Verrohung.",
+      "pubDate": "2026-12-25T17:02:39+01:00",
+      "link": "https://www.tagesschau.de/inland/weihnachtsbotschaften-kirchen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "3575335a2bbf2100198c",
+      "title": "Weihnachten: Papst Leo XIV. mahnt zu Menschlichkeit und Frieden",
+      "description": "Am Weihnachtstag spendet Papst Leo XIV. den Segen \"Urbi et Orbi\". In seiner Ansprache erinnert er an das Leid von Kindern, die in Konflikten aufwachsen - und erklärt, was es aus seiner Sicht für Frieden braucht. Von Anna Giordano.",
+      "pubDate": "2026-12-25T15:57:35+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/vatikan-papst-weihnachtspredigt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "27538583c3a788817040",
+      "title": "Finnland: \"Höchstwahrscheinlich\" Rakete aus Russland abgeschossen",
+      "description": "Am Mittwoch wurde ein Flugobjekt über Finnland abgeschossen. Präsident Stubb gab nun Details bekannt: Es handele sich \"höchstwahrscheinlich\" um eine russische, mit Sprengstoff bestückte Rakete. Der russische Botschafter wurde einbestellt.",
+      "pubDate": "2026-12-25T15:09:48+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/finnland-russische-rakete-100.html",
+      "bild": ""
+    },
+    {
+      "id": "480673d5890ea48ef0b2",
+      "title": "Ukraine meldet Tote und Verletzte trotz Waffenruhe",
+      "description": "Noch gilt die Waffenruhe zwischen Russland und der Ukraine für einige Stunden. Doch beide Kriegsparteien berichteten seit Beginn von Hunderten Verstößen gegen die Feuerpause. Aus der Ukraine werden auch Tote und Verletzte gemeldet.",
+      "pubDate": "2026-12-25T13:16:07+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-verstoesse-tote-verletzte-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ae57bfb7c7d684c1b46a",
+      "title": "Steinmeiers Weihnachtsansprache: \"Unsere Demokratie ist stärker, als manche glauben\"",
+      "description": "In seiner Weihnachtsansprache hat Bundespräsident Steinmeier an den Wert von Dankbarkeit erinnert und die Stärke der Demokratie betont. Vielfalt sei keine Last, sondern Stärke. Von Dietrich Karl Mäurer.",
+      "pubDate": "2026-12-25T12:30:37+01:00",
+      "link": "https://www.tagesschau.de/inland/steinmeier-ansprache-weihnachten-100.html",
+      "bild": ""
+    },
+    {
+      "id": "96943828eda8a410a424",
+      "title": "Weihnachtspredigt vom Papst: Ein eindringlicher Appell für Menschenwürde",
+      "description": "Papst Leo XIV. sieht die Menschheit durch Kriege und Unrecht bedroht - aber auch durch Gefahren von Künstlicher Intelligenz. In seiner Weihnachtspredigt forderte er, Menschlichkeit als Maßstab zu nutzen - und nicht Effizienz.",
+      "pubDate": "2026-12-25T12:45:40+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/papst-weihnachten-messe-100.html",
+      "bild": ""
+    },
+    {
+      "id": "c4a0fc6d2202d6263518",
+      "title": "Jülich: Explosion in Wohnhaus - eine Person vermisst",
+      "description": "In einem Wohnhaus in Jülich westlich von Köln ist es an Heiligabend zu einer Explosion gekommen, ein Mensch wird vermisst. Das Haus ist einsturzgefährdet und kann derzeit nicht betreten werden. Die Ursache der Explosion ist unklar.",
+      "pubDate": "2026-12-25T17:11:00+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/juelich-explosion-in-wohnhaus-100.html",
+      "bild": ""
+    },
     {
       "id": "fce9a1902332a79512f1",
       "title": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht?",
@@ -64,62 +120,6 @@
       "description": "Am späten Abend hat Papst Leo XIV im Petersdom die Christmette gefeiert. In seiner Predigt formulierte er keine direkten politischen Appelle, zog aber Parallelen zur Gegenwart. Von A. Giordano.",
       "pubDate": "2026-12-25T02:00:15+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/papst-christmette-136.html",
-      "bild": ""
-    },
-    {
-      "id": "edabbd4844378c0ac64e",
-      "title": "DR Kongo: Mindestens 115 Tote nach schwerem Regen in Kinshasa",
-      "description": "Mindestens 115 Menschen sind in den vergangenen Tagen in Kinshasa nach heftigen Regenfällen gestorben. Neben Angst vor neuen Unwettern wächst in der Hauptstadt der Demokratischen Republik Kongo die Sorge vor Krankheiten.",
-      "pubDate": "2026-12-24T21:11:33+01:00",
-      "link": "https://www.tagesschau.de/ausland/afrika/kongo-unwetter-regen-tote-100.html",
-      "bild": ""
-    },
-    {
-      "id": "cb86384907f5f0ab5564",
-      "title": "Aus Oleschky evakuiert: \"Der Hund ist mir von meiner Frau geblieben\"",
-      "description": "Die ukrainische Stadt Oleschky war monatelang unter Beschuss und von der Außenwelt abgeschnitten. Iwan Filipows Frau wurde dort beim Einkaufen von einer Drohne getötet. Er ist mittlerweile evakuiert. Geblieben ist ihm nur ihr Hund. Von F. Kellermann.",
-      "pubDate": "2026-12-24T19:00:35+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-oleschky-evakuierung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d1677c230cd52f35724c",
-      "title": "Folgen von El Niño: Südamerika erwartet weitere Überschwemmungen",
-      "description": "Steigende Pegelstände, überflutete Straßen: In mehreren Ländern Südamerikas kämpfen die Menschen mit den Folgen verheerender Überschwemmungen. Es gibt zahlreiche Tote. In Paraguay wurde der Notstand ausgerufen.",
-      "pubDate": "2026-12-25T09:33:08+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/unwetter-suedamerika-el-nino-100.html",
-      "bild": ""
-    },
-    {
-      "id": "98e2fc7048e0a3f3e423",
-      "title": "Waffenruhe im Ukraine-Krieg scheint weitgehend zu halten",
-      "description": "Die Waffenruhe zwischen Russland und der Ukraine wird offenbar weitgehend eingehalten, auch wenn beide Seiten Verstöße melden. Zwei Tage lang sollen die Kämpfe ruhen. Mehrere EU-Regierungschef fordern eine Verlängerung.",
-      "pubDate": "2026-12-24T17:31:03+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
-      "bild": ""
-    },
-    {
-      "id": "6eae76d9b7da553c8d40",
-      "title": "Klimaresistenter Hopfen - schmeckt das Bier bald anders?",
-      "description": "Hopfen reagiert empfindlich auf die Erderwärmung. Die Branche setzt deshalb stärker auf hitzeresistente Neuzüchtungen. Für die Brauereien bedeutet das eine Umstellung. Hat das auch Auswirkungen auf den Geschmack? Von Simon Plentinger.",
-      "pubDate": "2026-12-24T15:46:07+01:00",
-      "link": "https://www.tagesschau.de/wissen/klima/klimaresistenter-hopfen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "52f6403d8d0419c38c8a",
-      "title": "Gericht verbietet Verkauf von Meta-Brillen in den Niederlanden",
-      "description": "Ein Gericht in Amsterdam hat dem US-Konzern Meta den Verkauf sogenannter Smart Glasses in den Niederlanden verboten. Die mit Kamera und Mikrofon ausgestatteten Brillen seien eine Gefahr für die Privatsphäre von Menschen.",
-      "pubDate": "2026-12-24T15:16:26+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/niederlande-meta-glasses-100.html",
-      "bild": ""
-    },
-    {
-      "id": "99a9121199b9411c76a5",
-      "title": "Weihnachten in Bethlehem: Die Pfadfinder trommeln wieder",
-      "description": "Nach mehreren Jahren Krieg in der Region wird in Bethlehem wieder Weihnachten gefeiert. Einige Palästinenser fassen neue Zuversicht. Doch die christlichen Gemeinden in der Gegend schrumpfen. Von Bettina Meier.",
-      "pubDate": "2026-12-24T15:01:08+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/westjordanland-bethlehem-weihnachten-100.html",
       "bild": ""
     }
   ],
