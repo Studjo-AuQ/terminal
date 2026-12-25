@@ -1,7 +1,31 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "25.12.2026, 16:24 Uhr (UTC)",
+  "aktualisiert": "25.12.2026, 21:29 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "44625ab936d1378679f9",
+      "title": "EU: Sorgenvoller Blick auf viele Wahlen",
+      "description": "In drei großen EU-Ländern wird 2027 gewählt - in Frankreich, Italien und Polen. In Brüssel stellt man sich darauf ein, dass EU-kritische Stimmen in den Wahlen gestärkt werden oder sich behaupten können. Von S. Fritz.",
+      "pubDate": "2026-12-25T20:21:23+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/eu-wahlen-2027-100.html",
+      "bild": ""
+    },
+    {
+      "id": "cd08e38971c4a3dded8c",
+      "title": "Charles' Weihnachtsansprache: Das Verbindende nicht aus den Augen verlieren",
+      "description": "Bei seiner fünften Weihnachtsansprache sprach König Charles III. über KI, über Menschlichkeit - und über Entfremdung. Auffallend: In den begleitenden Videoschnipseln von Familienmitgliedern kam Prinz Harry nicht vor. Von F. Hoppen.",
+      "pubDate": "2026-12-25T19:41:30+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/charles-ansprache-106.html",
+      "bild": ""
+    },
+    {
+      "id": "cef42188d2347e7aedb4",
+      "title": "Finnischer Grenzschutz: \"Es handelt sich um einen russischen Marschflugkörper\"",
+      "description": "Nach Angaben des finnischen Grenzschutzes handelt es sich bei dem abgeschossenen Flugobjekt um einen russischen Marschflugkörper. Sein Land sei militärisch nicht bedroht gewesen, der Vorfall sei aber äußerst ernst, sagte Präsident Stubb. Von C. Stichler.",
+      "pubDate": "2026-12-25T19:09:04+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/finnland-marschflugkoerper-russland-100.html",
+      "bild": ""
+    },
     {
       "id": "427728831d3f8642655b",
       "title": "Kirchen rufen zu mehr Mitgefühl auf",
@@ -96,30 +120,6 @@
       "description": "In Bethlehem haben Einheimische und Besucher aus aller Welt die Mitternachtsmesse gefeiert. Trotz festlicher Stimmung überschatteten der Gaza-Krieg und seine Folgen den traditionellen Gottesdienst. Von Bettina Meier.",
       "pubDate": "2026-12-25T07:12:52+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/weihnachten-bethlehem-mitternachtsmesse-100.html",
-      "bild": ""
-    },
-    {
-      "id": "0be9b2e55701dc63610d",
-      "title": "Pop-Ikone der 1980er-Jahre: Was heute von George Michael bleibt",
-      "description": "Mit \"Last Christmas\" landete George Michael 1984 einen der größten Weihnachtshits aller Zeiten. Der vor zehn Jahren verstorbene Brite war aber weit mehr als nur ein Popstar. Von Ida Hermes.",
-      "pubDate": "2026-12-25T06:49:01+01:00",
-      "link": "https://www.tagesschau.de/kultur/george-michael-214.html",
-      "bild": ""
-    },
-    {
-      "id": "2dde1cbc5048f1e34ea9",
-      "title": "Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt",
-      "description": "An der Frontlinie scheint es trotz Waffenruhe sporadisch zu Kampfhandlungen zu kommen - sowohl Präsident Selenskyj als auch Kremlchef Putin beschuldigten sich gegenseitig. In der Nacht gab es in der Ukraine vereinzelt Luftalarm.",
-      "pubDate": "2026-12-25T07:40:54+01:00",
-      "link": "https://www.tagesschau.de/ausland/russland-ukraine-waffenruhe-116.html",
-      "bild": ""
-    },
-    {
-      "id": "ce4e37a56f6ecdf5090c",
-      "title": "Papst Leo XIV. ruft bei Christmette zu Frieden in der Welt auf",
-      "description": "Am späten Abend hat Papst Leo XIV im Petersdom die Christmette gefeiert. In seiner Predigt formulierte er keine direkten politischen Appelle, zog aber Parallelen zur Gegenwart. Von A. Giordano.",
-      "pubDate": "2026-12-25T02:00:15+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/papst-christmette-136.html",
       "bild": ""
     }
   ],
