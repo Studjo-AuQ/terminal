@@ -1,7 +1,15 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "24.12.2026, 21:24 Uhr (UTC)",
+  "aktualisiert": "25.12.2026, 01:39 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "ce4e37a56f6ecdf5090c",
+      "title": "Papst Leo XIV. ruft bei Christmette zu Frieden in der Welt auf",
+      "description": "Am späten Abend hat Papst Leo XIV im Petersdom die Christmette gefeiert. In seiner Predigt formulierte er keine direkten politischen Apelle, zog aber Parallelen zur Gegenwart. Von A. Giordano.",
+      "pubDate": "2026-12-25T02:00:15+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/papst-christmette-136.html",
+      "bild": ""
+    },
     {
       "id": "edabbd4844378c0ac64e",
       "title": "DR Kongo: Mindestens 115 Tote nach schwerem Regen in Kinshasa",
@@ -22,7 +30,7 @@
       "id": "d1677c230cd52f35724c",
       "title": "Folgen von El Niño: Südamerika erwartet weitere Überschwemmungen",
       "description": "Steigende Pegelstände, überflutete Straßen: In mehreren Ländern Südamerikas kämpfen die Menschen mit den Folgen verheerender Überschwemmungen. Es gibt zahlreiche Tote. In Paraguay wurde der Notstand ausgerufen.",
-      "pubDate": "2026-12-24T17:17:52+01:00",
+      "pubDate": "2026-12-25T01:40:22+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/unwetter-suedamerika-el-nino-100.html",
       "bild": ""
     },
@@ -112,14 +120,6 @@
       "description": "Matera in Süditalien ist bekannt für seine Höhlen, die noch in den 1950er-Jahren bewohnt waren. Heute ist die Stadt Touristenziel und Filmkulisse - zur Weihnachtszeit wird sie zu einem großen Krippenspiel. Von T. Kleinjung.",
       "pubDate": "2026-12-24T10:56:52+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/italien-matera-krippe-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f28aa4e2a84a4c23154f",
-      "title": "Sydney warnt vor ausufernden Weihnachtspartys am Strand",
-      "description": "In Australien treffen sich jedes Jahr Tausende Rucksacktouristen zu Weihnachten am Strand. Zurück bleiben Müllberge und Exkremente. Derart ausufernde Feiern wollen die Behörden in Sydney in diesem Jahr verhindern. Von Jennifer Johnston.",
-      "pubDate": "2026-12-24T10:52:06+01:00",
-      "link": "https://www.tagesschau.de/ausland/ozeanien/australien-weihnachtsfeiern-strand-100.html",
       "bild": ""
     }
   ],
