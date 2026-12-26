@@ -1,12 +1,44 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "26.12.2026, 15:12 Uhr (UTC)",
+  "aktualisiert": "26.12.2026, 19:37 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "676d17dbf2b746eba517",
+      "title": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
+      "description": "Die irakische Regierung will zahlreiche Milizen im Land entwaffnen. Der Konflikt mit einer der mächtigsten von ihnen spitzt sich zu. Die Kataib Hisbollah droht mit einem Angriff auf die US-Botschaft.",
+      "pubDate": "2026-12-26T18:01:02+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
+      "bild": ""
+    },
+    {
+      "id": "83dc8eafda221b90a68d",
+      "title": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
+      "description": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt. Ehemalige Parlamentarier kritisieren eine \"rassistische Hetzkampagne\" und warnen vor einem Bürgerkrieg.",
+      "pubDate": "2026-12-26T17:43:58+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
+      "bild": ""
+    },
+    {
+      "id": "3fdc9086aea70f23b810",
+      "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
+      "description": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
+      "pubDate": "2026-12-26T17:33:47+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
+      "bild": ""
+    },
+    {
+      "id": "d65e6933e932fd69d3fc",
+      "title": "Selenskyj warnt vor neuen russischen Angriffen",
+      "description": "Kurz nach Ablauf der Waffenruhe hatte Russland die Ukraine erneut attackiert. Der ukrainische Präsident Selenskyj warnt nun vor weiteren massiven Angriffen in den letzten Tagen des Jahres - Russland sammele aktuell dafür Raketen an.",
+      "pubDate": "2026-12-26T20:15:12+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
+      "bild": ""
+    },
     {
       "id": "8889a962c6773104c12c",
       "title": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
-      "description": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen. Offenbar vergeblich: Die Bundespolizei soll die beiden in einen Flieger nach Damaskus gesetzt haben.",
-      "pubDate": "2026-12-26T15:06:57+01:00",
+      "description": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen - vergeblich. Die Bundespolizei hat die beiden in einen Flieger nach Damaskus gesetzt.",
+      "pubDate": "2026-12-26T16:45:43+01:00",
       "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
       "bild": ""
     },
@@ -88,38 +120,6 @@
       "description": "Chile fördert ein Viertel des weltweiten Kupfers. Doch aus der Mine eines britischen Bergbaukonzerns treten seit Wochen giftige Flüssigkeiten aus. Nun wurde sie geschlossen - und die Staatsanwaltschaft ermittelt gegen den Vorstand.",
       "pubDate": "2026-12-26T03:51:34+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/chile-umweltverschmutzung-kupfermine-100.html",
-      "bild": ""
-    },
-    {
-      "id": "10e155878c30455a81dc",
-      "title": "Finnland meldet Luftraumverletzung durch Russland",
-      "description": "Erst vor zwei Tagen hat die finnische Luftwaffe offenbar einen russischen Marschflugkörper abgeschossen. Nun drang ein russisches Flugzeug in den Luftraum des NATO-Staates ein. Der Vorfall werde untersucht, erklärte das Außenministerium.",
-      "pubDate": "2026-12-26T03:51:00+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
-      "bild": ""
-    },
-    {
-      "id": "163c9f12190a2e9b52f5",
-      "title": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
-      "description": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen. In Kiew starb mindestens ein Mensch, weitere wurden verletzt. Zuvor hatte es zumindest für einige Regionen ein Fest ohne Angriffe gegeben.",
-      "pubDate": "2026-12-26T10:18:59+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
-      "bild": ""
-    },
-    {
-      "id": "dfcb380ce79728178152",
-      "title": "Österreich: Schneefall sorgt für Lawinengefahr und abgeschnittene Orte",
-      "description": "Bis zu einem Meter Neuschnee, dazu eine hohe Lawinengefahr - in Österreich sind deswegen einige Orte nicht mehr mit dem Auto zu erreichen. Am Dachstein wurden zwei Skifahrer verschüttet, konnten aber gerettet werden.",
-      "pubDate": "2026-12-26T08:21:56+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/oesterreich-lawinen-schnee-100.html",
-      "bild": ""
-    },
-    {
-      "id": "cc26fdf2b772a101a654",
-      "title": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
-      "description": "Im Krieg gegen die Ukraine ist die befristete Weihnachts-Waffenruhe am Abend ausgelaufen. Die Feuerpause brachte dem Hinterland der Ukraine weitgehende Ruhe. Viele erlebten ein Weihnachtsfest ohne Angst vor Luftangriffen.",
-      "pubDate": "2026-12-25T22:40:36+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
       "bild": ""
     }
   ],
