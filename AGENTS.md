@@ -18,6 +18,7 @@ Produktiv: https://studjo-auq.github.io/terminal/
 
 ## Gestaltung und Bedienung
 - Studjo-Design mit roten Elementen, einheitlichen Kopfzeilen, Zurück-Pillenbutton, Info-Popups und Emoji-Stil erhalten.
+- Startseite: Pfeil und Info-Button in fest reservierten, mindestens 44 px großen Rasterplätzen links und rechts der vollständigen, flexibel umbrochenen Überschrift. Keine absolute Überlagerung oder separate Buttonzeile im normalen Mobilformat. Bei extrem wenig Platz bzw. großer Schrift ist die zweizeilige Rasteranordnung mit voller Titelbreite zulässig. Der Testumgebungs-Hinweis darf keine Inhalte überdecken.
 - Du-Ansprache, kurze verständliche Texte, klare Symbole, große Touchflächen; Zustände nicht ausschließlich durch Farbe vermitteln.
 - Vorlesen und gelbe abschnittsweise Hervorhebung erhalten, soweit vorhanden.
 - Android/Chrome (Pixel), Windows Edge/Firefox, Tastaturbedienung und Screenreader berücksichtigen.
