@@ -246,6 +246,7 @@
             background: var(--primary-red); color: white; font-size: 0.88rem;
         }
     </style>
+<link rel="stylesheet" href="css/seitenkopf.css">
 </head>
 <body>
 <header>
@@ -254,19 +255,15 @@
     </div>
 </header>
 <main>
-    <div class="top-bar">
-        <a href="index.html" class="back-button">← Zurück</a>
-        <h1 id="seitenanfang">📰 Nachrichten</h1>
+    <div class="studjo-heading-shell"><div class="top-bar studjo-page-heading">
+        <a href="index.html" class="back-button studjo-heading-back">← Zurück</a>
+        <h1 id="seitenanfang" class="studjo-heading-title">📰 Nachrichten</h1>
         <button type="button"
             onclick="document.getElementById('info-popup').style.display='flex'"
-            aria-label="Kurze Info anzeigen"
-            style="margin-left:auto; flex-shrink:0; background:#ffffff; border:3px solid #b61f29;
-                   border-radius:50%; width:52px; height:52px; cursor:pointer;
-                   display:flex; align-items:center; justify-content:center;
-                   font-size:1.9rem; padding:0; line-height:1;">
+            aria-label="Kurze Info anzeigen" class="studjo-heading-info">
         ℹ️
     </button>
-  </div>
+  </div></div>
 
     <!-- ── Tab-Umschalter ── -->
     <div class="tab-bar" role="tablist" aria-label="Nachrichtenrubriken">

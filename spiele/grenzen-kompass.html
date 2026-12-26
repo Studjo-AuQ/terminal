@@ -14,6 +14,9 @@ iframe{flex:1;border:0;background:white;width:100%;min-height:78vh;min-height:78
 footer{text-align:center;background:var(--red);color:white;padding:7px 10px;font-size:.78rem}
 @media(max-width:500px){header img{height:29px}.back{font-size:.81rem;padding:7px 10px}}
 .note[hidden]{display:none!important}
+
+/* A25: Kopfzeile darf auch mit großer Schrift ohne Überlauf umbrechen. */
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.8fr);gap:8px}header .back{justify-self:start;min-width:0;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}header img{max-width:100%;min-width:0;justify-self:end}
 </style></head><body>
 <header><a href="../verhaltenbeikonflikten.html" target="_self" data-direct-link class="back">← Zurück zum Gewaltschutz</a><img src="../img/header.jpg" alt="Studjo – Arbeit und Qualifizierung"></header>
 <main><div class="note" id="studjo-start-note" role="note">Kein Speichern. Wenn du wenig Zeit hast, wähle die Neuner-Runde.</div><iframe id="studjo-game-frame" title="Grenzen-Kompass – Was ist jetzt richtig?" src="grenzen-kompass-spiel.html" loading="eager" sandbox="allow-scripts allow-modals" allow="fullscreen" allowfullscreen></iframe></main>

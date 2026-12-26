@@ -1,0 +1,68 @@
+/* A25: repräsentative Browser-Layoutprüfung der unveränderten Original-Kopfzeilenstruktur
+   mit den echten Stylesheets. Ohne externe Dienste, Datenabrufe oder Anwendungs-JS. */
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const assert=require('node:assert/strict');
+const {spawnSync}=require('node:child_process');
+const {pathToFileURL}=require('node:url');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'studjo-seitenkopf-'));
+const files=fs.readdirSync('.').filter(f=>f.endsWith('.html')&&!['index.html','termine.html'].includes(f)).concat(fs.readdirSync('spiele').filter(f=>f.endsWith('.html')&&!f.endsWith('-spiel.html')).map(f=>'spiele/'+f));
+function fixture(file,i){
+ const s=fs.readFileSync(file,'utf8'),head=s.slice(0,s.indexOf('</head>')),body=s.slice(s.indexOf('<body'));
+ const styles=[...head.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>|<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m=>m[0]).filter(v=>!/^<link[^>]*href=["']https?:/i.test(v)).join('\n');
+ const main=body.match(/<main\b[^>]*>/i)?.[0]||'<main>';
+ const standard=body.match(/<div class="studjo-heading-shell"><div[^>]*>[\s\S]*?<\/div><\/div>/)?.[0];
+ let fragment;
+ if(standard)fragment=main+standard+'</main>';
+ else if(file==='speiseplan-ansicht.html')fragment=body.match(/<div class="sp-header">[\s\S]*?(?=<div class="pdf-zoom-bar")/)[0].replace(/\s+hidden(?=\s*>)/g,'').replace('📄 Speiseplan</h1>','📄 Speiseplan – Übernächste Woche</h1>');
+ else if(file==='offline.html')fragment=main+(body.match(/<h1[^>]*>[^<]*<\/h1>/)?.[0]||'')+'</main>';
+ else {fragment=body.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]; if(file.startsWith('learningapp-'))fragment+=main+body.match(/<h1[^>]*id="learningapp-titel"[^>]*>[\s\S]*?<\/h1>/)[0]+'</main>';}
+ assert(fragment,file+' ohne Test-Kopfzeile');
+ const base=pathToFileURL(path.resolve(path.dirname(file))+'/').href;
+ fs.writeFileSync(path.join(dir,i+'.html'),'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="'+base+'">'+styles+'</head>'+body.match(/<body[^>]*>/i)[0]+fragment+'</body></html>');
+}
+async function pruefe(files){
+ const fehler=[];let anzahl=0;
+ const over=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
+ const frame=document.querySelector('iframe');
+ for(let i=0;i<files.length;i++){
+  const file=files[i];await new Promise(r=>{frame.onload=r;frame.src=i+'.html';});
+  const d=frame.contentDocument,w=frame.contentWindow;
+  if(d.fonts)await d.fonts.ready;
+  const row=d.querySelector('.studjo-page-heading,.studjo-compact-heading,.sp-header')||d.querySelector('header')||d.querySelector('main');
+  if(!row){fehler.push(file+': keine Kopfzeile');continue;}
+  const children=[...row.children].filter(e=>e.matches('h1,a,button,img,.sp-seiten-nav'));
+  const titles=[...d.querySelectorAll('h1')];
+  for(const width of [320,360,393,412,600,768,1024,1440]){
+   frame.style.width=width+'px';frame.style.height=(width>=768?430:860)+'px';
+   for(const font of [14,16,20,24,32]){
+    d.documentElement.style.fontSize=font+'px';anzahl++;
+    const ctx=file+' '+width+'/'+font+': ',fail=(ok,msg)=>{if(!ok)fehler.push(ctx+msg);};
+    const rect=e=>e.getBoundingClientRect();
+    for(const e of new Set([row,...children,...titles])){
+     const r=rect(e);if(!r.width||!r.height)continue;
+     fail(r.left>=-1&&r.right<=w.innerWidth+1,e.className+' außerhalb '+r.left+'/'+r.right);
+     fail(e.scrollWidth<=e.clientWidth+3,e.className+' horizontaler Überlauf '+e.scrollWidth+'/'+e.clientWidth);
+    }
+    for(let a=0;a<children.length;a++)for(let b=a+1;b<children.length;b++)fail(!over(rect(children[a]),rect(children[b])),children[a].className+' überlagert '+children[b].className);
+    for(const el of row.querySelectorAll('.studjo-heading-back,.studjo-heading-info,.sp-header button,.sp-header a'))fail(rect(el).height>=43.5&&rect(el).width>=43.5,'Touchfläche zu klein '+el.textContent.trim());
+    if(file==='wrfb.html'&&width===393&&font===16){
+     const back=rect(row.querySelector('.studjo-heading-back')),info=rect(row.querySelector('.studjo-heading-info')),title=rect(titles[0]);
+     fail(Math.abs((back.top+back.bottom-info.top-info.bottom)/2)<2&&title.top>=Math.max(back.bottom,info.bottom)-1&&title.width>=rect(row).width-2,'Langer Titel nicht in voller Breite unter den Buttons: '+JSON.stringify({back:back.toJSON(),info:info.toJSON(),title:title.toJSON(),row:rect(row).toJSON()}));
+    }
+   }
+  }
+ }
+ return {anzahl,fehler};
+}
+try{
+ files.forEach(fixture);
+ const fixturePath=path.join(dir,'layout.html');
+ fs.writeFileSync(fixturePath,'<!doctype html><meta charset="utf-8"><iframe style="width:393px;height:860px;border:0"></iframe><script>('+pruefe.toString()+')('+JSON.stringify(files)+').then(r=>document.body.dataset.result=encodeURIComponent(JSON.stringify(r))).catch(e=>document.body.dataset.result=encodeURIComponent(JSON.stringify({fehler:[String(e.stack)]})));</script>');
+ const chrome=[process.env.CHROME_BIN,'google-chrome','google-chrome-stable','chromium','chromium-browser'].filter(Boolean).find(c=>spawnSync(c,['--version'],{encoding:'utf8'}).status===0);
+ assert(chrome,'Chromium/Chrome fehlt (CHROME_BIN kann gesetzt werden)');
+ const proc=spawnSync(chrome,['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--allow-file-access-from-files','--window-size=1600,1000','--user-data-dir='+path.join(dir,'profile'),'--virtual-time-budget=30000','--dump-dom',pathToFileURL(fixturePath).href],{encoding:'utf8',timeout:90000,maxBuffer:8*1024*1024});
+ assert.equal(proc.status,0,proc.error?.message||proc.stderr?.slice(-1500));
+ const result=proc.stdout.match(/data-result="([^"]+)"/)?.[1];assert(result,'Browser hat kein Layoutergebnis geliefert');
+ const r=JSON.parse(decodeURIComponent(result));assert.equal(r.fehler.length,0,r.fehler.slice(0,70).join('\n'));
+ console.log('PASS: A25 – '+files.length+' Seiten, '+r.anzahl+' Layoutkombinationen (320–1440 px, 14–32 px Schrift)');
+}finally{fs.rmSync(dir,{recursive:true,force:true});}
