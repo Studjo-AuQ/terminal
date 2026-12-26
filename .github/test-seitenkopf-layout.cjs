@@ -13,7 +13,7 @@ function fixture(file,i){
  const standard=body.match(/<div class="studjo-heading-shell"><div[^>]*>[\s\S]*?<\/div><\/div>/)?.[0];
  let fragment;
  if(standard)fragment=main+standard+'</main>';
- else if(file==='speiseplan-ansicht.html')fragment=body.match(/<div class="sp-header">[\s\S]*?(?=<div class="pdf-zoom-bar")/)[0].replace(/\s+hidden(?=\s*>)/g,'').replace('📄 Speiseplan</h1>','📄 Speiseplan – KW 53/2026</h1>');
+ else if(file==='speiseplan-ansicht.html')fragment=body.match(/<div class="sp-header">[\s\S]*?(?=<div class="pdf-zoom-bar")/)[0].replace(/\s+hidden(?=\s*>)/g,'').replace('📄 Speiseplan</h1>','📄 Speiseplan – Übernächste Woche</h1>');
  else if(file==='offline.html')fragment=main+(body.match(/<h1[^>]*>[^<]*<\/h1>/)?.[0]||'')+'</main>';
  else {fragment=body.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]; if(file.startsWith('learningapp-'))fragment+=main+body.match(/<h1[^>]*id="learningapp-titel"[^>]*>[\s\S]*?<\/h1>/)[0]+'</main>';}
  assert(fragment,file+' ohne Test-Kopfzeile');
@@ -47,7 +47,7 @@ async function pruefe(files){
     for(const el of row.querySelectorAll('.studjo-heading-back,.studjo-heading-info,.sp-header button,.sp-header a'))fail(rect(el).height>=43.5&&rect(el).width>=43.5,'Touchfläche zu klein '+el.textContent.trim());
     if(file==='wrfb.html'&&width===393&&font===16){
      const back=rect(row.querySelector('.studjo-heading-back')),info=rect(row.querySelector('.studjo-heading-info')),title=rect(titles[0]);
-     fail(Math.abs(back.top-info.top)<4&&title.top>=Math.max(back.bottom,info.bottom)-1&&title.width>=rect(row).width-2,'Langer Titel nicht in voller Breite unter den Buttons');
+     fail(Math.abs((back.top+back.bottom-info.top-info.bottom)/2)<2&&title.top>=Math.max(back.bottom,info.bottom)-1&&title.width>=rect(row).width-2,'Langer Titel nicht in voller Breite unter den Buttons: '+JSON.stringify({back:back.toJSON(),info:info.toJSON(),title:title.toJSON(),row:rect(row).toJSON()}));
     }
    }
   }

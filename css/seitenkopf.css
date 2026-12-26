@@ -33,6 +33,7 @@
 .studjo-page-heading > .studjo-heading-back,
 .studjo-compact-heading > .studjo-heading-back {
   grid-area: zurueck;
+  box-sizing: border-box;
   justify-self: start;
   display: inline-flex;
   align-items: center;
@@ -49,6 +50,7 @@
 }
 .studjo-page-heading > .studjo-heading-info {
   grid-area: info;
+  box-sizing: border-box;
   justify-self: end;
   display: grid;
   place-items: center;
