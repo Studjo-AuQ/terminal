@@ -14,19 +14,26 @@
     // Der normale Titel wächst weiterhin mit der vom Nutzer gewählten Schrift.
     const normal = parseFloat(getComputedStyle(titel).fontSize);
     const root = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const minimum = Math.min(normal, Math.max(normal * .80, root * 1.08));
+    const lang = zeile.classList.contains('studjo-page-heading--long-title');
+    const kompakt = lang && window.matchMedia('(max-width:680px)').matches;
+    // Nur für Werkstattrat/Frauenbeauftragte und Werkstattordnung: etwas
+    // mehr Spielraum, bevorzugt zwei Zeilen. Schrift skaliert weiterhin
+    // mit A+/A−; nie kleiner als 0.94rem (ca. 15px bei 16px Basis).
+    const minimum = Math.min(normal, Math.max(normal * (kompakt ? .70 : .80), root * (kompakt ? .94 : 1.08)));
     zeile.classList.add('studjo-page-heading--inline');
-    // Größtmögliche gut lesbare Schrift, maximal zwei volle Textzeilen.
-    // Bei einer wirklichen Platznot fallweise wieder volle Titelbreite.
-    for (let groesse = normal; ; groesse = Math.max(minimum, groesse - .5)) {
-      titel.style.setProperty('--studjo-title-fit-size', `${groesse}px`);
-      const zeilenhoehe = parseFloat(getComputedStyle(text).lineHeight);
-      const textbreite = text.getBoundingClientRect().width;
-      if (textbreite > 0 && text.scrollWidth <= text.clientWidth + 1 &&
-          text.getBoundingClientRect().height <= zeilenhoehe * 2 + 1 &&
-          titel.scrollWidth <= titel.clientWidth + 1 &&
-          zeile.scrollWidth <= zeile.clientWidth + 1) return;
-      if (groesse <= minimum) break;
+    // Falls zwei Zeilen nicht möglich sind, dürfen die beiden langen
+    // Titel drei vollständige Textzeilen im selben Raster nutzen.
+    for (const maxZeilen of kompakt ? [2, 3] : [2]) {
+      for (let groesse = normal; ; groesse = Math.max(minimum, groesse - .5)) {
+        titel.style.setProperty('--studjo-title-fit-size', `${groesse}px`);
+        const zeilenhoehe = parseFloat(getComputedStyle(text).lineHeight);
+        const textbreite = text.getBoundingClientRect().width;
+        if (textbreite > 0 && text.scrollWidth <= text.clientWidth + 1 &&
+            text.getBoundingClientRect().height <= zeilenhoehe * maxZeilen + 1 &&
+            titel.scrollWidth <= titel.clientWidth + 1 &&
+            zeile.scrollWidth <= zeile.clientWidth + 1) return;
+        if (groesse <= minimum) break;
+      }
     }
     zeile.classList.remove('studjo-page-heading--inline');
     titel.style.removeProperty('--studjo-title-fit-size');

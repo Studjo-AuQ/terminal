@@ -121,6 +121,31 @@
   .studjo-heading-shell:has(> .wm-header-row) {margin-inline:-10px;}
   .studjo-page-heading > .studjo-heading-back {padding-inline:9px;gap:4px;}
 }
+/* A25.2: Gezielte Feinanpassung der beiden sehr langen Titel und der
+   Bildungsüberschrift; alle übrigen Kopfzeilen bleiben wie in A25.1. */
+@media (max-width:680px) {
+  .studjo-heading-shell:has(> .studjo-page-heading--long-title) {
+    margin-inline:-24px;
+  }
+  .studjo-page-heading--long-title.studjo-page-heading--inline {
+    column-gap:4px;
+  }
+  .studjo-page-heading--long-title > .studjo-heading-back {
+    padding-inline:6px;
+  }
+  /* Eigene Emoji-Spalte, beide Wörtergruppen rechtsbündig. Die kürzere
+     obere Zeile „Lernen“ steht dadurch weiter rechts als „bei Studjo“. */
+  .studjo-page-heading--learning .studjo-heading-text {
+    text-align:right;
+    text-wrap:wrap;
+  }
+  .studjo-page-heading--learning .studjo-heading-line {
+    display:block;
+  }
+  .studjo-page-heading--learning.studjo-page-heading--inline .studjo-heading-line {
+    white-space:nowrap;
+  }
+}
 /* Kompakte externe Ansichten: Logo/Funktionen nicht durch neue Info-Buttons ersetzen. */
 .studjo-compact-heading {
   display: grid;

@@ -109,3 +109,7 @@ Kurz und konkret nennen:
 
 ## Kopfzeilen-Feinabstimmung A25.1
 - Normale Unterseiten: feste Symbolspalte im Titel, Textzeilen beginnen rechts vom Emoji. Tatsächlichen Platz mit `js/seitenkopf.js` messen (lokale Schrift, Breite, Schriftvergrößerung); bevorzugt gemeinsames Raster mit höchstens zwei vollständigen Textzeilen, moderater Größenanpassung (maximal 20%, mindestens 1.08rem), keine Silben- oder Worttrennung. Bei wirklich unzureichendem Platz Buttons oben und Titel darunter in normaler Größe; nur extrem überlange Einzelwörter in voller Breite notfalls umbrechen. Auch ohne JS sichere volle Titelbreite, keine externen Abhängigkeiten. Startseite/Termine und Spezialansichten nicht ungefragt umbauen.
+
+## Kopfzeilen-Feinabstimmung A25.2
+- Werkstattrat/Frauenbeauftragte und Werkstattordnung erhalten ausschließlich im Mobilformat mehr nutzbare Kopfzeilenbreite und eine etwas kompaktere Titelgröße (mindestens 0.94rem, mit Nutzer-Schriftgröße skalierend). Bevorzugt zwei, ersatzweise drei ungetrennte Textzeilen zwischen beiden mindestens 44px großen Buttons; bei tatsächlicher Platznot weiterhin volle Titelbreite.
+- Bildungsüberschrift im Mobilformat rechtsbündig mit eigener Symbolspalte und den zwei Zeilengruppen „Lernen“ / „bei Studjo“; kein Wort direkt unter dem Emoji. Auf breiten Bildschirmen natürlicher Titelumbruch. Andere Seiten unverändert.
