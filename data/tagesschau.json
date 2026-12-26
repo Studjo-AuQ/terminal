@@ -1,7 +1,23 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "25.12.2026, 21:29 Uhr (UTC)",
+  "aktualisiert": "26.12.2026, 01:39 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "dfcb380ce79728178152",
+      "title": "Österreich: Schneefall sorgt für Lawinengefahr und abgeschnittene Orte",
+      "description": "Bis zu einem Meter Neuschnee, dazu eine hohe Lawinengefahr - in Österreich sind deswegen einige Orte nicht mehr mit dem Auto zu erreichen. Am Dachstein wurden zwei Skifahrer verschüttet, konnten aber gerettet werden.",
+      "pubDate": "2026-12-26T00:53:00+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/oesterreich-lawinen-schnee-100.html",
+      "bild": ""
+    },
+    {
+      "id": "cc26fdf2b772a101a654",
+      "title": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
+      "description": "Im Krieg gegen die Ukraine ist die befristete Weihnachts-Waffenruhe am Abend ausgelaufen. Die Feuerpause brachte dem Hinterland der Ukraine weitgehende Ruhe. Viele erlebten ein Weihnachtsfest ohne Angst vor Luftangriffen.",
+      "pubDate": "2026-12-25T22:40:36+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
+      "bild": ""
+    },
     {
       "id": "44625ab936d1378679f9",
       "title": "EU: Sorgenvoller Blick auf viele Wahlen",
@@ -104,22 +120,6 @@
       "description": "Mehrfach hat US-Präsident Trump vor negativen Folgen eines geplanten Gesetzes gewarnt, durch das der Export von KI-Chips eingeschränkt werden soll. Unterzeichnen will er es trotzdem. Damit steht die Annäherung an China wieder auf der Kippe.",
       "pubDate": "2026-12-25T08:40:55+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/usa-china-streit-gesetz-ki-chips-100.html",
-      "bild": ""
-    },
-    {
-      "id": "7555c8198256cd323f25",
-      "title": "Harry Potter kehrt zurück - diesmal als Serie",
-      "description": "30 Jahre nach Erscheinen des ersten Harry-Potter-Buchs erzählt eine neue Serie die Geschichte vom Zauberschüler noch einmal. Heute startet sie - begleitet von der Kontroverse um Autorin J. K. Rowling. Von Mareike Aden.",
-      "pubDate": "2026-12-25T08:17:33+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/harry-potter-serie-hbo-max-100.html",
-      "bild": ""
-    },
-    {
-      "id": "6aeebab1af5025b70e58",
-      "title": "Gaza-Krieg überschattet Mitternachtsmesse in Bethlehem",
-      "description": "In Bethlehem haben Einheimische und Besucher aus aller Welt die Mitternachtsmesse gefeiert. Trotz festlicher Stimmung überschatteten der Gaza-Krieg und seine Folgen den traditionellen Gottesdienst. Von Bettina Meier.",
-      "pubDate": "2026-12-25T07:12:52+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/weihnachten-bethlehem-mitternachtsmesse-100.html",
       "bild": ""
     }
   ],
