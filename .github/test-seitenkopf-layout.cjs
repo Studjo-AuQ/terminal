@@ -28,7 +28,7 @@ async function pruefe(files){
   const file=files[i];await new Promise(r=>{frame.onload=r;frame.src=i+'.html';});
   const d=frame.contentDocument,w=frame.contentWindow;
   if(d.fonts)await d.fonts.ready;
-  const row=d.querySelector('.studjo-page-heading,.studjo-compact-heading,.sp-header,header,main');
+  const row=d.querySelector('.studjo-page-heading,.studjo-compact-heading,.sp-header')||d.querySelector('header')||d.querySelector('main');
   if(!row){fehler.push(file+': keine Kopfzeile');continue;}
   const children=[...row.children].filter(e=>e.matches('h1,a,button,img,.sp-seiten-nav'));
   const titles=[...d.querySelectorAll('h1')];
