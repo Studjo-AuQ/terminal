@@ -1,7 +1,63 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "26.12.2026, 08:28 Uhr (UTC)",
+  "aktualisiert": "26.12.2026, 15:12 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "8889a962c6773104c12c",
+      "title": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
+      "description": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen. Offenbar vergeblich: Die Bundespolizei soll die beiden in einen Flieger nach Damaskus gesetzt haben.",
+      "pubDate": "2026-12-26T15:06:57+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
+      "bild": ""
+    },
+    {
+      "id": "4afcfe690bf781ded728",
+      "title": "Islamistischer Gefährder in Berlin wieder frei",
+      "description": "Vergangenes Wochenende hatte ein islamistischer Gefährder in Berlin gegen seine Auflagen verstoßen und einen Weihnachtsmarkt betreten. Er wurde vorsorglich festgenommen. Nun ist der Mann wieder frei. Überwacht wird er aber weiterhin.",
+      "pubDate": "2026-12-26T14:26:46+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/berlin/islamistischer-gefaehrder-berlin-100.html",
+      "bild": ""
+    },
+    {
+      "id": "8b21a6d0759f707a9610",
+      "title": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
+      "description": "Bei dem Ebola-Ausbruch in der Demokratischen Republik Kongo sind inzwischen mehr als 7.000 Menschen ums Leben gekommen. Fast 14.000 bestätigte Fälle wurden registriert. Für den Erregertyp gibt es bislang keine Impfstoffe.",
+      "pubDate": "2026-12-26T13:10:16+01:00",
+      "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
+      "bild": ""
+    },
+    {
+      "id": "58cd3a4d6721ee9680de",
+      "title": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
+      "description": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an. Nun wurde vor der Küste ein Schiff der US-Marine gesichtet - das nährt Spekulationen. Die Menschen in Kuba haben aber andere Sorgen. Von A.Demmer und F. Grieger.",
+      "pubDate": "2026-12-26T12:27:32+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b93298876c3e15dc814a",
+      "title": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+      "description": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden. Mehrere Männer sollen demnach in Bademänteln vom Tatort geflüchtet sein. Die Fahndung läuft.",
+      "pubDate": "2026-12-26T14:34:54+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
+      "bild": ""
+    },
+    {
+      "id": "67ea444e4771317f78cc",
+      "title": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
+      "description": "In Ecuador haben starke Regenfälle zu mehreren Erdrutschen geführt. Dabei sind nach offiziellen Angaben mindestens 17 Menschen gestorben. Mehrere südamerikanische Länder leiden an den Folgen von El Niño.",
+      "pubDate": "2026-12-26T10:03:27+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
+      "bild": ""
+    },
+    {
+      "id": "a8f2d9b6b0ccd443b561",
+      "title": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
+      "description": "Bei einem Angriff der islamistischen Miliz Boko Haram im Tschad sind nach Militärangaben 56 Soldaten getötet worden. Bei den folgenden Gefechten nahe der Grenze zum Niger seien auch viele Mitglieder der Miliz getötet worden.",
+      "pubDate": "2026-12-26T09:38:19+01:00",
+      "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
+      "bild": ""
+    },
     {
       "id": "f749a0e544a0323b3cc2",
       "title": "Fracking-Boom wird zum Risiko für Argentiniens Umwelt",
@@ -44,10 +100,10 @@
     },
     {
       "id": "163c9f12190a2e9b52f5",
-      "title": "Nach Ende der Waffenruhe: Ukraine meldet neue Angriffe auf Kiew",
-      "description": "Die kurze Waffenruhe in der Ukraine ist erst seit wenigen Stunden vorbei - und schon schlagen russische Raketen wieder in der Hauptstadt Kiew ein. Zuvor hatte es zumindest für einige Regionen ein Fest ohne Angriffe gegeben.",
-      "pubDate": "2026-12-26T03:50:56+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-106.html",
+      "title": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
+      "description": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen. In Kiew starb mindestens ein Mensch, weitere wurden verletzt. Zuvor hatte es zumindest für einige Regionen ein Fest ohne Angriffe gegeben.",
+      "pubDate": "2026-12-26T10:18:59+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
       "bild": ""
     },
     {
@@ -64,62 +120,6 @@
       "description": "Im Krieg gegen die Ukraine ist die befristete Weihnachts-Waffenruhe am Abend ausgelaufen. Die Feuerpause brachte dem Hinterland der Ukraine weitgehende Ruhe. Viele erlebten ein Weihnachtsfest ohne Angst vor Luftangriffen.",
       "pubDate": "2026-12-25T22:40:36+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
-      "bild": ""
-    },
-    {
-      "id": "44625ab936d1378679f9",
-      "title": "EU: Sorgenvoller Blick auf viele Wahlen",
-      "description": "In drei großen EU-Ländern wird 2027 gewählt - in Frankreich, Italien und Polen. In Brüssel stellt man sich darauf ein, dass EU-kritische Stimmen in den Wahlen gestärkt werden oder sich behaupten können. Von S. Fritz.",
-      "pubDate": "2026-12-25T20:21:23+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/eu-wahlen-2027-100.html",
-      "bild": ""
-    },
-    {
-      "id": "cd08e38971c4a3dded8c",
-      "title": "Charles' Weihnachtsansprache: Das Verbindende nicht aus den Augen verlieren",
-      "description": "Bei seiner fünften Weihnachtsansprache sprach König Charles III. über KI, über Menschlichkeit - und über Entfremdung. Auffallend: In den begleitenden Videoschnipseln von Familienmitgliedern kam Prinz Harry nicht vor. Von F. Hoppen.",
-      "pubDate": "2026-12-25T19:41:30+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/charles-ansprache-106.html",
-      "bild": ""
-    },
-    {
-      "id": "cef42188d2347e7aedb4",
-      "title": "Finnischer Grenzschutz: \"Es handelt sich um einen russischen Marschflugkörper\"",
-      "description": "Nach Angaben des finnischen Grenzschutzes handelt es sich bei dem abgeschossenen Flugobjekt um einen russischen Marschflugkörper. Sein Land sei militärisch nicht bedroht gewesen, der Vorfall sei aber äußerst ernst, sagte Präsident Stubb. Von C. Stichler.",
-      "pubDate": "2026-12-25T19:09:04+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/finnland-marschflugkoerper-russland-100.html",
-      "bild": ""
-    },
-    {
-      "id": "427728831d3f8642655b",
-      "title": "Kirchen rufen zu mehr Mitgefühl auf",
-      "description": "Mehr Zusammenhalt, weniger Ausgrenzung - dazu haben die Kirchen zu Weihnachten aufgerufen. Der Vorsitzende der Deutschen Bischofskonferenz beklagte gesellschaftliche Kälte und zunehmende sprachliche Verrohung.",
-      "pubDate": "2026-12-25T17:02:39+01:00",
-      "link": "https://www.tagesschau.de/inland/weihnachtsbotschaften-kirchen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "3575335a2bbf2100198c",
-      "title": "Weihnachten: Papst Leo XIV. mahnt zu Menschlichkeit und Frieden",
-      "description": "Am Weihnachtstag spendet Papst Leo XIV. den Segen \"Urbi et Orbi\". In seiner Ansprache erinnert er an das Leid von Kindern, die in Konflikten aufwachsen - und erklärt, was es aus seiner Sicht für Frieden braucht. Von Anna Giordano.",
-      "pubDate": "2026-12-25T15:57:35+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/vatikan-papst-weihnachtspredigt-100.html",
-      "bild": ""
-    },
-    {
-      "id": "27538583c3a788817040",
-      "title": "Finnland: \"Höchstwahrscheinlich\" Rakete aus Russland abgeschossen",
-      "description": "Am Mittwoch wurde ein Flugobjekt über Finnland abgeschossen. Präsident Stubb gab nun Details bekannt: Es handele sich \"höchstwahrscheinlich\" um eine russische, mit Sprengstoff bestückte Rakete. Der russische Botschafter wurde einbestellt.",
-      "pubDate": "2026-12-25T15:09:48+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/finnland-russische-rakete-100.html",
-      "bild": ""
-    },
-    {
-      "id": "480673d5890ea48ef0b2",
-      "title": "Ukraine meldet Tote und Verletzte trotz Waffenruhe",
-      "description": "Noch gilt die Waffenruhe zwischen Russland und der Ukraine für einige Stunden. Doch beide Kriegsparteien berichteten seit Beginn von Hunderten Verstößen gegen die Feuerpause. Aus der Ukraine werden auch Tote und Verletzte gemeldet.",
-      "pubDate": "2026-12-25T13:16:07+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-verstoesse-tote-verletzte-100.html",
       "bild": ""
     }
   ],
