@@ -38,7 +38,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 .page-header-shell {container:termine-kopf / inline-size;}
 .page-header-row {display:grid;grid-template-columns:auto minmax(0,1fr) 52px;grid-template-areas:"zurueck titel info";align-items:center;gap:8px;margin-bottom:12px;}
 .page-header-row h1 {grid-area:titel;margin:0;text-align:center;font-weight:800;color:var(--primary-red);font-size:clamp(1.35rem,4vw,2rem);line-height:1.16;min-width:0;overflow-wrap:anywhere;}
-.page-info-button {grid-area:info;justify-self:end;width:clamp(44px,6vw,52px);height:clamp(44px,6vw,52px);border:3px solid #b61f29;border-radius:50%;background:#fff;cursor:pointer;font-size:1.65rem;line-height:1;padding:0;display:grid;place-items:center;}
+.page-info-button {grid-area:info;justify-self:end;width:clamp(44px,6vw,52px);height:clamp(44px,6vw,52px);border:3px solid #b61f29;border-radius:50%;background:#fff;cursor:pointer;font-size:clamp(24px,6vw,28px);line-height:1;padding:0;display:grid;place-items:center;}
 .page-header-row :focus-visible {outline:3px solid #16333a;outline-offset:3px;}
 @container termine-kopf (max-width:19rem) {
   .page-header-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"zurueck info" "titel titel";}
