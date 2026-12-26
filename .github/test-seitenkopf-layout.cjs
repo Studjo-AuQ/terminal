@@ -1,5 +1,5 @@
-/* A25: repräsentative Browser-Layoutprüfung der unveränderten Original-Kopfzeilenstruktur
-   mit den echten Stylesheets. Ohne externe Dienste, Datenabrufe oder Anwendungs-JS. */
+/* A25.1: Original-Kopfzeilen, Stylesheets und echte Titelanpassung.
+   Ohne externe Dienste und sonstige Anwendungs-JS. */
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const assert=require('node:assert/strict');
 const {spawnSync}=require('node:child_process');
@@ -18,10 +18,12 @@ function fixture(file,i){
  else {fragment=body.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]; if(file.startsWith('learningapp-'))fragment+=main+body.match(/<h1[^>]*id="learningapp-titel"[^>]*>[\s\S]*?<\/h1>/)[0]+'</main>';}
  assert(fragment,file+' ohne Test-Kopfzeile');
  const base=pathToFileURL(path.resolve(path.dirname(file))+'/').href;
- fs.writeFileSync(path.join(dir,i+'.html'),'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="'+base+'">'+styles+'</head>'+body.match(/<body[^>]*>/i)[0]+fragment+'</body></html>');
+ const layoutScript=standard?'<script defer src="js/seitenkopf.js"></script>':'';
+ if(standard)assert(s.includes('src="js/seitenkopf.js"'),file+' Anpassung fehlt');
+ fs.writeFileSync(path.join(dir,i+'.html'),'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="'+base+'">'+styles+layoutScript+'</head>'+body.match(/<body[^>]*>/i)[0]+fragment+'</body></html>');
 }
 async function pruefe(files){
- const fehler=[];let anzahl=0;
+ const fehler=[];let anzahl=0;const mobil=[];
  const over=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
  const frame=document.querySelector('iframe');
  for(let i=0;i<files.length;i++){
@@ -32,10 +34,12 @@ async function pruefe(files){
   if(!row){fehler.push(file+': keine Kopfzeile');continue;}
   const children=[...row.children].filter(e=>e.matches('h1,a,button,img,.sp-seiten-nav'));
   const titles=[...d.querySelectorAll('h1')];
-  for(const width of [320,360,393,412,600,768,1024,1440]){
+  for(const width of [320,360,378,393,412,600,768,1024,1440]){
    frame.style.width=width+'px';frame.style.height=(width>=768?430:860)+'px';
    for(const font of [14,16,20,24,32]){
-    d.documentElement.style.fontSize=font+'px';anzahl++;
+    d.documentElement.style.fontSize=font+'px';
+    // Echte Anpassung auch bei Wechsel von Breite und Nutzer-Schriftgröße.
+    w.dispatchEvent(new w.Event('resize'));anzahl++;
     const ctx=file+' '+width+'/'+font+': ',fail=(ok,msg)=>{if(!ok)fehler.push(ctx+msg);};
     const rect=e=>e.getBoundingClientRect();
     for(const e of new Set([row,...children,...titles])){
@@ -45,14 +49,39 @@ async function pruefe(files){
     }
     for(let a=0;a<children.length;a++)for(let b=a+1;b<children.length;b++)fail(!over(rect(children[a]),rect(children[b])),children[a].className+' überlagert '+children[b].className);
     for(const el of row.querySelectorAll('.studjo-heading-back,.studjo-heading-info,.sp-header button,.sp-header a'))fail(rect(el).height>=43.5&&rect(el).width>=43.5,'Touchfläche zu klein '+el.textContent.trim());
-    if(file==='wrfb.html'&&width===393&&font===16){
-     const back=rect(row.querySelector('.studjo-heading-back')),info=rect(row.querySelector('.studjo-heading-info')),title=rect(titles[0]);
-     fail(Math.abs((back.top+back.bottom-info.top-info.bottom)/2)<2&&title.top>=Math.max(back.bottom,info.bottom)-1&&title.width>=rect(row).width-2,'Langer Titel nicht in voller Breite unter den Buttons: '+JSON.stringify({back:back.toJSON(),info:info.toJSON(),title:title.toJSON(),row:rect(row).toJSON()}));
+    if(row.classList.contains('studjo-page-heading')){
+     const inline=row.classList.contains('studjo-page-heading--inline');
+     const title=titles[0],txt=title.querySelector('.studjo-heading-text'),icon=title.querySelector('.studjo-heading-icon');
+     const back=row.querySelector('.studjo-heading-back'),info=row.querySelector('.studjo-heading-info');
+     fail(!!txt&&!!icon,'Symbol/Text-Spalten fehlen');
+     if(txt&&icon){
+      fail(rect(txt).left>=rect(icon).right-1,'Text überlagert Symbol');
+      if(inline){
+       const lh=parseFloat(w.getComputedStyle(txt).lineHeight),fs=parseFloat(w.getComputedStyle(title).fontSize);
+       fail(rect(txt).height<=lh*2+1,'Mehr als zwei Textzeilen im oberen Raster');
+       fail(fs>=font*1.08-0.1,'Titel zu stark verkleinert '+fs);
+       fail(w.getComputedStyle(txt).hyphens==='none','Automatische Silbentrennung aktiv');
+       const node=txt.firstChild;
+       for(const word of txt.textContent.matchAll(/[^\s]+/g)){
+        const range=d.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+        fail(range.getClientRects().length===1,'Wort getrennt: '+word[0]);
+       }
+       fail(rect(txt).right<=rect(title).right+1&&txt.scrollWidth<=txt.clientWidth+1,'Text passt nicht vollständig in Titel');
+      }else{
+       fail(rect(title).top>=Math.max(rect(back).bottom,info?rect(info).bottom:0)-1&&rect(title).width>=rect(row).width-22,'Titel nicht unter den Buttons oder nicht volle Breite');
+      }
+      if(font===16&&width===393)mobil.push(file+': '+(inline?'oben':'unten')+' / '+w.getComputedStyle(title).fontSize);
+      if(font===16&&[360,378,393,412].includes(width)&&['faq.html','wochenmotto.html','bildungsangebote.html'].includes(file)){
+       fail(inline,'Beispielseite muss in die obere Mitte passen');
+       if(file==='wochenmotto.html')fail(rect(txt).height<=parseFloat(w.getComputedStyle(txt).lineHeight)+1,'Wochenmotto nicht einzeilig');
+      }
+      if(file==='wrfb.html'&&width===320&&font===32)fail(!inline,'Langer Titel bei stark vergrößerter Schrift muss volle Breite nutzen');
+     }
     }
    }
   }
  }
- return {anzahl,fehler};
+ return {anzahl,fehler,mobil};
 }
 try{
  files.forEach(fixture);
@@ -63,6 +92,6 @@ try{
  const proc=spawnSync(chrome,['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--allow-file-access-from-files','--window-size=1600,1000','--user-data-dir='+path.join(dir,'profile'),'--virtual-time-budget=30000','--dump-dom',pathToFileURL(fixturePath).href],{encoding:'utf8',timeout:90000,maxBuffer:8*1024*1024});
  assert.equal(proc.status,0,proc.error?.message||proc.stderr?.slice(-1500));
  const result=proc.stdout.match(/data-result="([^"]+)"/)?.[1];assert(result,'Browser hat kein Layoutergebnis geliefert');
- const r=JSON.parse(decodeURIComponent(result));assert.equal(r.fehler.length,0,r.fehler.slice(0,70).join('\n'));
- console.log('PASS: A25 – '+files.length+' Seiten, '+r.anzahl+' Layoutkombinationen (320–1440 px, 14–32 px Schrift)');
+ const r=JSON.parse(decodeURIComponent(result));console.log('Mobil 393/16: '+(r.mobil||[]).join(' | '));assert.equal(r.fehler.length,0,r.fehler.slice(0,70).join('\n'));
+ console.log('PASS: A25.1 – '+files.length+' Seiten, '+r.anzahl+' Layoutkombinationen (320–1440 px, 14–32 px Schrift)');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
