@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════
    sw.js – Service Worker für das Studjo Terminal
-   Version 62
+   Version 63
 
    - lädt beim Installieren den stabilen lokalen Terminal-Kern vor
      (HTML, CSS, JS, JSON, Schriften, Bilder und PDF.js)
@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CACHE_PREFIX  = 'studjo-terminal-';
-const CACHE_VERSION = 'v62';
+const CACHE_VERSION = 'v63';
 const PRECACHE = CACHE_PREFIX + CACHE_VERSION + '-precache';
 const RUNTIME  = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 const SPEISEPLAN_CACHE = CACHE_PREFIX + CACHE_VERSION + '-speiseplaene';
@@ -66,6 +66,7 @@ const OFFLINE_DATEIEN = [
 
   /* CSS */
   "css/a11y.css",
+  "css/seitenkopf.css",
   "css/speiseplan-ansicht.css",
   "css/pdf-ansicht.css",
   "css/style-index.css",
@@ -679,7 +680,8 @@ function istStartseitenKernDatei(url) {
     basis + 'css/pdf-ansicht.css',
     basis + 'css/speiseplan-ansicht.css',
     basis + 'css/style-index.css',
-    basis + 'css/a11y.css'
+    basis + 'css/a11y.css',
+    basis + 'css/seitenkopf.css'
   ].includes(url.pathname);
 }
 

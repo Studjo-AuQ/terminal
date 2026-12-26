@@ -1,0 +1,142 @@
+/* A25: Gemeinsame, auf die jeweilige Kopfzeile begrenzte Layoutregeln.
+   Index und Termine behalten ihre bereits geprüften eigenen Kopfzeilen. */
+.studjo-heading-shell {
+  container: studjo-heading / inline-size;
+  min-width: 0;
+}
+.studjo-page-heading {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas: "zurueck info" "titel titel";
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.studjo-page-heading > .studjo-heading-title {
+  grid-area: titel;
+  display: block;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--primary-red,var(--rot,#b61f29));
+  font-size: clamp(1.35rem,4vw,2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  text-align: center;
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.studjo-page-heading > .studjo-heading-back,
+.studjo-compact-heading > .studjo-heading-back {
+  grid-area: zurueck;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 999px;
+  line-height: 1.25;
+}
+.studjo-page-heading > .studjo-heading-info {
+  grid-area: info;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: clamp(44px,6vw,52px);
+  height: clamp(44px,6vw,52px);
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 3px solid var(--primary-red,var(--rot,#b61f29));
+  border-radius: 50%;
+  color: var(--primary-red,var(--rot,#b61f29));
+  background: #fff;
+  font-size: clamp(24px,6vw,28px);
+  line-height: 1;
+  cursor: pointer;
+}
+.studjo-page-heading > .studjo-heading-info:hover {background:#fff1f2;}
+.studjo-page-heading > :focus-visible,
+.studjo-compact-heading > :focus-visible {
+  outline: 3px solid #16333a;
+  outline-offset: 3px;
+}
+.studjo-page-heading--no-info {grid-template-areas:"zurueck ." "titel titel";}
+@container studjo-heading (min-width:19rem) {
+  .studjo-page-heading:not(.studjo-page-heading--long):not(.studjo-page-heading--no-info) {
+    grid-template-columns: auto minmax(0,1fr) 52px;
+    grid-template-areas: "zurueck titel info";
+  }
+  .studjo-page-heading--no-info:not(.studjo-page-heading--long) {
+    grid-template-columns: auto minmax(0,1fr);
+    grid-template-areas: "zurueck titel";
+  }
+}
+/* Mehr Platz für lange Wörter und vollständige mehrteilige Titel. */
+@container studjo-heading (min-width:28rem) {
+  .studjo-page-heading--long:not(.studjo-page-heading--no-info) {
+    grid-template-columns: auto minmax(0,1fr) 52px;
+    grid-template-areas: "zurueck titel info";
+  }
+  .studjo-page-heading--long.studjo-page-heading--no-info {
+    grid-template-columns: auto minmax(0,1fr);
+    grid-template-areas:"zurueck titel";
+  }
+}
+/* Kompakte externe Ansichten: Logo/Funktionen nicht durch neue Info-Buttons ersetzen. */
+.studjo-compact-heading {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas: "zurueck logo" "titel titel";
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.studjo-compact-heading > .studjo-heading-logo {
+  grid-area: logo;
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+  object-fit: contain;
+}
+.studjo-compact-heading > .studjo-heading-title {
+  grid-area: titel;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(1rem,3vw,1.3rem);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+}
+.studjo-compact-heading--no-title {grid-template-areas:"zurueck logo";}
+@container studjo-heading (min-width:34rem) {
+  .studjo-compact-heading:not(.studjo-compact-heading--no-title) {
+    grid-template-columns: auto minmax(0,1fr) minmax(0,200px);
+    grid-template-areas:"zurueck titel logo";
+  }
+}
+/* Einzeltitel ohne Standardnavigation (Pflegezentrale/Einwilligungsdialog). */
+.studjo-heading-single {
+  max-width:100%;
+  min-width:0;
+  line-height:1.2;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:auto;
+}

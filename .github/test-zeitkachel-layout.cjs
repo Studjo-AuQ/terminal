@@ -295,3 +295,6 @@ try {
 
 // A24: zweite echte Browserprüfung im bestehenden PR-Layouttest.
 require('./test-termine-layout.cjs');
+
+// A25: gemeinsame Seitenkopf-Regeln und Sonderansichten.
+require("./test-seitenkopf-layout.cjs");

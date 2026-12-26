@@ -358,6 +358,7 @@
   }
 }
 </style>
+<link rel="stylesheet" href="css/seitenkopf.css">
 </head>
 
 <body>
@@ -370,25 +371,20 @@
 
 <main id="scrollable-content">
 
-  <div class="losung-topbar">
-    <a href="index.html" class="zurueck-pill">← Zurück</a>
+  <div class="studjo-heading-shell"><div class="losung-topbar studjo-page-heading">
+    <a href="index.html" class="zurueck-pill studjo-heading-back">← Zurück</a>
 
-    <h1 id="seitenanfang">
+    <h1 id="seitenanfang" class="studjo-heading-title">
       <span class="losung-icon">📖</span>
       Losung für heute
     </h1>
 
     <button type="button"
             onclick="document.getElementById('info-popup').style.display='flex'"
-            aria-label="Kurze Info anzeigen"
-            style="margin-left:auto; flex-shrink:0; background:#ffffff;
-                   border:3px solid #b61f29; border-radius:50%;
-                   width:52px; height:52px; cursor:pointer;
-                   display:flex; align-items:center; justify-content:center;
-                   font-size:1.9rem; padding:0; line-height:1;">
+            aria-label="Kurze Info anzeigen" class="studjo-heading-info">
       ℹ️
     </button>
-  </div>
+  </div></div>
 
   <div class="losung-wrap">
     <div id="losung-inhalt" class="losung-status">
