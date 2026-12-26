@@ -12,23 +12,50 @@
   gap: 8px;
   min-width: 0;
 }
+/* Text und Symbol bilden zwei Spalten. Nachlaufende Textzeilen beginnen
+   immer rechts vom Symbol. Kein Silbentrennen in gewöhnlichen Titeln. */
 .studjo-page-heading > .studjo-heading-title {
   grid-area: titel;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .22em;
   width: auto;
   min-width: 0;
   max-width: 100%;
   margin: 0;
   padding: 0;
   color: var(--primary-red,var(--rot,#b61f29));
-  font-size: clamp(1.35rem,4vw,2rem);
+  font-size: var(--studjo-title-fit-size,clamp(1.35rem,4vw,2rem));
   font-weight: 800;
   line-height: 1.18;
   text-align: center;
-  text-wrap: balance;
   word-break: normal;
+  hyphens: none;
+}
+.studjo-page-heading .studjo-heading-icon {
+  flex: 0 0 auto;
+  font-size: 1em;
+  line-height: 1;
+  margin: 0;
+}
+.studjo-page-heading .studjo-heading-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  line-height: inherit;
+  text-align: center;
+  text-wrap: balance;
+  hyphens: none;
+  word-break: normal;
+  /* Bei extrem großer Schrift darf ein Wort nur in voller Titelbreite
+     notfalls umbrechen. Im einzeiligen Raster nie. */
   overflow-wrap: anywhere;
-  hyphens: auto;
+}
+.studjo-page-heading--inline .studjo-heading-text {
+  text-align: left;
+  text-wrap: wrap;
+  overflow-wrap: normal;
 }
 .studjo-page-heading > .studjo-heading-back,
 .studjo-compact-heading > .studjo-heading-back {
@@ -39,7 +66,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 5px;
-  min-width: 0;
+  min-width: 44px;
   min-height: 44px;
   max-width: 100%;
   padding: 8px 12px;
@@ -75,26 +102,24 @@
   outline-offset: 3px;
 }
 .studjo-page-heading--no-info {grid-template-areas:"zurueck ." "titel titel";}
-@container studjo-heading (min-width:19rem) {
-  .studjo-page-heading:not(.studjo-page-heading--long):not(.studjo-page-heading--no-info) {
-    grid-template-columns: auto minmax(0,1fr) 52px;
-    grid-template-areas: "zurueck titel info";
-  }
-  .studjo-page-heading--no-info:not(.studjo-page-heading--long) {
-    grid-template-columns: auto minmax(0,1fr);
-    grid-template-areas: "zurueck titel";
-  }
+/* Messung durch seitenkopf.js: erst bei tatsächlich ausreichendem Platz
+   teilen sich Titel und beide Bedienelemente eine Zeile. Ohne JavaScript
+   bleibt das sichere, volle Titelraster erhalten. */
+.studjo-page-heading.studjo-page-heading--inline {
+  grid-template-columns: auto minmax(0,1fr) auto;
+  grid-template-areas: "zurueck titel info";
+  column-gap: 6px;
 }
-/* Mehr Platz für lange Wörter und vollständige mehrteilige Titel. */
-@container studjo-heading (min-width:28rem) {
-  .studjo-page-heading--long:not(.studjo-page-heading--no-info) {
-    grid-template-columns: auto minmax(0,1fr) 52px;
-    grid-template-areas: "zurueck titel info";
-  }
-  .studjo-page-heading--long.studjo-page-heading--no-info {
-    grid-template-columns: auto minmax(0,1fr);
-    grid-template-areas:"zurueck titel";
-  }
+.studjo-page-heading--no-info.studjo-page-heading--inline {
+  grid-template-columns: auto minmax(0,1fr);
+  grid-template-areas: "zurueck titel";
+}
+@media (max-width:680px) {
+  /* Die Seiten mit 90%-Hauptbereich und 20px Innenabstand erhalten
+     nur im Kopf etwas mehr nutzbare Breite. Karten bleiben unverändert. */
+  .studjo-heading-shell:has(> .page-header-row),
+  .studjo-heading-shell:has(> .wm-header-row) {margin-inline:-10px;}
+  .studjo-page-heading > .studjo-heading-back {padding-inline:9px;gap:4px;}
 }
 /* Kompakte externe Ansichten: Logo/Funktionen nicht durch neue Info-Buttons ersetzen. */
 .studjo-compact-heading {
