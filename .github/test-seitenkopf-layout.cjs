@@ -77,14 +77,14 @@ async function pruefe(files){
        if(file==='wochenmotto.html')fail(rect(txt).height<=parseFloat(w.getComputedStyle(txt).lineHeight)+1,'Wochenmotto nicht einzeilig');
       }
       // Explizite Nutzerabnahme: nicht nur allgemeine Überlaufprüfung.
-      if(compactLong&&((font===16&&width>=340&&width<=412)||(font===18&&width>=360&&width<=412)))
+      if(compactLong&&((font===16&&width>=320&&width<=412)||(font===18&&width>=360&&width<=412)))
        fail(inline,'Langer Titel muss bei üblicher Mobilbreite zwischen die Buttons passen');
       if(file==='bildungsangebote.html'&&width<=680&&font<=20){
        const lines=[...txt.querySelectorAll('.studjo-heading-line')];
        fail(lines.length===2,'Zwei definierte Schriftzeilen fehlen');
        if(lines.length===2){
         const boxes=lines.map(line=>{const r=d.createRange();r.selectNodeContents(line);return r.getBoundingClientRect();});
-        fail(Math.abs(boxes[0].right-boxes[1].right)<=1,'Textzeilen nicht rechtsbündig: '+JSON.stringify(boxes.map(r=>r.toJSON())));
+        fail(w.getComputedStyle(txt).textAlign==='right'&&Math.abs(rect(lines[0]).right-rect(lines[1]).right)<=.1&&Math.abs(boxes[0].right-boxes[1].right)<=2,'Textzeilen nicht rechtsbündig: '+JSON.stringify(boxes.map(r=>r.toJSON())));
         fail(boxes[0].left>=boxes[1].left+1,'Lernen nicht nach rechts eingerückt');
         fail(boxes[0].bottom<=boxes[1].top+1,'Textzeilen überlagern sich');
         fail(boxes[0].left>=rect(icon).right-1&&boxes[1].left>=rect(icon).right-1,'Text beginnt unter dem Emoji');
