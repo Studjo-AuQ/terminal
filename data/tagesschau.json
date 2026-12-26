@@ -1,7 +1,23 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "26.12.2026, 19:37 Uhr (UTC)",
+  "aktualisiert": "26.12.2026, 23:29 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "84def129a0856007067f",
+      "title": "Erneut Proteste gegen Regierung in Israel",
+      "description": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf den Straßen, wieder gibt es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
+      "pubDate": "2026-12-26T22:00:34+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+      "bild": ""
+    },
+    {
+      "id": "05371a4bed5c977d5c40",
+      "title": "Etwa 40 Tote bei Ansturm auf Lebensmittelspenden in Nigeria",
+      "description": "In Nigeria leiden viele Menschen Hunger. Die Verzweiflung ist groß: Zu Weihnachten endet das Gedränge bei Lebensmittelausgaben immer wieder tödlich. In diesem Jahr sterben insgesamt etwa 40 Menschen.",
+      "pubDate": "2026-12-26T20:45:20+01:00",
+      "link": "https://www.tagesschau.de/ausland/afrika/nigeria-spendenausgabe-102.html",
+      "bild": ""
+    },
     {
       "id": "676d17dbf2b746eba517",
       "title": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
@@ -104,22 +120,6 @@
       "description": "Ramen, Sushi, Matcha: Japanische Ess- und Trinkkultur ist weltweit verbreitet. Nun versuchen sich Winzer in dem ostasiatischen Land mit Wein aus besonders klimaresistenten Trauben. Von Thorsten Iffland.",
       "pubDate": "2026-12-26T08:31:31+01:00",
       "link": "https://www.tagesschau.de/wirtschaft/unternehmen/japanischer-wein-export-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2a8a8ed7e636ec7d6917",
-      "title": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
-      "description": "Bei KI-Entwicklung legen die USA und China ein hohes Tempo vor. Digitalminister Wildberger warnte aber davor, durch zu viel Regulierung die Entwicklung in Europa auszubremsen. Dann verliere man den Anschluss - und gefährde Jobs.",
-      "pubDate": "2026-12-26T07:21:22+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "ef2be8eef7b3b1ec7218",
-      "title": "Chile schließt Kupfermine wegen Umweltzerstörung",
-      "description": "Chile fördert ein Viertel des weltweiten Kupfers. Doch aus der Mine eines britischen Bergbaukonzerns treten seit Wochen giftige Flüssigkeiten aus. Nun wurde sie geschlossen - und die Staatsanwaltschaft ermittelt gegen den Vorstand.",
-      "pubDate": "2026-12-26T03:51:34+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/chile-umweltverschmutzung-kupfermine-100.html",
       "bild": ""
     }
   ],
