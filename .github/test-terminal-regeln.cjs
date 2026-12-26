@@ -22,6 +22,28 @@ const context = vm.createContext({
   })
 });
 const read = path => fs.readFileSync(path, 'utf8');
+// Startseiten-Kopf: Funktionen und reservierte Rasterplätze erhalten.
+const startHtml=read('index.html');
+const startTitel=startHtml.slice(startHtml.indexOf('<div class="start-title-shell">'),startHtml.indexOf('<!-- ══ INFO-POPUP'));
+const titleText=startTitel.match(/<h1 id="seitenanfang">([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g,'');
+assert.equal(titleText,'Willkommen am Studjo | Terminal');
+const downButton=startTitel.match(/<button\b[^>]*\bid="scroll-down-btn"[^>]*>/)?.[0];
+const infoButton=startTitel.match(/<button\b[^>]*\bid="start-info-btn"[^>]*>/)?.[0];
+assert(downButton?.includes("document.getElementById('seitenende').scrollIntoView")&&downButton.includes('aria-label='));
+assert(infoButton?.includes("document.getElementById('info-popup').style.display='flex'")&&infoButton.includes('aria-label='));
+assert(!/style=/.test(downButton)&&!/style=/.test(infoButton));
+assert(/grid-template-columns:\s*var\(--start-control-size\)\s+minmax\(0, 1fr\)\s+var\(--start-control-size\)/.test(startHtml));
+assert(startHtml.includes('grid-template-areas: "runter titel info"')&&startHtml.includes('clamp(44px, 6vw, 52px)'));
+assert(startHtml.includes('@container start-title (max-width: 14rem)'));
+assert(startHtml.includes('grid-template-areas: "titel titel" "runter info"'));
+// Der Testhinweis darf später entfallen, aber nicht wieder überlagern.
+if (/>TESTUMGEBUNG</.test(startHtml)) {
+  assert(startHtml.includes('<div class="start-test-notice">TESTUMGEBUNG</div>'));
+  const hinweisCss=startHtml.match(/\.start-test-notice\s*\{[^}]+\}/)?.[0];
+  assert(hinweisCss&&!/position:\s*(fixed|absolute)/.test(hinweisCss));
+}
+console.log('PASS: Startseiten-Kopf – Raster, vollständige Überschrift, Buttonfunktionen und Testhinweis');
+
 for (const path of ['js/feiertage.js','js/betriebsstatus.js','js/kalender.js','js/tageskarte.js']) {
   vm.runInContext(read(path), context, {filename:path});
 }

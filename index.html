@@ -424,123 +424,141 @@
 .card-blau  { background: #e3f2fb; }
 /* ══════════════════════════════════════════════════════
    STARTSEITE: Überschrift + Bedienbuttons
-   Desktop:
-   ↓ links | Überschrift mittig | Info rechts
-
-   Smartphone hochkant:
-   Überschrift oben über volle Breite
-   ↓ und Info in eigener Zeile darunter
+   Feste Plätze für beide Buttons, flexible Mitte.
+   Bei sehr wenig Platz (z. B. stark vergrößerter Schrift)
+   darf die Überschrift über die gesamte Breite stehen.
    ══════════════════════════════════════════════════════ */
+.start-title-shell {
+  container: start-title / inline-size;
+}
 
-@media (max-width: 600px) {
+.start-title-area {
+  --start-control-size: clamp(44px, 6vw, 52px);
+  display: grid;
+  grid-template-columns: var(--start-control-size) minmax(0, 1fr) var(--start-control-size);
+  grid-template-areas: "runter titel info";
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  margin: 0 0 10px;
+  padding: 4px 0;
+}
 
+.start-title-area h1 {
+  grid-area: titel;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: clamp(1.2rem, 3.2vw, 2rem);
+  line-height: 1.15;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Die beiden Sinnabschnitte bleiben zusammen, sofern sie hineinpassen. */
+.start-title-area h1 span {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.start-title-btn {
+  box-sizing: border-box;
+  width: var(--start-control-size);
+  height: var(--start-control-size);
+  background: #fff;
+  border: 3px solid var(--primary-red);
+  border-radius: 50%;
+  color: var(--primary-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1;
+  padding: 0;
+  margin: 0;
+}
+
+.start-title-btn:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+#scroll-down-btn {
+  grid-area: runter;
+  justify-self: start;
+  animation: scroll-hinweis-pulse 2.4s ease-in-out infinite;
+}
+
+#start-info-btn {
+  grid-area: info;
+  justify-self: end;
+}
+
+/* Auf schmalen Geräten einen Teil des Hauptbereich-Innenabstands
+   für die Überschrift nutzen, ohne andere Kacheln zu verschieben. */
+@media (max-width: 480px) {
+  .start-title-shell { margin-inline: -8px; }
+}
+
+@container start-title (max-width: 14rem) {
   .start-title-area {
-    display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "titel titel"
-      "runter info";
-    align-items: center;
-    column-gap: 16px;
-    row-gap: 8px;
-    margin-bottom: 10px;
-    padding: 0 6px 4px;
+    grid-template-areas: "titel titel" "runter info";
   }
+}
 
-  .start-title-area h1 {
-    grid-area: titel;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 8px 0 4px;
-    text-align: center;
-    line-height: 1.15;
-    font-size: clamp(1.7rem, 7.5vw, 2.2rem);
-  }
+@media (prefers-reduced-motion: reduce) {
+  #scroll-down-btn { animation: none; }
+}
 
-  /* Pfeil nach unten */
-  #scroll-down-btn {
-    grid-area: runter;
-
-    /* überschreibt bewusst die Inline-Desktop-Position */
-    position: static !important;
-    left: auto !important;
-    top: auto !important;
-    right: auto !important;
-    transform: none !important;
-
-    justify-self: start;
-
-    width: 46px !important;
-    height: 46px !important;
-    font-size: 1.6rem !important;
-
-    margin: 0 !important;
-  }
-
-  /* Info-Button */
-  .start-title-area > button[aria-label="Kurze Info anzeigen"] {
-    grid-area: info;
-
-    /* überschreibt bewusst die Inline-Desktop-Position */
-    position: static !important;
-    left: auto !important;
-    top: auto !important;
-    right: auto !important;
-    transform: none !important;
-
-    justify-self: end;
-
-    width: 46px !important;
-    height: 46px !important;
-    font-size: 1.6rem !important;
-
-    margin: 0 !important;
-  }
+/* TESTUMGEBUNG: im Kopfbereich statt als überlagerndes Bildschirmband. */
+.start-test-notice {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-inline-start: auto;
+  padding: 2px 8px;
+  border-radius: 6px 0 0 0;
+  background: var(--primary-red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div style="position: fixed; top: 0; right: 0; width: 200px; height: 200px;
-              overflow: hidden; z-index: 9999; pointer-events: none;">
-    <div style="position: absolute; top: 55px; right: -65px; width: 260px;
-                background-color: #B61F29; color: #FFFFFF; font-size: 12px;
-                font-weight: 700; letter-spacing: 0.05em; padding: 8px 0;
-                text-align: center; transform: rotate(45deg);">TESTUMGEBUNG</div>
-  </div>
   <div class="logo-container">
     <img src="img/header.jpg" alt="Studjo Logo">
   </div>
+  <div class="start-test-notice">TESTUMGEBUNG</div>
 </header>
 
 <main id="scrollable-content">
 
-  <div class="start-title-area" style="position:relative;">
-    <h1 id="seitenanfang">Willkommen am Studjo | Terminal</h1>
-    <button type="button"
-            id="scroll-down-btn"
-            onclick="document.getElementById('seitenende').scrollIntoView({behavior:'smooth', block:'start'})"
-            aria-label="Nach unten scrollen, um alle Kacheln zu sehen"
-            style="position:absolute; left:20px; top:50%; transform:translateY(-50%);
-                   flex-shrink:0; background:#ffffff; border:3px solid #b61f29;
-                   border-radius:50%; width:52px; height:52px; cursor:pointer;
-                   display:flex; align-items:center; justify-content:center;
-                   font-size:1.9rem; padding:0; line-height:1; color:#b61f29;
-                   animation: scroll-hinweis-pulse 2.4s ease-in-out infinite;">
+  <div class="start-title-shell">
+    <div class="start-title-area">
+      <h1 id="seitenanfang"><span>Willkommen am</span> <span>Studjo | Terminal</span></h1>
+      <button type="button" class="start-title-btn"
+              id="scroll-down-btn"
+              onclick="document.getElementById('seitenende').scrollIntoView({behavior:'smooth', block:'start'})"
+              aria-label="Nach unten scrollen, um alle Kacheln zu sehen">
         ↓
-    </button>
-    <button type="button"
-            onclick="document.getElementById('info-popup').style.display='flex'"
-            aria-label="Kurze Info anzeigen"
-            style="position:absolute; right:20px; top:50%; transform:translateY(-50%);
-                   flex-shrink:0; background:#ffffff; border:3px solid #b61f29;
-                   border-radius:50%; width:52px; height:52px; cursor:pointer;
-                   display:flex; align-items:center; justify-content:center;
-                   font-size:1.9rem; padding:0; line-height:1;">
+      </button>
+      <button type="button" class="start-title-btn"
+              id="start-info-btn"
+              onclick="document.getElementById('info-popup').style.display='flex'"
+              aria-label="Kurze Info anzeigen">
         ℹ️
-    </button>
+      </button>
+    </div>
   </div>
 
   <style>
