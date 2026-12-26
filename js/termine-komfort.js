@@ -3,8 +3,8 @@
    Komfortfunktionen ausschließlich für termine.html
 
    - aktueller Tag wird nach dem Laden automatisch angezeigt
-   - Button "Nächster Termin" direkt neben Monat-zurück
-   - berücksichtigt Andachten, Werkstattfeste, Schließungstage,
+   - Button "Nächster Termin" in der zweiten Navigationszeile
+   - berücksichtigt neu beginnende Andachten, Werkstattfeste, Schließungstage,
      weitere Termine
    - Schulferien werden bei "Nächster Termin" bewusst ignoriert
    - barrierefreies Popup mit Vorlesen und Schließen
@@ -43,35 +43,7 @@
   ];
 
   let letzterFokus = null;
-  let vorlesenAktiv = false;
-  let aktuelleAussage = null;
   let letzterGefundenerTermin = null;
-  let programmatischerKalendersprung = false;
-
-  function parseIso(text) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(
-      String(text || '').trim()
-    );
-
-    if (!m) return null;
-
-    const d = new Date(
-      Number(m[1]),
-      Number(m[2]) - 1,
-      Number(m[3])
-    );
-
-    if (
-      d.getFullYear() !== Number(m[1]) ||
-      d.getMonth() !== Number(m[2]) - 1 ||
-      d.getDate() !== Number(m[3])
-    ) {
-      return null;
-    }
-
-    d.setHours(0, 0, 0, 0);
-    return d;
-  }
 
   function htmlSicher(text) {
     return String(text ?? '')
@@ -133,7 +105,7 @@
   }
 
   function relativeBezeichnung(datum) {
-    const heute = new Date();
+    const heute = window.StudjoKalender.heuteBerlin();
     heute.setHours(0, 0, 0, 0);
 
     const diff = tageDifferenz(heute, datum);
@@ -141,65 +113,6 @@
     if (diff === 0) return 'Heute';
     if (diff === 1) return 'Morgen';
     return 'In ' + diff + ' Tagen';
-  }
-
-  function istTerminAmTag(termin, datum) {
-    const von = parseIso(termin?.von);
-    const bis = parseIso(termin?.bis || termin?.von);
-
-    if (!von || !bis || bis < von) return false;
-
-    return datum >= von && datum <= bis;
-  }
-
-  function findeNaechsteTermine() {
-    const daten = window.StudjoTermineDaten;
-    const liste = Array.isArray(daten?.termine)
-      ? daten.termine
-      : [];
-
-    const heute = new Date();
-    heute.setHours(0, 0, 0, 0);
-
-    const kandidaten = liste
-      .filter(t => KATEGORIEN[t?.kategorie])
-      .map(t => {
-        const von = parseIso(t.von);
-        const bis = parseIso(t.bis || t.von);
-
-        if (!von || !bis || bis < heute) return null;
-
-        const wirksamesDatum =
-          heute >= von && heute <= bis
-            ? new Date(heute)
-            : von;
-
-        return {
-          termin: t,
-          datum: wirksamesDatum
-        };
-      })
-      .filter(Boolean)
-      .sort((a, b) => a.datum - b.datum);
-
-    if (!kandidaten.length) {
-      return {
-        datum: null,
-        termine: []
-      };
-    }
-
-    const naechstesDatum = kandidaten[0].datum;
-
-    const termine = liste.filter(t =>
-      KATEGORIEN[t?.kategorie] &&
-      istTerminAmTag(t, naechstesDatum)
-    );
-
-    return {
-      datum: naechstesDatum,
-      termine
-    };
   }
 
   function injiziereStyles() {
@@ -211,71 +124,6 @@
     style.id = 'studjo-termine-komfort-styles';
 
     style.textContent = `
-      /* Fünf Elemente in der Kalendernavigation:
-         Zurück | Nächster Termin | Monat | Heute | Vor */
-      #ke-zurueck {
-        grid-column:1;
-      }
-
-      #ke-naechster-termin {
-        grid-column:2;
-      }
-
-      #ke-titel {
-        grid-column:3;
-      }
-
-      #ke-heute {
-        grid-column:4;
-      }
-
-      #ke-vor {
-        grid-column:5;
-      }
-
-      #ke-zurueck,
-      #ke-naechster-termin,
-      #ke-titel,
-      #ke-heute,
-      #ke-vor {
-        grid-row:1;
-      }
-
-      #ke-zurueck + #ke-naechster-termin {
-        margin-left:0;
-      }
-
-      .studjo-kal-nav:has(#ke-naechster-termin) {
-        grid-template-columns:
-          40px auto minmax(120px,1fr) auto 40px;
-      }
-
-      .studjo-kal-naechster {
-        height:40px;
-        min-width:126px;
-        padding:0 13px;
-        border:2px solid #b61f29;
-        border-radius:12px;
-        background:#b61f29;
-        color:#fff;
-        font:inherit;
-        font-size:.82rem;
-        line-height:1.1;
-        font-weight:900;
-        cursor:pointer;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        text-align:center;
-      }
-
-      .studjo-kal-naechster:hover,
-      .studjo-kal-naechster:focus-visible {
-        background:#8f1720;
-        border-color:#8f1720;
-        outline:3px solid rgba(182,31,41,.22);
-      }
-
       .studjo-naechster-overlay {
         display:none;
         position:fixed;
@@ -308,8 +156,8 @@
       }
 
       .studjo-naechster-iconbtn {
-        width:38px;
-        height:38px;
+        width:44px;
+        height:44px;
         border:0;
         border-radius:50%;
         background:#f1f2f3;
@@ -328,7 +176,7 @@
       }
 
       .studjo-naechster-titel {
-        margin:0 90px 4px 0;
+        margin:0 104px 4px 0;overflow-wrap:anywhere;
         color:#b61f29;
         font-size:1.35rem;
         line-height:1.2;
@@ -361,18 +209,19 @@
       .studjo-naechster-eintrag {
         position:relative;
         border:1px solid #e1e5e8;
-        border-left:5px solid #b61f29;
+        border-left:5px solid var(--kal-accent,#b61f29);
         border-radius:12px;
-        padding:12px 76px 12px 13px;
-        background:#f8f9fa;
+        padding:12px 13px;overflow-wrap:anywhere;
+        background:var(--kal-bg,#f8f9fa);
         line-height:1.45;
         min-height:70px;
       }
 
+      .studjo-naechster-eintrag:has(.studjo-naechster-bild) {padding-right:76px;}
       .studjo-naechster-kategorie {
         display:block;
         margin-bottom:3px;
-        color:#697176;
+        color:#394247;
         font-size:.76rem;
         font-weight:900;
         text-transform:uppercase;
@@ -420,21 +269,6 @@
         box-shadow:0 0 0 4px rgba(255,230,0,.30) !important;
       }
 
-      /* Zusätzlich zur roten Heute-Markierung bleibt der zuletzt
-         ausgewählte Kalendertag deutlich sichtbar. */
-      #ke-raster .studjo-kal-tag.kal-ausgewaehlt {
-        box-shadow:
-          inset 0 0 0 3px #b61f29,
-          0 3px 10px rgba(15,47,55,.12);
-        z-index:5;
-      }
-
-      #ke-raster .studjo-kal-tag.kal-ausgewaehlt.kal-heute {
-        box-shadow:
-          inset 0 0 0 3px #b61f29,
-          0 0 0 2px rgba(182,31,41,.18);
-      }
-
       .studjo-naechster-footer {
         display:flex;
         justify-content:flex-start;
@@ -464,53 +298,12 @@
         display:none !important;
       }
 
-      @media (max-width:680px) {
-        .studjo-kal-nav:has(#ke-naechster-termin) {
-          grid-template-columns:
-            36px minmax(102px,auto) minmax(70px,1fr) 58px 36px;
-          gap:5px;
-        }
-
-        .studjo-kal-naechster {
-          min-width:0;
-          height:36px;
-          padding:0 7px;
-          font-size:.72rem;
-        }
-
-        #ke-titel {
-          font-size:.92rem;
-        }
-      }
-
       @media (max-width:430px) {
-        .studjo-kal-nav:has(#ke-naechster-termin) {
-          grid-template-columns:
-            36px minmax(92px,auto) minmax(54px,1fr) 54px 36px;
-        }
-
-        .studjo-kal-naechster {
-          font-size:.67rem;
-          padding:0 5px;
-        }
-
-        #ke-heute {
-          min-width:54px;
-          padding:0 5px;
-          font-size:.70rem;
-        }
-
-        #ke-titel {
-          font-size:.84rem;
-        }
-
         .studjo-naechster-dialog {
           padding:22px 16px 18px;
         }
 
-        .studjo-naechster-eintrag {
-          padding-right:68px;
-        }
+        .studjo-naechster-eintrag:has(.studjo-naechster-bild) {padding-right:68px;}
 
         .studjo-naechster-bild {
           width:46px;
@@ -551,6 +344,7 @@
           </h2>
 
           <div id="studjo-naechster-inhalt"></div>
+          <div id="studjo-naechster-status" class="studjo-kal-vorlesestatus" role="status"></div>
 
           <div class="studjo-naechster-footer">
             <button type="button"
@@ -565,24 +359,7 @@
     `;
   }
 
-  function stoppeVorlesen() {
-    vorlesenAktiv = false;
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-
-    aktuelleAussage = null;
-
-    document
-      .querySelectorAll('#studjo-naechster-overlay .is-reading')
-      .forEach(el => el.classList.remove('is-reading'));
-
-    document
-      .getElementById('studjo-naechster-vorlesen')
-      ?.classList.remove('aktiv');
-  }
-
+  function stoppeVorlesen(){window.StudjoKalender?.stoppeVorlesen();}
   function schliessePopup() {
     stoppeVorlesen();
 
@@ -633,11 +410,13 @@
       .addEventListener('click', zeigeNaechstenTerminImKalender);
 
     document.addEventListener('keydown', event => {
-      if (
-        event.key === 'Escape' &&
-        overlay.style.display === 'flex'
-      ) {
-        schliessePopup();
+      if(overlay.style.display!=='flex')return;
+      if(event.key==='Escape'){event.preventDefault();schliessePopup();}
+      else if(event.key==='Tab'){
+        const buttons=Array.from(overlay.querySelectorAll('button:not([hidden]):not([disabled])'));
+        const first=buttons[0],last=buttons.at(-1);
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+        else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
       }
     });
   }
@@ -675,7 +454,7 @@
     }
 
     return `
-      <div class="studjo-naechster-eintrag"
+      <div class="studjo-naechster-eintrag kal-kategorie-${termin.kategorie}"
            data-vorlesen-naechster>
         ${bildHtml}
         <span class="studjo-naechster-kategorie">
@@ -690,18 +469,12 @@
   }
 
   async function oeffneNaechstenTermin(button) {
+    stoppeVorlesen();
     letzterFokus = button;
 
-    if (
-      window.StudjoKalender &&
-      typeof window.StudjoKalender.datenBereit === 'function'
-    ) {
-      await window.StudjoKalender.datenBereit();
-    }
-
+    const daten=await window.StudjoKalender.datenBereit();
     injizierePopup();
-
-    const gefunden = findeNaechsteTermine();
+    const gefunden=window.StudjoKalender.naechsteTermine(daten);
     letzterGefundenerTermin = gefunden;
 
     const inhalt = document.getElementById(
@@ -722,7 +495,7 @@
       inhalt.innerHTML = `
         <div class="studjo-naechster-leer"
              data-vorlesen-naechster>
-          Aktuell ist kein weiterer Termin eingetragen.
+          ${gefunden.unbekannt?'Die Termine konnten nicht geladen werden.':'Aktuell ist kein neu beginnender Termin eingetragen.'}
         </div>
       `;
     } else {
@@ -743,10 +516,8 @@
       `;
     }
 
-    const overlay = document.getElementById(
-      'studjo-naechster-overlay'
-    );
-
+    const overlay = document.getElementById('studjo-naechster-overlay');
+    document.getElementById('studjo-naechster-status').textContent=window.StudjoKalender.datenHinweis();
     overlay.style.display = 'flex';
 
     document
@@ -754,324 +525,23 @@
       .focus();
   }
 
-  function bereiteSpracheVor(text) {
-    return String(text || '')
-      .replace(/\p{Extended_Pictographic}/gu, '')
-      .replace(
-        /(\d{1,2}[:.]\d{2})\s*[–—-]\s*(\d{1,2}[:.]\d{2})/g,
-        'von $1 bis $2'
-      )
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
   function vorlesenPopup(button) {
-    if (!('speechSynthesis' in window)) {
-      alert(
-        'Dein Browser unterstützt leider keine Sprachausgabe.'
-      );
-      return;
-    }
-
-    if (
-      vorlesenAktiv ||
-      window.speechSynthesis.speaking
-    ) {
-      stoppeVorlesen();
-      return;
-    }
-
-    const overlay = document.getElementById(
-      'studjo-naechster-overlay'
-    );
-
-    if (!overlay) return;
-
-    const elemente = [
-      overlay.querySelector('.studjo-naechster-titel'),
-      ...overlay.querySelectorAll('[data-vorlesen-naechster]')
-    ]
-      .filter(Boolean)
-      .map(element => ({
-        element,
-        text: bereiteSpracheVor(element.innerText)
-      }))
-      .filter(x => x.text);
-
-    if (!elemente.length) return;
-
-    vorlesenAktiv = true;
-    button.classList.add('aktiv');
-
-    function spiele(index) {
-      if (
-        !vorlesenAktiv ||
-        index >= elemente.length
-      ) {
-        stoppeVorlesen();
-        return;
-      }
-
-      const abschnitt = elemente[index];
-
-      aktuelleAussage = new SpeechSynthesisUtterance(
-        abschnitt.text
-      );
-      aktuelleAussage.lang = 'de-DE';
-      aktuelleAussage.rate = 0.90;
-
-      aktuelleAussage.onstart = () => {
-        overlay
-          .querySelectorAll('.is-reading')
-          .forEach(el => el.classList.remove('is-reading'));
-
-        abschnitt.element.classList.add('is-reading');
-      };
-
-      aktuelleAussage.onend = () => {
-        setTimeout(
-          () => spiele(index + 1),
-          220
-        );
-      };
-
-      aktuelleAussage.onerror = stoppeVorlesen;
-
-      window.speechSynthesis.speak(
-        aktuelleAussage
-      );
-    }
-
-    spiele(0);
+    const overlay=document.getElementById('studjo-naechster-overlay');
+    window.StudjoKalender.leseAbschnitte(button,
+      overlay.querySelectorAll('.studjo-naechster-titel,[data-vorlesen-naechster]'),
+      document.getElementById('studjo-naechster-status'));
   }
-
-  function markiereAusgewaehltenTag(button) {
-    const raster = document.getElementById('ke-raster');
-    if (!raster || !button) return;
-
-    raster
-      .querySelectorAll('.studjo-kal-tag.kal-ausgewaehlt')
-      .forEach(el => el.classList.remove('kal-ausgewaehlt'));
-
-    button.classList.add('kal-ausgewaehlt');
-  }
-
-  function scrolleAufMobilZumTagesInfo() {
-    if (programmatischerKalendersprung) return;
-
-    if (!window.matchMedia('(max-width: 680px)').matches) {
-      return;
-    }
-
-    const info = document.getElementById('ke-info');
-    if (!info) return;
-
-    setTimeout(() => {
-      info.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    }, 80);
-  }
-
-  function richteKalendertagAuswahlEin() {
-    const raster = document.getElementById('ke-raster');
-    if (!raster || raster.dataset.komfortAuswahl === '1') return;
-
-    raster.dataset.komfortAuswahl = '1';
-
-    raster.addEventListener('click', event => {
-      const tag = event.target.closest('.studjo-kal-tag');
-      if (!tag || !raster.contains(tag)) return;
-
-      markiereAusgewaehltenTag(tag);
-      scrolleAufMobilZumTagesInfo();
-    });
-
-    const observer = new MutationObserver(() => {
-      const ausgewaehlt = raster.querySelector(
-        '.studjo-kal-tag.kal-ausgewaehlt'
-      );
-
-      if (!ausgewaehlt) {
-        const heute = raster.querySelector(
-          '.studjo-kal-tag.kal-heute'
-        );
-
-        if (heute) heute.classList.add('kal-ausgewaehlt');
-      }
-    });
-
-    observer.observe(raster, {
-      childList: true
-    });
-  }
-
-  function kalenderMonatAusTitel() {
-    const text = String(
-      document.getElementById('ke-titel')?.textContent || ''
-    ).trim();
-
-    const m = /^(.+?)\s+(\d{4})$/.exec(text);
-    if (!m) return null;
-
-    const monat = MONATE.indexOf(m[1]);
-    const jahr = Number(m[2]);
-
-    if (monat < 0 || !Number.isInteger(jahr)) return null;
-
-    return {
-      monat,
-      jahr,
-      wert: jahr * 12 + monat
-    };
-  }
-
-  function findeTagButtonFuerDatum(datum) {
-    const raster = document.getElementById('ke-raster');
-    if (!raster) return null;
-
-    const tag = String(datum.getDate());
-
-    return Array.from(
-      raster.querySelectorAll('.studjo-kal-tag')
-    ).find(button =>
-      String(
-        button.querySelector('.studjo-kal-tagnummer')?.textContent || ''
-      ).trim() === tag
-    ) || null;
-  }
-
-  async function zeigeNaechstenTerminImKalender() {
-    const datum = letzterGefundenerTermin?.datum;
-
-    if (!(datum instanceof Date) || Number.isNaN(datum.getTime())) {
-      return;
-    }
-
-    stoppeVorlesen();
+  function zeigeNaechstenTerminImKalender() {
+    const datum=letzterGefundenerTermin?.datum;
+    if(!datum)return;
     schliessePopup();
-
-    const zielWert =
-      datum.getFullYear() * 12 +
-      datum.getMonth();
-
-    let aktuell = kalenderMonatAusTitel();
-    let sicherheit = 0;
-
-    while (
-      aktuell &&
-      aktuell.wert !== zielWert &&
-      sicherheit < 240
-    ) {
-      const button =
-        aktuell.wert < zielWert
-          ? document.getElementById('ke-vor')
-          : document.getElementById('ke-zurueck');
-
-      if (!button) break;
-
-      button.click();
-      aktuell = kalenderMonatAusTitel();
-      sicherheit++;
-    }
-
-    const tagButton = findeTagButtonFuerDatum(datum);
-    if (!tagButton) return;
-
-    programmatischerKalendersprung = true;
-
-    tagButton.click();
-    markiereAusgewaehltenTag(tagButton);
-
-    setTimeout(() => {
-      tagButton.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-
-      programmatischerKalendersprung = false;
-    }, 100);
+    window.StudjoKalender.springeZu(datum,'ke',{fokus:true});
   }
-
-  function fuegeNaechsterButtonEin() {
-    const zurueck = document.getElementById('ke-zurueck');
-    if (!zurueck) return false;
-
-    if (document.getElementById('ke-naechster-termin')) {
-      return true;
-    }
-
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'ke-naechster-termin';
-    button.className = 'studjo-kal-naechster';
-    button.textContent = 'Nächster Termin';
-    button.setAttribute(
-      'aria-label',
-      'Nächsten eingetragenen Termin anzeigen'
-    );
-
-    button.addEventListener('click', () => {
-      oeffneNaechstenTermin(button);
-    });
-
-    zurueck.insertAdjacentElement(
-      'afterend',
-      button
-    );
-
-    return true;
-  }
-
-  async function zeigeHeutigenTagAutomatisch() {
-    if (
-      window.StudjoKalender &&
-      typeof window.StudjoKalender.datenBereit === 'function'
-    ) {
-      await window.StudjoKalender.datenBereit();
-    }
-
-    const heuteButton = document.getElementById('ke-heute');
-
-    /* Bestehende Kalenderfunktion bewusst wiederverwenden:
-       Sie zeichnet auf den aktuellen Monat zurück und befüllt
-       den unteren Infobereich mit den Daten des heutigen Tages. */
-    if (heuteButton) {
-      heuteButton.click();
-
-      setTimeout(() => {
-        const heute = document.querySelector(
-          '#ke-raster .studjo-kal-tag.kal-heute'
-        );
-
-        if (heute) markiereAusgewaehltenTag(heute);
-      }, 0);
-    }
-  }
-
-  async function initialisieren() {
-    /* Der obere Seitentext ersetzt den bisherigen doppelten Hinweis. */
-    const hinweis = document.querySelector('.seiten-hinweis');
-    if (hinweis) {
-      hinweis.textContent =
-        'Tippe auf einen Tag für mehr Infos.';
-    }
-
+  function initialisieren(){
     injiziereStyles();
-
-    /* kalender.js baut den eingebetteten Kalender beim DOM-Start.
-       Kurz warten, bis dessen Navigation vorhanden ist. */
-    for (let i = 0; i < 50; i++) {
-      if (fuegeNaechsterButtonEin()) break;
-
-      await new Promise(resolve =>
-        setTimeout(resolve, 50)
-      );
-    }
-
-    richteKalendertagAuswahlEin();
-    await zeigeHeutigenTagAutomatisch();
+    // kalender.js erzeugt die Navigation beim DOM-Start vor diesem Modul.
+    const button=document.getElementById('ke-naechster-termin');
+    if(button)button.addEventListener('click',()=>oeffneNaechstenTermin(button));
   }
 
   if (document.readyState === 'loading') {

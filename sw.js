@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════
    sw.js – Service Worker für das Studjo Terminal
-   Version 50
+   Version 62
 
    - lädt beim Installieren den stabilen lokalen Terminal-Kern vor
      (HTML, CSS, JS, JSON, Schriften, Bilder und PDF.js)
@@ -18,7 +18,7 @@
    ══════════════════════════════════════════════════════ */
 
 const CACHE_PREFIX  = 'studjo-terminal-';
-const CACHE_VERSION = 'v61';
+const CACHE_VERSION = 'v62';
 const PRECACHE = CACHE_PREFIX + CACHE_VERSION + '-precache';
 const RUNTIME  = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 const SPEISEPLAN_CACHE = CACHE_PREFIX + CACHE_VERSION + '-speiseplaene';
@@ -565,6 +565,14 @@ async function fetchUndSpeichern(request) {
   return antwort;
 }
 
+// A24: Nur Termindaten kennzeichnen, nicht PDF- oder sonstige Antworten verändern.
+function markiereTerminCache(request, antwort) {
+  if (new URL(request.url).pathname !== new URL('data/termine.json',self.registration.scope).pathname) return antwort;
+  const headers=new Headers(antwort.headers);
+  headers.set('X-Studjo-Datenstand','cache');
+  return new Response(antwort.body,{status:antwort.status,statusText:antwort.statusText,headers});
+}
+
 async function netzwerkZuerst(
   request,
   timeoutMs,
@@ -582,12 +590,12 @@ async function netzwerkZuerst(
       return antwort;
     }
     const cacheTreffer = await ausCache(request, ignoreSearch);
-    if (cacheTreffer) return cacheTreffer;
+    if (cacheTreffer) return markiereTerminCache(request, cacheTreffer);
     return antwort;
   } catch (fehler) {
     clearTimeout(timer);
     const cacheTreffer = await ausCache(request, ignoreSearch);
-    if (cacheTreffer) return cacheTreffer;
+    if (cacheTreffer) return markiereTerminCache(request, cacheTreffer);
     if (htmlFallback) return offlineFallback();
     return Response.error();
   }

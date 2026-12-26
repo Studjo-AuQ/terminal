@@ -556,3 +556,7 @@ const iso = d => F.datumSchluessel(d);
   console.log('PASS: A23 – gemeinsame Auswahl, reservierte Plätze, unabhängige Hinweise, Jahreswechsel und Schutz alter Einträge');
   console.log('PASS: Feiertage, Brückentage, Schließungen, Schulferien, Essenszeiten und Wetter-Jahreswechsel');
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+// A24: eigener isolierter Modelltest im bestehenden Datenprüfungs-Workflow.
+const a24=require('node:child_process').spawnSync(process.execPath,['.github/test-kalender-a24.cjs'],{stdio:'inherit'});
+assert.equal(a24.status,0,'Kalenderregeln A24');

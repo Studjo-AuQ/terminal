@@ -16,13 +16,13 @@
   --secondary-grey:#8a8d8f;
   --bg-color:#f9f9f9;
   --text-color:#0f2f37;
-  --color-sozial:#00897b;
-  --bg-sozial:#e0f2f1;
-  --color-special:#d79000;
+  --color-sozial:#246c3a;
+  --bg-sozial:#e0f2e7;
+  --color-special:#966400;
   --bg-special:#fff7dc;
-  --color-sicherheit:#d84315;
-  --bg-sicherheit:#fbe9e7;
-  --color-bildung:#0277bd;
+  --color-sicherheit:#a71923;
+  --bg-sicherheit:#fbe2e4;
+  --color-bildung:#026295;
   --bg-bildung:#e1f5fe;
 }
 * { box-sizing:border-box; }
@@ -35,15 +35,21 @@ header { background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05); }
 .logo-container { max-width:1200px;margin:0 auto; }
 .logo-container img { width:100%;height:auto;display:block; }
 main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; }
-.page-header-row { display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-bottom:12px; }
-.page-header-row h1 { margin:0;text-align:left;font-weight:800;color:var(--primary-red);font-size:2rem; }
+.page-header-shell {container:termine-kopf / inline-size;}
+.page-header-row {display:grid;grid-template-columns:auto minmax(0,1fr) 52px;grid-template-areas:"zurueck titel info";align-items:center;gap:8px;margin-bottom:12px;}
+.page-header-row h1 {grid-area:titel;margin:0;text-align:center;font-weight:800;color:var(--primary-red);font-size:clamp(1.35rem,4vw,2rem);line-height:1.16;min-width:0;overflow-wrap:anywhere;}
+.page-info-button {grid-area:info;justify-self:end;width:clamp(44px,6vw,52px);height:clamp(44px,6vw,52px);border:3px solid #b61f29;border-radius:50%;background:#fff;cursor:pointer;font-size:1.65rem;line-height:1;padding:0;display:grid;place-items:center;}
+.page-header-row :focus-visible {outline:3px solid #16333a;outline-offset:3px;}
+@container termine-kopf (max-width:19rem) {
+  .page-header-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"zurueck info" "titel titel";}
+}
 .back-button {
-  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;padding:10px 24px;
+  grid-area:zurueck;justify-self:start;display:inline-flex;align-items:center;gap:5px;flex-shrink:0;padding:8px 12px;min-height:44px;
   border:2px solid var(--primary-red);border-radius:999px;background:#fff;color:var(--primary-red);
-  font-weight:700;font-size:1rem;text-decoration:none;
+  font-weight:700;font-size:1rem;text-decoration:none;max-width:100%;min-width:0;flex-wrap:wrap;overflow-wrap:anywhere;
 }
 .back-button:hover { background:var(--primary-red);color:#fff; }
-.seiten-hinweis { color:var(--secondary-grey);margin:0 0 22px;font-size:1rem;font-weight:600; }
+.seiten-hinweis { color:#535960;margin:0 0 14px;font-size:1rem;font-weight:600; }
 .termine-grid {
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
   margin-top:24px;align-items:start;
@@ -59,11 +65,13 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 .termine-header-titel { flex:1;min-width:0;line-height:1.2; }
 .termine-vorlesen-btn {
   flex-shrink:0;background:rgba(255,255,255,.25);border:0;border-radius:50%;
-  width:38px;height:38px;font-size:1.15rem;cursor:pointer;display:flex;
+  width:44px;height:44px;font-size:1.15rem;cursor:pointer;display:flex;
   align-items:center;justify-content:center;
 }
 .termine-vorlesen-btn:hover { background:rgba(255,255,255,.45); }
-.termine-vorlesen-btn.aktiv { background:#ffe600;transform:scale(1.08); }
+.termine-vorlesen-btn.aktiv { background:#ffe600; }
+#info-popup button.aktiv {background:#ffe600!important;}
+.termine-header-titel.is-reading,.event-card.is-reading {transform:none!important;}
 .cat-sozial { border-top-color:var(--color-sozial); }
 .cat-sozial .termine-header { background:var(--color-sozial); }
 .cat-sozial .event-card { border-left-color:var(--color-sozial);background:var(--bg-sozial); }
@@ -78,7 +86,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 .cat-bildung .event-card { border-left-color:var(--color-bildung);background:var(--bg-bildung); }
 .events-container { padding:12px;display:flex;flex-direction:column;gap:10px; }
 .event-card {
-  position:relative;border-radius:9px;padding:12px 54px 12px 14px;
+  position:relative;border-radius:9px;padding:12px 14px;
   border-left:4px solid #ccc;box-shadow:0 1px 3px rgba(0,0,0,.06);min-height:62px;
 }
 .event-date { font-weight:800;font-size:1.02rem;margin-bottom:5px;color:var(--text-color); }
@@ -88,6 +96,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
   font-size:.84rem;color:#62686b;margin-top:7px;padding-top:7px;
   border-top:1px dashed rgba(0,0,0,.14);
 }
+.event-card:has(.bst-icon-container) {padding-right:56px;}
 .bst-icon-container { position:absolute;top:10px;right:9px;display:flex;gap:3px; }
 .bst-icon {
   width:38px;height:38px;border-radius:6px;object-fit:cover;
@@ -104,11 +113,26 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 @media (max-width:620px) {
   main { width:100%;padding:16px 12px 110px; }
   .termine-grid { grid-template-columns:1fr; }
-  .page-header-row h1 { width:100%;font-size:1.55rem; }
+  .page-header-row {grid-template-columns:auto minmax(0,1fr) 44px;}
+  @container termine-kopf (max-width:19rem) {.page-header-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
+}
+@media (max-width:680px) {
+  /* Eigener schmaler Bedienbereich: Der H-Button verdeckt keine Tage und
+     keine Legende. Der normale Seiteninhalt bleibt vollständig scrollbar. */
+  body.termine-seite {height:100vh;height:100dvh;min-height:0;display:block;padding-bottom:0;overflow:hidden;}
+  .termine-seite #a11y-content-wrap {height:calc(100vh - 60px);height:calc(100dvh - 60px);overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scroll-padding-bottom:12px;}
+  .termine-seite header,.termine-seite footer {flex-shrink:0;}
+  .termine-seite main {padding-bottom:24px;flex:1 0 auto;}
+  .termine-seite #btn-help {bottom:4px;right:12px;}
+  .termine-seite .a11y-bar {bottom:64px;max-width:calc(100vw - 12px);gap:8px;padding:8px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .termine-seite .is-reading,.termine-seite #btn-help,.termine-seite .a11y-btn {transition:none!important;animation:none!important;}
+
 }
 </style>
 </head>
-<body>
+<body class="termine-seite">
 
 <header>
   <div class="logo-container">
@@ -117,7 +141,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 </header>
 
 <main>
-  <div class="page-header-row">
+  <div class="page-header-shell"><div class="page-header-row">
     <a href="index.html" target="_self" class="back-button">
       <span aria-hidden="true">←</span> Zurück
     </a>
@@ -125,14 +149,12 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
     <h1 id="seitenanfang">📅 Termine bei Studjo</h1>
 
     <button type="button"
-            onclick="document.getElementById('info-popup').style.display='flex'"
+            onclick="window.StudjoKalender?.stoppeVorlesen();document.getElementById('info-popup').style.display='flex'"
             aria-label="Kurze Info anzeigen"
-            style="margin-left:auto;flex-shrink:0;background:#fff;border:3px solid #b61f29;
-                   border-radius:50%;width:52px;height:52px;cursor:pointer;display:flex;
-                   align-items:center;justify-content:center;font-size:1.9rem;padding:0;line-height:1;">
+            class="page-info-button">
       ℹ️
     </button>
-  </div>
+  </div></div>
 
   <p class="seiten-hinweis">Tippe auf einen Tag für mehr Infos.</p>
 
@@ -161,7 +183,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 
     <section class="termine-column cat-sicherheit" data-kategorie="schliessungstage">
       <div class="termine-header">
-        <span class="termine-header-titel">🛑 Schließungstage</span>
+        <span class="termine-header-titel">🔒 Schließungstage</span>
         <button type="button" class="termine-vorlesen-btn"
                 onclick="vorleseSpalte(this)"
                 aria-label="Schließungstage vorlesen">👂</button>
@@ -171,7 +193,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 
     <section class="termine-column cat-bildung" data-kategorie="weitere">
       <div class="termine-header">
-        <span class="termine-header-titel">📅 Weitere Termine</span>
+        <span class="termine-header-titel">📌 Weitere Termine</span>
         <button type="button" class="termine-vorlesen-btn"
                 onclick="vorleseSpalte(this)"
                 aria-label="Weitere Termine vorlesen">👂</button>
@@ -268,7 +290,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
   }
 
   function istNochAktuell(termin) {
-    const heute = new Date();
+    const heute = window.StudjoKalender?.heuteBerlin() || new Date();
     heute.setHours(0,0,0,0);
 
     const ende = parseIso(termin.bis || termin.von);
@@ -347,21 +369,8 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 
   async function ladeTermine() {
     try {
-      let daten = null, letzterFehler = null;
-      for (const pfad of ['data/termine.json', 'termine.json']) {
-        try {
-          const r = await fetch(pfad + '?v=' + Date.now());
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          daten = await r.json();
-          break;
-        } catch (fehler) {
-          letzterFehler = fehler;
-        }
-      }
-
-      if (!daten) throw letzterFehler || new Error('Termindaten nicht erreichbar');
-
-      window.StudjoTermineDaten = daten;
+      const daten = await window.StudjoKalender?.datenBereit();
+      if (!daten) throw new Error('Termindaten nicht erreichbar');
       renderSpalten(daten);
 
     } catch (fehler) {
@@ -383,54 +392,15 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
   };
 
   window.vorleseSpalte = function (button) {
-    if (!('speechSynthesis' in window)) {
-      alert('Dein Browser unterstützt leider keine Sprachausgabe.');
-      return;
-    }
-
-    const warAktiv = button.classList.contains('aktiv');
-    window.speechSynthesis.cancel();
-
-    document.querySelectorAll('.termine-vorlesen-btn.aktiv')
-      .forEach(b => b.classList.remove('aktiv'));
-
-    if (warAktiv) return;
-
-    const spalte = button.closest('.termine-column');
-    const titel = window.bereiteVorlesenText(
-      spalte.querySelector('.termine-header-titel').innerText
-    );
-
-    const abschnitte = [titel + '.'];
-
-    spalte.querySelectorAll('.event-card').forEach(karte => {
-      const teile = [];
-
-      karte.querySelectorAll(
-        '.event-date, .event-title, .event-time, .event-contact, .event-note'
-      ).forEach(el => {
-        const text = window.bereiteVorlesenText(el.innerText);
-        if (text) teile.push(text);
-      });
-
-      if (teile.length) abschnitte.push(teile.join(', ') + '.');
-    });
-
-    if (abschnitte.length === 1) {
-      abschnitte.push('Hier stehen aktuell keine Termine.');
-    }
-
-    const ansage = new SpeechSynthesisUtterance(abschnitte.join(' '));
-    ansage.lang = 'de-DE';
-    ansage.rate = 0.95;
-    ansage.onend = () => button.classList.remove('aktiv');
-    ansage.onerror = () => button.classList.remove('aktiv');
-
-    button.classList.add('aktiv');
-    window.speechSynthesis.speak(ansage);
+    const spalte=button.closest('.termine-column');
+    window.StudjoKalender?.leseAbschnitte(button,
+      spalte.querySelectorAll('.termine-header-titel,.event-card,.leer-hinweis,.fehler-hinweis'));
   };
 
-  ladeTermine();
+  document.addEventListener('DOMContentLoaded',ladeTermine,{once:true});
+  window.addEventListener('online',()=>window.StudjoKalender?.datenBereit(true).then(daten=>{if(daten)renderSpalten(daten);}));
+  window.addEventListener('pageshow',()=>{if(window.StudjoTermineDaten)renderSpalten(window.StudjoTermineDaten);});
+
 })();
 </script>
 
@@ -451,7 +421,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
           style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);border-radius:8px;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.25rem;padding:0;color:#fff;">📱</button>
 
   <button type="button"
-          onclick="document.getElementById('seitenanfang').scrollIntoView({behavior:'smooth',block:'start'})"
+          onclick="document.getElementById('seitenanfang').scrollIntoView({behavior:window.StudjoKalender?.scrollVerhalten()||'auto',block:'start'})"
           aria-label="Nach oben zur Seitenüberschrift scrollen"
           style="position:absolute;left:14px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);border-radius:8px;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.25rem;padding:0;color:#fff;">⬆️</button>
 </footer>
@@ -476,7 +446,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 <script src="js/a11y.js"></script>
 
 <div id="info-popup"
-     onclick="this.style.display='none'"
+     onclick="this.style.display='none';window.StudjoKalender?.stoppeVorlesen()"
      style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px;">
   <div onclick="event.stopPropagation()"
        style="background:#fff;border-radius:16px;padding:30px 30px 26px;text-align:left;max-width:580px;width:100%;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.35);">
@@ -485,7 +455,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
             aria-label="Info vorlesen"
             style="position:absolute;top:10px;right:52px;background:#f1f1f1;border:none;border-radius:50%;width:32px;height:32px;font-size:1.05rem;cursor:pointer;">👂</button>
     <button type="button"
-            onclick="document.getElementById('info-popup').style.display='none'"
+            onclick="document.getElementById('info-popup').style.display='none';window.StudjoKalender?.stoppeVorlesen()"
             aria-label="Schließen"
             style="position:absolute;top:10px;right:10px;background:#f1f1f1;border:none;border-radius:50%;width:32px;height:32px;font-size:1.1rem;cursor:pointer;">✕</button>
 
@@ -494,7 +464,9 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
     <ul style="margin:0;padding-left:22px;font-size:1rem;line-height:1.8;color:#0f2f37;">
       <li>Hier findest du Termine bei Studjo.</li>
       <li>Es gibt Andachten, Feste, Schließungstage und weitere Termine.</li>
-      <li>Ort, Uhrzeit und weitere Angaben kommen automatisch aus einer zentralen Datei.</li>
+      <li>Die Farben und Symbole zeigen Dir die verschiedenen Terminarten.</li>
+      <li>Tippe auf einen Tag. Mit dem Ohr kannst Du Dir die Informationen vorlesen lassen.</li>
+      <li>Mit „Nächster Termin“ findest Du den nächsten neu beginnenden eingetragenen Termin.</li>
       <li>Vergangene Termine werden automatisch ausgeblendet.</li>
       <li>Im Kalender siehst du auch die Schulferien in NRW.</li>
     </ul>
@@ -503,46 +475,7 @@ main { flex:1;max-width:1400px;margin:0 auto;width:95%;padding:20px 20px 120px; 
 
 <script>
 function vorleseInfoText(button) {
-  if (!('speechSynthesis' in window)) {
-    alert('Dein Browser unterstützt leider keine Sprachausgabe.');
-    return;
-  }
-
-  const warAktiv = button.classList.contains('aktiv');
-  window.speechSynthesis.cancel();
-
-  document.querySelectorAll('.info-ohr-aktiv').forEach(b => {
-    b.classList.remove('info-ohr-aktiv','aktiv');
-    b.style.background = '#f1f1f1';
-  });
-
-  if (warAktiv) return;
-
-  const popup = document.getElementById('info-popup');
-  const ueberschrift = popup.querySelector('h2')?.innerText || '';
-  const listenpunkte = Array.from(popup.querySelectorAll('li')).map(li => li.innerText);
-
-  const text = [ueberschrift, ...listenpunkte]
-    .join('. ')
-    .replace(/\p{Extended_Pictographic}/gu,'')
-    .replace(/\s+/g,' ')
-    .trim();
-
-  const ansage = new SpeechSynthesisUtterance(text);
-  ansage.lang = 'de-DE';
-  ansage.rate = 0.95;
-
-  const fertig = () => {
-    button.classList.remove('aktiv','info-ohr-aktiv');
-    button.style.background = '#f1f1f1';
-  };
-
-  ansage.onend = fertig;
-  ansage.onerror = fertig;
-
-  button.classList.add('aktiv','info-ohr-aktiv');
-  button.style.background = '#ffe600';
-  window.speechSynthesis.speak(ansage);
+  window.StudjoKalender?.leseAbschnitte(button,document.querySelectorAll('#info-popup h2,#info-popup li'));
 }
 </script>
 

@@ -292,3 +292,6 @@ try {
 } finally {
   fs.rmSync(dir,{recursive:true,force:true});
 }
+
+// A24: zweite echte Browserprüfung im bestehenden PR-Layouttest.
+require('./test-termine-layout.cjs');
