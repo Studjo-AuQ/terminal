@@ -1,12 +1,28 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "26.12.2026, 23:29 Uhr (UTC)",
+  "aktualisiert": "27.12.2026, 02:48 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "4d314e58e57d5c6b6cb8",
+      "title": "OSZE einigt sich auf Vorsitzstaaten für die kommenden vier Jahre",
+      "description": "Ein Durchbruch kurz vor Jahresende: Die OSZE hat sich auf vier Staaten verständigt, die in den kommenden Jahren rotierend den Vorsitz der Organisation übernehmen. Die Einigung wäre fast am Streit über den Ukraine-Krieg gescheitert.",
+      "pubDate": "2026-12-27T02:45:48+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/osze-vorsitz-102.html",
+      "bild": ""
+    },
+    {
+      "id": "8c93e1caa7ff873f3f7b",
+      "title": "Erstmals seit Monaten wieder israelischer Luftangriff nahe Beirut",
+      "description": "Der Luftangriff fand nur wenige Kilometer südlich der libanesischen Hauptstadt Beirut statt. Laut israelischer Armee galt er dem Stabschef der Hisbollah. Noch wurde der Tod des hochrangingen Mitglieds der Miliz aber nicht bestätigt.",
+      "pubDate": "2026-12-27T00:53:19+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
+      "bild": ""
+    },
     {
       "id": "84def129a0856007067f",
       "title": "Erneut Proteste gegen Regierung in Israel",
-      "description": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf den Straßen, wieder gibt es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
-      "pubDate": "2026-12-26T22:00:34+01:00",
+      "description": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
+      "pubDate": "2026-12-27T02:54:06+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
       "bild": ""
     },
@@ -104,22 +120,6 @@
       "description": "Bei einem Angriff der islamistischen Miliz Boko Haram im Tschad sind nach Militärangaben 56 Soldaten getötet worden. Bei den folgenden Gefechten nahe der Grenze zum Niger seien auch viele Mitglieder der Miliz getötet worden.",
       "pubDate": "2026-12-26T09:38:19+01:00",
       "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
-      "bild": ""
-    },
-    {
-      "id": "f749a0e544a0323b3cc2",
-      "title": "Fracking-Boom wird zum Risiko für Argentiniens Umwelt",
-      "description": "Argentinien setzt zunehmend auf den Export von Flüssiggas, gewonnen durch Fracking. Auch Deutschland soll bald zu den Abnehmern zählen. Doch der Sandabbau gefährdet Naturschutzgebiete. Es regt sich Protest. Von Kai Laufen.",
-      "pubDate": "2026-12-26T08:49:44+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/argentinien-umwelt-fracking-lng-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d89be3a06a119d505b82",
-      "title": "Edle Tropfen aus Fernost: Japans Winzer wollen klimaresistente Weine produzieren",
-      "description": "Ramen, Sushi, Matcha: Japanische Ess- und Trinkkultur ist weltweit verbreitet. Nun versuchen sich Winzer in dem ostasiatischen Land mit Wein aus besonders klimaresistenten Trauben. Von Thorsten Iffland.",
-      "pubDate": "2026-12-26T08:31:31+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/japanischer-wein-export-100.html",
       "bild": ""
     }
   ],
