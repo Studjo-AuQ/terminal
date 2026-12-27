@@ -1,7 +1,47 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "27.12.2026, 02:48 Uhr (UTC)",
+  "aktualisiert": "27.12.2026, 09:59 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "f1443e06268f31d60dde",
+      "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
+      "description": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge.",
+      "pubDate": "2026-12-27T10:13:39+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+      "bild": ""
+    },
+    {
+      "id": "93abc01381e34f014542",
+      "title": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
+      "description": "Mehre Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen warnende Worte in Richtung des US-Präsidenten. Kubas Regierung gibt sich entschlossen.",
+      "pubDate": "2026-12-27T10:38:33+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2f089960d1db248a7cd1",
+      "title": "Bessere Versorgung bei Endometriose: Saarland möchte Modellregion werden",
+      "description": "Endometriose verursacht bei vielen Frauen chronische Schmerzen und viele weitere Symptome. Das Saarland möchte zur Modellregion für eine bessere Versorgung werden. Was hat sich bereits geändert - und was sagen die Betroffenen? Von R. Wehrmann.",
+      "pubDate": "2026-12-27T08:45:16+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/endometriose-pilotregion-saarland-100.html",
+      "bild": ""
+    },
+    {
+      "id": "ea0f3ba3f283cfeb217c",
+      "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
+      "description": "Nach dem Wahlsieg der Studentischen Liste stehen die Zeichen in Serbien auf Reform. Heute wählt das Land nun den Vucic-Nachfolger. Auch hier ist der Kandidat der Studentischen Liste klarer Favorit. Von Oliver Soos.",
+      "pubDate": "2026-12-27T05:03:54+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+      "bild": ""
+    },
+    {
+      "id": "b836d54d3675edd831be",
+      "title": "El Niño sorgt in Südamerika für Hitzewellen und Überschwemmungen",
+      "description": "Die einen suchen Abkühlung im Wasser, die anderen fliehen vor den Fluten. In mehreren südamerikanischen Ländern sorgt Extremwetter für Hitze und Überschwemmungen. Das Klimaphänomen El Niño hat in diesem Jahr besonders heftige Auswirkungen.",
+      "pubDate": "2026-12-27T04:51:34+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/suedamerika-el-nino-100.html",
+      "bild": ""
+    },
     {
       "id": "4d314e58e57d5c6b6cb8",
       "title": "OSZE einigt sich auf Vorsitzstaaten für die kommenden vier Jahre",
@@ -12,9 +52,9 @@
     },
     {
       "id": "8c93e1caa7ff873f3f7b",
-      "title": "Erstmals seit Monaten wieder israelischer Luftangriff nahe Beirut",
-      "description": "Der Luftangriff fand nur wenige Kilometer südlich der libanesischen Hauptstadt Beirut statt. Laut israelischer Armee galt er dem Stabschef der Hisbollah. Noch wurde der Tod des hochrangingen Mitglieds der Miliz aber nicht bestätigt.",
-      "pubDate": "2026-12-27T00:53:19+01:00",
+      "title": "Hisbollah bestätigt Tod eines Kommandeurs durch Israel",
+      "description": "Die Hisbollah-Miliz hat den Tod ihres Generalstabschefs Abu Issa bestätigt. Er sei bei einem israelischen Angriff getötet worden. Es war der erste Angriff Israels seit Monaten - und der erste unter der Führung des neuen Premiers Eisenkot.",
+      "pubDate": "2026-12-27T07:58:19+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
       "bild": ""
     },
@@ -22,7 +62,7 @@
       "id": "84def129a0856007067f",
       "title": "Erneut Proteste gegen Regierung in Israel",
       "description": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
-      "pubDate": "2026-12-27T02:54:06+01:00",
+      "pubDate": "2026-12-27T10:37:45+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
       "bild": ""
     },
@@ -80,46 +120,6 @@
       "description": "Vergangenes Wochenende hatte ein islamistischer Gefährder in Berlin gegen seine Auflagen verstoßen und einen Weihnachtsmarkt betreten. Er wurde vorsorglich festgenommen. Nun ist der Mann wieder frei. Überwacht wird er aber weiterhin.",
       "pubDate": "2026-12-26T14:26:46+01:00",
       "link": "https://www.tagesschau.de/inland/regional/berlin/islamistischer-gefaehrder-berlin-100.html",
-      "bild": ""
-    },
-    {
-      "id": "8b21a6d0759f707a9610",
-      "title": "DR Kongo: Zahl der Ebola-Toten steigt auf mehr als 7.000",
-      "description": "Bei dem Ebola-Ausbruch in der Demokratischen Republik Kongo sind inzwischen mehr als 7.000 Menschen ums Leben gekommen. Fast 14.000 bestätigte Fälle wurden registriert. Für den Erregertyp gibt es bislang keine Impfstoffe.",
-      "pubDate": "2026-12-26T13:10:16+01:00",
-      "link": "https://www.tagesschau.de/ausland/afrika/ebola-tote-dr-kongo-100.html",
-      "bild": ""
-    },
-    {
-      "id": "58cd3a4d6721ee9680de",
-      "title": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
-      "description": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an. Nun wurde vor der Küste ein Schiff der US-Marine gesichtet - das nährt Spekulationen. Die Menschen in Kuba haben aber andere Sorgen. Von A.Demmer und F. Grieger.",
-      "pubDate": "2026-12-26T12:27:32+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
-      "bild": ""
-    },
-    {
-      "id": "b93298876c3e15dc814a",
-      "title": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
-      "description": "In der Therme im brandenburgischen Bad Saarow in Brandenburg ist am Freitagabend ein 25-jähriger Mann aus Berlin durch mehrere Schüsse schwer verletzt worden. Mehrere Männer sollen demnach in Bademänteln vom Tatort geflüchtet sein. Die Fahndung läuft.",
-      "pubDate": "2026-12-26T14:34:54+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
-      "bild": ""
-    },
-    {
-      "id": "67ea444e4771317f78cc",
-      "title": "Mindestens 17 Tote durch Erdrutsche nach Starkregen in Ecuador",
-      "description": "In Ecuador haben starke Regenfälle zu mehreren Erdrutschen geführt. Dabei sind nach offiziellen Angaben mindestens 17 Menschen gestorben. Mehrere südamerikanische Länder leiden an den Folgen von El Niño.",
-      "pubDate": "2026-12-26T10:03:27+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/ecuador-el-nino-104.html",
-      "bild": ""
-    },
-    {
-      "id": "a8f2d9b6b0ccd443b561",
-      "title": "Viele Tote bei Gefechten mit Boko Haram im Tschad",
-      "description": "Bei einem Angriff der islamistischen Miliz Boko Haram im Tschad sind nach Militärangaben 56 Soldaten getötet worden. Bei den folgenden Gefechten nahe der Grenze zum Niger seien auch viele Mitglieder der Miliz getötet worden.",
-      "pubDate": "2026-12-26T09:38:19+01:00",
-      "link": "https://www.tagesschau.de/ausland/afrika/boko-haram-tschad-102.html",
       "bild": ""
     }
   ],
