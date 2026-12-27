@@ -1,7 +1,79 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "27.12.2026, 09:59 Uhr (UTC)",
+  "aktualisiert": "27.12.2026, 16:54 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "2e316de6b7703e584214",
+      "title": "Weihnachtsgeschenke: Was tun, wenn das Präsent nicht gefällt?",
+      "description": "Der Pullover ist zu groß, das Küchengerät wird nicht gebraucht oder das gleiche Buch liegt schon im Regal: Nicht jedes Weihnachtsgeschenk ist ein Erfolg. Wie sind die Regeln im Handel - und was die Alternativen, falls umtauschen nicht geht? Von Antonia Marquardt.",
+      "pubDate": "2026-12-27T17:28:14+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/weihnachten-geschenke-umtausch-rueckgabe-weiterverkauf-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2f84d740f505f2a68880",
+      "title": "Astronauten beginnen weiteren Außeneinsatz an der ISS",
+      "description": "Ein erster Anlauf war an Heiligabend trotz mehrerer Stunden Arbeit gescheitert - jetzt haben Astronauten der Internationalen Raumstation einen neuen Versuch gestartet, ein defektes Kühlsystem zu reparieren.",
+      "pubDate": "2026-12-27T17:10:27+01:00",
+      "link": "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-100.html",
+      "bild": ""
+    },
+    {
+      "id": "178d79395ad6ee7955d6",
+      "title": "Kamerun: Mehr als 20 Tote bei Konzert in Kamerun",
+      "description": "Tausende Menschen wollten in Kameruns Hauptstadt zu einem Rap-Konzert. Der Andrang wurde unterschätzt, es kam zu einer Massenpanik. Die Zahl der Toten und Verletzten könnte noch steigen.",
+      "pubDate": "2026-12-27T17:03:38+01:00",
+      "link": "https://www.tagesschau.de/ausland/afrika/kamerun-konzert-jaunde-tote-100.html",
+      "bild": ""
+    },
+    {
+      "id": "d16ae7d03eb6e2ee22bc",
+      "title": "Felix Dserschinski: Die Rückkehr eines Symbols des \"Roten Terrors\"",
+      "description": "Der \"Eiserne Felix\" war einer der gefürchtetsten Männer der frühen Sowjetunion. Dserschinskis Geheimpolizei verfolgte, folterte und ermordete. Jetzt soll seine 1991 gestürzte Statue wieder an ihren alten Platz in Moskau zurückkehren. Von S. Laack.",
+      "pubDate": "2026-12-27T16:52:15+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/verehrung-von-felix-dserschinski-in-russland-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2465a694bc7e97bf5ef6",
+      "title": "Mindestens vier Tote bei russischen Angriffen in der Ukraine",
+      "description": "Bei erneuten Angriffen sind in der Ukraine mindestens vier Menschen ums Leben gekommen. Die Ukraine setzte Präsident Selenskyj zufolge erstmals eine selbst entwickelte ballistische Rakete auf russischem Gebiet ein.",
+      "pubDate": "2026-12-27T16:19:49+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-224.html",
+      "bild": ""
+    },
+    {
+      "id": "6d9945a314f17c0a54ea",
+      "title": "Nordrhein-Westfalen: Polizei findet nach Explosion Sprengstoff in Wohnhaus",
+      "description": "Nach einer Explosion im nordrhein-westfälischen Jülich hat die Polizei Sprengstoff in einem Wohnhaus gefunden. Der 18-jährige Sohn wird vermisst, die Rettungskräfte vermuten ihn unter den Trümmern. Das Haus ist einsturzgefährdet.",
+      "pubDate": "2026-12-27T14:09:00+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/explosion-in-juelich-100.html",
+      "bild": ""
+    },
+    {
+      "id": "a04a008c7a52c090436d",
+      "title": "Konjunkturumfrage: Jeder vierte Industriebetrieb streicht Stellen",
+      "description": "Deutschlands Industrie droht weiterhin Stellenabbau: Hohe Energiekosten und Bürokratie belasten sie. Investitionen wandern ins Ausland. KI und Start-ups sorgen für Hoffnung - sie könnten neue Arbeitsplätze schaffen.",
+      "pubDate": "2026-12-27T14:59:27+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/dihk-stellenabbau-2027-100.html",
+      "bild": ""
+    },
+    {
+      "id": "c5632bc1bef04815a537",
+      "title": "Noch schnell tanken vor dem Jahreswechsel?",
+      "description": "Zum Ende des Jahres laufen der \"Tankrabatt\" und die 12-Uhr-Regel aus. Der neue Spritpreisdeckel greift aber erst ab dem 6. Januar. Was bedeutet das für die Preise an der Zapfsäule?",
+      "pubDate": "2026-12-27T15:45:22+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+      "bild": ""
+    },
+    {
+      "id": "009d4c2d0f8de37ca245",
+      "title": "Silvester: Ärztepräsident dringt auf Böllerverbote auf Landesebene",
+      "description": "Bundesweit gibt es wohl vorerst kein Böllerverbot zu Silvester. Unter anderem die Bundesärztekammer fordert deswegen, dass Bundesländer eigene Verbote erlassen können sollen. Dafür bräuchte es eine Änderung im Sprengstoffrecht.",
+      "pubDate": "2026-12-27T12:02:27+01:00",
+      "link": "https://www.tagesschau.de/inland/boellerverbot-bundesaerztekammer-100.html",
+      "bild": ""
+    },
     {
       "id": "f1443e06268f31d60dde",
       "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
@@ -13,7 +85,7 @@
     {
       "id": "93abc01381e34f014542",
       "title": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
-      "description": "Mehre Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen warnende Worte in Richtung des US-Präsidenten. Kubas Regierung gibt sich entschlossen.",
+      "description": "Tankflugzeuge, ein Kriegsschiff und Drohungen - die US-Regierung erhöht den Druck auf Kuba. Planen die USA einen Angriff? Von den US-Demokraten kommen warnende Worte in Richtung des US-Präsidenten. Kubas Regierung gibt sich entschlossen.",
       "pubDate": "2026-12-27T10:38:33+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
       "bild": ""
@@ -48,78 +120,6 @@
       "description": "Ein Durchbruch kurz vor Jahresende: Die OSZE hat sich auf vier Staaten verständigt, die in den kommenden Jahren rotierend den Vorsitz der Organisation übernehmen. Die Einigung wäre fast am Streit über den Ukraine-Krieg gescheitert.",
       "pubDate": "2026-12-27T02:45:48+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/osze-vorsitz-102.html",
-      "bild": ""
-    },
-    {
-      "id": "8c93e1caa7ff873f3f7b",
-      "title": "Hisbollah bestätigt Tod eines Kommandeurs durch Israel",
-      "description": "Die Hisbollah-Miliz hat den Tod ihres Generalstabschefs Abu Issa bestätigt. Er sei bei einem israelischen Angriff getötet worden. Es war der erste Angriff Israels seit Monaten - und der erste unter der Führung des neuen Premiers Eisenkot.",
-      "pubDate": "2026-12-27T07:58:19+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
-      "bild": ""
-    },
-    {
-      "id": "84def129a0856007067f",
-      "title": "Erneut Proteste gegen Regierung in Israel",
-      "description": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
-      "pubDate": "2026-12-27T10:37:45+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
-      "bild": ""
-    },
-    {
-      "id": "05371a4bed5c977d5c40",
-      "title": "Etwa 40 Tote bei Ansturm auf Lebensmittelspenden in Nigeria",
-      "description": "In Nigeria leiden viele Menschen Hunger. Die Verzweiflung ist groß: Zu Weihnachten endet das Gedränge bei Lebensmittelausgaben immer wieder tödlich. In diesem Jahr sterben insgesamt etwa 40 Menschen.",
-      "pubDate": "2026-12-26T20:45:20+01:00",
-      "link": "https://www.tagesschau.de/ausland/afrika/nigeria-spendenausgabe-102.html",
-      "bild": ""
-    },
-    {
-      "id": "676d17dbf2b746eba517",
-      "title": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
-      "description": "Die irakische Regierung will zahlreiche Milizen im Land entwaffnen. Der Konflikt mit einer der mächtigsten von ihnen spitzt sich zu. Die Kataib Hisbollah droht mit einem Angriff auf die US-Botschaft.",
-      "pubDate": "2026-12-26T18:01:02+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
-      "bild": ""
-    },
-    {
-      "id": "83dc8eafda221b90a68d",
-      "title": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
-      "description": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt. Ehemalige Parlamentarier kritisieren eine \"rassistische Hetzkampagne\" und warnen vor einem Bürgerkrieg.",
-      "pubDate": "2026-12-26T17:43:58+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
-      "bild": ""
-    },
-    {
-      "id": "3fdc9086aea70f23b810",
-      "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
-      "description": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
-      "pubDate": "2026-12-26T17:33:47+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d65e6933e932fd69d3fc",
-      "title": "Selenskyj warnt vor neuen russischen Angriffen",
-      "description": "Kurz nach Ablauf der Waffenruhe hatte Russland die Ukraine erneut attackiert. Der ukrainische Präsident Selenskyj warnt nun vor weiteren massiven Angriffen in den letzten Tagen des Jahres - Russland sammele aktuell dafür Raketen an.",
-      "pubDate": "2026-12-26T20:15:12+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
-      "bild": ""
-    },
-    {
-      "id": "8889a962c6773104c12c",
-      "title": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
-      "description": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen - vergeblich. Die Bundespolizei hat die beiden in einen Flieger nach Damaskus gesetzt.",
-      "pubDate": "2026-12-26T16:45:43+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
-      "bild": ""
-    },
-    {
-      "id": "4afcfe690bf781ded728",
-      "title": "Islamistischer Gefährder in Berlin wieder frei",
-      "description": "Vergangenes Wochenende hatte ein islamistischer Gefährder in Berlin gegen seine Auflagen verstoßen und einen Weihnachtsmarkt betreten. Er wurde vorsorglich festgenommen. Nun ist der Mann wieder frei. Überwacht wird er aber weiterhin.",
-      "pubDate": "2026-12-26T14:26:46+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/berlin/islamistischer-gefaehrder-berlin-100.html",
       "bild": ""
     }
   ],
