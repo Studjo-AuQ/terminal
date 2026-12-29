@@ -1,7 +1,111 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "29.12.2026, 03:33 Uhr (UTC)",
+  "aktualisiert": "29.12.2026, 12:13 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "ab8601012ad69e23c33e",
+      "title": "Ukraine und Russland vereinbaren weiteren Gefangenenaustausch",
+      "description": "Mitte Dezember hatten Russland und die Ukraine jeweils 1.000 Kriegsgefangene freigelassen, nun sollen weitere folgen. Insgesamt 1.400 Soldaten sollen bis Neujahr nach Hause können. Vermittelt hatten den Austausch die USA.",
+      "pubDate": "2026-12-29T12:59:20+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/russland-ukraine-gefangenenaustausch-108.html",
+      "bild": ""
+    },
+    {
+      "id": "4fd25432165c748d449c",
+      "title": "Zwischen Rekordzahlen und Reformen: Wie steht es um den Schutz von Frauen?",
+      "description": "Gewalt gegen Frauen nimmt weiter zu. Während die Zahlen der Betroffenen steigen, kämpfen Beratungsstellen und Frauenhäuser um verlässliche Unterstützung - und Betroffene um Sicherheit. Doch es gibt auch Grund zur Hoffnung. Von Kim Lucia Ruoff.",
+      "pubDate": "2026-12-29T12:42:00+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/gewalt-gegen-frauen-schutz-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2b8f9e7793d4711d4f64",
+      "title": "Erfolge im All und beim Kampf gegen Krebs: Wissenschaftliche Highlights 2026",
+      "description": "Zum ersten Mal seit über 50 Jahren flogen Astronauten wieder um den Mond, KI löste mathematische Probleme: 2026 gab es einige wissenschaftliche Highlights. Auch deutsche Wissenschaftler waren beteiligt. Von M. Lang und L. Boucheligua.",
+      "pubDate": "2026-12-29T11:21:51+01:00",
+      "link": "https://www.tagesschau.de/wissen/jahresrueckblick-wissenschaft-2026-100.html",
+      "bild": ""
+    },
+    {
+      "id": "cf5727ea114e31355d45",
+      "title": "Ab 2027 fördert der Staat das Aktiensparen - so funktioniert es",
+      "description": "Ab Januar fördert der Staat Wertpapiersparpläne als weitere Säule der Altersvorsorge. Das Aktiensparen soll die Riester-Rente ersetzen. Für wen ist das interessant - und was ist zu beachten? Von Bianca von der Au.",
+      "pubDate": "2026-12-29T12:47:28+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/altersvorsortedepot-rente-aktienmarkt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "52294a4efac8971e0e74",
+      "title": "Vornamen-Ranking 2026: Noah und Sophia bleiben an der Spitze",
+      "description": "Sie bleiben die Dauerbrenner unter den Babynamen: Noah und Sophia liegen im Ranking für das Jahr 2026 erneut ganz vorn. In der bundesweiten Liste taucht viel Altbewährtes auf - in den Ländern gibt es mehr Abwechslung.",
+      "pubDate": "2026-12-29T10:23:29+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/beliebte-vornamen-ranking-2026-100.html",
+      "bild": ""
+    },
+    {
+      "id": "555595592dc8a4ca906a",
+      "title": "Arbeitsminister Schweitzer hält an abschlagsfreier Frührente fest",
+      "description": "\"Die CDU wollte es auch\": Arbeitsminister Schweitzer will größtenteils an der abschlagsfreien Frührente festhalten. Gegenüber der Union zeigte sich der SPD-Politiker zwar kompromissbereit - auf Basis seines Gesetzentwurfs.",
+      "pubDate": "2026-12-29T10:20:23+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/schweitzer-rente-reform-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f7375689d16e3b14442c",
+      "title": "Marktbericht: Deutsche Aktien trotzen den Unsicherheiten",
+      "description": "Der Angriff der USA auf Kuba hat der Jahresendrally an den Börsen einen Dämpfer verpasst. Trotzdem setzen sich in Frankfurt die Kursgewinne fort.",
+      "pubDate": "2026-12-29T10:16:03+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-jahresendrally-100.html",
+      "bild": ""
+    },
+    {
+      "id": "6c3d799b29b01e0ad2b5",
+      "title": "Nvidia-Skandal: Singapur erhebt Anklage gegen Cloud-Anbieter Megaspeed",
+      "description": "Singapur hat als erstes Land weltweit Anklage gegen Megaspeed erhoben. Dem Unternehmen mit Sitz in Singapur wird vorgeworfen, beim Schmuggel von hochmodernen Nvidia-Chips nach China geholfen zu haben. Von J. Johnston.",
+      "pubDate": "2026-12-29T10:04:04+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/weltwirtschaft/singapur-nvidia-megaspeed-100.html",
+      "bild": ""
+    },
+    {
+      "id": "696ac4442e3c8c1e7851",
+      "title": "Wahl des Bundespräsidenten: BSW schickt Ex-General Kujat ins Rennen",
+      "description": "Das BSW stellt einen eigenen Kandidaten für die Wahl des Bundespräsidenten oder der Bundespräsidentin im Februar auf: Harald Kujat. Der Ex-Generalinspekteur der Bundeswehr dürfte aber nur geringe Chancen haben.",
+      "pubDate": "2026-12-29T08:58:31+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/bsw-kujat-bundespraesident-100.html",
+      "bild": ""
+    },
+    {
+      "id": "fe1cea1a674bc02e1be6",
+      "title": "In welchen Ländern privates Böllern an Silvester verboten ist",
+      "description": "Zuverlässig wie der Jahreswechsel kommt in Deutschland die Debatte über ein Böllerverbot in der Silvesternacht. Polizei, Ärzte und Rettungsdienste sind dafür - bislang ohne Erfolg. Wie sieht es in anderen Ländern aus? Ein Überblick.",
+      "pubDate": "2026-12-29T07:36:44+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/silvester-boellerverbote-international-100.html",
+      "bild": ""
+    },
+    {
+      "id": "3c2d57da13b7b4d59e6a",
+      "title": "Verkauf von Feuerwerk für Silvester in Deutschland gestartet",
+      "description": "Schon in der Nacht bildeten sich Schlangen: In Deutschland hat der Verkauf von Feuerwerk begonnen. Während sich Fans von Pyrotechnik für Silvester eindecken, bleiben Forderungen nach einem Böllerverbot aktuell.",
+      "pubDate": "2026-12-29T07:31:28+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/verkauf-start-feuerwerk-silvester-100.html",
+      "bild": ""
+    },
+    {
+      "id": "012e55d2b3ee53752698",
+      "title": "Erhebliche Zweifel an Bedrohung der USA durch Kuba",
+      "description": "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Doch Experten können keine Gefahr erkennen, die von dem Inselstaat ausgeht. Auch die Demokraten hegen starke Zweifel. Von Samuel Jackisch.",
+      "pubDate": "2026-12-29T07:23:56+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-einschaetzung-bedrohungslage-experten-100.html",
+      "bild": ""
+    },
+    {
+      "id": "d493cf6f7269b87e7dcb",
+      "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
+      "description": "Den Kanzler wählt der Bundestag bisher in geheimer Abstimmung. Bei der Wahl von Friedrich Merz sorgte das vergangenes Jahr zunächst für eine Überraschung. Nun bereitet die SPD offenbar einen Antrag vor, um die Regeln zu ändern.",
+      "pubDate": "2026-12-29T13:03:54+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+      "bild": ""
+    },
     {
       "id": "df885a98f506c842e693",
       "title": "Jedes zwölfte Kind benötigt laut UNICEF humanitäre Hilfe",
@@ -16,110 +120,6 @@
       "description": "Der Bruder des Königs wird verhaftet, Prinz Harry und seine Familie kehren zurück, ein Buch über Prinzessin Diana enthält schwere Vorwürfe gegen König Charles - es war wahrlich kein leichtes Jahr für die britischen Royals. Von Lisa-Maria Röhling.",
       "pubDate": "2026-12-29T02:52:48+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/royals-grossbritannien-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f846ef24f74f605952b3",
-      "title": "Kubas Präsident schließt nach US-Angriffen Gespräche unter Zwang aus",
-      "description": "In Havanna haben Tausende Menschen gegen die Angriffe der USA demonstriert. In einer kämpferischen Rede wies der kubanische Präsident Vorwürfe zurück, sein Land bedrohe die USA. Gesprächen mit Washington erteilte er eine Absage.",
-      "pubDate": "2026-12-29T02:33:06+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/kuba-reaktion-auf-us-angriff-100.html",
-      "bild": ""
-    },
-    {
-      "id": "514d30a2f4bee1840f92",
-      "title": "Liveblog zu US-Angriff: ++ EU-Staaten fordern Deeskalation ++",
-      "description": "Die große Mehrheit der EU-Länder hat sich besorgt über das militärische Vorgehen der USA gegen Kuba gezeigt. Die Demokraten im US-Kongress fordern von der Trump-Regierung Aufklärung.",
-      "pubDate": "2026-12-29T04:18:07+01:00",
-      "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
-      "bild": ""
-    },
-    {
-      "id": "561b414ccb7ea6904cc1",
-      "title": "Liveblog: Einsatzkräfte hoffen nach Hauseinsturz in Leverkusen weiter auf Überlebende",
-      "description": "In Leverkusen geht nach dem Einsturz eines Mehrfamilienhauses die Suche nach den Vermissten weiter. Die Ermittler gehen nach WDR-Informationen von Vorsatz oder Fahrlässigkeit aus. Bisher gibt es mindestens zwei Tote und vier Verletzte. Alle Infos im Liveblog.",
-      "pubDate": "2026-12-29T03:42:34+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
-      "bild": ""
-    },
-    {
-      "id": "e5bd6152128bb0dff371",
-      "title": "FAQ: Wieso Trump gerade jetzt Kuba angreift",
-      "description": "Seit Wochen wurde spekuliert. In der vergangenen Nacht haben die USA Ziele in Kuba angegriffen. Warum jetzt und mit welchem Ziel?",
-      "pubDate": "2026-12-28T20:02:28+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/faq-usa-kuba-angriffe-100.html",
-      "bild": ""
-    },
-    {
-      "id": "16e969e63b7abc1148f6",
-      "title": "Russischer Marschflugkörper in Finnland: Putin spricht von \"technischer Störung\"",
-      "description": "In der vergangenen Woche war ein russischer Marschflugkörper in den finnischen Luftraum eingedrungen. Nun hat Russlands Präsident Putin in einem Telefonat mit seinem finnischen Amtskollegen Stubb Bedauern geäußert.",
-      "pubDate": "2026-12-28T19:57:36+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/telefonat-stubb-putin-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f4e2abf9d1fbc7c5727a",
-      "title": "Liveblog zu US-Angriff: ++ Díaz-Canel schwört Bevölkerung auf Widerstand ein ++",
-      "description": "Bei einer Demonstration in Havanna hat Kubas Präsident Díaz-Canel seine Landsleute auf Widerstand gegen die USA eingeschworen. Der UN-Sicherheitsrat will am Dienstag zu einer Sondersitzung zusammenkommen.",
-      "pubDate": "2026-12-28T23:12:21+01:00",
-      "link": "https://www.tagesschau.de/newsticker/liveblog-us-angriff-kuba-100.html",
-      "bild": ""
-    },
-    {
-      "id": "12cedd6e778faa176acd",
-      "title": "Kommission soll sich mit Krawallen in Israel befassen",
-      "description": "Immer wieder schlugen zuletzt Proteste gegen die Regierung Eisenkot in Gewalt um. Nun will der Premierminister reagieren. Eine Kommission soll sich mit den Ausschreitungen befassen.",
-      "pubDate": "2026-12-28T18:22:16+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/israel-proteste-212.html",
-      "bild": ""
-    },
-    {
-      "id": "1ca6ce6797fb3e19a152",
-      "title": "Marktbericht: DAX setzt Rally trotz US-Angriffs auf Kuba fort",
-      "description": "Der US-Angriff auf Kuba und neue Spannungen im Chipstreit mit China sorgen für Unsicherheit an den Börsen. Der DAX zeigte sich dennoch robust. Er stieg auf den höchsten Wert seit Mitte November.",
-      "pubDate": "2026-12-28T18:15:45+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-kuba-100.html",
-      "bild": ""
-    },
-    {
-      "id": "5edaa14dcc6a5534e1bf",
-      "title": "Trump nennt Angriff auf Kuba \"vollen Erfolg\"",
-      "description": "US-Präsident Trump hat den Angriff auf Ziele in Kuba mit einer direkten Bedrohung durch kubanische Drohnen begründet. Man werde nun Gespräche mit der Regierung in Havanna führen - \"und dann lasst uns sehen, was passiert\".",
-      "pubDate": "2026-12-28T17:41:17+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-104.html",
-      "bild": ""
-    },
-    {
-      "id": "0fbd4a1cf658e3381541",
-      "title": "43 Kugelbomben in Berliner Privatwohnung gefunden",
-      "description": "In Berlin hat die Polizei ein Lager gefährlicher Kugelbomben ausgehoben. Insgesamt befanden sich 132 Kilo Sprengstoff in der Wohnung, in der auch ein Säugling lebt. Weitere Durchsuchungen in Brandenburg und Sachsen-Anhalt laufen.",
-      "pubDate": "2026-12-28T16:34:16+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/berlin/berlin-kugelbomben-fund-privatwohnung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "2db42f54fdcb8cb41561",
-      "title": "Flugbegleitende lehnen bisherigen Lufthansa-Tarifkompromiss ab",
-      "description": "Die Tarifeinigung zwischen Lufthansa und der Kabinengewerkschaft UFO ist gescheitert. Nur gut ein Drittel der Mitglieder stimmte dem Paket zu. Nun drohen neue Verhandlungen - und möglicherweise weitere Auseinandersetzungen.",
-      "pubDate": "2026-12-28T15:28:32+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/lufthansa-ufo-tarifstreit-flugbegleiter-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f1cbcb49393849eca509",
-      "title": "Slowakischer Regierungschef Fico trifft Putin in Moskau",
-      "description": "Der slowakische Regierungschef Fico gilt derzeit als russlandfreundlichster Regierungschef in der EU. Nun hat er erneut Kremlchef Putin getroffen. Dabei warb er für engere Beziehungen mit der EU - und kritisierte die Sanktionen.",
-      "pubDate": "2026-12-28T15:16:50+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/russland-putin-fico-100.html",
-      "bild": ""
-    },
-    {
-      "id": "a9db7211ebf2996a72f2",
-      "title": "Deutschland schafft etwas Wachstum - und wo bleibt die Aufbruchsstimmung?",
-      "description": "Die deutsche Wirtschaft ist nach Jahren der Stagnation zuletzt wieder etwas gewachsen. Trotzdem stellt sich ein Gefühl von Aufbruch und Zuversicht bislang nicht ein. Dabei gäbe es hierfür genug Gründe. Von Anne-Catherine Petry Beck",
-      "pubDate": "2026-12-28T15:13:30+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/konjunktur/wirtschaftswachstum-optimismus-100.html",
       "bild": ""
     }
   ],
