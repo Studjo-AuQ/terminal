@@ -1,12 +1,44 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "28.12.2026, 20:42 Uhr (UTC)",
+  "aktualisiert": "29.12.2026, 03:33 Uhr (UTC)",
   "meldungen": [
     {
+      "id": "df885a98f506c842e693",
+      "title": "Jedes zwölfte Kind benötigt laut UNICEF humanitäre Hilfe",
+      "description": "Mehr als 200 Millionen Kinder und Jugendliche werden laut UNICEF-Schätzungen im kommenden Jahr auf humanitäre Hilfe angewiesen sein. Besonders in Konfliktgebieten sei die Lage dramatisch. Gleichzeitig werden Hilfsmittel gekürzt.",
+      "pubDate": "2026-12-29T04:12:51+01:00",
+      "link": "https://www.tagesschau.de/ausland/unicef-kinder-humanitaere-hilfe-100.html",
+      "bild": ""
+    },
+    {
+      "id": "be3045eb9a88d3bcab29",
+      "title": "Kein leichtes Jahr für die britische Königsfamilie",
+      "description": "Der Bruder des Königs wird verhaftet, Prinz Harry und seine Familie kehren zurück, ein Buch über Prinzessin Diana enthält schwere Vorwürfe gegen König Charles - es war wahrlich kein leichtes Jahr für die britischen Royals. Von Lisa-Maria Röhling.",
+      "pubDate": "2026-12-29T02:52:48+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/royals-grossbritannien-100.html",
+      "bild": ""
+    },
+    {
+      "id": "f846ef24f74f605952b3",
+      "title": "Kubas Präsident schließt nach US-Angriffen Gespräche unter Zwang aus",
+      "description": "In Havanna haben Tausende Menschen gegen die Angriffe der USA demonstriert. In einer kämpferischen Rede wies der kubanische Präsident Vorwürfe zurück, sein Land bedrohe die USA. Gesprächen mit Washington erteilte er eine Absage.",
+      "pubDate": "2026-12-29T02:33:06+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/kuba-reaktion-auf-us-angriff-100.html",
+      "bild": ""
+    },
+    {
+      "id": "514d30a2f4bee1840f92",
+      "title": "Liveblog zu US-Angriff: ++ EU-Staaten fordern Deeskalation ++",
+      "description": "Die große Mehrheit der EU-Länder hat sich besorgt über das militärische Vorgehen der USA gegen Kuba gezeigt. Die Demokraten im US-Kongress fordern von der Trump-Regierung Aufklärung.",
+      "pubDate": "2026-12-29T04:18:07+01:00",
+      "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
+      "bild": ""
+    },
+    {
       "id": "561b414ccb7ea6904cc1",
-      "title": "Liveblog: Ermittler gehen nach Hauseinsturz in Leverkusen von Vorsatz oder Fahrlässigkeit aus",
-      "description": "In Leverkusen ist ein Mehrfamilienhaus nach einer Explosion eingestürzt. Die Ermittler gehen nach WDR-Informationen von Vorsatz oder Fahrlässigkeit aus. Bisher gibt es mindestens zwei Tote und vier Verletzte. Alle Infos im Liveblog,",
-      "pubDate": "2026-12-28T20:58:00+01:00",
+      "title": "Liveblog: Einsatzkräfte hoffen nach Hauseinsturz in Leverkusen weiter auf Überlebende",
+      "description": "In Leverkusen geht nach dem Einsturz eines Mehrfamilienhauses die Suche nach den Vermissten weiter. Die Ermittler gehen nach WDR-Informationen von Vorsatz oder Fahrlässigkeit aus. Bisher gibt es mindestens zwei Tote und vier Verletzte. Alle Infos im Liveblog.",
+      "pubDate": "2026-12-29T03:42:34+01:00",
       "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
       "bild": ""
     },
@@ -28,9 +60,9 @@
     },
     {
       "id": "f4e2abf9d1fbc7c5727a",
-      "title": "Liveblog zu US-Angriff: ++ Díaz-Canel greift \"Minderheit in Florida\" an ++",
-      "description": "Der kubanischen Präsident Díaz-Canel hat einer \"Minderheit in Florida\" vorgeworfen, über den Umgang der USA mit seinem Land bestimmen zu wollen. EU-Kommissionschefin von der Leyen hat nach dem US-Angriff die Einhaltung des Völkerrechts gefordert.",
-      "pubDate": "2026-12-28T21:10:45+01:00",
+      "title": "Liveblog zu US-Angriff: ++ Díaz-Canel schwört Bevölkerung auf Widerstand ein ++",
+      "description": "Bei einer Demonstration in Havanna hat Kubas Präsident Díaz-Canel seine Landsleute auf Widerstand gegen die USA eingeschworen. Der UN-Sicherheitsrat will am Dienstag zu einer Sondersitzung zusammenkommen.",
+      "pubDate": "2026-12-28T23:12:21+01:00",
       "link": "https://www.tagesschau.de/newsticker/liveblog-us-angriff-kuba-100.html",
       "bild": ""
     },
@@ -88,38 +120,6 @@
       "description": "Die deutsche Wirtschaft ist nach Jahren der Stagnation zuletzt wieder etwas gewachsen. Trotzdem stellt sich ein Gefühl von Aufbruch und Zuversicht bislang nicht ein. Dabei gäbe es hierfür genug Gründe. Von Anne-Catherine Petry Beck",
       "pubDate": "2026-12-28T15:13:30+01:00",
       "link": "https://www.tagesschau.de/wirtschaft/konjunktur/wirtschaftswachstum-optimismus-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d7d4f1da589869244e46",
-      "title": "Bundesregierung bezweifelt Einhaltung des Völkerrechts",
-      "description": "Die Bundesregierung sieht im Angriff der US-Streitkräfte auf Kuba einen möglichen Völkerrechtsverstoß. Sie verweist unter anderem auf das in der UN-Charta verankerte Gewaltverbot. Deutliche Kritik kommt vom Vizekanzler.",
-      "pubDate": "2026-12-28T17:06:19+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/us-angriff-kuba-reaktionen-100.html",
-      "bild": ""
-    },
-    {
-      "id": "99121f31c0bd4a8136e6",
-      "title": "Was der US-Angriff auf Kuba für die Finanzmärkte bedeutet",
-      "description": "Der US-Angriff auf Kuba verschärft die geopolitische Lage. Während der DAX recht robust bleibt, geraten Kryptowährungen unter Druck. Was bedeutet die Eskalation für die Finanzmärkte? Von Michelle Goddemeier.",
-      "pubDate": "2026-12-28T13:23:34+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/us-angriff-kuba-maerkte-100.html",
-      "bild": ""
-    },
-    {
-      "id": "cf7a787a3135420de7e5",
-      "title": "Angriffe der USA: Was Trump von Kuba verlangt",
-      "description": "Offiziell begründete US-Präsident Trump den Militärschlag gegen Kuba mit dessen Raketen- und Drohnenarsenal. Doch zwischen Washington und Havanna gibt es noch weitere Streitpunkte. Von Samuel Jackisch.",
-      "pubDate": "2026-12-28T13:20:38+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/usa-forderungen-kuba-100.html",
-      "bild": ""
-    },
-    {
-      "id": "d07f266bd77586d4de87",
-      "title": "US-Angriff auf Kuba: Sicherheitsexperte Lange zu Trumps Plänen",
-      "description": "Die USA haben Ziele in Kuba angegriffen. Sicherheitsexperte Lange rechnet mit weiteren Militäroperationen. Im Interview erklärt er, was Washington erreichen will und was Iran damit zu tun hat.",
-      "pubDate": "2026-12-28T12:53:56+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-100.html",
       "bild": ""
     }
   ],
