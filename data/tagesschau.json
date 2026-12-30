@@ -1,11 +1,91 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "30.12.2026, 01:29 Uhr (UTC)",
+  "aktualisiert": "30.12.2026, 08:32 Uhr (UTC)",
   "meldungen": [
     {
+      "id": "5e25c5810c778dc4e39f",
+      "title": "Extremisten oder Staat - wer hat die Macht im Libanon?",
+      "description": "Libanons Regierung steht unter internationalem Druck. Sie soll die Hisbollah entwaffnen. Doch Anhänger der schiitischen Miliz protestieren seit Wochen. Wer hat im Libanon das Gewaltmonopol? Von Sabina Matthay.",
+      "pubDate": "2026-12-30T09:20:38+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/libanon-hisbollah-machtfrage-100.html",
+      "bild": ""
+    },
+    {
+      "id": "cd124c6caaeba198d23d",
+      "title": "Wirtschaftsweiser Truger erwartet höhere Steuern",
+      "description": "Auf den Haushalt für 2027 konnte sich die Koalition nur nach langem Ringen mühsam einigen. Doch auch im Jahr darauf müssen Milliardenlücken gestopft werden. Der Wirtschaftsweise Truger hält Steuererhöhungen deshalb für kaum vermeidbar.",
+      "pubDate": "2026-12-30T08:06:44+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/konjunktur/truger-steuererhoehungen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "8c7f13c0a884eda0d571",
+      "title": "Debatte über Facharzttermine: Krankenkassen gegen \"Strafgebühren\"",
+      "description": "Wer einen Termin beim Facharzt möchte, soll erst eine Überweisung vom Hausarzt brauchen. Ohne Überweisung könnte laut Ärztevertretern eine Gebühr fällig werden. Krankenkassen und Patientenvertreter halten davon wenig.",
+      "pubDate": "2026-12-30T08:05:29+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/strafgebuehren-facharzttermine-krankenkassen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "561b414ccb7ea6904cc1",
+      "title": "Liveblog zu Leverkusen: ++ Letzte vermisste Person tot geborgen ++",
+      "description": "Nach der Explosion eines Mehrfamilienhauses in Leverkusen ist die letzte vermisste Person tot geborgen worden. Somit starben acht Menschen. Die Staatsanwaltschaft ermittelt gegen einen Hausbewohner. Alle Entwicklungen im Ticker.",
+      "pubDate": "2026-12-30T09:11:00+01:00",
+      "link": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-nach-explosionsgeraeuschen-mehrfamilienhaus-in-leverkusen-teilweise-eingestuerzt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "502bb0e7320e058e8d37",
+      "title": "Nach US-Militärschlag in Kuba: Machtwechsel - aber \"keine Vorherrschaft\"?",
+      "description": "Trump hat wiederholt klar gemacht, dass er den Sturz der kubanischen Führung will. Nun versichert US-Außenminister Rubio: \"Wir wollen keine Vorherrschaft.\" Offenbar gibt es Gespräche mit Kuba - doch wer könnte an die Spitze rücken?",
+      "pubDate": "2026-12-30T07:34:34+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-gespraeche-104.html",
+      "bild": ""
+    },
+    {
+      "id": "369fc370f601fa2ab309",
+      "title": "Marktbericht: Wenig Energie für den Endspurt",
+      "description": "Fast sieht es so aus, als könnte dem DAX zum Jahresende die Puste ausgehen. Die neuen US-Gesetze gegen KI-Ausfuhren nach China und der US-Angriff auf Kuba lasten auf der Stimmung.",
+      "pubDate": "2026-12-30T07:30:35+01:00",
+      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-endspurt-100.html",
+      "bild": ""
+    },
+    {
+      "id": "9b087c6df02fe3bc28e9",
+      "title": "So könnte ein Silvester ohne Böller aussehen",
+      "description": "Für manche ein buntes Spektakel, für andere gefährliche Lärm- und Umweltverschmutzung: Die Meinungen zu Silvesterfeuerwerk gehen weit auseinander. Welche Alternativen gäbe es zur Böllerei? Von Jonas Wronna.",
+      "pubDate": "2026-12-30T06:43:04+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/silvester-feuerwerk-alternativen-100.html",
+      "bild": ""
+    },
+    {
+      "id": "45ada8f0758be569d216",
+      "title": "Liveblog zu US-Angriff: ++ Nordkorea verurteilt US-Angriff und will aufrüsten ++",
+      "description": "Nordkoreas Machthaber Kim hat die US-Angriffe auf Kuba verurteilt und seine Pläne zum Ausbau des Atomwaffenarsenals bekräftigt. Brasiliens Präsident da Silva bekundete seinem kubanischen Kollegen seine Solidarität.",
+      "pubDate": "2026-12-30T09:15:28+01:00",
+      "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-102.html",
+      "bild": ""
+    },
+    {
+      "id": "727c26eebf2e9d6adf2b",
+      "title": "Ukraine: Russland mit neuen Angriffen vor der Feuerpause",
+      "description": "Russland hat nach ukrainischen Angaben in der Nacht wieder Kiew aus der Luft angegriffen. Der ukrainische Präsident Selenskyj hatte zuvor vor einem russischen Großangriff vor einer zweitägigen Feuerpause zum Jahreswechsel gewarnt.",
+      "pubDate": "2026-12-30T04:59:08+01:00",
+      "link": "https://www.tagesschau.de/ausland/europa/ukraine-angriff-waffenruhe-100.html",
+      "bild": ""
+    },
+    {
+      "id": "a7065b30acada13ed68d",
+      "title": "UN-Sicherheitsrat zu Kuba: Mahnungen, Kritik und Rechtfertigungen",
+      "description": "Wieder einmal ging es im UN-Sicherheitsrat um einen US-Militärschlag, wieder einmal gab es Kritik am Vorgehen der Trump-Regierung - auch von Verbündeten. Der US-Vertreter gab sich unbeeindruckt. Von Martin Ganslmeier.",
+      "pubDate": "2026-12-30T03:49:12+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/un-sicherheitsrat-usa-kuba-100.html",
+      "bild": ""
+    },
+    {
       "id": "7ee57b06de99a72964ae",
-      "title": "US-Außenminister Rubios Rolle bei Trumps Kuba-Projekt",
-      "description": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig. Zumal Trumps Politik für Rubios mögliche Ambitionen schädlich sein könnte. Von Carsten Kühntopp.",
+      "title": "Warum Rubio in der Kuba-Krise viel zu verlieren hat",
+      "description": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig. Zumal Trumps Kurs für Rubios mögliche Ambitionen schädlich sein könnte. Von Carsten Kühntopp.",
       "pubDate": "2026-12-30T01:39:41+01:00",
       "link": "https://www.tagesschau.de/ausland/amerika/usa-kuba-rubio-100.html",
       "bild": ""
@@ -21,7 +101,7 @@
     {
       "id": "5b6ceeb93da24ada3386",
       "title": "Erfolgreicher Außeneinsatz: ISS-Astronauten reparieren Kühlpumpe",
-      "description": "Kurz vor Weihnachten war an der internationalen Raumstation ISS einer der beiden Kühlkreisläufe ausgefallen. Zur Reparatur mussten sich zwei Astronauten dreimal nach draußen wagen. Jetzt ist der Schaden behoben.",
+      "description": "Kurz vor Weihnachten war an der internationalen Raumstation ISS einer der Kühlkreisläufe ausgefallen. Zur Reparatur mussten sich zwei Astronauten dreimal nach draußen wagen. Jetzt ist der Schaden behoben.",
       "pubDate": "2026-12-29T21:35:10+01:00",
       "link": "https://www.tagesschau.de/ausland/raumfahrt-iss-reparatur-104.html",
       "bild": ""
@@ -40,86 +120,6 @@
       "description": "In Kuba sind offenbar nach dem US-Angriff mehrere Dissidenten verhaftet worden. Russlands Präsident Putin erklärte sich in einem Telefonat mit Kubas Präsident Diaz-Canel solidarisch mit dem Land.",
       "pubDate": "2026-12-30T02:23:57+01:00",
       "link": "https://www.tagesschau.de/newsticker/liveblog-usa-angriff-kuba-100.html",
-      "bild": ""
-    },
-    {
-      "id": "7ba4d037aafc404b1753",
-      "title": "Altersarmut trotz Arbeit: Was läuft bei der Rente falsch?",
-      "description": "Mehr als 773.000 Seniorinnen und Senioren in Deutschland sind auf Sozialhilfe angewiesen - ein Höchststand bei der Altersarmut. Dabei ginge es auch anders. Von Christiane Cichy.",
-      "pubDate": "2026-12-29T19:25:24+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/verbraucher/rente-altersarmut-deutschland-100.html",
-      "bild": ""
-    },
-    {
-      "id": "080659c7a6614bac68a0",
-      "title": "Unbekannte stehlen Gedenktafel für zerstörte Synagoge in Cottbus",
-      "description": "Eine Gedenktafel erinnerte in Cottbus an die jüdische Synagoge, die während der Novemberpogrome der Nationalsozialisten 1938 zerstört worden war. Über die Weihnachfsfeiertage wurde sie gestohlen. Der Staatsschutz ermittelt.",
-      "pubDate": "2026-12-29T19:18:50+01:00",
-      "link": "https://www.tagesschau.de/inland/regional/brandenburg/cottbus-synagoge-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f7375689d16e3b14442c",
-      "title": "Marktbericht: Jahresendrally im DAX geht langsamer weiter",
-      "description": "Nach sechs Gewinntagen in Folge hat der DAX erneut zugelegt. Die Aufwärtsbewegung fiel am vorletzten Handelstag des Jahres allerdings verhaltener aus. In den USA warten Anleger auf Impulse der Notenbank Fed.",
-      "pubDate": "2026-12-29T18:43:26+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-jahresendrally-100.html",
-      "bild": ""
-    },
-    {
-      "id": "1b1f16290126b4a8b2a0",
-      "title": "Wie Weidel und Höcke sich annäherten",
-      "description": "Einst wollte Alice Weidel den thüringischen Landeschef Björn Höcke aus der AfD werfen. Inzwischen sucht sie demonstrativ seine Nähe. Wie kam es dazu, dass aus den ehemaligen Gegnern Verbündete wurden? Von Kilian Pfeffer und Julie Kurz.",
-      "pubDate": "2026-12-29T17:04:43+01:00",
-      "link": "https://www.tagesschau.de/inland/innenpolitik/weidel-hoecke-afd-annaeherung-100.html",
-      "bild": ""
-    },
-    {
-      "id": "13a9f4374f62618b4999",
-      "title": "Spaniens König beauftragt Chef der konservativen Volkspartei mit Regierungsbildung",
-      "description": "In Spanien steht ein Machtwechsel bevor: König Felipe VI. hat den Konservativen Feijóo mit der Bildung einer Regierung beauftragt. Offen ist, ob die rechtsnationale Partei Vox ihn nur unterstützt oder sogar mitregiert.",
-      "pubDate": "2026-12-29T16:38:52+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/spanien-regierungsbildung-fejioo-100.html",
-      "bild": ""
-    },
-    {
-      "id": "49e290a5fb52976dc5aa",
-      "title": "Insolvenzverfahren für Warenhauskette Galeria beginnt am 1. Januar",
-      "description": "Ursprünglich wollte der Insolvenzverwalter noch vor Weihnachten Klarheit über die Zukunft der Galeria-Standorte. Nun soll der Januar die Entscheidung bringen. Erste Übernahmeangebote von Investoren werden geprüft.",
-      "pubDate": "2026-12-29T16:01:11+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/unternehmen/galeria-insolvenz-106.html",
-      "bild": ""
-    },
-    {
-      "id": "9c2b0ddc5028f0d6a05b",
-      "title": "Auch London distanziert sich von US-Angriffen auf Kuba",
-      "description": "Zunächst war die britische Regierung zurückhaltend - jetzt hat sie erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen. Und die Bundesregierung? Ein Statement von Kanzler Merz gibt es noch nicht - was ihm Kritik einbringt.",
-      "pubDate": "2026-12-29T15:47:17+01:00",
-      "link": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-102.html",
-      "bild": ""
-    },
-    {
-      "id": "db4b168872d5ad78d873",
-      "title": "KI-Boom treibt US-Konzerne voran - Europa verliert den Anschluss",
-      "description": "Apple, Alphabet, Microsoft und Co. dominieren die Börsen. Neun der zehn wertvollsten Unternehmen der Welt kommen aus den USA. Europas Konzerne verlieren dagegen an Wert. Auch Deutschland fällt zurück.",
-      "pubDate": "2026-12-29T13:22:59+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/boersen-ranking-studie-100.html",
-      "bild": ""
-    },
-    {
-      "id": "ab8601012ad69e23c33e",
-      "title": "Ukraine und Russland vereinbaren weiteren Gefangenenaustausch",
-      "description": "Mitte Dezember hatten Russland und die Ukraine jeweils 1.000 Kriegsgefangene freigelassen, nun sollen weitere folgen. Jeweils 1.400 Soldaten sollen bis Neujahr nach Hause können. Vermittelt hatten den Austausch die USA.",
-      "pubDate": "2026-12-29T12:59:20+01:00",
-      "link": "https://www.tagesschau.de/ausland/asien/russland-ukraine-gefangenenaustausch-108.html",
-      "bild": ""
-    },
-    {
-      "id": "4fd25432165c748d449c",
-      "title": "Zwischen Rekordzahlen und Reformen: Wie steht es um den Schutz von Frauen?",
-      "description": "Gewalt gegen Frauen nimmt weiter zu. Während die Zahlen der Betroffenen steigen, kämpfen Beratungsstellen und Frauenhäuser um verlässliche Unterstützung - und Betroffene um Sicherheit. Doch es gibt auch Grund zur Hoffnung. Von Kim Lucia Ruoff.",
-      "pubDate": "2026-12-29T12:42:00+01:00",
-      "link": "https://www.tagesschau.de/inland/gesellschaft/gewalt-gegen-frauen-schutz-100.html",
       "bild": ""
     }
   ],
