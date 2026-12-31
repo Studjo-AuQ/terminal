@@ -1,7 +1,31 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "30.12.2026, 22:42 Uhr (UTC)",
+  "aktualisiert": "31.12.2026, 03:32 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "ccff66436f51b6c413ad",
+      "title": "Kalifornien kämpft mit Sturzfluten und Sturmböen",
+      "description": "Ein Wintersturm mit heftigem Regen und Schneefall zieht über den US-Bundesstaat Kalifornien. Haushalte sind ohne Strom, einige Viertel wurden evakuiert. In Pasadena wurde die traditionsreiche Neujahrsparade verschoben.",
+      "pubDate": "2026-12-31T03:44:43+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/kalifornien-sturm-102.html",
+      "bild": ""
+    },
+    {
+      "id": "1292cc41e93e03a17ef3",
+      "title": "UNHCR-Statistik für 2026: Tausende Vermisste und Tote auf Fluchtrouten über das Meer",
+      "description": "Mindestens 4.400 Menschen sind laut der UN 2026 bei ihrer Flucht über eine der sechs größten Meeresrouten entweder gestorben oder werden vermisst. Besonders gefährlich bleibt das Mittelmeer.",
+      "pubDate": "2026-12-31T01:03:17+01:00",
+      "link": "https://www.tagesschau.de/ausland/amerika/fluchtroute-meer-tote-unhcr-100.html",
+      "bild": ""
+    },
+    {
+      "id": "0ac01508d7c3de3b61db",
+      "title": "Neujahrsansprache von Merz: \"Mit Selbstbewusstsein auch die Erfolge sehen\"",
+      "description": "In seiner Neujahrsansprache ruft Kanzler Merz zu Zuversicht und Zusammenhalt auf. Spaltung dürfe das Land nicht prägen. Nach viel Kritik an der Koalition kündigt er Entschlossenheit an - bei Sozialreformen und in der Wirtschaftspolitik.",
+      "pubDate": "2026-12-31T00:00:35+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/neujahrsansprache-merz-100.html",
+      "bild": ""
+    },
     {
       "id": "05bff8ce2ec3980b4f6a",
       "title": "Angriffe und Gefangenenaustausch vor neuer Waffenruhe in Ukraine",
@@ -96,30 +120,6 @@
       "description": "Frankreichs Premier Lecornu warnt vor Cyberangriffen von \"beispielloser Intensität\". Zuvor hatte ein groß angelegter Hackerangriff staatliche französische Dienste getroffen, darunter die Seite der Nationalversammlung.",
       "pubDate": "2026-12-30T16:52:53+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/frankreich-cyberangriffe-100.html",
-      "bild": ""
-    },
-    {
-      "id": "025cc25f7ae92a48a779",
-      "title": "Bundesregierung distanziert sich deutlich vom US-Angriff auf Kuba",
-      "description": "Unmittelbar nach dem US-Militärschlag gegen Kuba hatte die Bundesregierung ihre völkerrechtlichen Zweifel noch vorsichtig formuliert. Nun schärft sie ihre Position nach und geht deutlich auf Distanz zu Washington.",
-      "pubDate": "2026-12-30T16:38:25+01:00",
-      "link": "https://www.tagesschau.de/inland/bundesregierung-kuba-102.html",
-      "bild": ""
-    },
-    {
-      "id": "d0bb24e0a1cddcf287d1",
-      "title": "Weiterer Gefangenenaustausch zwischen Ukraine und Russland gestartet",
-      "description": "Bis morgen wollen die Ukraine und Russland 1.400 Kriegsgefangene freilassen - pünktlich zu Neujahr. Schon Anfang des Monats hatte es einen Austausch gegeben.",
-      "pubDate": "2026-12-30T15:29:43+01:00",
-      "link": "https://www.tagesschau.de/ausland/gefangenenaustausch-ukraine-russland-114.html",
-      "bild": ""
-    },
-    {
-      "id": "369fc370f601fa2ab309",
-      "title": "Marktbericht: DAX beendet Börsenjahr mit deutlichem Plus",
-      "description": "Ein Börsenjahr mit vielen Überraschungen geht zu Ende. Der DAX hat sich zum Schluss noch einmal kräftig nach oben gearbeitet. Für 2027 erwarten Experten weitere Kursgewinne, allerdings in moderatem Umfang.",
-      "pubDate": "2026-12-30T15:15:59+01:00",
-      "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-endspurt-100.html",
       "bild": ""
     }
   ],
