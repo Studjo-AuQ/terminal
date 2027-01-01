@@ -1,7 +1,31 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "01.01.2027, 18:02 Uhr (UTC)",
+  "aktualisiert": "01.01.2027, 23:59 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "8f74581ae1c91de7c488",
+      "title": "USA und Israel greifen Iran an",
+      "description": "Die USA und Israel haben Ziele in Iran mit Drohnen und Raketen angegriffen. Aus mehreren Großstädten wurden Explosionen gemeldet. Iran reagierte mit Raketen auf Israel.",
+      "pubDate": "2027-01-02T00:36:19+01:00",
+      "link": "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-128.html",
+      "bild": ""
+    },
+    {
+      "id": "cb8f0593d8e2893d5f81",
+      "title": "Vor Fraktionsklausur in Seeon: CSU will nur E-Autos aus der EU fördern",
+      "description": "Kommende Woche trifft sich die CSU zu ihrer traditionellen Klausur - und da soll es auch um die Autoindustrie gehen. Um den Verkauf heimischer E-Autos voranzubringen, will die CSU die staatliche Förderung am Produktionsstandort ausrichten.",
+      "pubDate": "2027-01-01T20:41:36+01:00",
+      "link": "https://www.tagesschau.de/inland/innenpolitik/csu-e-autos-100.html",
+      "bild": ""
+    },
+    {
+      "id": "2e8ab30ac70dcb7d836e",
+      "title": "Sturmtief: Stromausfälle in Frankreich - Unwetterwarnungen für Deutschland",
+      "description": "Ein schwerer Sturm hat Frankreich getroffen, Hunderttausende Haushalte waren ohne Strom. Das Sturmtief zog weiter Richtung Süddeutschland. In den Alpen mussten Seilbahnen den Betrieb einstellen, auch die Vierschanzentournee war betroffen.",
+      "pubDate": "2027-01-01T20:52:14+01:00",
+      "link": "https://www.tagesschau.de/inland/unwetter-warnung-sturm-100.html",
+      "bild": ""
+    },
     {
       "id": "2e64497b0a2345629160",
       "title": "Debatte über Böllerverbot auch zu Neujahr",
@@ -96,30 +120,6 @@
       "description": "In den Niederlanden galt erstmals ein umfassendes Verbot für den Verkauf und die Verwendung von Feuerwerkskörpern. Doch viele Menschen deckten sich trotzdem ein. Ein Mann starb.",
       "pubDate": "2027-01-01T09:49:42+01:00",
       "link": "https://www.tagesschau.de/ausland/europa/niederlande-silvester-boellerverbot-toter-100.html",
-      "bild": ""
-    },
-    {
-      "id": "7b534428d207edbe866d",
-      "title": "Verbot in Kraft: EU verbietet Importe von russischem Flüssiggas",
-      "description": "Die EU hat zum Jahreswechsel die Einfuhr von russischem Flüssiggas verboten. Damit will die EU ihre Energieabhängigkeit weiter reduzieren und Moskau Einnahmen zur Finanzierung seines Angriffskriegs gegen die Ukraine entziehen.",
-      "pubDate": "2027-01-01T09:26:28+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/fluessiggas-eu-russland-100.html",
-      "bild": ""
-    },
-    {
-      "id": "f4d9d6fa16060d4f7bb0",
-      "title": "Katastrophe von Crans-Montana - Angehörige und Überlebende gedenken der Opfer",
-      "description": "41 Menschen starben, 115 weitere wurden verletzt - vor einem Jahr endete eine fröhliche Silvesterparty im Schweizer Skiort Crans-Montana in einer Katastrophe. Am Jahrestag wird der Opfer gedacht.",
-      "pubDate": "2027-01-01T09:01:21+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/schweiz-katastrophe-crans-montana-ein-jahr-danach-102.html",
-      "bild": ""
-    },
-    {
-      "id": "f763d577bfdb4680ef16",
-      "title": "tagesschau live: So finden Sie unsere Live-Nachrichten",
-      "description": "Neues Jahr, neues Angebot: Heute beginnt mit tagesschau live eine stärkere digitale Ausrichtung der tagesschau. Es gibt aktuelle Nachrichten, Livebilder und Einordnungen in gewohnter Qualität - heute auch im linearen Programm von phoenix.",
-      "pubDate": "2027-01-01T14:44:51+01:00",
-      "link": "https://www.tagesschau.de/mehr/tagesschau-live-nachrichten-100.html",
       "bild": ""
     }
   ],
