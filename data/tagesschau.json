@@ -1,7 +1,15 @@
 {
   "quelle": "tagesschau.de - Die Nachrichten der ARD",
-  "aktualisiert": "31.12.2026, 20:07 Uhr (UTC)",
+  "aktualisiert": "01.01.2027, 01:33 Uhr (UTC)",
   "meldungen": [
+    {
+      "id": "3b412b37531d14ecd176",
+      "title": "Neujahrsfeiern: Deutschland begrüßt das neue Jahr",
+      "description": "Millionen Menschen haben in Deutschland um Mitternacht das Jahr 2027 begrüßt. Die größten Silvesterfeiern unter freiem Himmel finden in Berlin, München und Hamburg statt - auch wenn das Wetter nicht überall mitspielt.",
+      "pubDate": "2027-01-01T02:15:51+01:00",
+      "link": "https://www.tagesschau.de/inland/gesellschaft/neues-jahr-deutschland-2027-berlin-100.html",
+      "bild": ""
+    },
     {
       "id": "b983d6207ab051ec16b0",
       "title": "Wiener Neujahrskonzert: Sender-Boykott aus Solidarität mit Ukraine",
@@ -112,14 +120,6 @@
       "description": "Mit US-Präsident Trumps Unterschrift tritt jetzt das im Dezember beschlossene Importverbot für chinesische Autos in Kraft. China protestiert scharf und wirft den USA Protektionismus vor.",
       "pubDate": "2026-12-31T10:39:06+01:00",
       "link": "https://www.tagesschau.de/ausland/asien/china-usa-automobile-100.html",
-      "bild": ""
-    },
-    {
-      "id": "1555330939ede57842ab",
-      "title": "Ein Jahr nach Brand von Crans-Montana: Der schwere Weg zurück",
-      "description": "Vor einem Jahr starben bei einem Brand in einer Bar in Crans-Montana 41 Menschen, die meisten Jugendliche. Die Aufarbeitung der Katastrophe ist ein Mammutverfahren, das Hinterbliebene und Überlebende erneut fordert. Von S. Dodt.",
-      "pubDate": "2026-12-31T10:01:51+01:00",
-      "link": "https://www.tagesschau.de/ausland/europa/schweiz-katastrophe-crans-montana-ein-jahr-danach-100.html",
       "bild": ""
     }
   ],
